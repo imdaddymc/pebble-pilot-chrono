@@ -170,8 +170,8 @@ function startCourse(course) {
       var loop = course.loops[li];
       var par = loop.reduce(function (a, h) { return a + (h.par || 0); }, 0);
       var name = (course.loopNames && course.loopNames[li]) || ('Course ' + String.fromCharCode(65 + li));
-      var sub = loop.length + ' holes' + (par ? '  \u00b7  par ' + par : '') +
-                (i === 0 && here ? '  \u00b7  nearest' : '');
+      var sub = loop.length + ' holes' + (par ? ' \u00b7 par ' + par : '') +
+                (i === 0 && here ? ' \u00b7 nearest' : '');
       var title = course.loopNames ? name + ' course' : name;
       send({ Type: TYPE.LOOP, Index: i, Count: pendingOrder.length, Text: title.substring(0, 40),
              Sub: sub.substring(0, 31) });
