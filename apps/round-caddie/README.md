@@ -13,7 +13,10 @@ each shot with GPS.
 | Down | Next hole | Scorecard |
 | Back | Course list | |
 
-The outer ring shows GPS quality: green is within 8 m, amber within 20 m, red worse.
+Hints sit next to each button on every screen: arrows by Up and Down (with the neighbouring
+hole numbers on the hole screen), a dot by Select, and a back arrow on the left. The first time
+you open a hole, a card shows the hold actions. The dot by "GPS" shows fix quality: green is
+within 8 m, amber within 20 m, red worse.
 "SO FAR" is how far you have walked from your last marked shot, so you can read how far the
 ball went before you hit the next one. "LAST" is the length of your previous marked shot.
 
