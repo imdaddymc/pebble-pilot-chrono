@@ -93,14 +93,54 @@ static void header(GContext *ctx, const char *eyebrow, const char *title) {
   centered(ctx, title, s_g24b, 32, 30, INK);
 }
 
+// ---------------------------------------------------------------- motion
+// A tween eases an int offset back to 0, like the native menus and screens do.
+
+typedef struct { int value, from; Layer *layer; Animation *anim; } Tween;
+
+static void tween_update(Animation *a, const AnimationProgress p) {
+  Tween *t = animation_get_context(a);
+  t->value = t->from - (int)((int64_t)t->from * p / ANIMATION_NORMALIZED_MAX);
+  if (t->layer) { layer_mark_dirty(t->layer); }
+}
+
+static void tween_stopped(Animation *a, bool finished, void *ctx) {
+  Tween *t = ctx;
+  if (t->anim == a) { t->anim = NULL; }
+  t->value = 0;
+  if (t->layer) { layer_mark_dirty(t->layer); }
+}
+
+static const AnimationImplementation s_tween_impl = { .update = tween_update };
+
+static void tween_start(Tween *t, int from, uint32_t ms) {
+  if (t->anim) { animation_unschedule(t->anim); t->anim = NULL; }
+  t->from = from;
+  t->value = from;
+  Animation *a = animation_create();
+  animation_set_duration(a, ms);
+  animation_set_curve(a, AnimationCurveEaseOut);
+  animation_set_implementation(a, &s_tween_impl);
+  animation_set_handlers(a, (AnimationHandlers){ .stopped = tween_stopped }, t);
+  t->anim = a;
+  animation_schedule(a);
+}
+
 // ---------------------------------------------------------------- list screens
-// The course list and the scorecard are the same component: one row in a green band
-// in the middle, its neighbours above and below, a footer hint at the bottom.
+// The course list and the scorecard are the same component, built like the native
+// round menu: the green band stays in the middle and the rows scroll through it.
+
+#define ROW_PITCH 46
+#define BAND_Y 100
+#define BAND_H 60
+#define ROWS_Y 62
+#define ROWS_H 134
 
 typedef struct {
   Window *win;
-  Layer *layer;
+  Layer *base, *rows, *band, *top;
   int sel;
+  Tween scroll;
   int (*count)(void);
   void (*row)(int i, char *title, size_t tn, char *sub, size_t sn, char *line, size_t ln);
   void (*head)(char *eyebrow, size_t en, char *title, size_t tn);
@@ -111,67 +151,87 @@ typedef struct {
 
 static List s_courses, s_card_list;
 
-static void list_draw(Layer *layer, GContext *ctx) {
-  List *l = *(List **)layer_get_data(layer);
+static List *list_of(Layer *layer) { return *(List **)layer_get_data(layer); }
+
+static void list_base_draw(Layer *layer, GContext *ctx) {
+  List *l = list_of(layer);
   GRect b = layer_get_bounds(layer);
   frame(ctx, b);
-
   char eyebrow[48], title[48];
   l->head(eyebrow, sizeof(eyebrow), title, sizeof(title));
-  int n = l->count();
-
-  if (n == 0) {
-    ring(ctx, b);
-    header(ctx, eyebrow, title);
+  header(ctx, eyebrow, title);
+  if (l->count() == 0) {
     centered(ctx, s_status, s_g24b, 96, 70, MUTED);
-    back_hint(ctx, FAINT);
     return;
   }
-  if (l->sel >= n) { l->sel = n - 1; }
+  const char *f = l->footer();
+  if (f && f[0]) { text(ctx, f, s_g14, GRect(60, 196, 140, 36), GTextAlignmentCenter, MUTED); }
+}
 
+// Row i's centre, relative to the screen, while scrolling.
+static int row_center(List *l, int i) {
+  return BAND_Y + BAND_H / 2 + (i - l->sel) * ROW_PITCH + l->scroll.value;
+}
+
+static void list_rows_draw(Layer *layer, GContext *ctx) {
+  List *l = list_of(layer);
+  int n = l->count();
   char t[48], s[40], line[72];
-  // Neighbours.
-  if (l->sel > 0) {
-    l->row(l->sel - 1, t, sizeof(t), s, sizeof(s), line, sizeof(line));
-    centered(ctx, line, s_g18b, 70, 24, MUTED);
+  for (int i = l->sel - 2; i <= l->sel + 2; i++) {
+    if (i < 0 || i >= n) { continue; }
+    l->row(i, t, sizeof(t), s, sizeof(s), line, sizeof(line));
+    int y = row_center(l, i) - ROWS_Y - 13;
+    centered(ctx, line, s_g18b, y, 24, MUTED);
   }
-  if (l->sel + 1 < n) {
-    l->row(l->sel + 1, t, sizeof(t), s, sizeof(s), line, sizeof(line));
-    centered(ctx, line, s_g18b, 164, 24, MUTED);
-  }
-  // Selected row in the band.
+}
+
+static void list_band_draw(Layer *layer, GContext *ctx) {
+  List *l = list_of(layer);
+  int n = l->count();
+  if (n == 0) { return; }
   graphics_context_set_fill_color(ctx, ACCENT);
-  graphics_fill_rect(ctx, GRect(0, 100, W, 60), 0, GCornerNone);
-  l->row(l->sel, t, sizeof(t), s, sizeof(s), line, sizeof(line));
-  if (s[0]) {
-    centered(ctx, t, s_g24b, 101, 30, GColorWhite);
-    centered(ctx, s, s_g18, 129, 24, GColorWhite);
-  } else {
-    centered(ctx, t, s_g24b, 113, 30, GColorWhite);
+  graphics_fill_rect(ctx, layer_get_bounds(layer), 0, GCornerNone);
+  char t[48], s[40], line[72];
+  for (int i = l->sel - 1; i <= l->sel + 1; i++) {
+    if (i < 0 || i >= n) { continue; }
+    l->row(i, t, sizeof(t), s, sizeof(s), line, sizeof(line));
+    int cy = row_center(l, i) - BAND_Y;
+    if (s[0]) {
+      centered(ctx, t, s_g24b, cy - 29, 30, GColorWhite);
+      centered(ctx, s, s_g18, cy - 1, 24, GColorWhite);
+    } else {
+      centered(ctx, t, s_g24b, cy - 17, 30, GColorWhite);
+    }
   }
+}
 
+static void list_top_draw(Layer *layer, GContext *ctx) {
+  List *l = list_of(layer);
+  GRect b = layer_get_bounds(layer);
+  int n = l->count();
   ring(ctx, b);
-  header(ctx, eyebrow, title);
-
-  // Button hints: arrows only where there is somewhere to go, a dot for Select.
+  if (n == 0) { back_hint(ctx, MUTED); return; }
   triangle(ctx, HINT_UP, true, l->sel > 0 ? ACCENT_DARK : FAINT);
   triangle(ctx, HINT_DOWN, false, l->sel + 1 < n ? ACCENT_DARK : FAINT);
   graphics_context_set_fill_color(ctx, GColorWhite);
   graphics_fill_circle(ctx, HINT_SEL, 5);
-  back_hint(ctx, MUTED);
-
-  const char *f = l->footer();
-  if (f && f[0]) { centered(ctx, f, s_g14, 200, 36, MUTED); }
+  back_hint(ctx, GColorWhite);
 }
 
-static void list_up(ClickRecognizerRef r, void *ctx) {
-  List *l = ctx;
-  if (l->sel > 0) { l->sel--; layer_mark_dirty(l->layer); }
+static void list_dirty(List *l) {
+  if (l->base) { layer_mark_dirty(l->base); }
 }
-static void list_down(ClickRecognizerRef r, void *ctx) {
-  List *l = ctx;
-  if (l->sel + 1 < l->count()) { l->sel++; layer_mark_dirty(l->layer); }
+
+static void list_move(List *l, int d) {
+  int n = l->count();
+  if (l->sel + d < 0 || l->sel + d >= n) { return; }
+  l->sel += d;
+  // Start where the old row was and glide into place.
+  tween_start(&l->scroll, d * ROW_PITCH + l->scroll.value, 180);
 }
+
+static void list_up(ClickRecognizerRef r, void *ctx) { list_move(ctx, -1); }
+static void list_down(ClickRecognizerRef r, void *ctx) { list_move(ctx, 1); }
 static void list_select(ClickRecognizerRef r, void *ctx) {
   List *l = ctx;
   if (l->count() > 0 && l->select) { l->select(l->sel); }
@@ -188,19 +248,35 @@ static void list_clicks(void *ctx) {
   window_long_click_subscribe(BUTTON_ID_SELECT, 600, list_long, NULL);
 }
 
+static Layer *list_layer(List *l, Layer *parent, GRect r, LayerUpdateProc proc) {
+  Layer *layer = layer_create_with_data(r, sizeof(List *));
+  *(List **)layer_get_data(layer) = l;
+  layer_set_update_proc(layer, proc);
+  layer_add_child(parent, layer);
+  return layer;
+}
+
 static void list_load(Window *w) {
   List *l = window_get_user_data(w);
   Layer *root = window_get_root_layer(w);
-  l->layer = layer_create_with_data(layer_get_bounds(root), sizeof(List *));
-  *(List **)layer_get_data(l->layer) = l;
-  layer_set_update_proc(l->layer, list_draw);
-  layer_add_child(root, l->layer);
+  GRect b = layer_get_bounds(root);
+  l->base = list_layer(l, root, b, list_base_draw);
+  l->rows = list_layer(l, l->base, GRect(0, ROWS_Y, W, ROWS_H), list_rows_draw);
+  l->band = list_layer(l, l->base, GRect(0, BAND_Y, W, BAND_H), list_band_draw);
+  l->top = list_layer(l, l->base, b, list_top_draw);
+  l->scroll.layer = l->base;
 }
 
 static void list_unload(Window *w) {
   List *l = window_get_user_data(w);
-  layer_destroy(l->layer);
-  l->layer = NULL;
+  if (l->scroll.anim) { animation_unschedule(l->scroll.anim); l->scroll.anim = NULL; }
+  l->scroll.layer = NULL;
+  l->scroll.value = 0;
+  layer_destroy(l->top);
+  layer_destroy(l->band);
+  layer_destroy(l->rows);
+  layer_destroy(l->base);
+  l->base = NULL;
 }
 
 static void list_init(List *l) {
@@ -210,14 +286,11 @@ static void list_init(List *l) {
   window_set_window_handlers(l->win, (WindowHandlers){ .load = list_load, .unload = list_unload });
 }
 
-static void list_dirty(List *l) {
-  if (l->layer) { layer_mark_dirty(l->layer); }
-}
-
 // ---------------------------------------------------------------- hole screen
 
 static Window *s_hole_win;
-static Layer *s_canvas;
+static Layer *s_canvas, *s_dist;
+static Tween s_slide;
 static bool s_help, s_help_shown;
 static AppTimer *s_help_timer;
 
@@ -267,22 +340,6 @@ static void canvas_update(Layer *layer, GContext *ctx) {
   for (char *p = eyebrow; *p; p++) { if (*p >= 'a' && *p <= 'z') { *p -= 32; } }
   header(ctx, eyebrow, buf);
 
-  // Back above, centre big in the middle, front below, the way rangefinders read.
-  fmt_dist(num, sizeof(num), s_hole.back);
-  snprintf(buf, sizeof(buf), "BACK  %s", num);
-  centered(ctx, buf, s_font_med, 68, 30, MUTED);
-
-  fmt_dist(num, sizeof(num), s_hole.center);
-  centered(ctx, num, s_font_big, 92, 80, INK);
-  GSize sz = graphics_text_layout_get_content_size(num, s_font_big, GRect(0, 0, W, 80),
-                                                   GTextOverflowModeWordWrap, GTextAlignmentLeft);
-  text(ctx, s_hole.units ? "M" : "YD", s_g18b, GRect(C + sz.w / 2 + 3, 142, 40, 22),
-       GTextAlignmentLeft, MUTED);
-
-  fmt_dist(num, sizeof(num), s_hole.front);
-  snprintf(buf, sizeof(buf), "FRONT  %s", num);
-  centered(ctx, buf, s_font_med, 166, 30, MUTED);
-
   graphics_context_set_stroke_color(ctx, FAINT);
   graphics_draw_line(ctx, GPoint(80, 200), GPoint(180, 200));
   if (s_hole.shot >= 0) {
@@ -320,6 +377,32 @@ static void canvas_update(Layer *layer, GContext *ctx) {
   graphics_fill_circle(ctx, HINT_SEL, 5);
   text(ctx, "SHOT", s_g14b, GRect(196, 104, 38, 18), GTextAlignmentRight, ACCENT_DARK);
   back_hint(ctx, MUTED);
+}
+
+// The distances sit in their own clipped layer so a new hole can slide in from the
+// direction of the button, like scrolling between items in a native app.
+#define DIST_Y 62
+#define DIST_H 136
+
+static void dist_update(Layer *layer, GContext *ctx) {
+  if (s_help || !s_hole.have) { return; }
+  char buf[32], num[12];
+  int o = s_slide.value - DIST_Y;
+  // Back above, centre big in the middle, front below, the way rangefinders read.
+  fmt_dist(num, sizeof(num), s_hole.back);
+  snprintf(buf, sizeof(buf), "BACK  %s", num);
+  centered(ctx, buf, s_font_med, 68 + o, 30, MUTED);
+
+  fmt_dist(num, sizeof(num), s_hole.center);
+  centered(ctx, num, s_font_big, 92 + o, 80, INK);
+  GSize sz = graphics_text_layout_get_content_size(num, s_font_big, GRect(0, 0, W, 80),
+                                                   GTextOverflowModeWordWrap, GTextAlignmentLeft);
+  text(ctx, s_hole.units ? "M" : "YD", s_g18b, GRect(C + sz.w / 2 + 3, 142 + o, 40, 22),
+       GTextAlignmentLeft, MUTED);
+
+  fmt_dist(num, sizeof(num), s_hole.front);
+  snprintf(buf, sizeof(buf), "FRONT  %s", num);
+  centered(ctx, buf, s_font_med, 166 + o, 30, MUTED);
 }
 
 static void hide_help(void *data) {
@@ -375,6 +458,10 @@ static void hole_load(Window *w) {
   s_canvas = layer_create(layer_get_bounds(root));
   layer_set_update_proc(s_canvas, canvas_update);
   layer_add_child(root, s_canvas);
+  s_dist = layer_create(GRect(0, DIST_Y, W, DIST_H));
+  layer_set_update_proc(s_dist, dist_update);
+  layer_add_child(s_canvas, s_dist);
+  s_slide.layer = s_canvas;
 #ifndef DEMO
   // First time the hole screen opens, show the hold actions for a few seconds.
   if (!s_help_shown && !persist_exists(1)) {
@@ -389,6 +476,10 @@ static void hole_load(Window *w) {
 static void hole_unload(Window *w) {
   if (s_help_timer) { app_timer_cancel(s_help_timer); s_help_timer = NULL; }
   s_help = false;
+  if (s_slide.anim) { animation_unschedule(s_slide.anim); s_slide.anim = NULL; }
+  s_slide.layer = NULL;
+  s_slide.value = 0;
+  layer_destroy(s_dist);
   layer_destroy(s_canvas);
   s_canvas = NULL;
 }
@@ -547,6 +638,7 @@ static void inbox_received(DictionaryIterator *it, void *ctx) {
     list_dirty(&s_courses);
   } else if (type == TYPE_HOLE) {
     int prev_hole = s_hole.hole;
+    bool was_shown = s_hole.have;
     s_hole.have = true;
     s_hole.hole = get_int(it, MESSAGE_KEY_Hole, 0);
     s_hole.hole_count = get_int(it, MESSAGE_KEY_HoleCount, 0);
@@ -561,6 +653,9 @@ static void inbox_received(DictionaryIterator *it, void *ctx) {
     s_hole.units = get_int(it, MESSAGE_KEY_Units, 0);
     get_str(it, MESSAGE_KEY_Text, s_hole.course, sizeof(s_hole.course));
     if (get_int(it, MESSAGE_KEY_Vibe, 0) && prev_hole != s_hole.hole) { vibes_double_pulse(); }
+    if (s_canvas && was_shown && prev_hole > 0 && s_hole.hole > 0 && prev_hole != s_hole.hole) {
+      tween_start(&s_slide, s_hole.hole > prev_hole ? 60 : -60, 220);
+    }
     if (s_canvas) { layer_mark_dirty(s_canvas); }
   } else if (type == TYPE_CARD) {
     char buf[256] = "";
