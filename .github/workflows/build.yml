@@ -158,6 +158,9 @@ jobs:
             pebble emu-tap --emulator $plat --vnc || true
             sleep 3
             pebble screenshot --emulator $plat --vnc --no-open screenshots/$plat-courses.png
+            pebble emu-tap --emulator $plat --vnc || true
+            sleep 3
+            pebble screenshot --emulator $plat --vnc --no-open screenshots/$plat-pick-course.png
             pebble kill || true
           done
           pebble clean

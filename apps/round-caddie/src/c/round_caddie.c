@@ -726,6 +726,13 @@ static void demo_tap(AccelAxisType axis, int32_t dir) {
   else if (s_demo_step == 2) {
     window_stack_remove(s_card_list.win, false);
     window_stack_remove(s_hole_win, false);
+  } else if (s_demo_step == 3) {
+    strncpy(s_loop_items[0].title, "East course", sizeof(s_loop_items[0].title) - 1);
+    strncpy(s_loop_items[0].sub, "18 holes  \xC2\xB7  par 71  \xC2\xB7  nearest", sizeof(s_loop_items[0].sub) - 1);
+    strncpy(s_loop_items[1].title, "West course", sizeof(s_loop_items[1].title) - 1);
+    strncpy(s_loop_items[1].sub, "18 holes  \xC2\xB7  par 71", sizeof(s_loop_items[1].sub) - 1);
+    s_loop_count = 2;
+    window_stack_push(s_loops.win, false);
   }
   s_demo_step++;
 }
