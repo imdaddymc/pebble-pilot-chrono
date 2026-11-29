@@ -53,13 +53,15 @@ static bool s_active;
 
 static GPath *s_hour_path;
 static GPath *s_minute_path;
-static GPath *s_triangle_path;
 static GPoint s_hour_pts[5];
 static GPoint s_minute_pts[5];
-static GPoint s_triangle_pts[3];
 static GPathInfo s_hour_info = { .num_points = 5, .points = s_hour_pts };
 static GPathInfo s_minute_info = { .num_points = 5, .points = s_minute_pts };
-static GPathInfo s_triangle_info = { .num_points = 3, .points = s_triangle_pts };
+
+static GBitmap *s_dial;
+static uint8_t s_dial_teal_idx[16];
+static GFont s_font_value;
+static GFont s_font_label;
 
 static int32_t s_steps;
 static int32_t s_heart_bpm;
@@ -174,13 +176,12 @@ static void prv_battery_handler(BatteryChargeState state) {
 // ---------------------------------------------------------------- geometry
 
 #define GREY_LINE PBL_IF_COLOR_ELSE(GColorDarkGray, GColorWhite)
-#define SILVER PBL_IF_COLOR_ELSE(GColorLightGray, GColorWhite)
 
+// Must match tools/render_dials.py, which pre-renders the static dial.
 static int16_t prv_screen_radius(GRect b) {
   return (b.size.w < b.size.h ? b.size.w : b.size.h) / 2 - PBL_IF_ROUND_ELSE(0, 2);
 }
 
-// Radius of the dial itself, inside the black bezel ring.
 static int16_t prv_dial_radius(GRect b) {
   int16_t R = prv_screen_radius(b);
   return R - R * 9 / 100;
@@ -210,121 +211,70 @@ static void prv_build_paths(int16_t r) {
   s_minute_pts[3] = GPoint(-2, tail);
   s_minute_pts[4] = GPoint(-mw, -ml + mw * 5);
 
-  // Pilot-style index triangle at 12, pointing to the centre.
-  int16_t tw = big ? 9 : 6, th = big ? 17 : 12, top = r - 3;
-  s_triangle_pts[0] = GPoint(-tw, -top);
-  s_triangle_pts[1] = GPoint(tw, -top);
-  s_triangle_pts[2] = GPoint(0, -top + th);
-
   if (s_hour_path) { gpath_destroy(s_hour_path); }
   if (s_minute_path) { gpath_destroy(s_minute_path); }
-  if (s_triangle_path) { gpath_destroy(s_triangle_path); }
   s_hour_path = gpath_create(&s_hour_info);
   s_minute_path = gpath_create(&s_minute_info);
-  s_triangle_path = gpath_create(&s_triangle_info);
+}
+
+// ---------------------------------------------------------------- dial bitmap
+
+// The pre-rendered dial uses pure teal (00AAAA) and its half-tone (005555)
+// for the minute track; swap both for the chosen accent colour.
+static void prv_recolor_dial(void) {
+#if defined(PBL_COLOR)
+  if (!s_dial) { return; }
+  GBitmapFormat fmt = gbitmap_get_format(s_dial);
+  int n = fmt == GBitmapFormat1BitPalette ? 2 : fmt == GBitmapFormat2BitPalette ? 4
+        : fmt == GBitmapFormat4BitPalette ? 16 : 0;
+  GColor *pal = gbitmap_get_palette(s_dial);
+  if (!pal || n == 0) { return; }
+  GColor accent = prv_accent();
+  uint8_t ar = (accent.argb >> 4) & 3, ag = (accent.argb >> 2) & 3, ab = accent.argb & 3;
+  GColor dim = (GColor) { .argb = (uint8_t)(0xC0 | ((ar / 2) << 4) | ((ag / 2) << 2) | (ab / 2)) };
+  for (int i = 0; i < n; i++) {
+    if (s_dial_teal_idx[i] == 1) { pal[i] = accent; }
+    else if (s_dial_teal_idx[i] == 2) { pal[i] = dim; }
+  }
+#endif
+}
+
+static void prv_load_dial(void) {
+  s_dial = gbitmap_create_with_resource(RESOURCE_ID_DIAL);
+#if defined(PBL_COLOR)
+  memset(s_dial_teal_idx, 0, sizeof(s_dial_teal_idx));
+  GColor *pal = s_dial ? gbitmap_get_palette(s_dial) : NULL;
+  if (pal) {
+    GBitmapFormat fmt = gbitmap_get_format(s_dial);
+    int n = fmt == GBitmapFormat2BitPalette ? 4 : fmt == GBitmapFormat4BitPalette ? 16 : 2;
+    for (int i = 0; i < n; i++) {
+      uint8_t rgb = pal[i].argb & 0x3F;
+      if (rgb == (GColorTiffanyBlue.argb & 0x3F)) { s_dial_teal_idx[i] = 1; }
+      else if (rgb == (GColorMidnightGreen.argb & 0x3F)) { s_dial_teal_idx[i] = 2; }
+    }
+  }
+  prv_recolor_dial();
+#endif
 }
 
 // ---------------------------------------------------------------- drawing
 
-static void prv_draw_bezel(GContext *ctx, GPoint c, int16_t R, int16_t r) {
-  // Plain black bezel with a fine scale; no tachymeter text.
-  graphics_context_set_stroke_color(ctx, SILVER);
-  graphics_context_set_stroke_width(ctx, 1);
-  for (int i = 0; i < 60; i++) {
-    if (i % 5 == 0) { continue; }
-    int32_t a = TRIG_MAX_ANGLE * i / 60;
-    graphics_draw_line(ctx, prv_polar(c, a, R - 3), prv_polar(c, a, R - 5));
-  }
-  graphics_context_set_stroke_color(ctx, GColorWhite);
-  graphics_context_set_stroke_width(ctx, 2);
-  for (int i = 0; i < 12; i++) {
-    int32_t a = TRIG_MAX_ANGLE * i / 12;
-    graphics_draw_line(ctx, prv_polar(c, a, R - 2), prv_polar(c, a, R - 6));
-  }
-  graphics_context_set_stroke_color(ctx, GREY_LINE);
-  graphics_context_set_stroke_width(ctx, 2);
-  graphics_draw_circle(ctx, c, r + 1);
-}
-
-static void prv_draw_track(GContext *ctx, GPoint c, int16_t r) {
-  bool big = r >= 100;
-  GColor accent = prv_accent();
-  // Teal minute track.
-  graphics_context_set_stroke_color(ctx, accent);
-  graphics_context_set_stroke_width(ctx, 1);
-  for (int i = 0; i < 60; i++) {
-    if (i % 5 == 0) { continue; }
-    int32_t a = TRIG_MAX_ANGLE * i / 60;
-    graphics_draw_line(ctx, prv_polar(c, a, r - 2), prv_polar(c, a, r - (big ? 8 : 5)));
-  }
-  // White hour batons; longer at 3, 6 and 9.
-  graphics_context_set_stroke_color(ctx, GColorWhite);
-  graphics_context_set_stroke_width(ctx, big ? 4 : 3);
-  for (int h = 1; h < 12; h++) {
-    int32_t a = TRIG_MAX_ANGLE * h / 12;
-    int16_t len = (h % 3 == 0) ? (big ? 18 : 12) : (big ? 11 : 7);
-    graphics_draw_line(ctx, prv_polar(c, a, r - 3), prv_polar(c, a, r - 3 - len));
-  }
-
-  gpath_move_to(s_triangle_path, c);
-  gpath_rotate_to(s_triangle_path, 0);
-  graphics_context_set_fill_color(ctx, GColorWhite);
-  gpath_draw_filled(ctx, s_triangle_path);
-  // The two dots flanking the triangle, a classic flieger detail.
-  int16_t dot_r = big ? 3 : 2;
-  int32_t off = TRIG_MAX_ANGLE * 18 / 1000;
-  graphics_fill_circle(ctx, prv_polar(c, off, r - 7), dot_r);
-  graphics_fill_circle(ctx, prv_polar(c, TRIG_MAX_ANGLE - off, r - 7), dot_r);
-}
-
-static void prv_draw_numerals(GContext *ctx, GPoint c, int16_t r) {
-  bool big = r >= 100;
-  GFont font = fonts_get_system_font(big ? FONT_KEY_BITHAM_30_BLACK : FONT_KEY_GOTHIC_18_BOLD);
-  int16_t box = big ? 40 : 24;
-  int16_t nr = r - (big ? 36 : 24);
-  graphics_context_set_text_color(ctx, GColorWhite);
-  static const char *labels[] = { "", "1", "2", "", "4", "5", "", "7", "8", "", "10", "11" };
-  for (int h = 1; h < 12; h++) {
-    if (labels[h][0] == '\0') { continue; }  // 3, 6, 9 make room for the subdials/date
-    GPoint p = prv_polar(c, TRIG_MAX_ANGLE * h / 12, nr);
-    // Glyphs sit low in their box; lift them so they look centred.
-    GRect rect = GRect(p.x - box / 2, p.y - box / 2 - (big ? 6 : 5), box, box);
-    graphics_draw_text(ctx, labels[h], font, rect, GTextOverflowModeFill, GTextAlignmentCenter, NULL);
-  }
-}
-
 static void prv_draw_small_text(GContext *ctx, const char *txt, GFont f, GPoint p, int16_t w,
-                                int16_t h) {
-  graphics_draw_text(ctx, txt, f, GRect(p.x - w / 2, p.y - h / 2, w, h + 4),
+                                int16_t size) {
+  // Barlow's digits sit about 0.62 of the font size below the box top.
+  graphics_draw_text(ctx, txt, f, GRect(p.x - w / 2, p.y - size * 62 / 100, w, size + 6),
                      GTextOverflowModeFill, GTextAlignmentCenter, NULL);
 }
 
 static void prv_draw_subdial(GContext *ctx, GPoint c, int16_t sr, DialType type,
                              struct tm *t, bool big) {
-  if (type == DIAL_OFF) { return; }
+  if (type == DIAL_OFF) {
+    // Hide the pre-rendered ring.
+    graphics_context_set_fill_color(ctx, GColorBlack);
+    graphics_fill_circle(ctx, c, sr + 2);
+    return;
+  }
   GColor accent = prv_accent();
-
-  graphics_context_set_fill_color(ctx, GColorBlack);
-  graphics_fill_circle(ctx, c, sr);
-#if defined(PBL_COLOR)
-  // Fine concentric rings suggest a guilloché subdial.
-  graphics_context_set_stroke_color(ctx, GColorDarkGray);
-  graphics_context_set_stroke_width(ctx, 1);
-  for (int16_t rr = sr * 30 / 100; rr < sr * 70 / 100; rr += 4) {
-    graphics_draw_circle(ctx, c, rr);
-  }
-#endif
-  graphics_context_set_stroke_color(ctx, GREY_LINE);
-  graphics_context_set_stroke_width(ctx, 1);
-  graphics_draw_circle(ctx, c, sr);
-
-  graphics_context_set_stroke_color(ctx, GColorWhite);
-  for (int i = 0; i < 12; i++) {
-    int32_t a = TRIG_MAX_ANGLE * i / 12;
-    bool major = (i % 3) == 0;
-    graphics_context_set_stroke_width(ctx, major && big ? 2 : 1);
-    graphics_draw_line(ctx, prv_polar(c, a, sr - 2), prv_polar(c, a, sr - (major ? (big ? 7 : 5) : (big ? 4 : 3))));
-  }
 
   // fraction in 1/1000, -1 means "no reading"
   int32_t frac = -1;
@@ -340,7 +290,7 @@ static void prv_draw_subdial(GContext *ctx, GPoint c, int16_t sr, DialType type,
         int32_t goal = s_settings.step_goal ? (int32_t)s_settings.step_goal : 10000;
         frac = s_steps * 1000 / goal;
         if (s_steps >= 10000) {
-          snprintf(value, sizeof(value), "%d.%dk", (int)(s_steps / 1000), (int)((s_steps % 1000) / 100));
+          snprintf(value, sizeof(value), "%d.%dK", (int)(s_steps / 1000), (int)((s_steps % 1000) / 100));
         } else {
           snprintf(value, sizeof(value), "%d", (int)s_steps);
         }
@@ -374,7 +324,27 @@ static void prv_draw_subdial(GContext *ctx, GPoint c, int16_t sr, DialType type,
   if (frac > 1000) { frac = 1000; }
   if (frac < 0 && frac != -1) { frac = 0; }
 
-  // Subdial hand (drawn before the text so numbers stay readable): teal for running seconds, white for the others.
+  int16_t vs = big ? 18 : 14, ls = big ? 12 : 10;
+  if (type == DIAL_SECONDS) {
+    // Running-seconds scale like a chronograph's small seconds.
+    graphics_context_set_text_color(ctx, GColorWhite);
+    static const char *nums[] = { "60", "20", "40" };
+    for (int i = 0; i < 3; i++) {
+      GPoint p = prv_polar(c, TRIG_MAX_ANGLE * i / 3, sr * 54 / 100);
+      prv_draw_small_text(ctx, nums[i], s_font_value, p, sr, vs);
+    }
+  } else {
+    if (frac > 0) {
+      // Progress arc just inside the ring.
+      GRect ring = GRect(c.x - sr + 1, c.y - sr + 1, sr * 2 - 1, sr * 2 - 1);
+      graphics_context_set_fill_color(ctx, accent);
+      graphics_fill_radial(ctx, ring, GOvalScaleModeFitCircle, big ? 3 : 2, 0,
+                           TRIG_MAX_ANGLE * frac / 1000);
+    }
+  }
+
+  // Subdial hand: teal for running seconds, white for the others. Drawn
+  // before the numbers so they stay readable.
   if (frac >= 0) {
     int32_t a = TRIG_MAX_ANGLE * frac / 1000;
     GColor hc = type == DIAL_SECONDS ? accent : GColorWhite;
@@ -384,64 +354,46 @@ static void prv_draw_subdial(GContext *ctx, GPoint c, int16_t sr, DialType type,
     graphics_context_set_fill_color(ctx, hc);
     graphics_fill_circle(ctx, c, big ? 3 : 2);
   }
-  GFont small = fonts_get_system_font(big ? FONT_KEY_GOTHIC_18_BOLD : FONT_KEY_GOTHIC_14);
-  GFont tiny = fonts_get_system_font(big ? FONT_KEY_GOTHIC_14 : FONT_KEY_GOTHIC_09);
-  int16_t th = big ? 18 : 14;
-  if (type == DIAL_SECONDS) {
-    // Running-seconds scale like a chronograph's small seconds.
-    graphics_context_set_text_color(ctx, GColorWhite);
-    static const char *nums[] = { "60", "20", "40" };
-    for (int i = 0; i < 3; i++) {
-      GPoint p = prv_polar(c, TRIG_MAX_ANGLE * i / 3, sr * 55 / 100);
-      prv_draw_small_text(ctx, nums[i], small, GPoint(p.x, p.y - th / 4), sr, th);
-    }
-  } else {
-    // Progress arc just inside the ring.
-    if (frac > 0) {
-      GRect ring = GRect(c.x - sr + 1, c.y - sr + 1, sr * 2 - 1, sr * 2 - 1);
-      graphics_context_set_fill_color(ctx, accent);
-      graphics_fill_radial(ctx, ring, GOvalScaleModeFitCircle, big ? 3 : 2, 0,
-                           TRIG_MAX_ANGLE * frac / 1000);
-    }
-    graphics_context_set_text_color(ctx, accent);
-    prv_draw_small_text(ctx, label, tiny, GPoint(c.x, c.y - sr * 45 / 100), sr * 2, th);
-    graphics_context_set_text_color(ctx, GColorWhite);
-    prv_draw_small_text(ctx, value, small, GPoint(c.x, c.y + sr * 38 / 100), sr * 2, th);
-  }
 
-  graphics_context_set_fill_color(ctx, GREY_LINE);
-  graphics_fill_circle(ctx, c, 1);
+  if (type != DIAL_SECONDS) {
+    graphics_context_set_text_color(ctx, accent);
+    prv_draw_small_text(ctx, label, s_font_label, GPoint(c.x, c.y - sr * 42 / 100), sr * 2, ls);
+    graphics_context_set_text_color(ctx, GColorWhite);
+    prv_draw_small_text(ctx, value, s_font_value, GPoint(c.x, c.y + sr * 42 / 100), sr * 2, vs);
+  }
+}
+
+static void prv_date_boxes(GPoint c, int16_t r, GRect *day_box, GRect *num_box) {
+  bool big = r >= 100;
+  int16_t h = big ? 24 : 17, dw = big ? 40 : 28, nw = big ? 26 : 18, gap = 2;
+  int16_t total = dw + gap + nw;
+  int16_t cx = c.x + r * 50 / 100;
+  *day_box = GRect(cx - total / 2, c.y - h / 2, dw, h);
+  *num_box = GRect(day_box->origin.x + dw + gap, c.y - h / 2, nw, h);
 }
 
 static void prv_draw_date(GContext *ctx, GPoint c, int16_t r, struct tm *t) {
-  bool big = r >= 100;
-  GColor accent = prv_accent();
+  GRect boxes[2];
+  prv_date_boxes(c, r, &boxes[0], &boxes[1]);
+  if (!s_settings.show_date) {
+    graphics_context_set_fill_color(ctx, GColorBlack);
+    graphics_fill_rect(ctx, GRect(boxes[0].origin.x - 1, boxes[0].origin.y - 1,
+                                  boxes[1].origin.x + boxes[1].size.w - boxes[0].origin.x + 2,
+                                  boxes[0].size.h + 2), 0, GCornerNone);
+    return;
+  }
   char day[4], date[3];
   strftime(day, sizeof(day), "%a", t);
   for (int i = 0; day[i]; i++) {
     if (day[i] >= 'a' && day[i] <= 'z') { day[i] -= 32; }
   }
   strftime(date, sizeof(date), "%d", t);
-
-  int16_t h = big ? 24 : 17, dw = big ? 40 : 28, nw = big ? 26 : 18, gap = 2;
-  int16_t total = dw + gap + nw;
-  int16_t cx = c.x + r * 50 / 100;
-  GRect day_box = GRect(cx - total / 2, c.y - h / 2, dw, h);
-  GRect num_box = GRect(day_box.origin.x + dw + gap, c.y - h / 2, nw, h);
-  GFont f = fonts_get_system_font(big ? FONT_KEY_GOTHIC_18_BOLD : FONT_KEY_GOTHIC_14_BOLD);
-  int16_t lift = big ? 3 : 2;
-
-  graphics_context_set_stroke_color(ctx, GREY_LINE);
-  graphics_context_set_stroke_width(ctx, 1);
-  graphics_context_set_text_color(ctx, accent);
-  GRect boxes[] = { day_box, num_box };
+  int16_t size = r >= 100 ? 18 : 14;
+  graphics_context_set_text_color(ctx, prv_accent());
   const char *txt[] = { day, date };
   for (int i = 0; i < 2; i++) {
-    graphics_context_set_fill_color(ctx, GColorBlack);
-    graphics_fill_rect(ctx, boxes[i], 0, GCornerNone);
-    graphics_draw_rect(ctx, boxes[i]);
-    GRect tr = GRect(boxes[i].origin.x, boxes[i].origin.y - lift, boxes[i].size.w, h + 4);
-    graphics_draw_text(ctx, txt[i], f, tr, GTextOverflowModeFill, GTextAlignmentCenter, NULL);
+    GPoint mid = GPoint(boxes[i].origin.x + boxes[i].size.w / 2, boxes[i].origin.y + boxes[i].size.h / 2);
+    prv_draw_small_text(ctx, txt[i], s_font_value, mid, boxes[i].size.w + 4, size);
   }
 }
 
@@ -450,7 +402,9 @@ static void prv_draw_hand(GContext *ctx, GPath *path, GPoint c, int32_t angle) {
   gpath_rotate_to(path, angle);
   graphics_context_set_fill_color(ctx, GColorWhite);
   gpath_draw_filled(ctx, path);
-  graphics_context_set_stroke_color(ctx, GColorBlack);
+  // Filled paths are not anti-aliased; an anti-aliased outline in the same
+  // colour smooths the edges.
+  graphics_context_set_stroke_color(ctx, GColorWhite);
   graphics_context_set_stroke_width(ctx, 1);
   gpath_draw_outline(ctx, path);
 }
@@ -458,7 +412,6 @@ static void prv_draw_hand(GContext *ctx, GPath *path, GPoint c, int32_t angle) {
 static void prv_canvas_update(Layer *layer, GContext *ctx) {
   GRect b = layer_get_bounds(layer);
   GPoint c = grect_center_point(&b);
-  int16_t R = prv_screen_radius(b);
   int16_t r = prv_dial_radius(b);
   bool big = r >= 100;
 
@@ -466,28 +419,20 @@ static void prv_canvas_update(Layer *layer, GContext *ctx) {
   struct tm *t = localtime(&now);
 
   graphics_context_set_antialiased(ctx, true);
-  graphics_context_set_fill_color(ctx, GColorBlack);
-  graphics_fill_rect(ctx, b, 0, GCornerNone);
-
-#if !defined(PBL_ROUND)
-  graphics_context_set_stroke_color(ctx, GREY_LINE);
-  graphics_context_set_stroke_width(ctx, 1);
-  graphics_draw_circle(ctx, c, R);
-#endif
-
-  prv_draw_bezel(ctx, c, R, r);
-  prv_draw_track(ctx, c, r);
-  prv_draw_numerals(ctx, c, r);
+  if (s_dial) {
+    graphics_context_set_compositing_mode(ctx, GCompOpAssign);
+    graphics_draw_bitmap_in_rect(ctx, s_dial, b);
+  } else {
+    graphics_context_set_fill_color(ctx, GColorBlack);
+    graphics_fill_rect(ctx, b, 0, GCornerNone);
+  }
 
   int16_t off = r * 41 / 100;
   int16_t sr = r * 26 / 100;
   prv_draw_subdial(ctx, GPoint(c.x, c.y - off), sr, s_settings.top_dial, t, big);
   prv_draw_subdial(ctx, GPoint(c.x - off, c.y), sr, s_settings.left_dial, t, big);
   prv_draw_subdial(ctx, GPoint(c.x, c.y + off), sr, s_settings.bottom_dial, t, big);
-
-  if (s_settings.show_date) {
-    prv_draw_date(ctx, c, r, t);
-  }
+  prv_draw_date(ctx, c, r, t);
 
   int32_t min_angle = TRIG_MAX_ANGLE * (t->tm_min * 60 + (s_active ? t->tm_sec : 0)) / 3600;
   int32_t hour_angle = TRIG_MAX_ANGLE * ((t->tm_hour % 12) * 60 + t->tm_min) / 720;
@@ -500,7 +445,7 @@ static void prv_canvas_update(Layer *layer, GContext *ctx) {
     GPoint tail = prv_polar(c, sa + TRIG_MAX_ANGLE / 2, big ? 20 : 14);
     GPoint tip = prv_polar(c, sa, r - 4);
     GPoint mid = prv_polar(c, sa, (r - 4) * 72 / 100);
-    graphics_context_set_stroke_width(ctx, big ? 2 : 1);
+    graphics_context_set_stroke_width(ctx, 2);
     graphics_context_set_stroke_color(ctx, GColorWhite);
     graphics_draw_line(ctx, tail, mid);
     graphics_context_set_stroke_color(ctx, prv_accent());
@@ -629,6 +574,7 @@ static void prv_inbox_received(DictionaryIterator *iter, void *context) {
     s_settings.accent_argb = GColorFromHEX(prv_tuple_int(t)).argb;
   }
   prv_save_settings();
+  prv_recolor_dial();
   prv_subscribe_health();
   prv_apply_mode();
   layer_mark_dirty(s_canvas);
@@ -639,7 +585,14 @@ static void prv_inbox_received(DictionaryIterator *iter, void *context) {
 static void prv_window_load(Window *window) {
   Layer *root = window_get_root_layer(window);
   GRect b = layer_get_bounds(root);
-  prv_build_paths(prv_dial_radius(b));
+  int16_t r = prv_dial_radius(b);
+  bool big = r >= 100;
+  prv_build_paths(r);
+  prv_load_dial();
+  s_font_value = fonts_load_custom_font(resource_get_handle(
+      big ? RESOURCE_ID_FONT_BARLOW_18 : RESOURCE_ID_FONT_BARLOW_14));
+  s_font_label = fonts_load_custom_font(resource_get_handle(
+      big ? RESOURCE_ID_FONT_BARLOW_LABEL_12 : RESOURCE_ID_FONT_BARLOW_LABEL_10));
   s_canvas = layer_create(b);
   layer_set_update_proc(s_canvas, prv_canvas_update);
   layer_add_child(root, s_canvas);
@@ -649,8 +602,10 @@ static void prv_window_unload(Window *window) {
   layer_destroy(s_canvas);
   gpath_destroy(s_hour_path);
   gpath_destroy(s_minute_path);
-  gpath_destroy(s_triangle_path);
-  s_hour_path = s_minute_path = s_triangle_path = NULL;
+  s_hour_path = s_minute_path = NULL;
+  if (s_dial) { gbitmap_destroy(s_dial); s_dial = NULL; }
+  fonts_unload_custom_font(s_font_value);
+  fonts_unload_custom_font(s_font_label);
 }
 
 static void prv_init(void) {

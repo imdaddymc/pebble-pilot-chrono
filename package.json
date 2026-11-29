@@ -41,7 +41,39 @@
       "AccentColor"
     ],
     "resources": {
-      "media": []
+      "media": [
+        {
+          "type": "bitmap",
+          "name": "DIAL",
+          "file": "images/dial.png",
+          "memoryFormat": "Smallest",
+          "spaceOptimization": "memory"
+        },
+        {
+          "type": "font",
+          "name": "FONT_BARLOW_18",
+          "file": "fonts/BarlowSemiCondensed-SemiBold.ttf",
+          "characterRegex": "[0-9A-Z%. -]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_BARLOW_14",
+          "file": "fonts/BarlowSemiCondensed-SemiBold.ttf",
+          "characterRegex": "[0-9A-Z%. -]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_BARLOW_LABEL_12",
+          "file": "fonts/BarlowSemiCondensed-Bold.ttf",
+          "characterRegex": "[A-Z ]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_BARLOW_LABEL_10",
+          "file": "fonts/BarlowSemiCondensed-Bold.ttf",
+          "characterRegex": "[A-Z ]"
+        }
+      ]
     }
   }
 }
