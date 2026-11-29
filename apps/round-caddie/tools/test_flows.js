@@ -242,7 +242,8 @@ function pass(m) { ok++; console.log('ok  ' + m); }
   cmd(CMD.LOOP, 1); await tick();
   h = last(3);
   assert.equal(h.Hole, 1); assert.equal(h.Par, 4); assert.equal(h.HoleCount, 2);
-  assert(/^Twin Club /.test(h.Text), h.Text);
+  assert.equal(h.Text, 'Twin Club West');
+  assert.deepEqual(loopsMsg.map(function (m) { return m.Text; }), ['East course', 'West course']);
   pass('multi-course club: asks which course (' + loopsMsg.map(function (m) { return m.Text + ' / ' + m.Sub; }).join(', ') + '), plays the one picked');
 
   // GPS permission denied before any fix.

@@ -114,7 +114,11 @@ function courseFeaturesQuery(course, loose) {
   // "loose" is the fallback for a sloppy outline: holes within 1.2 km of the middle.
   var holes;
   if (loose) {
-    holes = 'way["golf"="hole"](around:1200,' + course.lat + ',' + course.lon + ')->.h;';
+    // Leave out holes that sit inside another course's outline (a neighbour's holes).
+    var around = '(around:1200,' + course.lat + ',' + course.lon + ')';
+    holes = 'way["golf"="hole"]' + around + '->.all;' +
+      '(way["leisure"="golf_course"]' + around + ';rel["leisure"="golf_course"]' + around + ';)->.oc;' +
+      '.oc map_to_area->.oa;way["golf"="hole"](area.oa)->.taken;(.all; - .taken;)->.h;';
   } else {
     var parts = course.id.split('/');
     var sel = (parts[0] === 'relation' ? 'rel' : 'way') + '(' + parts[1] + ')';
@@ -182,7 +186,35 @@ function parseCourse(json, course) {
   });
 
   var loops = splitLoops(all);
-  return { holes: loops[0] || [], loops: loops, greens: greens };
+  return { holes: loops[0] || [], loops: loops, loopNames: loopNames(loops), greens: greens };
+}
+
+// Map data has no names for the courses inside one club, so name each by where it
+// lies: "North", "South", "East" or "West" of the club's middle (Angus Glen North and
+// South, Cardinal East and West). Falls back to letters when that doesn't tell them apart.
+function loopNames(loops) {
+  if (loops.length < 2) { return undefined; }
+  function mid(loop) {
+    var lat = 0, lon = 0, n = 0;
+    loop.forEach(function (h) {
+      [h.tee, h.green.center].forEach(function (p) { lat += p.lat; lon += p.lon; n++; });
+    });
+    return { lat: lat / n, lon: lon / n };
+  }
+  var mids = loops.map(mid);
+  var all = { lat: 0, lon: 0 };
+  mids.forEach(function (m) { all.lat += m.lat / mids.length; all.lon += m.lon / mids.length; });
+  var names = mids.map(function (m) {
+    var dy = (m.lat - all.lat) * 111195;
+    var dx = (m.lon - all.lon) * 111195 * Math.cos(toRad(all.lat));
+    if (Math.abs(dx) < 60 && Math.abs(dy) < 60) { return null; }
+    if (Math.abs(dy) >= Math.abs(dx)) { return dy > 0 ? 'North' : 'South'; }
+    return dx > 0 ? 'East' : 'West';
+  });
+  var unique = names.every(function (n, i) { return n && names.indexOf(n) === i; });
+  return loops.map(function (l, i) {
+    return unique ? names[i] : 'Course ' + String.fromCharCode(65 + i);
+  });
 }
 
 function lineLength(line) {

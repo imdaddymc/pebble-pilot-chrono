@@ -172,7 +172,8 @@ function startCourse(course) {
       var name = (course.loopNames && course.loopNames[li]) || ('Course ' + String.fromCharCode(65 + li));
       var sub = loop.length + ' holes' + (par ? '  \u00b7  par ' + par : '') +
                 (i === 0 && here ? '  \u00b7  nearest' : '');
-      send({ Type: TYPE.LOOP, Index: i, Count: pendingOrder.length, Text: name.substring(0, 40),
+      var title = course.loopNames ? name + ' course' : name;
+      send({ Type: TYPE.LOOP, Index: i, Count: pendingOrder.length, Text: title.substring(0, 40),
              Sub: sub.substring(0, 31) });
     });
     return;
@@ -225,7 +226,8 @@ function selectCourse(idx) {
       // Outline missing or drawn too small: look around the middle instead.
       return overpass(golf.courseFeaturesQuery(it.course, true), function (j) { loaded(j, true); }, stillLoading);
     }
-    if (!parsed.holes.length) {
+    // A wide search can pick up a few stray holes; fewer than 6 in a row isn't a course.
+    if (!parsed.holes.length || (loose && parsed.holes.length < 6)) {
       status('No holes mapped for this course yet. Try Nearest green.');
       return;
     }

@@ -39,7 +39,7 @@ async function q(query) {
     });
     var p = g.parseCourse(raw, c);
     if (!p.holes.length) { p = g.parseCourse(await q(g.courseFeaturesQuery(c, true)), c); console.log('   (wide search)'); }
-    console.log('   loops: ' + p.loops.length);
+    console.log('   loops: ' + p.loops.length + (p.loopNames ? ' named ' + p.loopNames.join(', ') : ''));
     p.loops.forEach(function (l, i) {
       console.log('     loop ' + (i + 1) + ': ' + l.length + ' holes, par ' + l.reduce(function (a, h) { return a + h.par; }, 0) +
                   ' :: ' + l.map(function (h) { return h.ref + ':p' + h.par + ':' + g.convert(h.length, 'yd'); }).join(' '));
