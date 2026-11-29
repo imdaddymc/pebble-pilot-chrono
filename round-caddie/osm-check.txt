@@ -1,39 +1,117 @@
-12 courses near 56.3433,-2.8031
-  Old Course (1.2 km) way/1019045811
-  Balgove Course (1.3 km) way/158718591
-  New Course (1.5 km) way/68283334
-  Jubilee Course (1.6 km) way/68283454
-  Strathtyrum Course (1.8 km) way/158718555
-overpass HTTP 504, retrying
-Old Course: 18 holes, 48 greens
-  hole 1 par 4 from tee: front 347 centre 365 back 385 yd
-  hole 2 par 4 from tee: front 407 centre 424 back 445 yd
-  hole 3 par 4 from tee: front 394 centre 413 back 439 yd
-  hole 4 par 4 from tee: front 468 centre 484 back 503 yd
-  hole 5 par 5 from tee: front 516 centre 586 back 614 yd
-  hole 6 par 4 from tee: front 417 centre 438 back 458 yd
-  hole 7 par 4 from tee: front 320 centre 339 back 360 yd
-  hole 8 par 3 from tee: front 156 centre 178 back 206 yd
-  hole 9 par 4 from tee: front 329 centre 348 back 371 yd
-  hole 10 par 4 from tee: front 352 centre 381 back 403 yd
-  hole 11 par 3 from tee: front 150 centre 165 back 178 yd
-  hole 12 par 4 from tee: front 287 centre 310 back 329 yd
-  hole 13 par 4 from tee: front 402 centre 419 back 486 yd
-  hole 14 par 5 from tee: front 498 centre 515 back 532 yd
-  hole 15 par 4 from tee: front 421 centre 447 back 466 yd
-  hole 16 par 4 from tee: front 392 centre 414 back 430 yd
-  hole 17 par 4 from tee: front 430 centre 439 back 448 yd
-  hole 18 par 4 from tee: front 346 centre 366 back 389 yd
-stored size 71142 bytes
-12 courses near 36.5683,-121.95
-  The Hay (0.4 km) way/1065983050
-  Us open (1.0 km) relation/3741806
-  Spyglass Hill Golf Course (1.9 km) way/281477606
-  Cypress Point Golf Course (2.0 km) way/36435651
-  Poppy Hills Golf Course (2.0 km) relation/11841797
-overpass HTTP 504, retrying
-overpass HTTP 504, retrying
-overpass HTTP 504, retrying
-Error: overpass failed
-    at q (/home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/apps/round-caddie/tools/test_overpass.js:15:9)
-    at async /home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/apps/round-caddie/tools/test_overpass.js:24:30
+
+== Don Valley (way/24158446)
+  [overpass-api.de 27528 ms]
+18 holes, 17 greens, 17 pins
+  hole 1  par 4  263 yd to centre
+  hole 2  par 4  396 yd to centre
+  hole 3  par 5  435 yd to centre
+  hole 4  par 4  375 yd to centre
+  hole 5  par 3  162 yd to centre
+  hole 6  par 5  475 yd to centre
+  hole 7  par 3  150 yd to centre
+  hole 8  par 5  454 yd to centre
+  hole 9  par 4  293 yd to centre
+  hole 10  par 4  280 yd to centre
+  hole 11  par 4  318 yd to centre
+  hole 12  par 5  470 yd to centre
+  hole 13  par 3  143 yd to centre
+  hole 14  par 4  326 yd to centre
+  hole 15  par 3  128 yd to centre
+  hole 16  par 4  288 yd to centre
+  hole 17  par 4  276 yd to centre
+  hole 18  par 4  278 yd to centre
+  total par 72, 5510 yd
+
+== Tam O'Shanter (way/24885329)
+  [overpass-api.de 35355 ms]
+18 holes, 18 greens, 14 pins
+  hole 1  par 4  321 yd to centre
+  hole 2  par 4  367 yd to centre
+  hole 3  par 3  141 yd to centre
+  hole 4  par 4  237 yd to centre
+  hole 5  par 5  396 yd to centre
+  hole 6  par 3  169 yd to centre
+  hole 7  par 4  289 yd to centre
+  hole 8  par 5  483 yd to centre
+  hole 9  par 4  327 yd to centre
+  hole 10  par 5  432 yd to centre
+  hole 11  par 3  148 yd to centre
+  hole 12  par 4  344 yd to centre
+  hole 13  par 5  459 yd to centre
+  hole 14  par 3  154 yd to centre
+  hole 15  par 4  336 yd to centre
+  hole 16  par 3  129 yd to centre
+  hole 17  par 4  302 yd to centre
+  hole 18  par 5  479 yd to centre
+  total par 72, 5513 yd
+
+== Scarlett Woods (way/31812131)
+  [overpass-api.de 23018 ms]
+18 holes, 18 greens, 18 pins
+  hole 1  par 4  291 yd to centre
+  hole 2  par 3  153 yd to centre
+  hole 3  par 3  156 yd to centre
+  hole 4  par 3  110 yd to centre
+  hole 5  par 3  118 yd to centre
+  hole 6  par 3  144 yd to centre
+  hole 7  par 4  298 yd to centre
+  hole 8  par 3  149 yd to centre
+  hole 9  par 3  167 yd to centre
+  hole 10  par 3  97 yd to centre
+  hole 11  par 4  247 yd to centre
+  hole 12  par 4  277 yd to centre
+  hole 13  par 3  96 yd to centre
+  hole 14  par 4  321 yd to centre
+  hole 15  par 4  219 yd to centre
+  hole 16  par 3  73 yd to centre
+  hole 17  par 3  140 yd to centre
+  hole 18  par 4  262 yd to centre
+  total par 61, 3318 yd
+
+== Angus Glen (relation/16662983)
+  [overpass-api.de HTTP 502 138 ms]
+  [overpass.private.coffee TimeoutError 40000 ms]
+  [maps.mail.ru 13560 ms]
+18 holes, 36 greens, 0 pins
+  hole 1  par 4  465 yd to centre
+  hole 2  par 3  170 yd to centre
+  hole 3  par 4  388 yd to centre
+  hole 4  par 4  421 yd to centre
+  hole 5  par 5  511 yd to centre
+  hole 6  par 4  456 yd to centre
+  hole 7  par 5  516 yd to centre
+  hole 8  par 4  409 yd to centre
+  hole 9  par 5  532 yd to centre
+  hole 10  par 4  425 yd to centre
+  hole 11  par 4  432 yd to centre
+  hole 12  par 3  251 yd to centre
+  hole 13  par 4  428 yd to centre
+  hole 14  par 5  562 yd to centre
+  hole 15  par 5  531 yd to centre
+  hole 16  par 5  525 yd to centre
+  hole 17  par 3  205 yd to centre
+  hole 18  par 4  403 yd to centre
+  total par 75, 7630 yd
+
+== Royal Woodbine (relation/21436619)
+  [overpass-api.de 22029 ms]
+18 holes, 19 greens, 0 pins
+  hole 1  par 4  340 yd to centre
+  hole 2  par 4  309 yd to centre
+  hole 3  par 5  470 yd to centre
+  hole 4  par 3  160 yd to centre
+  hole 5  par 4  240 yd to centre
+  hole 6  par 4  351 yd to centre
+  hole 7  par 3  126 yd to centre
+  hole 8  par 4  345 yd to centre
+  hole 9  par 5  357 yd to centre
+  hole 10  par 3  175 yd to centre
+  hole 11  par 4  329 yd to centre
+  hole 12  par 5  365 yd to centre
+  hole 13  par 4  328 yd to centre
+  hole 14  par 3  169 yd to centre
+  hole 15  par 3  163 yd to centre
+  hole 16  par 4  342 yd to centre
+  hole 17  par 4  292 yd to centre
+  hole 18  par 5  469 yd to centre
+  total par 71, 5330 yd
