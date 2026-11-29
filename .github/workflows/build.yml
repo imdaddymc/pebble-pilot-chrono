@@ -44,7 +44,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libsdl2-2.0-0 libglib2.0-0 libpixman-1-0 zlib1g
           mkdir -p screenshots
-          for plat in gabbro chalk emery basalt diorite flint; do
+          for plat in $(node -p "require('./package.json').pebble.targetPlatforms.join(' ')"); do
             pebble install --emulator $plat --vnc
             pebble emu-set-time --emulator $plat --vnc 10:08:00 || true
             pebble emu-battery --emulator $plat --vnc --percent 80 || true

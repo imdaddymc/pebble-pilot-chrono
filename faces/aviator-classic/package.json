@@ -15,12 +15,7 @@
     "sdkVersion": "3",
     "enableMultiJS": true,
     "targetPlatforms": [
-      "gabbro",
-      "chalk",
-      "emery",
-      "basalt",
-      "diorite",
-      "flint"
+      "gabbro"
     ],
     "watchapp": {
       "watchface": true
