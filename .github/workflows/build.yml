@@ -130,6 +130,7 @@ jobs:
             "Scarlett Woods|way/31812131|43.6818|-79.5042" \
             "Angus Glen|relation/16662983|43.8984|-79.3327" \
             "Royal Woodbine|relation/21436619|43.6869|-79.5888" 2>&1 | tee osm-check.txt
+          node tools/inspect_clubs.js "Oakville|Cardinal" 2>&1 | tee -a osm-check.txt
 
       - name: Install Pebble SDK
         run: |
