@@ -4,29 +4,15 @@
   New Course (1.5 km) way/68283334
   Jubilee Course (1.6 km) way/68283454
   Strathtyrum Course (1.8 km) way/158718555
-Old Course: 18 holes, 48 greens
-  hole 1 par 4 from tee: front 347 centre 365 back 385 yd
-  hole 2 par 4 from tee: front 407 centre 424 back 445 yd
-  hole 3 par 4 from tee: front 394 centre 413 back 439 yd
-  hole 4 par 4 from tee: front 468 centre 484 back 503 yd
-  hole 5 par 5 from tee: front 516 centre 586 back 614 yd
-  hole 6 par 4 from tee: front 417 centre 438 back 458 yd
-  hole 7 par 4 from tee: front 320 centre 339 back 360 yd
-  hole 8 par 3 from tee: front 156 centre 178 back 206 yd
-  hole 9 par 4 from tee: front 329 centre 348 back 371 yd
-  hole 10 par 4 from tee: front 352 centre 381 back 403 yd
-  hole 11 par 3 from tee: front 150 centre 165 back 178 yd
-  hole 12 par 4 from tee: front 287 centre 310 back 329 yd
-  hole 13 par 4 from tee: front 402 centre 419 back 486 yd
-  hole 14 par 5 from tee: front 498 centre 515 back 532 yd
-  hole 15 par 4 from tee: front 421 centre 447 back 466 yd
-  hole 16 par 4 from tee: front 392 centre 414 back 430 yd
-  hole 17 par 4 from tee: front 430 centre 439 back 448 yd
-  hole 18 par 4 from tee: front 346 centre 366 back 389 yd
-stored size 71142 bytes
+overpass HTTP 504, retrying
+overpass HTTP 504, retrying
+overpass HTTP 504, retrying
+Error: overpass failed
+    at q (/home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/apps/round-caddie/tools/test_overpass.js:15:9)
+    at async /home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/apps/round-caddie/tools/test_overpass.js:24:30
 12 courses near 36.5683,-121.95
   The Hay (0.4 km) way/1065983050
-  Pebble Beach Golf Course (1.0 km) relation/3741806
+  Us open (1.0 km) relation/3741806
   Spyglass Hill Golf Course (1.9 km) way/281477606
   Cypress Point Golf Course (2.0 km) way/36435651
   Poppy Hills Golf Course (2.0 km) relation/11841797
