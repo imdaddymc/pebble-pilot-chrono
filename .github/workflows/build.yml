@@ -144,6 +144,9 @@ jobs:
             pebble screenshot --emulator $plat --vnc --no-open screenshots/$plat-hole.png
             pebble emu-tap --emulator $plat --vnc || true
             sleep 3
+            pebble screenshot --emulator $plat --vnc --no-open screenshots/$plat-help.png
+            pebble emu-tap --emulator $plat --vnc || true
+            sleep 3
             pebble screenshot --emulator $plat --vnc --no-open screenshots/$plat-scorecard.png
             pebble emu-tap --emulator $plat --vnc || true
             sleep 3

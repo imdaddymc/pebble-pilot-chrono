@@ -115,15 +115,16 @@ function roundIsFresh() {
 
 function sendListing() {
   listing.forEach(function (it, i) {
-    send({ Type: TYPE.ITEM, Index: i, Count: listing.length, Text: it.title.substring(0, 40), Sub: it.sub });
+    send({ Type: TYPE.ITEM, Index: i, Count: listing.length, Text: it.title.substring(0, 40), Sub: it.sub.substring(0, 31) });
   });
 }
 
 function baseListing() {
   var l = [];
   if (roundIsFresh()) {
-    l.push({ resume: true, title: 'Resume ' + round.course.name,
-             sub: round.course.holes.length ? 'Hole ' + currentHole().ref : 'Nearest green' });
+    l.push({ resume: true, title: 'Resume round',
+             sub: (round.course.name + '  \u00b7  ' +
+                   (round.course.holes.length ? 'hole ' + currentHole().ref : 'nearest green')).substring(0, 31) });
   }
   return l;
 }
@@ -143,7 +144,7 @@ function findCourses() {
                                 : (km / 1.609 < 10 ? (km / 1.609).toFixed(1) : Math.round(km / 1.609)) + ' mi away';
       listing.push({ course: c, title: c.name, sub: sub });
     });
-    listing.push({ greensOnly: true, title: 'Nearest green', sub: 'Any course, no hole data' });
+    listing.push({ greensOnly: true, title: 'Nearest green', sub: 'Any course' });
     sendListing();
   });
 }
