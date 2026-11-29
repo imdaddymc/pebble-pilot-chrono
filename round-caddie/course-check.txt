@@ -1,0 +1,77 @@
+Course check 2026-11-29: 10 courses
+
+== St George's Golf & Country Club (Toronto, ON) 43.6747,-79.5306
+outlines near: St George's Golf & Country Club way/32119876
+outline used: St George's Golf & Country Club way/32119876
+18 hole lines (inside outline), 21 greens, 18 pins
+PICKER: no (one course)
+LOOP : 18 holes, par 71, 6916 yd (tee to green centre)
+  1:p4:367 2:p4:472 3:p3:198 4:p5:450 5:p4:448 6:p3:146 7:p4:433 8:p3:210 9:p5:510 10:p4:357 11:p5:542 12:p4:377 13:p3:204 14:p4:481 15:p5:571 16:p3:212 17:p4:472 18:p4:466
+
+== Islington Golf Club (Toronto, ON) 43.6536,-79.5339
+outlines near: Islington Golf Club way/31451967
+outline used: Islington Golf Club way/31451967
+18 hole lines (inside outline), 22 greens, 0 pins
+PICKER: no (one course)
+LOOP : 18 holes, par 72, 6012 yd (tee to green centre)
+  1:p4:368 2:p5:508 3:p4:347 4:p3:188 5:p5:492 6:p3:134 7:p4:373 8:p4:267 9:p4:335 10:p3:56 11:p5:463 12:p4:371 13:p4:423 14:p5:455 15:p3:156 16:p4:326 17:p4:353 18:p4:397
+
+== Copper Creek Golf Club (Kleinburg, ON) 43.8594,-79.6362
+outlines near: Copper Creek Golf Club way/93828747
+outline used: Copper Creek Golf Club way/93828747
+18 hole lines (inside outline), 27 greens, 0 pins
+PICKER: no (one course)
+LOOP : 18 holes, par 72, 6831 yd (tee to green centre)
+  1:p5:480 2:p4:447 3:p5:493 4:p4:431 5:p4:394 6:p3:121 7:p4:413 8:p3:146 9:p4:381 10:p4:435 11:p3:198 12:p4:424 13:p5:450 14:p3:169 15:p4:372 16:p4:387 17:p4:539 18:p5:551
+
+== The National Golf Club of Canada (Woodbridge, ON) 43.8087,-79.5741
+outlines near: The National Golf Club of Canada way/43936259 | ? way/582692302
+outline used: The National Golf Club of Canada way/43936259
+18 hole lines (inside outline), 22 greens, 18 pins
+PICKER: no (one course)
+LOOP : 18 holes, par 71, 7093 yd (tee to green centre)
+  1:p4:407 2:p4:451 3:p4:403 4:p5:583 5:p3:212 6:p5:506 7:p4:457 8:p3:192 9:p4:436 10:p3:200 11:p4:411 12:p5:487 13:p4:393 14:p4:461 15:p3:224 16:p4:375 17:p4:452 18:p4:443
+
+== King Valley Golf Club (King City, ON) 43.9976,-79.5117
+outlines near: King's Riding Golf Club way/121258410 | King Valley Golf Club way/174712250
+outline used: King Valley Golf Club way/174712250
+18 hole lines (inside outline), 18 greens, 0 pins
+PICKER: no (one course)
+LOOP : 18 holes, par 72, 6608 yd (tee to green centre)
+  1:p4:394 2:p3:167 3:p4:407 4:p4:356 5:p5:495 6:p4:394 7:p3:200 8:p5:399 9:p4:424 10:p4:368 11:p4:342 12:p3:209 13:p4:395 14:p5:479 15:p4:431 16:p3:166 17:p4:410 18:p5:572
+
+== Bethpage State Park (Black and others) (Farmingdale, NY) 40.7446,-73.4546
+outlines near: Bethpage State Park Golf Courses way/29468839
+outline used: Bethpage State Park Golf Courses way/29468839
+82 hole lines (inside outline), 81 greens, 74 pins
+PICKER: no (one course)
+
+== Torrey Pines Golf Course (North and South) (La Jolla, CA) 32.9,-117.251
+outlines near: Torrey Pines North Course way/35679009 | Torrey Pines South Course relation/21909524
+outline used: Torrey Pines South Course relation/21909524
+18 hole lines (inside outline), 24 greens, 20 pins
+PICKER: no (one course)
+LOOP : 18 holes, par 72, 7704 yd (tee to green centre)
+  1:p4:443 2:p4:385 3:p3:200 4:p4:488 5:p4:450 6:p5:568 7:p4:450 8:p3:175 9:p5:617 10:p4:417 11:p3:222 12:p4:500 13:p5:615 14:p4:427 15:p4:515 16:p3:226 17:p4:437 18:p5:569
+
+== TPC Sawgrass Stadium (Ponte Vedra Beach, FL) 30.1975,-81.394
+outlines near: Sawgrass Country Club relation/1783026 | TPC Sawgrass relation/1783123 | The Yards relation/1784678
+outline used: TPC Sawgrass relation/1783123
+35 hole lines (inside outline), 56 greens, 35 pins
+PICKER: yes, 2 courses: East, West
+LOOP East: 18 holes, par 72, 7112 yd (tee to green centre)
+  1:p4:425 2:p5:535 3:p3:181 4:p4:390 5:p4:455 6:p4:390 7:p4:449 8:p3:237 9:p5:572 10:p4:400 11:p5:568 12:p4:330 13:p3:176 14:p4:469 15:p4:446 16:p5:514 17:p3:138 18:p4:437
+LOOP West: 17 holes, par 68, 6133 yd (tee to green centre)
+  1:p5:500 2:p3:172 3:p4:349 4:p4:372 5:p3:158 6:p4:457 7:p4:286 8:p5:498 9:p4:431 10:p4:372 11:p3:216 12:p4:347 13:p4:374 14:p3:182 16:p5:551 17:p5:487 18:p4:381
+
+== Pinehurst No. 2 (Pinehurst, NC) 35.1905,-79.469
+outlines near: Pinehurst Course No.1 way/286113630 | Pinehurst Course No.7 way/286194275 | The Cradle way/844710542 | Pinehurst No. 4 way/845405482 | Pinehurst No. 2 way/1358696570 | Pinehurst relation/13969631 | ? relation/14003355
+outline used: Pinehurst No. 2 way/1358696570
+19 hole lines (inside outline), 36 greens, 0 pins
+PICKER: no (one course)
+LOOP : 18 holes, par 72, 7200 yd (tee to green centre)
+  1:p4:399 2:p4:475 3:p4:379 4:p4:502 5:p5:565 6:p3:228 7:p4:350 8:p5:485 9:p3:161 10:p5:613 11:p4:377 12:p4:445 13:p4:375 14:p4:469 15:p3:211 16:p5:520 17:p3:203 18:p4:443
+
+== Pebble Beach Golf Links (Pebble Beach, CA) 36.568,-121.947
+outlines near: Cypress Point Golf Course way/36435651 | The Hay way/1065983050 | Us open relation/3741806 | Poppy Hills Golf Course relation/11841797
+RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
