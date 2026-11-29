@@ -22,7 +22,7 @@ module.exports = [
         defaultValue: '5', options: DIAL_OPTIONS
       },
       {
-        type: 'select', messageKey: 'LeftDial', label: 'Left roundel subdial (9 o\'clock)',
+        type: 'select', messageKey: 'LeftDial', label: 'Left yellow subdial (9 o\'clock)',
         defaultValue: '0', options: DIAL_OPTIONS
       },
       {

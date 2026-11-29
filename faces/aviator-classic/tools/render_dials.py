@@ -232,14 +232,9 @@ def render(name, w, h, is_round, color, preview=None):
             x, y = left[0] + math.sin(a) * (sr - 8.5), left[1] - math.cos(a) * (sr - 8.5)
             cv.text(lbl, tick_font, (x, y + 0.5), BLACK)
     rr = sr * (52 if big else 60) // 100
-    if color:
-        cv.disc(left, rr, BLUE)
-        cv.disc(left, rr * 0.64, WHITE)
-        cv.disc(left, rr * 0.30, RED)
-    else:
-        cv.disc(left, rr, BLACK)
-        cv.disc(left, rr * 0.64, WHITE)
-        cv.disc(left, rr * 0.30, BLACK)
+    # Plain navy centre. (A national-insignia roundel is avoided because the
+    # published face must not use protected marks.)
+    cv.disc(left, rr, BLUE if color else BLACK)
 
     img = cv.img
     if preview:

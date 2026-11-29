@@ -1,6 +1,6 @@
 // Aviator Classic: an original 1940s aviator-chronograph style watch face.
 // White dial, steel bezel with tachymeter ring, bold black numerals, three
-// subdials (plain at 12, yellow-ringed roundel at 9, plain with a tricolour
+// subdials (plain at 12, yellow-ringed subdial with a navy centre at 9, plain with a tricolour
 // arc at 6) and a date window at 3. No brand names or logos are drawn.
 //
 // Battery strategy:
@@ -311,7 +311,7 @@ static void prv_draw_subdial(GContext *ctx, GPoint c, int16_t sr, DialType type,
   }
 
   if (text && style == SUB_ROUNDEL) {
-    // Value on a small white tag so it reads over the roundel.
+    // Value on a small white tag so it reads over the navy centre.
     int16_t w = sr * 2 - 6, h = vs + 2;
     GRect tag = GRect(c.x - w / 2, c.y + sr * 30 / 100, w, h);
     graphics_context_set_fill_color(ctx, GColorWhite);
