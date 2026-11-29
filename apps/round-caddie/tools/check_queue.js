@@ -135,6 +135,15 @@ async function checkOne(c) {
   Object.values(nodes).forEach(function (n) {
     if (n.tags && n.tags.golf === 'pin' && nearHoles([n])) json.elements.push({ type: 'node', id: n.id, tags: n.tags, lat: n.lat, lon: n.lon });
   });
+  if (holes.length > 18) {
+    // Big clubs: show how hole lines are tagged, to see if they say which course they belong to.
+    var seen = {};
+    holes.forEach(function (w) {
+      var k = Object.keys(w.tags).filter(function (t) { return t !== 'golf'; }).sort().map(function (t) { return t + '=' + w.tags[t]; }).join(' ');
+      seen[k.replace(/(ref|par)=\S+/g, '$1=…')] = (seen[k.replace(/(ref|par)=\S+/g, '$1=…')] || 0) + 1;
+    });
+    Object.keys(seen).slice(0, 8).forEach(function (k) { lines.push('  hole tags x' + seen[k] + ': ' + k); });
+  }
   var course = { id: outline.id, name: outline.name, lat: c.lat, lon: c.lon };
   var parsed = g.parseCourse(json, course);
   if (mode === 'wide search' && parsed.holes.length < 6) {
