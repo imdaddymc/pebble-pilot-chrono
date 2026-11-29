@@ -29,8 +29,10 @@ WHITE = (255, 255, 255)
 BLACK = (0, 0, 0)
 LGRAY = (170, 170, 170)
 DGRAY = (85, 85, 85)
-YELLOW = (255, 170, 0)
-YELLOW_L = (255, 170, 85)
+# The Round 2's colour e-paper is muted: FFAA00 shows as peach, so use pure
+# yellow, which shows as a warm yellow.
+YELLOW = (255, 255, 0)
+YELLOW_L = (255, 255, 170)
 BLUE = (0, 0, 170)
 BLUE_L = (85, 85, 170)
 RED = (255, 0, 0)
@@ -147,7 +149,7 @@ def render(name, w, h, is_round, color, preview=None):
                   (cv.cx * SS, (y0 + t) * SS)], fill=DGRAY)
     if big:
         lab = ImageFont.truetype(F_SMALL, int(9 * SS))
-        cv.text_on_arc('TACHYMETER', lab, tr_out - 7.5, 8, RED if color else BLACK)
+        cv.text_on_arc('TACHYMETER', lab, tr_out - 7.5, 8, RED_D if color else BLACK)
 
     # Minute track and hour batons.
     for i in range(60):
