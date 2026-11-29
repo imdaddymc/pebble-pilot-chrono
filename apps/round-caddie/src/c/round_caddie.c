@@ -196,7 +196,10 @@ static void list_band_draw(Layer *layer, GContext *ctx) {
     if (i < 0 || i >= n) { continue; }
     l->row(i, t, sizeof(t), s, sizeof(s), line, sizeof(line));
     int cy = row_center(l, i) - BAND_Y;
-    if (s[0]) {
+    if (i != l->sel) {
+      // Neighbours only show here mid-scroll, in their one-line form.
+      centered(ctx, line, s_g18b, cy - 13, 24, GColorWhite);
+    } else if (s[0]) {
       centered(ctx, t, s_g24b, cy - 29, 30, GColorWhite);
       centered(ctx, s, s_g18, cy - 1, 24, GColorWhite);
     } else {
