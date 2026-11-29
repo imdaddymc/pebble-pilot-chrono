@@ -77,7 +77,8 @@
         "parameters": {
           "domains": [
             "overpass-api.de",
-            "overpass.kumi.systems"
+            "overpass.private.coffee",
+            "maps.mail.ru"
           ]
         }
       }

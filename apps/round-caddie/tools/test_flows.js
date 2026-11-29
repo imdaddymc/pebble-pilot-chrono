@@ -224,3 +224,15 @@ function pass(m) { ok++; console.log('ok  ' + m); }
 
   console.log('\n' + ok + ' flow checks passed');
 })().catch(function (e) { console.error('FAIL', e.message); process.exit(1); });
+
+// Every map server the app may call must be allowed in package.json, or the phone blocks it.
+(function () {
+  var fs = require('fs');
+  var pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json')));
+  var js = fs.readFileSync(path.join(__dirname, '..', 'src', 'pkjs', 'index.js'), 'utf8');
+  var allowed = pkg.pebble.usesPermissions.filter(function (p) { return p.name === 'Internet'; })[0].parameters.domains;
+  (js.match(/https:\/\/[^/']+/g) || []).forEach(function (u) {
+    assert(allowed.indexOf(u.replace('https://', '')) >= 0, u + ' missing from usesPermissions');
+  });
+  console.log('ok  every map server is declared in usesPermissions');
+})();
