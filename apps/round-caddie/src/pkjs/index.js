@@ -237,6 +237,9 @@ function pushHole(force, vibe) {
     Shot: golf.convert(shot, s.units),
     FromMark: golf.convert(fromMark, s.units),
     Units: s.units === 'm' ? 1 : 0,
+    // Neighbouring hole numbers for the button hints (0 = none). Mapped courses can skip numbers.
+    Prev: h && round.hole > 0 ? round.course.holes[round.hole - 1].ref : 0,
+    Next: h && round.hole + 1 < round.course.holes.length ? round.course.holes[round.hole + 1].ref : 0,
     Text: round.course.name.substring(0, 40)
   };
   var key = JSON.stringify(msg);

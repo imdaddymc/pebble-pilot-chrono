@@ -117,13 +117,19 @@ jobs:
       - name: Unit tests
         run: node tools/test_geometry.js
 
-      - name: Live course data check (OpenStreetMap)
+      - name: Phone-side flow tests (scripted round)
+        run: node tools/test_flows.js
+
+      - name: Live course data check (OpenStreetMap, Greater Toronto Area)
         continue-on-error: true
-        env:
-          OVERPASS_URL: https://maps.mail.ru/osm/tools/overpass/api/interpreter
+        timeout-minutes: 15
         run: |
-          node tools/test_overpass.js 56.3433 -2.8031 2>&1 | tee osm-check.txt
-          node tools/test_overpass.js 36.5683 -121.9500 2>&1 | tee -a osm-check.txt
+          node tools/check_courses.js \
+            "Don Valley|way/24158446|43.7475|-79.4167" \
+            "Tam O'Shanter|way/24885329|43.7892|-79.2960" \
+            "Scarlett Woods|way/31812131|43.6818|-79.5042" \
+            "Angus Glen|relation/16662983|43.8984|-79.3327" \
+            "Royal Woodbine|relation/21436619|43.6869|-79.5888" 2>&1 | tee osm-check.txt
 
       - name: Install Pebble SDK
         run: |

@@ -44,7 +44,9 @@
       "FromMark",
       "Units",
       "Vibe",
-      "AutoAdvance"
+      "AutoAdvance",
+      "Prev",
+      "Next"
     ],
     "resources": {
       "media": [

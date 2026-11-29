@@ -30,7 +30,7 @@ static char s_status[96] = "Starting...";
 
 static struct {
   bool have;
-  int hole, hole_count, par, front, center, back, accuracy, strokes, shot, from_mark, units;
+  int hole, hole_count, prev, next, par, front, center, back, accuracy, strokes, shot, from_mark, units;
   char course[41];
 } s_hole;
 
@@ -326,7 +326,7 @@ static void canvas_update(Layer *layer, GContext *ctx) {
   char buf[48], num[12];
 
   if (!s_hole.have) {
-    header(ctx, "ROUND CADDIE", "Loading");
+    header(ctx, "ROUND CADDIE", "One moment");
     centered(ctx, s_status, s_g24b, 96, 70, MUTED);
     back_hint(ctx, MUTED);
     return;
@@ -367,14 +367,13 @@ static void canvas_update(Layer *layer, GContext *ctx) {
   text(ctx, buf, s_g14, GRect(112, 223, 70, 18), GTextAlignmentLeft, MUTED);
 
   // Button hints: neighbouring hole numbers by the arrows, SHOT by Select.
-  bool has_holes = s_hole.hole > 0;
-  bool prev = has_holes && s_hole.hole > 1;
-  bool next = has_holes && s_hole.hole < s_hole.hole_count;
+  bool prev = s_hole.prev > 0;
+  bool next = s_hole.next > 0;
   triangle(ctx, HINT_UP, true, prev ? ACCENT_DARK : FAINT);
   triangle(ctx, HINT_DOWN, false, next ? ACCENT_DARK : FAINT);
-  if (prev) { snprintf(num, sizeof(num), "%d", s_hole.hole - 1);
+  if (prev) { snprintf(num, sizeof(num), "%d", s_hole.prev);
               text(ctx, num, s_g14b, GRect(186, 67, 30, 18), GTextAlignmentRight, ACCENT_DARK); }
-  if (next) { snprintf(num, sizeof(num), "%d", s_hole.hole + 1);
+  if (next) { snprintf(num, sizeof(num), "%d", s_hole.next);
               text(ctx, num, s_g14b, GRect(186, 175, 30, 18), GTextAlignmentRight, ACCENT_DARK); }
   graphics_context_set_fill_color(ctx, ACCENT);
   graphics_fill_circle(ctx, HINT_SEL, 5);
@@ -625,8 +624,8 @@ static void inbox_received(DictionaryIterator *it, void *ctx) {
 #endif
   int type = get_int(it, MESSAGE_KEY_Type, 0);
   if (type == TYPE_STATUS) {
+    // Only shown while nothing else is: a status during a round must not blank the distances.
     get_str(it, MESSAGE_KEY_Text, s_status, sizeof(s_status));
-    s_hole.have = false;
     list_dirty(&s_courses);
     if (s_canvas) { layer_mark_dirty(s_canvas); }
   } else if (type == TYPE_ITEM) {
@@ -645,6 +644,8 @@ static void inbox_received(DictionaryIterator *it, void *ctx) {
     s_hole.have = true;
     s_hole.hole = get_int(it, MESSAGE_KEY_Hole, 0);
     s_hole.hole_count = get_int(it, MESSAGE_KEY_HoleCount, 0);
+    s_hole.prev = get_int(it, MESSAGE_KEY_Prev, 0);
+    s_hole.next = get_int(it, MESSAGE_KEY_Next, 0);
     s_hole.par = get_int(it, MESSAGE_KEY_Par, 0);
     s_hole.front = get_int(it, MESSAGE_KEY_Front, -1);
     s_hole.center = get_int(it, MESSAGE_KEY_Center, -1);
@@ -693,7 +694,7 @@ static void demo_fill(void) {
   }
   s_item_count = 4;
   s_courses.sel = 1;
-  s_hole.have = true; s_hole.hole = 7; s_hole.hole_count = 18; s_hole.par = 4;
+  s_hole.have = true; s_hole.hole = 7; s_hole.hole_count = 18; s_hole.prev = 6; s_hole.next = 8; s_hole.par = 4;
   s_hole.front = 141; s_hole.center = 152; s_hole.back = 166; s_hole.accuracy = 4;
   s_hole.strokes = 1; s_hole.shot = -1; s_hole.from_mark = 238; s_hole.units = 0;
   strncpy(s_hole.course, "Westfield Links", sizeof(s_hole.course) - 1);
