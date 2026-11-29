@@ -1,0 +1,77 @@
+var DIAL_OPTIONS = [
+  { label: 'Running seconds (active mode only)', value: '0' },
+  { label: 'Notification indicator (WhatsApp, email, calls)', value: '5' },
+  { label: 'Steps today', value: '1' },
+  { label: 'Heart rate', value: '2' },
+  { label: 'Battery', value: '3' },
+  { label: 'Off', value: '4' }
+];
+
+module.exports = [
+  { type: 'heading', defaultValue: 'Aviator Classic' },
+  {
+    type: 'text',
+    defaultValue: 'Choose what each chrono subdial shows, and how the face saves battery.'
+  },
+  {
+    type: 'section',
+    items: [
+      { type: 'heading', defaultValue: 'Subdials' },
+      {
+        type: 'select', messageKey: 'TopDial', label: 'Top subdial (12 o\'clock)',
+        defaultValue: '5', options: DIAL_OPTIONS
+      },
+      {
+        type: 'select', messageKey: 'LeftDial', label: 'Left roundel subdial (9 o\'clock)',
+        defaultValue: '0', options: DIAL_OPTIONS
+      },
+      {
+        type: 'select', messageKey: 'BottomDial', label: 'Bottom subdial (6 o\'clock)',
+        defaultValue: '3', options: DIAL_OPTIONS
+      },
+      {
+        type: 'input', messageKey: 'StepGoal', label: 'Daily step goal',
+        defaultValue: '10000', attributes: { type: 'number', min: 1000, max: 50000 }
+      },
+      {
+        type: 'text',
+        defaultValue: 'The notification indicator counts pop-ups (messages, email, calls) since you last looked, and clears when you flick your wrist. To count only WhatsApp, email and calls, turn off the other apps in the Pebble phone app\'s notification settings. Heart rate needs a watch with a heart rate sensor (Pebble 2, Pebble Time 2). On watches without one the dial shows "--".'
+      }
+    ]
+  },
+  {
+    type: 'section',
+    items: [
+      { type: 'heading', defaultValue: 'Battery saving' },
+      {
+        type: 'select', messageKey: 'ActiveMode', label: 'Active mode (seconds hand)',
+        defaultValue: '0',
+        options: [
+          { label: 'On wrist flick, then back to passive', value: '0' },
+          { label: 'Always active (uses more battery)', value: '1' },
+          { label: 'Never (passive only, best battery)', value: '2' }
+        ]
+      },
+      {
+        type: 'slider', messageKey: 'ActiveSeconds', label: 'Active mode lasts (seconds)',
+        defaultValue: 15, min: 5, max: 60, step: 5
+      },
+      {
+        type: 'toggle', messageKey: 'LowBatteryPassive',
+        label: 'Stay passive when battery is 20% or lower', defaultValue: true
+      }
+    ]
+  },
+  {
+    type: 'section',
+    items: [
+      { type: 'heading', defaultValue: 'Look' },
+      { type: 'toggle', messageKey: 'ShowDate', label: 'Date window at 3', defaultValue: true },
+      {
+        type: 'color', messageKey: 'AccentColor', label: 'Subdial seconds hand colour',
+        defaultValue: 'FF0000', sunlight: false, capabilities: ['COLOR']
+      }
+    ]
+  },
+  { type: 'submit', defaultValue: 'Save' }
+];

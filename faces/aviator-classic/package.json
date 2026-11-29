@@ -1,0 +1,79 @@
+{
+  "name": "aviator-classic",
+  "author": "Hussain",
+  "version": "1.0.0",
+  "keywords": [
+    "pebble-app"
+  ],
+  "private": true,
+  "dependencies": {
+    "@rebble/clay": "^1.1.0"
+  },
+  "pebble": {
+    "displayName": "Aviator Classic",
+    "uuid": "953865c1-b9c1-45f4-9c04-349d244f19f9",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "targetPlatforms": [
+      "gabbro",
+      "chalk",
+      "emery",
+      "basalt",
+      "diorite",
+      "flint"
+    ],
+    "watchapp": {
+      "watchface": true
+    },
+    "capabilities": [
+      "configurable",
+      "health"
+    ],
+    "messageKeys": [
+      "TopDial",
+      "LeftDial",
+      "BottomDial",
+      "ActiveMode",
+      "ActiveSeconds",
+      "StepGoal",
+      "ShowDate",
+      "LowBatteryPassive",
+      "AccentColor"
+    ],
+    "resources": {
+      "media": [
+        {
+          "type": "bitmap",
+          "name": "DIAL",
+          "file": "images/dial.png",
+          "memoryFormat": "Smallest",
+          "spaceOptimization": "memory"
+        },
+        {
+          "type": "font",
+          "name": "FONT_BARLOW_16",
+          "file": "fonts/Barlow-SemiBold.ttf",
+          "characterRegex": "[-0-9A-Z%. ]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_BARLOW_12",
+          "file": "fonts/Barlow-SemiBold.ttf",
+          "characterRegex": "[-0-9A-Z%. ]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_BARLOW_LABEL_10",
+          "file": "fonts/Barlow-Bold.ttf",
+          "characterRegex": "[0-9A-Z ]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_BARLOW_LABEL_9",
+          "file": "fonts/Barlow-Bold.ttf",
+          "characterRegex": "[0-9A-Z ]"
+        }
+      ]
+    }
+  }
+}
