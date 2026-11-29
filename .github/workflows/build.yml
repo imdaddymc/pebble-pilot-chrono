@@ -120,8 +120,8 @@ jobs:
       - name: Live course data check (OpenStreetMap)
         continue-on-error: true
         run: |
-          node tools/test_overpass.js 56.3433 -2.8031 | tee osm-check.txt
-          node tools/test_overpass.js 36.5683 -121.9500 | tee -a osm-check.txt
+          node tools/test_overpass.js 56.3433 -2.8031 2>&1 | tee osm-check.txt
+          node tools/test_overpass.js 36.5683 -121.9500 2>&1 | tee -a osm-check.txt
 
       - name: Install Pebble SDK
         run: |

@@ -72,6 +72,9 @@ static void refresh_menu(void) {
 }
 
 static void inbox_received(DictionaryIterator *it, void *ctx) {
+#ifdef DEMO
+  return;  // sample data only; the emulator's phone side would overwrite it
+#endif
   int type = get_int(it, MESSAGE_KEY_Type, 0);
   if (type == TYPE_STATUS) {
     get_str(it, MESSAGE_KEY_Text, s_status, sizeof(s_status));
@@ -260,16 +263,27 @@ static void card_draw(GContext *ctx, const Layer *cell, MenuIndex *idx, void *c)
     else { snprintf(s, sizeof(s), "%+d to par", diff); }
   } else if (n <= s_card_count) {
     CardRow *r = &s_card[n - 1];
-    if (r->ref > 0) { snprintf(t, sizeof(t), "Hole %d%s", r->ref, r->ref == s_card_current ? "  <" : ""); }
+    if (r->ref > 0) { snprintf(t, sizeof(t), r->par ? "Hole %d  ·  par %d" : "Hole %d", r->ref, r->par); }
     else { snprintf(t, sizeof(t), "Strokes"); }
-    if (r->strokes == 0) { snprintf(s, sizeof(s), r->par ? "Par %d" : "-", r->par); }
-    else if (r->par) { snprintf(s, sizeof(s), "Par %d  ·  %d  (%+d)", r->par, r->strokes, r->strokes - r->par); }
-    else { snprintf(s, sizeof(s), "%d strokes", r->strokes); }
+    if (r->strokes == 0) { snprintf(s, sizeof(s), "-"); }
+    else if (r->par) { snprintf(s, sizeof(s), "%d  (%+d)", r->strokes, r->strokes - r->par); }
+    else { snprintf(s, sizeof(s), "%d", r->strokes); }
   } else {
     snprintf(t, sizeof(t), "End round");
     snprintf(s, sizeof(s), "Hold to finish");
   }
-  menu_cell_basic_draw(ctx, cell, t, s, NULL);
+  if (menu_cell_layer_is_highlighted(cell)) {
+    menu_cell_basic_draw(ctx, cell, t, s, NULL);
+  } else {
+    // Round menus hide subtitles on unselected rows, so put both on one line.
+    char line[72];
+    snprintf(line, sizeof(line), "%s  ·  %s", t, s);
+    GRect b = layer_get_bounds(cell);
+    graphics_context_set_text_color(ctx, GColorBlack);
+    graphics_draw_text(ctx, line, fonts_get_system_font(FONT_KEY_GOTHIC_18_BOLD),
+                       GRect(0, b.size.h / 2 - 13, b.size.w, 24), GTextOverflowModeTrailingEllipsis,
+                       GTextAlignmentCenter, NULL);
+  }
 }
 
 static void card_long_select(MenuLayer *m, MenuIndex *idx, void *c) {

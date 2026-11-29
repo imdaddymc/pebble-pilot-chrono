@@ -61,6 +61,24 @@
           "characterRegex": "[0-9A-Z -]"
         }
       ]
-    }
+    },
+    "usesPermissions": [
+      {
+        "name": "Location",
+        "reason": "Measures your distance to the green and the length of each shot.",
+        "required": true
+      },
+      {
+        "name": "Internet",
+        "reason": "Looks up golf courses, holes and greens from OpenStreetMap.",
+        "required": true,
+        "parameters": {
+          "domains": [
+            "overpass-api.de",
+            "overpass.kumi.systems"
+          ]
+        }
+      }
+    ]
   }
 }
