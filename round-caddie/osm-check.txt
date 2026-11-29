@@ -1,6 +1,8 @@
 
 == Don Valley (way/24158446)
-  [overpass-api.de 36216 ms]
+  [overpass-api.de ECONNREFUSED 386 ms]
+  [overpass.private.coffee TimeoutError 40002 ms]
+  [maps.mail.ru 15156 ms]
 1 loop(s): 18 holes, par 72
 18 holes, 17 greens, 17 pins
   hole 1  par 4  263 yd to centre, 278 yd along the hole line
@@ -24,7 +26,13 @@
   total par 72, 5510 yd
 
 == Tam O'Shanter (way/24885329)
-  [overpass-api.de 37128 ms]
+  [overpass-api.de ECONNREFUSED 346 ms]
+  [overpass.private.coffee TimeoutError 40001 ms]
+  [maps.mail.ru HTTP 504 1324 ms]
+  [overpass.kumi.systems TimeoutError 40000 ms]
+  [overpass-api.de ECONNREFUSED 343 ms]
+  [overpass.private.coffee TimeoutError 40001 ms]
+  [maps.mail.ru 6721 ms]
 1 loop(s): 18 holes, par 72
 18 holes, 18 greens, 14 pins
   hole 1  par 4  321 yd to centre, 322 yd along the hole line
@@ -48,7 +56,9 @@
   total par 72, 5513 yd
 
 == Scarlett Woods (way/31812131)
-  [overpass-api.de 28380 ms]
+  [overpass-api.de ECONNREFUSED 342 ms]
+  [overpass.private.coffee TimeoutError 40000 ms]
+  [maps.mail.ru 37007 ms]
 1 loop(s): 18 holes, par 61
 18 holes, 18 greens, 18 pins
   hole 1  par 4  291 yd to centre, 297 yd along the hole line
@@ -72,34 +82,20 @@
   total par 61, 3318 yd
 
 == Angus Glen (relation/16662983)
-  [overpass-api.de HTTP 502 139 ms]
+  [overpass-api.de ECONNREFUSED 342 ms]
   [overpass.private.coffee TimeoutError 40001 ms]
-  [maps.mail.ru 21125 ms]
-2 loop(s): 18 holes, par 72; 18 holes, par 72
-18 holes, 36 greens, 0 pins
-  hole 1  par 4  465 yd to centre, 482 yd along the hole line
-  hole 2  par 3  170 yd to centre, 180 yd along the hole line
-  hole 3  par 4  388 yd to centre, 388 yd along the hole line
-  hole 4  par 4  421 yd to centre, 428 yd along the hole line
-  hole 5  par 4  393 yd to centre, 406 yd along the hole line
-  hole 6  par 3  203 yd to centre, 206 yd along the hole line
-  hole 7  par 5  516 yd to centre, 520 yd along the hole line
-  hole 8  par 4  409 yd to centre, 417 yd along the hole line
-  hole 9  par 5  532 yd to centre, 564 yd along the hole line
-  hole 10  par 4  419 yd to centre, 430 yd along the hole line
-  hole 11  par 4  432 yd to centre, 431 yd along the hole line
-  hole 12  par 3  251 yd to centre, 249 yd along the hole line
-  hole 13  par 4  428 yd to centre, 442 yd along the hole line
-  hole 14  par 5  562 yd to centre, 570 yd along the hole line
-  hole 15  par 4  353 yd to centre, 357 yd along the hole line
-  hole 16  par 5  525 yd to centre, 544 yd along the hole line
-  hole 17  par 3  205 yd to centre, 201 yd along the hole line
-  hole 18  par 4  403 yd to centre, 431 yd along the hole line
-  total par 72, 7075 yd
-  loop 2: 1:p5 598  2:p4 435  3:p4 333  4:p3 205  5:p5 526  6:p4 461  7:p4 401  8:p3 211  9:p4 362  10:p4 434  11:p5 524  12:p4 424  13:p4 407  14:p3 142  15:p5 538  16:p4 461  17:p3 223  18:p4 449
+  [maps.mail.ru HTTP 504 1082 ms]
+  [overpass.kumi.systems HTTP 504 32261 ms]
+  [overpass-api.de ECONNREFUSED 341 ms]
+  [overpass.private.coffee TimeoutError 40002 ms]
+  [maps.mail.ru HTTP 504 37531 ms]
+  [overpass.kumi.systems TimeoutError 40000 ms]
+FAILED: all servers failed
 
 == Royal Woodbine (relation/21436619)
-  [overpass-api.de 36312 ms]
+  [overpass-api.de ECONNREFUSED 342 ms]
+  [overpass.private.coffee TimeoutError 40002 ms]
+  [maps.mail.ru 23442 ms]
 1 loop(s): 18 holes, par 71
 18 holes, 19 greens, 0 pins
   hole 1  par 4  340 yd to centre, 359 yd along the hole line
@@ -125,30 +121,20 @@
 == Oakville Golf Club way/34246463 43.4561,-79.7015
    tags: {"leisure":"golf_course","name":"Oakville Golf Club","source":"Yahoo"}
    outlines within 2.5 km: Glen Abbey way/32837716 | Oakville Golf Club way/34246463
-  [maps.mail.ru HTTP 504]
-  [overpass.private.coffee TimeoutError]
-  [overpass.kumi.systems TimeoutError]
    hole ways in outline: 0
    (wide search)
    loops: 0
 
 == Oakville Executive Golf Course way/125388410 43.4826,-79.7844
    tags: {"leisure":"golf_course","name":"Oakville Executive Golf Course","source":"Bing"}
-  [maps.mail.ru HTTP 504]
-  [overpass.private.coffee TimeoutError]
-  [overpass.kumi.systems TimeoutError]
    outlines within 2.5 km: Rattle Snake Point Golf & County Club way/24761152 | Oakville Executive Golf Course way/125388410
-   hole ways in outline: 0
   [maps.mail.ru HTTP 504]
   [overpass.private.coffee TimeoutError]
   [overpass.kumi.systems TimeoutError]
-  [overpass-api.de HTTP 502]
+  [overpass-api.de ECONNREFUSED]
   [maps.mail.ru HTTP 504]
   [overpass.private.coffee TimeoutError]
   [overpass.kumi.systems TimeoutError]
-   (wide search)
-   loops: 0
-
-== Angus Glen Golf Club relation/16662983 43.8984,-79.3327
-   tags: {"addr:city":"Markham","addr:housenumber":"10080","addr:postcode":"L6C 1N9","addr:street":"Kennedy Road","leisure":"golf_course","name":"Angus Glen Golf Club","source":"Bing","type":"multipolygon","website":"https://angusglen.com/"}
-   outlines within 2.5 km: Fairtree Golf Centre way/339225052 | Angus Glen Golf Club relation/16662983
+  [overpass-api.de ECONNREFUSED]
+  [maps.mail.ru HTTP 504]
+  [overpass.private.coffee TimeoutError]
