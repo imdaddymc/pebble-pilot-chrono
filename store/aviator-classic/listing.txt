@@ -1,17 +1,14 @@
 Name: Aviator Classic
 
 Description:
-A vintage aviator chronograph for your Pebble, made for the round Pebble Round 2. White dial, steel bezel with a tachymeter ring, bold black numerals, a date window at 3 and three chronograph subdials.
+A vintage aviator chronograph for the Pebble Round 2. White dial, steel bezel with a tachymeter ring, bold black numerals, a date window at 3 and three chronograph subdials.
 
 Subdials you can set in the settings page:
 - Notification indicator: counts the messages, emails and calls that popped up since you last looked (flick your wrist to clear). Choose which apps notify in the Pebble app.
 - Running seconds
 - Steps today, with a ring toward your step goal
-- Heart rate (on watches with a heart rate sensor)
 - Battery
 
 Battery friendly: the face redraws once a minute with no seconds hand. Flick your wrist to see a ticking seconds hand for 5 to 60 seconds. It stays in low-power mode when the battery is low.
-
-Works on Pebble Round 2, Pebble Time Round, Pebble Time 2, Pebble Time, Pebble 2 and Pebble 2 Duo.
 
 Source: https://github.com/imdaddymc/pebble-pilot-chrono
