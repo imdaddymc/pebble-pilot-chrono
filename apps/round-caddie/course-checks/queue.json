@@ -1,0 +1,12 @@
+{"date": "2026-11-29", "courses": [
+ {"name": "St George's Golf & Country Club", "place": "Toronto, ON", "lat": 43.6747, "lon": -79.5306},
+ {"name": "Islington Golf Club", "place": "Toronto, ON", "lat": 43.6536, "lon": -79.5339},
+ {"name": "Copper Creek Golf Club", "place": "Kleinburg, ON", "lat": 43.8594, "lon": -79.6362},
+ {"name": "The National Golf Club of Canada", "place": "Woodbridge, ON", "lat": 43.8087, "lon": -79.5741},
+ {"name": "King Valley Golf Club", "place": "King City, ON", "lat": 43.9976, "lon": -79.5117},
+ {"name": "Bethpage State Park (Black and others)", "place": "Farmingdale, NY", "lat": 40.7446, "lon": -73.4546},
+ {"name": "Torrey Pines Golf Course (North and South)", "place": "La Jolla, CA", "lat": 32.9000, "lon": -117.2510},
+ {"name": "TPC Sawgrass Stadium", "place": "Ponte Vedra Beach, FL", "lat": 30.1975, "lon": -81.3940},
+ {"name": "Pinehurst No. 2", "place": "Pinehurst, NC", "lat": 35.1905, "lon": -79.4690},
+ {"name": "Pebble Beach Golf Links", "place": "Pebble Beach, CA", "lat": 36.5680, "lon": -121.9470}
+]}
