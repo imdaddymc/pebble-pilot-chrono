@@ -56,7 +56,7 @@ jobs:
 
       - name: Print swatch colours
         run: |
-          python3 -c "
+          pip install -q pillow; python3 -c "
           from PIL import Image
           im=Image.open('screenshots/gabbro-passive.png').convert('RGB')
           for i in range(64):
