@@ -165,34 +165,75 @@ function parseCourse(json, course) {
     return best;
   }
 
-  var byRef = {};
+  var all = [];
   holeWays.forEach(function (h) {
     var n = parseInt(h.tags.ref, 10);
     if (!(n >= 1 && n <= 36)) { return; }
-    var first = h.line[0], last = h.line[h.line.length - 1];
+    var line = h.line.slice();
+    var first = line[0], last = line[line.length - 1];
     var gFirst = nearestGreen(first, 80), gLast = nearestGreen(last, 80);
     // Mappers usually draw tee -> green, but not always.
     var dFirst = gFirst ? distance(first, gFirst.center) : 1e9;
     var dLast = gLast ? distance(last, gLast.center) : 1e9;
-    if (dFirst < dLast) { var tmp = first; first = last; last = tmp; gLast = gFirst; }
-    var green = gLast || { center: last, pin: null, poly: null };
-    var hole = {
-      ref: n,
-      par: parseInt(h.tags.par, 10) || 0,
-      tee: first,
-      green: green,
-      length: distance(first, green.center)
-    };
-    // Some complexes reuse refs across loops: keep the one nearest the course middle.
-    var prev = byRef[n];
-    if (!prev || distance(course, hole.green.center) < distance(course, prev.green.center)) {
-      byRef[n] = hole;
-    }
+    if (dFirst < dLast) { line.reverse(); first = line[0]; gLast = gFirst; }
+    var green = gLast || { center: line[line.length - 1], pin: null, poly: null };
+    all.push({ ref: n, par: parseInt(h.tags.par, 10) || 0, tee: first, green: green,
+               length: lineLength(line) });
   });
 
-  var holes = Object.keys(byRef).map(function (k) { return byRef[k]; });
-  holes.sort(function (a, b) { return a.ref - b.ref; });
-  return { holes: holes, greens: greens };
+  var loops = splitLoops(all);
+  return { holes: loops[0] || [], loops: loops, greens: greens };
+}
+
+function lineLength(line) {
+  var m = 0;
+  for (var i = 1; i < line.length; i++) { m += distance(line[i - 1], line[i]); }
+  return m;
+}
+
+// One outline can hold several courses that reuse hole numbers (an 18 with a 9,
+// or North and South 18s). Chain them into separate loops by walking from each
+// green to the nearest unused tee of the next hole number.
+function splitLoops(holes) {
+  var byRef = {};
+  holes.forEach(function (h) { (byRef[h.ref] = byRef[h.ref] || []).push(h); });
+  var refs = Object.keys(byRef).map(Number).sort(function (a, b) { return a - b; });
+  if (!refs.length) { return []; }
+  var chains = [];
+  refs.forEach(function (r) {
+    var cands = byRef[r].slice();
+    var pairs = [];
+    chains.forEach(function (c, ci) {
+      cands.forEach(function (h, hi) {
+        var lastHole = c[c.length - 1];
+        pairs.push({ ci: ci, hi: hi, d: distance(lastHole.green.pin || lastHole.green.center, h.tee) });
+      });
+    });
+    pairs.sort(function (a, b) { return a.d - b.d; });
+    var usedC = {}, usedH = {};
+    pairs.forEach(function (p) {
+      if (usedC[p.ci] || usedH[p.hi] || p.d > 1500) { return; }
+      usedC[p.ci] = usedH[p.hi] = true;
+      chains[p.ci].push(cands[p.hi]);
+    });
+    cands.forEach(function (h, hi) { if (!usedH[hi]) { chains.push([h]); } });
+  });
+  // Longest loop first; drop scraps of a single stray hole when real loops exist.
+  chains.sort(function (a, b) { return b.length - a.length; });
+  return chains.filter(function (c) { return c.length > 1 || chains[0].length === 1; });
+}
+
+// The loop to play: the one with the tee nearest to where the player stands.
+function pickLoop(loops, here) {
+  if (!loops || loops.length < 2 || !here) { return 0; }
+  var best = 0, bd = 1e12;
+  loops.forEach(function (loop, li) {
+    loop.forEach(function (h) {
+      var d = distance(here, h.tee);
+      if (d < bd) { bd = d; best = li; }
+    });
+  });
+  return best;
 }
 
 // Compact copy for localStorage and for the active round.
@@ -202,11 +243,16 @@ function slimGreen(g) {
 }
 
 function slimCourse(course, parsed) {
+  function slimHoles(list) {
+    return list.map(function (h) {
+      return { ref: h.ref, par: h.par, tee: h.tee, green: slimGreen(h.green) };
+    });
+  }
+  var loops = (parsed.loops || [parsed.holes]).map(slimHoles);
   return {
     id: course.id, name: course.name, lat: course.lat, lon: course.lon,
-    holes: parsed.holes.map(function (h) {
-      return { ref: h.ref, par: h.par, tee: h.tee, green: slimGreen(h.green) };
-    }),
+    holes: loops[0] || [],
+    loops: loops.length > 1 ? loops : undefined,
     greens: parsed.greens.map(slimGreen)
   };
 }
@@ -234,6 +280,7 @@ module.exports = {
   parseCourses: parseCourses,
   courseFeaturesQuery: courseFeaturesQuery,
   parseCourse: parseCourse,
+  pickLoop: pickLoop,
   slimCourse: slimCourse,
   nearestGreenOf: nearestGreenOf,
   convert: convert

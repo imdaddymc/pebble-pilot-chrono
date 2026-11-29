@@ -53,7 +53,7 @@ function status(text) { send({ Type: TYPE.STATUS, Text: text }); }
 
 // ---------- networking ----------
 
-function overpass(query, done) {
+function overpass(query, done, onSlow) {
   var first = load('overpassServer') || 0;
   (function attempt(n) {
     if (n >= OVERPASS.length) { return done(null); }
@@ -63,10 +63,13 @@ function overpass(query, done) {
     function fail() {
       if (finished) { return; }
       finished = true;
+      clearTimeout(slow);
       console.log('overpass server ' + which + ' failed (' + xhr.status + ')');
       attempt(n + 1);
     }
-    var timer = setTimeout(function () { fail(); try { xhr.abort(); } catch (e) {} }, 25000);
+    // Public map servers can take 20-40 s for a course, so be patient before moving on.
+    var slow = setTimeout(function () { if (onSlow) { onSlow(); } }, 12000);
+    var timer = setTimeout(function () { fail(); try { xhr.abort(); } catch (e) {} }, 50000);
     xhr.open('POST', OVERPASS[which], true);
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
     xhr.onload = function () {
@@ -76,6 +79,7 @@ function overpass(query, done) {
       try { json = JSON.parse(xhr.responseText); } catch (e) { clearTimeout(timer); return fail(); }
       finished = true;
       clearTimeout(timer);
+      clearTimeout(slow);
       save('overpassServer', which);
       done(json);
     };
@@ -152,6 +156,12 @@ function findCourses() {
 // ---------- round ----------
 
 function newRound(course) {
+  if (course.loops) {
+    // Several courses share this outline: play the one whose tee is nearest.
+    var loop = golf.pickLoop(course.loops, here);
+    course = { id: course.id, name: course.name + (course.loops.length > 1 ? ' ' + (loop + 1) : ''),
+               lat: course.lat, lon: course.lon, holes: course.loops[loop], greens: course.greens };
+  }
   round = {
     active: true, touched: Date.now(), course: course,
     hole: 0, scores: course.holes.map(function () { return { strokes: 0, marks: [] }; })
@@ -163,6 +173,8 @@ function newRound(course) {
 function currentHole() {
   return round.course.holes[round.hole] || null;
 }
+
+function stillLoading() { status('Still loading. Map servers can be slow, this is a one-time wait per course.'); }
 
 function selectCourse(idx) {
   var it = listing[idx];
@@ -177,7 +189,7 @@ function selectCourse(idx) {
     var parsed = golf.parseCourse(json, it.course);
     if (!parsed.holes.length && !loose) {
       // Outline missing or drawn too small: look around the middle instead.
-      return overpass(golf.courseFeaturesQuery(it.course, true), function (j) { loaded(j, true); });
+      return overpass(golf.courseFeaturesQuery(it.course, true), function (j) { loaded(j, true); }, stillLoading);
     }
     if (!parsed.holes.length) {
       status('No holes mapped for this course yet. Try Nearest green.');
@@ -188,7 +200,7 @@ function selectCourse(idx) {
     newRound(slim);
     pushHole(true);
   }
-  overpass(golf.courseFeaturesQuery(it.course, false), function (j) { loaded(j, false); });
+  overpass(golf.courseFeaturesQuery(it.course, false), function (j) { loaded(j, false); }, stillLoading);
 }
 
 function loadGreensNearHere() {
@@ -202,6 +214,7 @@ function loadGreensNearHere() {
     var parsed = golf.parseCourse(json, c);
     if (!parsed.greens.length) { status('No greens mapped near you.'); return; }
     parsed.holes = [];
+    parsed.loops = [];
     newRound(golf.slimCourse(c, parsed));
     pushHole(true);
   });

@@ -32,16 +32,20 @@ async function q(query) {
       var loose = false;
       var parsed = g.parseCourse(await q(g.courseFeaturesQuery(c, false)), c);
       if (!parsed.holes.length) { loose = true; parsed = g.parseCourse(await q(g.courseFeaturesQuery(c, true)), c); }
+      console.log(parsed.loops.length + ' loop(s): ' + parsed.loops.map(function (l) { return l.length + ' holes, par ' + l.reduce(function (a, h) { return a + h.par; }, 0); }).join('; '));
       var par = 0, yd = 0;
       console.log(parsed.holes.length + ' holes' + (loose ? ' (wide search)' : '') + ', ' + parsed.greens.length + ' greens, ' +
                   parsed.greens.filter(function (x) { return x.pin; }).length + ' pins');
       parsed.holes.forEach(function (h) {
         var d = g.greenDistances(h.tee, h.green);
         par += h.par; yd += g.convert(d.center, 'yd');
-        console.log('  hole ' + h.ref + '  par ' + (h.par || '?') + '  ' + g.convert(d.center, 'yd') + ' yd to centre' +
+        console.log('  hole ' + h.ref + '  par ' + (h.par || '?') + '  ' + g.convert(d.center, 'yd') + ' yd to centre, ' + g.convert(h.length, 'yd') + ' yd along the hole line' +
                     (h.green.poly ? '' : '  (no green outline: hole line end used)'));
       });
       console.log('  total par ' + par + ', ' + yd + ' yd');
+      parsed.loops.slice(1).forEach(function (l, li) {
+        console.log('  loop ' + (li + 2) + ': ' + l.map(function (h) { return h.ref + ':p' + h.par + ' ' + g.convert(h.length, 'yd'); }).join('  '));
+      });
     } catch (e) { console.log('FAILED: ' + e.message); }
   }
 })();
