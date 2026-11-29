@@ -120,6 +120,11 @@ jobs:
       - name: Phone-side flow tests (scripted round)
         run: node tools/test_flows.js
 
+      - name: Cardinal hole ways (main OSM API)
+        continue-on-error: true
+        timeout-minutes: 3
+        run: node tools/osm_holes.js 44.0391 -79.5706 0.015 2>&1 | tee cardinal-holes.txt
+
       - name: Live course data check (OpenStreetMap, Greater Toronto Area)
         continue-on-error: true
         timeout-minutes: 15
@@ -175,6 +180,7 @@ jobs:
             apps/${{ matrix.app }}/build/*.pbw
             apps/${{ matrix.app }}/screenshots/*.png
             apps/${{ matrix.app }}/osm-check.txt
+            apps/${{ matrix.app }}/cardinal-holes.txt
           if-no-files-found: warn
 
       - name: Publish build-output branch (latest .pbw and screenshots)
@@ -195,6 +201,7 @@ jobs:
             cp "$SRC"/build/*.pbw "out/$APP/"
             cp "$SRC"/screenshots/*.png "out/$APP/" 2>/dev/null || true
             cp "$SRC"/osm-check.txt "out/$APP/" 2>/dev/null || true
+          cp "$SRC"/cardinal-holes.txt "out/$APP/" 2>/dev/null || true
             git -C out add -A
             git -C out -c user.name="github-actions" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Build of ${GITHUB_SHA::7} ($APP)" || exit 0
             if git -C out push -q "$REMOTE" build-output; then exit 0; fi
