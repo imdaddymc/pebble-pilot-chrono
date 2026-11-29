@@ -296,7 +296,8 @@ static void list_init(List *l) {
 static Window *s_hole_win;
 static Layer *s_canvas, *s_dist;
 static Tween s_slide;
-static bool s_help, s_help_shown;
+static bool s_help;
+static bool s_help_shown __attribute__((unused));
 static AppTimer *s_help_timer;
 
 static void fmt_dist(char *buf, size_t n, int v) {
@@ -728,7 +729,7 @@ static void demo_tap(AccelAxisType axis, int32_t dir) {
     window_stack_remove(s_hole_win, false);
   } else if (s_demo_step == 3) {
     strncpy(s_loop_items[0].title, "East course", sizeof(s_loop_items[0].title) - 1);
-    strncpy(s_loop_items[0].sub, "18 holes  \xC2\xB7  par 71  \xC2\xB7  nearest", sizeof(s_loop_items[0].sub) - 1);
+    strncpy(s_loop_items[0].sub, "18 holes \xC2\xB7 par 71 \xC2\xB7 nearest", sizeof(s_loop_items[0].sub) - 1);
     strncpy(s_loop_items[1].title, "West course", sizeof(s_loop_items[1].title) - 1);
     strncpy(s_loop_items[1].sub, "18 holes  \xC2\xB7  par 71", sizeof(s_loop_items[1].sub) - 1);
     s_loop_count = 2;
