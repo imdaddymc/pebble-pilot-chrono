@@ -30,14 +30,9 @@ stored size 71142 bytes
   Spyglass Hill Golf Course (1.9 km) way/281477606
   Cypress Point Golf Course (2.0 km) way/36435651
   Poppy Hills Golf Course (2.0 km) relation/11841797
-The Hay: 9 holes, 14 greens
-  hole 1 par 3 from tee: front 48 centre 60 back 69 yd
-  hole 2 par 3 from tee: front 97 centre 110 back 120 yd
-  hole 3 par 3 from tee: front 68 centre 80 back 94 yd
-  hole 4 par 3 from tee: front 46 centre 54 back 62 yd
-  hole 5 par 3 from tee: front 39 centre 49 back 59 yd
-  hole 6 par 3 from tee: front 70 centre 76 back 82 yd
-  hole 7 par 3 from tee: front 50 centre 58 back 66 yd
-  hole 8 par 3 from tee: front 79 centre 88 back 96 yd
-  hole 9 par 3 from tee: front 85 centre 97 back 106 yd
-stored size 33494 bytes
+overpass HTTP 504, retrying
+overpass HTTP 504, retrying
+overpass HTTP 504, retrying
+Error: overpass failed
+    at q (/home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/apps/round-caddie/tools/test_overpass.js:15:9)
+    at async /home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/apps/round-caddie/tools/test_overpass.js:24:30
