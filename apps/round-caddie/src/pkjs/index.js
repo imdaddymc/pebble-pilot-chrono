@@ -9,8 +9,11 @@ var clay = new Clay(clayConfig);
 var CMD = { HELLO: 0, FIND: 1, SELECT: 2, HOLE: 3, MARK: 4, ADD: 5, UNDO: 6, SCORECARD: 7, END: 8 };
 var TYPE = { STATUS: 1, ITEM: 2, HOLE: 3, CARD: 4 };
 var ROUND_TTL_MS = 14 * 3600 * 1000;
+// Public OpenStreetMap query servers. Any one can be slow or refuse a client, so try
+// them in turn and start with whichever answered last time.
 var OVERPASS = ['https://overpass-api.de/api/interpreter',
-                'https://overpass.kumi.systems/api/interpreter'];
+                'https://overpass.private.coffee/api/interpreter',
+                'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
 
 var here = null;          // latest fix {lat, lon, acc}
 var gpsWatch = null;
@@ -50,22 +53,35 @@ function status(text) { send({ Type: TYPE.STATUS, Text: text }); }
 
 // ---------- networking ----------
 
-function overpass(query, done, which) {
-  which = which || 0;
-  var xhr = new XMLHttpRequest();
-  xhr.open('POST', OVERPASS[which], true);
-  xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-  xhr.timeout = 35000;
-  function fail() {
-    if (which + 1 < OVERPASS.length) { overpass(query, done, which + 1); } else { done(null); }
-  }
-  xhr.onload = function () {
-    if (xhr.status !== 200) { return fail(); }
-    try { done(JSON.parse(xhr.responseText)); } catch (e) { fail(); }
-  };
-  xhr.onerror = fail;
-  xhr.ontimeout = fail;
-  xhr.send('data=' + encodeURIComponent(query));
+function overpass(query, done) {
+  var first = load('overpassServer') || 0;
+  (function attempt(n) {
+    if (n >= OVERPASS.length) { return done(null); }
+    var which = (first + n) % OVERPASS.length;
+    var finished = false;
+    var xhr = new XMLHttpRequest();
+    function fail() {
+      if (finished) { return; }
+      finished = true;
+      console.log('overpass server ' + which + ' failed (' + xhr.status + ')');
+      attempt(n + 1);
+    }
+    var timer = setTimeout(function () { fail(); try { xhr.abort(); } catch (e) {} }, 25000);
+    xhr.open('POST', OVERPASS[which], true);
+    xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    xhr.onload = function () {
+      if (finished) { return; }
+      if (xhr.status !== 200) { clearTimeout(timer); return fail(); }
+      var json;
+      try { json = JSON.parse(xhr.responseText); } catch (e) { clearTimeout(timer); return fail(); }
+      finished = true;
+      clearTimeout(timer);
+      save('overpassServer', which);
+      done(json);
+    };
+    xhr.onerror = function () { clearTimeout(timer); fail(); };
+    xhr.send('data=' + encodeURIComponent(query));
+  })(0);
 }
 
 // ---------- GPS ----------
@@ -155,18 +171,23 @@ function selectCourse(idx) {
   var cached = load('course:' + it.course.id);
   if (cached) { newRound(cached); pushHole(true); return; }
   status('Loading ' + it.course.name + '...');
-  overpass(golf.courseFeaturesQuery(it.course), function (json) {
+  function loaded(json, loose) {
     if (!json) { status('Could not load the course. Try again.'); return; }
     var parsed = golf.parseCourse(json, it.course);
-    if (!parsed.holes.length && !parsed.greens.length) {
-      status('This course has no greens mapped in OpenStreetMap yet.');
+    if (!parsed.holes.length && !loose) {
+      // Outline missing or drawn too small: look around the middle instead.
+      return overpass(golf.courseFeaturesQuery(it.course, true), function (j) { loaded(j, true); });
+    }
+    if (!parsed.holes.length) {
+      status('No holes mapped for this course yet. Try Nearest green.');
       return;
     }
     var slim = golf.slimCourse(it.course, parsed);
     save('course:' + slim.id, slim);
     newRound(slim);
     pushHole(true);
-  });
+  }
+  overpass(golf.courseFeaturesQuery(it.course, false), function (j) { loaded(j, false); });
 }
 
 function loadGreensNearHere() {

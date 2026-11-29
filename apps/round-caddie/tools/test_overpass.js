@@ -2,7 +2,7 @@
 // Usage: node tools/test_overpass.js <lat> <lon>
 var g = require('../src/pkjs/golf');
 var here = { lat: +process.argv[2], lon: +process.argv[3] };
-var URL = 'https://overpass-api.de/api/interpreter';
+var URL = process.env.OVERPASS_URL || "https://overpass-api.de/api/interpreter";
 
 async function q(query) {
   for (var i = 0; i < 3; i++) {

@@ -108,17 +108,21 @@ function parseCourses(json, here) {
   return list.slice(0, 12);
 }
 
-function courseFeaturesQuery(course) {
-  var parts = course.id.split('/');
-  var sel = (parts[0] === 'relation' ? 'rel' : 'way') + '(' + parts[1] + ')';
-  var f = '["golf"~"^(hole|green|pin)$"]';
-  // Everything inside the course outline, plus a radius around its middle
-  // because hole lines and greens often poke out of a sloppy boundary.
-  return '[out:json][timeout:30];' + sel + '->.c;.c map_to_area->.a;(' +
-    'way' + f + '(area.a);node' + f + '(area.a);' +
-    'way' + f + '(around:1200,' + course.lat + ',' + course.lon + ');' +
-    'node' + f + '(around:1200,' + course.lat + ',' + course.lon + ');' +
-    ');out geom;';
+function courseFeaturesQuery(course, loose) {
+  // Holes come from inside the course outline only, because neighbouring courses
+  // reuse the same hole numbers. Greens and pins are anything close to those holes.
+  // "loose" is the fallback for a sloppy outline: holes within 1.2 km of the middle.
+  var holes;
+  if (loose) {
+    holes = 'way["golf"="hole"](around:1200,' + course.lat + ',' + course.lon + ')->.h;';
+  } else {
+    var parts = course.id.split('/');
+    var sel = (parts[0] === 'relation' ? 'rel' : 'way') + '(' + parts[1] + ')';
+    holes = sel + '->.c;.c map_to_area->.a;way["golf"="hole"](area.a)->.h;';
+  }
+  return '[out:json][timeout:30];' + holes +
+    '(way["golf"="green"](around.h:150);node["golf"="pin"](around.h:150);)->.g;' +
+    '(.h;.g;);out geom;';
 }
 
 function geomOf(e) {
