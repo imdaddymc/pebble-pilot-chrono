@@ -1,0 +1,47 @@
+{
+  "name": "pilot-chrono",
+  "author": "Hussain",
+  "version": "1.0.0",
+  "keywords": [
+    "pebble-app"
+  ],
+  "private": true,
+  "dependencies": {
+    "pebble-clay": "^1.0.4"
+  },
+  "pebble": {
+    "displayName": "Pilot Chrono Teal",
+    "uuid": "524ea8c2-0754-4f09-b64e-abb47530db35",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "targetPlatforms": [
+      "gabbro",
+      "chalk",
+      "emery",
+      "basalt",
+      "diorite",
+      "flint"
+    ],
+    "watchapp": {
+      "watchface": true
+    },
+    "capabilities": [
+      "configurable",
+      "health"
+    ],
+    "messageKeys": [
+      "TopDial",
+      "LeftDial",
+      "BottomDial",
+      "ActiveMode",
+      "ActiveSeconds",
+      "StepGoal",
+      "ShowDate",
+      "LowBatteryPassive",
+      "AccentColor"
+    ],
+    "resources": {
+      "media": []
+    }
+  }
+}
