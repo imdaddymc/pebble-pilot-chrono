@@ -24,6 +24,14 @@ var features = { elements: [
   { type: 'way', tags: { golf: 'green' }, geometry: rect(120, 780, 20, 30) }
 ] };
 var course = { type: 'way', id: 111, center: pt(60, 400), tags: { leisure: 'golf_course', name: 'Test Links' } };
+// A club with two 2-hole courses in one outline, 1 km east.
+function hl(ref, par, x, y0, y1) {
+  return [{ type: 'way', tags: { golf: 'hole', ref: String(ref), par: String(par) }, geometry: [pt(x, y0), pt(x, y1)] },
+          { type: 'way', tags: { golf: 'green' }, geometry: rect(x, y1, 16, 16) }];
+}
+var twinFeatures = { elements: [].concat(hl(1, 4, 1000, 0, 300), hl(2, 3, 1020, 320, 470),
+                                         hl(1, 5, 1600, 0, 450), hl(2, 4, 1620, 470, 800)) };
+var twin = { type: 'way', id: 333, center: pt(1300, 300), tags: { leisure: 'golf_course', name: 'Twin Club' } };
 var bare = { type: 'way', id: 222, center: pt(3000, 0), tags: { leisure: 'golf_course', name: 'Unmapped Club' } };
 
 // ---- fakes ----
@@ -52,8 +60,9 @@ global.XMLHttpRequest = function () {
     setImmediate(function () {
       if (failServers > 0) { failServers--; x.status = 504; x.responseText = ''; return x.onload(); }
       var res;
-      if (q.indexOf('leisure') >= 0) { res = { elements: [course, bare] }; }
+      if (q.indexOf('leisure') >= 0) { res = { elements: [course, bare, twin] }; }
       else if (q.indexOf('way(222)') >= 0 || q.indexOf('around:1200,' + bare.center.lat) >= 0) { res = { elements: [] }; }
+      else if (q.indexOf('way(333)') >= 0) { res = twinFeatures; }
       else { res = features; }
       x.status = 200; x.responseText = JSON.stringify(res); x.onload();
     });
@@ -78,7 +87,7 @@ function at(x, y, acc) { var p = pt(x, y); gpsCb({ coords: { latitude: p.lat, lo
 function tick() { return new Promise(function (r) { setTimeout(r, 20); }); }
 function last(type) { for (var i = sent.length - 1; i >= 0; i--) { if (sent[i].Type === type) { return sent[i]; } } return null; }
 function near(a, b, tol, what) { assert(Math.abs(a - b) <= tol, what + ': got ' + a + ', want ' + b + ' +/- ' + tol); }
-var CMD = { HELLO: 0, FIND: 1, SELECT: 2, HOLE: 3, MARK: 4, ADD: 5, UNDO: 6, SCORECARD: 7, END: 8 };
+var CMD = { HELLO: 0, FIND: 1, SELECT: 2, HOLE: 3, MARK: 4, ADD: 5, UNDO: 6, SCORECARD: 7, END: 8, LOOP: 9 };
 var YD = 1.0936133;
 var ok = 0;
 function pass(m) { ok++; console.log('ok  ' + m); }
@@ -95,7 +104,7 @@ function pass(m) { ok++; console.log('ok  ' + m); }
   at(0, -5);
   await tick(); await tick();
   var items = sent.filter(function (m) { return m.Type === 2; });
-  assert.deepEqual(items.map(function (m) { return m.Text; }), ['Test Links', 'Unmapped Club', 'Nearest green']);
+  assert.deepEqual(items.map(function (m) { return m.Text; }), ['Test Links', 'Twin Club', 'Unmapped Club', 'Nearest green']);
   assert(queries[0].url !== queries[1].url, 'retried on another server');
   pass('course list: nearest first, "Nearest green" last, retried after a server error');
 
@@ -217,13 +226,32 @@ function pass(m) { ok++; console.log('ok  ' + m); }
   assert.equal(last(3).Hole, 0); assert.equal(last(3).Strokes, 1);
   pass('nearest green mode: distance to closest green, strokes still count');
 
+  // A club with two courses: the watch is asked which one, nearest tee first.
+  sent = [];
+  at(1600, -10); await tick();
+  cmd(CMD.HELLO); await tick(); await tick();
+  items = sent.filter(function (m) { return m.Type === 2; });
+  listed = items.slice(items.map(function (m) { return m.Index; }).lastIndexOf(0));
+  sent = [];
+  cmd(CMD.SELECT, listed.map(function (m) { return m.Text; }).indexOf('Twin Club')); await tick(); await tick();
+  var loopsMsg = sent.filter(function (m) { return m.Type === 5; });
+  assert.equal(loopsMsg.length, 2, 'two courses offered');
+  assert.equal(last(3), null, 'no round starts before a pick');
+  assert(/par 9/.test(loopsMsg[0].Sub) && /nearest/.test(loopsMsg[0].Sub), loopsMsg[0].Sub);
+  assert(/par 7/.test(loopsMsg[1].Sub), loopsMsg[1].Sub);
+  cmd(CMD.LOOP, 1); await tick();
+  h = last(3);
+  assert.equal(h.Hole, 1); assert.equal(h.Par, 4); assert.equal(h.HoleCount, 2);
+  assert(/^Twin Club /.test(h.Text), h.Text);
+  pass('multi-course club: asks which course (' + loopsMsg.map(function (m) { return m.Text + ' / ' + m.Sub; }).join(', ') + '), plays the one picked');
+
   // GPS permission denied before any fix.
   sent = [];
   gpsErr({ code: 1, message: 'denied' });
   pass('GPS permission error path runs (' + (last(1) ? last(1).Text : 'no message once a fix exists') + ')');
 
   console.log('\n' + ok + ' flow checks passed');
-})().catch(function (e) { console.error('FAIL', e.message); process.exit(1); });
+})().catch(function (e) { console.error('FAIL', e.message, e.stack.split('\n')[1]); process.exit(1); });
 
 // Every map server the app may call must be allowed in package.json, or the phone blocks it.
 (function () {

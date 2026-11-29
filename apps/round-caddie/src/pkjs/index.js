@@ -6,8 +6,8 @@ var clayConfig = require('./config');
 var golf = require('./golf');
 var clay = new Clay(clayConfig);
 
-var CMD = { HELLO: 0, FIND: 1, SELECT: 2, HOLE: 3, MARK: 4, ADD: 5, UNDO: 6, SCORECARD: 7, END: 8 };
-var TYPE = { STATUS: 1, ITEM: 2, HOLE: 3, CARD: 4 };
+var CMD = { HELLO: 0, FIND: 1, SELECT: 2, HOLE: 3, MARK: 4, ADD: 5, UNDO: 6, SCORECARD: 7, END: 8, LOOP: 9 };
+var TYPE = { STATUS: 1, ITEM: 2, HOLE: 3, CARD: 4, LOOP: 5 };
 var ROUND_TTL_MS = 14 * 3600 * 1000;
 // Public OpenStreetMap query servers. Any one can be slow or refuse a client, so try
 // them in turn and start with whichever answered last time.
@@ -155,12 +155,46 @@ function findCourses() {
 
 // ---------- round ----------
 
+var pendingCourse = null;   // a club with several courses, waiting for the player to pick one
+var pendingOrder = [];
+
+// A club whose outline holds several courses (Angus Glen North/South, an 18 plus a 9)
+// asks the player which one to play. The one with the nearest tee is listed first.
+function startCourse(course) {
+  if (course.loops && course.loops.length > 1) {
+    pendingCourse = course;
+    var first = golf.pickLoop(course.loops, here);
+    pendingOrder = [first].concat(course.loops.map(function (l, i) { return i; })
+                                  .filter(function (i) { return i !== first; }));
+    pendingOrder.forEach(function (li, i) {
+      var loop = course.loops[li];
+      var par = loop.reduce(function (a, h) { return a + (h.par || 0); }, 0);
+      var name = (course.loopNames && course.loopNames[li]) || ('Course ' + String.fromCharCode(65 + li));
+      var sub = loop.length + ' holes' + (par ? '  \u00b7  par ' + par : '') +
+                (i === 0 && here ? '  \u00b7  nearest' : '');
+      send({ Type: TYPE.LOOP, Index: i, Count: pendingOrder.length, Text: name.substring(0, 40),
+             Sub: sub.substring(0, 31) });
+    });
+    return;
+  }
+  newRound(course);
+  pushHole(true);
+}
+
+function chooseLoop(i) {
+  var course = pendingCourse, li = pendingOrder[i];
+  if (!course || li === undefined) { return; }
+  pendingCourse = null;
+  var name = (course.loopNames && course.loopNames[li]) || ('Course ' + String.fromCharCode(65 + li));
+  newRound({ id: course.id, name: course.name + ' ' + name, lat: course.lat, lon: course.lon,
+             holes: course.loops[li], greens: course.greens });
+  pushHole(true);
+}
+
 function newRound(course) {
   if (course.loops) {
-    // Several courses share this outline: play the one whose tee is nearest.
-    var loop = golf.pickLoop(course.loops, here);
-    course = { id: course.id, name: course.name + (course.loops.length > 1 ? ' ' + (loop + 1) : ''),
-               lat: course.lat, lon: course.lon, holes: course.loops[loop], greens: course.greens };
+    course = { id: course.id, name: course.name, lat: course.lat, lon: course.lon,
+               holes: course.loops[0], greens: course.greens };
   }
   round = {
     active: true, touched: Date.now(), course: course,
@@ -182,7 +216,7 @@ function selectCourse(idx) {
   if (it.resume) { round.touched = Date.now(); save('round', round); pushHole(true); return; }
   if (it.greensOnly) { return loadGreensNearHere(); }
   var cached = load('course:' + it.course.id);
-  if (cached) { newRound(cached); pushHole(true); return; }
+  if (cached) { startCourse(cached); return; }
   status('Loading ' + it.course.name + '...');
   function loaded(json, loose) {
     if (!json) { status('Could not load the course. Try again.'); return; }
@@ -197,8 +231,7 @@ function selectCourse(idx) {
     }
     var slim = golf.slimCourse(it.course, parsed);
     save('course:' + slim.id, slim);
-    newRound(slim);
-    pushHole(true);
+    startCourse(slim);
   }
   overpass(golf.courseFeaturesQuery(it.course, false), function (j) { loaded(j, false); }, stillLoading);
 }
@@ -296,6 +329,7 @@ function onCommand(cmd, arg) {
     return;
   }
   if (cmd === CMD.SELECT) { return selectCourse(arg); }
+  if (cmd === CMD.LOOP) { return chooseLoop(arg); }
   if (!round || !round.active) { return; }
   round.touched = Date.now();
   var sc = score();

@@ -7,8 +7,8 @@
 
 #include <pebble.h>
 
-enum { CMD_HELLO, CMD_FIND, CMD_SELECT, CMD_HOLE, CMD_MARK, CMD_ADD, CMD_UNDO, CMD_SCORECARD, CMD_END };
-enum { TYPE_STATUS = 1, TYPE_ITEM, TYPE_HOLE, TYPE_CARD };
+enum { CMD_HELLO, CMD_FIND, CMD_SELECT, CMD_HOLE, CMD_MARK, CMD_ADD, CMD_UNDO, CMD_SCORECARD, CMD_END, CMD_LOOP };
+enum { TYPE_STATUS = 1, TYPE_ITEM, TYPE_HOLE, TYPE_CARD, TYPE_LOOP };
 
 #define MAX_ITEMS 16
 #define MAX_HOLES 36
@@ -149,7 +149,9 @@ typedef struct {
   void (*long_select)(int i);
 } List;
 
-static List s_courses, s_card_list;
+static List s_courses, s_card_list, s_loops;
+static Item s_loop_items[6];
+static int s_loop_count;
 
 static List *list_of(Layer *layer) { return *(List **)layer_get_data(layer); }
 
@@ -503,6 +505,32 @@ static void courses_head(char *e, size_t en, char *t, size_t tn) {
 
 static const char *courses_footer(void) { return "Hold the middle button to search again"; }
 
+// ---------------------------------------------------------------- course picker
+// For clubs with more than one course: pick which one to play.
+
+static int loops_count(void) { return s_loop_count; }
+
+static void loops_row(int i, char *t, size_t tn, char *s, size_t sn, char *line, size_t ln) {
+  snprintf(t, tn, "%s", s_loop_items[i].title);
+  snprintf(s, sn, "%s", s_loop_items[i].sub);
+  snprintf(line, ln, "%s", s_loop_items[i].title);
+}
+
+static void loops_head(char *e, size_t en, char *t, size_t tn) {
+  snprintf(e, en, "%d COURSES HERE", s_loop_count);
+  snprintf(t, tn, "Which one?");
+}
+
+static const char *loops_footer(void) { return NULL; }
+
+static void loops_select(int i) {
+  s_hole.have = false;
+  snprintf(s_status, sizeof(s_status), "Loading course...");
+  send_cmd(CMD_LOOP, i);
+  window_stack_push(s_hole_win, true);
+  window_stack_remove(s_loops.win, false);
+}
+
 static void courses_select(int i) {
   s_hole.have = false;
   snprintf(s_status, sizeof(s_status), "Loading course...");
@@ -661,6 +689,22 @@ static void inbox_received(DictionaryIterator *it, void *ctx) {
       tween_start(&s_slide, s_hole.hole > prev_hole ? 60 : -60, 220);
     }
     if (s_canvas) { layer_mark_dirty(s_canvas); }
+  } else if (type == TYPE_LOOP) {
+    int i = get_int(it, MESSAGE_KEY_Index, 0);
+    if (i == 0) {
+      s_loop_count = 0;
+      s_loops.sel = 0;
+      // Swap the loading screen for the picker; Back from it returns to the course list.
+      if (window_stack_contains_window(s_hole_win)) { window_stack_remove(s_hole_win, false); }
+      if (!window_stack_contains_window(s_loops.win)) { window_stack_push(s_loops.win, true); }
+    }
+    if (i < 6 && i == s_loop_count) {
+      get_str(it, MESSAGE_KEY_Text, s_loop_items[i].title, sizeof(s_loop_items[i].title));
+      s_loop_items[i].sub[0] = 0;
+      get_str(it, MESSAGE_KEY_Sub, s_loop_items[i].sub, sizeof(s_loop_items[i].sub));
+      s_loop_count = i + 1;
+    }
+    list_dirty(&s_loops);
   } else if (type == TYPE_CARD) {
     char buf[256] = "";
     get_str(it, MESSAGE_KEY_Text, buf, sizeof(buf));
@@ -722,6 +766,9 @@ static void init(void) {
   s_card_list = (List){ .count = card_count, .row = card_row, .head = card_head,
                         .footer = card_footer, .long_select = card_long };
   list_init(&s_card_list);
+  s_loops = (List){ .count = loops_count, .row = loops_row, .head = loops_head,
+                    .footer = loops_footer, .select = loops_select };
+  list_init(&s_loops);
 
   s_hole_win = window_create();
   window_set_click_config_provider(s_hole_win, hole_clicks);
@@ -739,6 +786,7 @@ static void init(void) {
 
 static void deinit(void) {
   window_destroy(s_card_list.win);
+  window_destroy(s_loops.win);
   window_destroy(s_hole_win);
   window_destroy(s_courses.win);
   fonts_unload_custom_font(s_font_big);

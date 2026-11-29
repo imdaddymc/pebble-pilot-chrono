@@ -253,6 +253,7 @@ function slimCourse(course, parsed) {
     id: course.id, name: course.name, lat: course.lat, lon: course.lon,
     holes: loops[0] || [],
     loops: loops.length > 1 ? loops : undefined,
+    loopNames: loops.length > 1 && parsed.loopNames ? parsed.loopNames : undefined,
     greens: parsed.greens.map(slimGreen)
   };
 }
