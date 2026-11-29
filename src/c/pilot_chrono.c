@@ -194,8 +194,8 @@ static GPoint prv_polar(GPoint c, int32_t angle, int32_t r) {
 static void prv_build_paths(int16_t r) {
   // Broad sword hands pointing up from the origin; GPath rotates them.
   bool big = r >= 100;
-  int16_t hl = r * 52 / 100, hw = big ? 8 : 5;
-  int16_t ml = r * 86 / 100, mw = big ? 6 : 4;
+  int16_t hl = r * 52 / 100, hw = big ? 10 : 6;
+  int16_t ml = r * 86 / 100, mw = big ? 8 : 5;
   int16_t tail = big ? 12 : 8;
 
   s_hour_pts[0] = GPoint(0, -hl);
