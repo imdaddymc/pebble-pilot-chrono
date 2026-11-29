@@ -65,13 +65,13 @@
           "type": "font",
           "name": "FONT_BARLOW_LABEL_12",
           "file": "fonts/BarlowSemiCondensed-Bold.ttf",
-          "characterRegex": "[A-Z ]"
+          "characterRegex": "[0-9A-Z ]"
         },
         {
           "type": "font",
           "name": "FONT_BARLOW_LABEL_10",
           "file": "fonts/BarlowSemiCondensed-Bold.ttf",
-          "characterRegex": "[A-Z ]"
+          "characterRegex": "[0-9A-Z ]"
         }
       ]
     }

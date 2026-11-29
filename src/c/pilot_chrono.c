@@ -330,8 +330,9 @@ static void prv_draw_subdial(GContext *ctx, GPoint c, int16_t sr, DialType type,
     graphics_context_set_text_color(ctx, GColorWhite);
     static const char *nums[] = { "60", "20", "40" };
     for (int i = 0; i < 3; i++) {
-      GPoint p = prv_polar(c, TRIG_MAX_ANGLE * i / 3, sr * 54 / 100);
-      prv_draw_small_text(ctx, nums[i], s_font_value, p, sr, vs);
+      // Small screens use the label font so "40" and "20" don't touch.
+      GPoint p = prv_polar(c, TRIG_MAX_ANGLE * i / 3, sr * (big ? 54 : 58) / 100);
+      prv_draw_small_text(ctx, nums[i], big ? s_font_value : s_font_label, p, sr, big ? vs : ls);
     }
   } else {
     if (frac > 0) {
