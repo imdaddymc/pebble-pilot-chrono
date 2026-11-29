@@ -44,9 +44,11 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libsdl2-2.0-0 libglib2.0-0 libpixman-1-0 zlib1g
           mkdir -p screenshots
-          for plat in gabbro chalk emery; do
+          for plat in gabbro chalk emery basalt diorite flint; do
             pebble install --emulator $plat --vnc
-            sleep 4
+            pebble emu-set-time --emulator $plat --vnc 10:08:00 || true
+            pebble emu-battery --emulator $plat --vnc --percent 80 || true
+            sleep 5
             pebble screenshot --emulator $plat --vnc --no-open screenshots/$plat-passive.png
             pebble emu-tap --emulator $plat --vnc || true
             sleep 3
