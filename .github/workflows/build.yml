@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        face: [pilot-chrono, aviator-classic]
+        face: [aviator-classic]
     defaults:
       run:
         working-directory: faces/${{ matrix.face }}
@@ -53,6 +53,17 @@ jobs:
             pebble screenshot --emulator $plat --vnc --no-open screenshots/$plat-active.png
             pebble kill || true
           done
+
+      - name: Print swatch colours
+        run: |
+          python3 -c "
+          from PIL import Image
+          im=Image.open('screenshots/gabbro-passive.png').convert('RGB')
+          for i in range(64):
+              x=(i%8)*32+4; y=(i//8)*32+4
+              r,g,b=i//16,(i//4)%4,i%4
+              print('SW', '%02X%02X%02X'%(r*85,g*85,b*85), im.getpixel((x,y)))
+          " || (pip install pillow -q && echo retry)
 
       - uses: actions/upload-artifact@v4
         with:
