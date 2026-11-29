@@ -45,6 +45,12 @@ off the other apps in the Pebble phone app's notification settings.
 On the Round 2 the heart-rate dial shows `--` because the watch has no heart rate
 sensor. It works on Pebble 2 and Pebble Time 2.
 
+## Download
+
+Every push to `main` is built by GitHub Actions. The latest `.pbw` and emulator
+screenshots are on the `build-output` branch. Tag a commit `v1.0.0` (etc.) to get a
+GitHub release with the `.pbw` attached.
+
 ## Build
 
 ```bash
@@ -55,6 +61,7 @@ pebble install --emulator gabbro # preview
 pebble emu-tap                   # simulate a wrist flick for active mode
 ```
 
+Settings use `@rebble/clay` (the original `pebble-clay` does not support gabbro).
 Or open the project in CloudPebble (https://cloudpebble.repebble.com/).
 
 ## Install on your watch
