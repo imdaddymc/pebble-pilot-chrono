@@ -4,6 +4,7 @@
   New Course (1.5 km) way/68283334
   Jubilee Course (1.6 km) way/68283454
   Strathtyrum Course (1.8 km) way/158718555
+overpass HTTP 504, retrying
 Old Course: 18 holes, 48 greens
   hole 1 par 4 from tee: front 347 centre 365 back 385 yd
   hole 2 par 4 from tee: front 407 centre 424 back 445 yd
