@@ -1,0 +1,16 @@
+Name: Round Caddie
+Category: Health & Fitness (or Tools & Utilities)
+
+Description:
+Golf GPS for the Pebble Round 2. Pick a nearby course and see the distance from where you stand to the front, centre and back of the green, hole by hole.
+
+- Course list from OpenStreetMap: nearby courses, nearest first. Clubs with several courses (for example North and South, or Stadium and Valley) let you choose which one you're playing.
+- Mark each shot with Select. The app records where you hit from and shows the length of your last shot.
+- Hold Select to add a putt or a penalty, hold Up to undo, hold Down for the scorecard.
+- Moves to the next hole by itself when you walk to the next tee, or change hole with Up and Down.
+- Yards or metres. The round is saved on your phone and resumes if you leave the app.
+- No course with holes mapped? Nearest green mode still gives distance to the closest green.
+
+Needs the Pebble app on your phone with location on and an internet connection the first time you open a course. Each course is saved after it loads, so open it once on wifi before your round. Course data comes from OpenStreetMap volunteers and can be incomplete.
+
+Source: https://github.com/imdaddymc/pebble-pilot-chrono
