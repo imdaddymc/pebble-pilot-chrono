@@ -1,6 +1,6 @@
 
 == Don Valley (way/24158446)
-  [overpass-api.de 23916 ms]
+  [overpass-api.de 27916 ms]
 1 loop(s): 18 holes, par 72
 18 holes, 17 greens, 17 pins
   hole 1  par 4  263 yd to centre, 278 yd along the hole line
@@ -24,7 +24,7 @@
   total par 72, 5510 yd
 
 == Tam O'Shanter (way/24885329)
-  [overpass-api.de 30767 ms]
+  [overpass-api.de 28565 ms]
 1 loop(s): 18 holes, par 72
 18 holes, 18 greens, 14 pins
   hole 1  par 4  321 yd to centre, 322 yd along the hole line
@@ -48,7 +48,7 @@
   total par 72, 5513 yd
 
 == Scarlett Woods (way/31812131)
-  [overpass-api.de 25867 ms]
+  [overpass-api.de 30862 ms]
 1 loop(s): 18 holes, par 61
 18 holes, 18 greens, 18 pins
   hole 1  par 4  291 yd to centre, 297 yd along the hole line
@@ -72,7 +72,7 @@
   total par 61, 3318 yd
 
 == Angus Glen (relation/16662983)
-  [overpass-api.de 22497 ms]
+  [overpass-api.de 33000 ms]
 2 loop(s): 18 holes, par 72; 18 holes, par 72
 18 holes, 36 greens, 0 pins
   hole 1  par 4  465 yd to centre, 482 yd along the hole line
@@ -97,7 +97,7 @@
   loop 2: 1:p5 598  2:p4 435  3:p4 333  4:p3 205  5:p5 526  6:p4 461  7:p4 401  8:p3 211  9:p4 362  10:p4 434  11:p5 524  12:p4 424  13:p4 407  14:p3 142  15:p5 538  16:p4 461  17:p3 223  18:p4 449
 
 == Royal Woodbine (relation/21436619)
-  [overpass-api.de 29310 ms]
+  [overpass-api.de 32478 ms]
 1 loop(s): 18 holes, par 71
 18 holes, 19 greens, 0 pins
   hole 1  par 4  340 yd to centre, 359 yd along the hole line
@@ -124,13 +124,20 @@
    tags: {"leisure":"golf_course","name":"Oakville Golf Club","source":"Yahoo"}
    outlines within 2.5 km: Glen Abbey way/32837716 | Oakville Golf Club way/34246463
    hole ways in outline: 0
+  [maps.mail.ru HTTP 504]
    (wide search)
    loops: 0
 
 == Oakville Executive Golf Course way/125388410 43.4826,-79.7844
    tags: {"leisure":"golf_course","name":"Oakville Executive Golf Course","source":"Bing"}
    outlines within 2.5 km: Rattle Snake Point Golf & County Club way/24761152 | Oakville Executive Golf Course way/125388410
+  [maps.mail.ru HTTP 504]
+  [overpass.private.coffee HTTP 504]
+  [overpass.kumi.systems TimeoutError]
    hole ways in outline: 0
+  [maps.mail.ru HTTP 504]
+  [overpass.private.coffee TimeoutError]
+  [overpass.kumi.systems TimeoutError]
    (wide search)
    loops: 0
 
@@ -181,43 +188,9 @@
 == Cardinal Golf Complex relation/21453791 44.0391,-79.5706
    tags: {"leisure":"golf_course","name":"Cardinal Golf Complex","type":"multipolygon"}
    outlines within 2.5 km: Red Crest Golf Club way/1557670111 | Cardinal Golf Complex relation/21453791
-   hole ways in outline: 36
-     {"par":"5","ref":"1"}
-     {"par":"3","ref":"2"}
-     {"par":"4","ref":"3"}
-     {"par":"4","ref":"4"}
-     {"par":"4","ref":"5"}
-     {"par":"4","ref":"6"}
-     {"par":"3","ref":"7"}
-     {"par":"5","ref":"8"}
-     {"par":"3","ref":"9"}
-     {"par":"5","ref":"10"}
-     {"par":"4","ref":"11"}
-     {"par":"5","ref":"12"}
-     {"par":"4","ref":"13"}
-     {"par":"4","ref":"14"}
-     {"par":"3","ref":"15"}
-     {"par":"4","ref":"16"}
-     {"par":"3","ref":"17"}
-     {"par":"4","ref":"18"}
-     {"par":"4","ref":"1"}
-     {"par":"3","ref":"2"}
-     {"par":"4","ref":"3"}
-     {"par":"5","ref":"4"}
-     {"par":"3","ref":"5"}
-     {"par":"5","ref":"6"}
-     {"par":"3","ref":"7"}
-     {"par":"4","ref":"8"}
-     {"par":"5","ref":"9"}
-     {"par":"4","ref":"10"}
-     {"par":"4","ref":"11"}
-     {"par":"5","ref":"12"}
-     {"par":"4","ref":"13"}
-     {"par":"3","ref":"14"}
-     {"par":"4","ref":"15"}
-     {"par":"4","ref":"16"}
-     {"par":"3","ref":"17"}
-     {"par":"4","ref":"18"}
-   loops: 2 named East, West
-     loop 1: 18 holes, par 71 :: 1:p5:487 2:p3:183 3:p4:382 4:p4:391 5:p4:294 6:p4:337 7:p3:164 8:p5:533 9:p3:185 10:p5:529 11:p4:372 12:p5:456 13:p4:404 14:p4:355 15:p3:163 16:p4:336 17:p3:210 18:p4:418
-     loop 2: 18 holes, par 71 :: 1:p4:365 2:p3:158 3:p4:393 4:p5:486 5:p3:165 6:p5:509 7:p3:142 8:p4:368 9:p5:504 10:p4:347 11:p4:415 12:p5:534 13:p4:385 14:p3:156 15:p4:414 16:p4:423 17:p3:176 18:p4:340
+  [maps.mail.ru HTTP 504]
+   hole ways in outline: 0
+  [maps.mail.ru HTTP 504]
+  [overpass.private.coffee TimeoutError]
+   (wide search)
+   loops: 0
