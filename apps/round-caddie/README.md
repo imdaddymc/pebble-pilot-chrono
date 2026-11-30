@@ -4,6 +4,8 @@ Golf GPS app for Pebble Round 2. Pick a nearby course, then the watch shows the 
 front, centre and back of the green for the hole you are on, counts your strokes and measures
 each shot with GPS.
 
+Get it free on the [Pebble store](https://apps.repebble.com/c9ef57cafae2496b950b9797). If it helps your game, you can [tip the developer on Ko-fi](https://ko-fi.com/roundcaddie).
+
 ## Buttons on the hole screen
 
 | Button | Press | Hold |

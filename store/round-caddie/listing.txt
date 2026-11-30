@@ -13,4 +13,6 @@ Golf GPS for the Pebble Round 2. Pick a nearby course and see the distance from 
 
 Needs the Pebble app on your phone with location on and an internet connection the first time you open a course. Each course is saved after it loads, so open it once on wifi before your round. Course data comes from OpenStreetMap volunteers and can be incomplete.
 
+Round Caddie is free. If it helps your game, you can tip the developer at https://ko-fi.com/roundcaddie
+
 Source: https://github.com/imdaddymc/pebble-pilot-chrono
