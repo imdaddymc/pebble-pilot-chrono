@@ -1,7 +1,7 @@
-Course check 2026-11-29 recheck: 3 courses
+Course check 2026-11-29 recheck 2: 3 courses
 
 == Bethpage State Park (Black and others) (Farmingdale, NY) 40.7446,-73.4546
-outlines near: Bethpage State Park Golf Courses way/29468839
+outlines near: Bethpage State Park Golf Courses way/29468839 (182 m)
 outline used: Bethpage State Park Golf Courses way/29468839
   hole tags x1: golf:course:name=Black handicap=8 par=… ref=… - 1
   hole tags x1: golf:course:name=Black handicap=16 par=… ref=… - 2
@@ -12,10 +12,22 @@ outline used: Bethpage State Park Golf Courses way/29468839
   hole tags x1: golf:course:name=Black handicap=9 par=… ref=… - 10
   hole tags x1: golf:course:name=Black handicap=11 par=… ref=… - 11
 82 hole lines (inside outline), 81 greens, 74 pins
-PICKER: no (one course)
+PICKER: yes, 5 courses: Red, Yellow, Green, Black, Blue
+LOOP Red: 18 holes, par 70, 6632 yd (tee to green centre)
+  1:p4:464 2:p4:386 3:p4:366 4:p3:184 5:p5:466 6:p4:292 7:p3:175 8:p4:401 9:p4:445 10:p4:425 11:p4:438 12:p3:207 13:p4:390 14:p4:418 15:p4:463 16:p5:500 17:p3:155 18:p4:457
+LOOP Yellow: 18 holes, par 71, 6187 yd (tee to green centre)
+  1:p4:377 2:p4:390 3:p4:385 4:p3:164 5:p4:340 6:p5:467 7:p3:168 8:p4:357 9:p4:351 10:p5:520 11:p3:185 12:p4:307 13:p4:413 14:p3:178 15:p4:411 16:p4:346 17:p5:468 18:p4:360
+LOOP Green: 16 holes, par 62, 5354 yd (tee to green centre)
+  1:p4:335 2:p4:375 3:p3:146 4:p4:356 5:p4:368 6:p3:189 7:p5:482 8:p4:371 11:p3:168 12:p4:276 13:p5:559 14:p4:362 15:p3:207 16:p4:359 17:p4:410 18:p4:391
+LOOP Black: 15 holes, par 59, 6103 yd (tee to green centre)
+  1:p4:390 2:p4:373 3:p3:231 4:p5:508 5:p4:479 6:p4:378 10:p4:502 11:p4:437 12:p4:476 13:p5:602 14:p3:154 15:p4:473 16:p4:481 17:p3:205 18:p4:414
+  ISSUES: 10 no green outline
+LOOP Blue: 15 holes, par 59, 5327 yd (tee to green centre)
+  1:p4:427 2:p4:444 3:p3:198 7:p3:177 8:p5:557 9:p4:344 10:p4:376 11:p3:203 12:p5:479 13:p4:352 14:p4:369 15:p4:381 16:p5:494 17:p3:170 18:p4:356
+  ISSUES: 13 no green outline
 
 == TPC Sawgrass Stadium (Ponte Vedra Beach, FL) 30.1975,-81.394
-outlines near: Sawgrass Country Club relation/1783026 | TPC Sawgrass relation/1783123 | The Yards relation/1784678
+outlines near: Sawgrass Country Club relation/1783026 (3292 m) | TPC Sawgrass relation/1783123 (155 m) | The Yards relation/1784678 (2344 m)
 outline used: TPC Sawgrass relation/1783123
   hole tags x1: description=Stadium Hole 1 handicap=11 name=Stadium 1 par=… ref=…
   hole tags x1: description=Stadium Hole 2 handicap=15 name=Stadium 2 par=… ref=…
@@ -26,12 +38,12 @@ outline used: TPC Sawgrass relation/1783123
   hole tags x1: description=Stadium Hole 8 handicap=7 name=Stadium 8 par=… ref=…
   hole tags x1: description=Stadium Hole 9 handicap=5 name=Stadium 9 par=… ref=…
 35 hole lines (inside outline), 56 greens, 35 pins
-PICKER: yes, 2 courses: East, West
-LOOP East: 18 holes, par 72, 7112 yd (tee to green centre)
+PICKER: yes, 2 courses: Stadium, Valley
+LOOP Stadium: 18 holes, par 72, 7112 yd (tee to green centre)
   1:p4:425 2:p5:535 3:p3:181 4:p4:390 5:p4:455 6:p4:390 7:p4:449 8:p3:237 9:p5:572 10:p4:400 11:p5:568 12:p4:330 13:p3:176 14:p4:469 15:p4:446 16:p5:514 17:p3:138 18:p4:437
-LOOP West: 17 holes, par 68, 6133 yd (tee to green centre)
+LOOP Valley: 17 holes, par 68, 6133 yd (tee to green centre)
   1:p5:500 2:p3:172 3:p4:349 4:p4:372 5:p3:158 6:p4:457 7:p4:286 8:p5:498 9:p4:431 10:p4:372 11:p3:216 12:p4:347 13:p4:374 14:p3:182 16:p5:551 17:p5:487 18:p4:381
 
-== Pebble Beach Golf Links (Pebble Beach, CA) 36.568,-121.947
-outlines near: Cypress Point Golf Course way/36435651 | The Hay way/1065983050 | Us open relation/3741806 | Poppy Hills Golf Course relation/11841797
+== Pebble Beach Golf Links (Pebble Beach, CA) 36.5665,-121.9495
+outlines near: Cypress Point Golf Course way/36435651 (2056 m) | Spyglass Hill Golf Course way/281477606 (2138 m) | The Hay way/1065983050 (619 m) | Us open relation/3741806 (966 m) | Poppy Hills Golf Course relation/11841797 (2113 m)
 RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
