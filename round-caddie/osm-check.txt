@@ -1,8 +1,12 @@
 
 == Don Valley (way/24158446)
-  [overpass-api.de TimeoutError 40002 ms]
+  [overpass-api.de TimeoutError 40003 ms]
   [overpass.private.coffee TimeoutError 40001 ms]
-  [maps.mail.ru 12141 ms]
+  [maps.mail.ru HTTP 504 36923 ms]
+  [overpass.kumi.systems HTTP 502 2259 ms]
+  [overpass-api.de TimeoutError 40000 ms]
+  [overpass.private.coffee TimeoutError 40001 ms]
+  [maps.mail.ru 36839 ms]
 1 loop(s): 18 holes, par 72
 18 holes, 17 greens, 17 pins
   hole 1  par 4  263 yd to centre, 278 yd along the hole line
@@ -26,9 +30,9 @@
   total par 72, 5510 yd
 
 == Tam O'Shanter (way/24885329)
-  [overpass-api.de TimeoutError 40001 ms]
-  [overpass.private.coffee TimeoutError 40000 ms]
-  [maps.mail.ru 33382 ms]
+  [overpass-api.de TimeoutError 40000 ms]
+  [overpass.private.coffee TimeoutError 40001 ms]
+  [maps.mail.ru 18362 ms]
 1 loop(s): 18 holes, par 72
 18 holes, 18 greens, 14 pins
   hole 1  par 4  321 yd to centre, 322 yd along the hole line
@@ -52,9 +56,9 @@
   total par 72, 5513 yd
 
 == Scarlett Woods (way/31812131)
-  [overpass-api.de TimeoutError 40000 ms]
+  [overpass-api.de TimeoutError 40001 ms]
   [overpass.private.coffee TimeoutError 40001 ms]
-  [maps.mail.ru 28751 ms]
+  [maps.mail.ru 15352 ms]
 1 loop(s): 18 holes, par 61
 18 holes, 18 greens, 18 pins
   hole 1  par 4  291 yd to centre, 297 yd along the hole line
@@ -78,159 +82,23 @@
   total par 61, 3318 yd
 
 == Angus Glen (relation/16662983)
-  [overpass-api.de 30014 ms]
-2 loop(s): 18 holes, par 72; 18 holes, par 72
-18 holes, 36 greens, 0 pins
-  hole 1  par 4  465 yd to centre, 482 yd along the hole line
-  hole 2  par 3  170 yd to centre, 180 yd along the hole line
-  hole 3  par 4  388 yd to centre, 388 yd along the hole line
-  hole 4  par 4  421 yd to centre, 428 yd along the hole line
-  hole 5  par 4  393 yd to centre, 406 yd along the hole line
-  hole 6  par 3  203 yd to centre, 206 yd along the hole line
-  hole 7  par 5  516 yd to centre, 520 yd along the hole line
-  hole 8  par 4  409 yd to centre, 417 yd along the hole line
-  hole 9  par 5  532 yd to centre, 564 yd along the hole line
-  hole 10  par 4  419 yd to centre, 430 yd along the hole line
-  hole 11  par 4  432 yd to centre, 431 yd along the hole line
-  hole 12  par 3  251 yd to centre, 249 yd along the hole line
-  hole 13  par 4  428 yd to centre, 442 yd along the hole line
-  hole 14  par 5  562 yd to centre, 570 yd along the hole line
-  hole 15  par 4  353 yd to centre, 357 yd along the hole line
-  hole 16  par 5  525 yd to centre, 544 yd along the hole line
-  hole 17  par 3  205 yd to centre, 201 yd along the hole line
-  hole 18  par 4  403 yd to centre, 431 yd along the hole line
-  total par 72, 7075 yd
-  loop 2: 1:p5 598  2:p4 435  3:p4 333  4:p3 205  5:p5 526  6:p4 461  7:p4 401  8:p3 211  9:p4 362  10:p4 434  11:p5 524  12:p4 424  13:p4 407  14:p3 142  15:p5 538  16:p4 461  17:p3 223  18:p4 449
+  [overpass-api.de HTTP 502 404 ms]
+  [overpass.private.coffee TimeoutError 40000 ms]
+  [maps.mail.ru HTTP 504 39811 ms]
+  [overpass.kumi.systems TimeoutError 40000 ms]
+  [overpass-api.de HTTP 502 399 ms]
+  [overpass.private.coffee TimeoutError 40001 ms]
+  [maps.mail.ru TimeoutError 40000 ms]
+  [overpass.kumi.systems TimeoutError 40001 ms]
+FAILED: all servers failed
 
 == Royal Woodbine (relation/21436619)
-  [overpass-api.de 38925 ms]
-1 loop(s): 18 holes, par 71
-18 holes, 19 greens, 0 pins
-  hole 1  par 4  340 yd to centre, 359 yd along the hole line
-  hole 2  par 4  309 yd to centre, 308 yd along the hole line
-  hole 3  par 5  470 yd to centre, 496 yd along the hole line
-  hole 4  par 3  160 yd to centre, 153 yd along the hole line
-  hole 5  par 4  240 yd to centre, 260 yd along the hole line
-  hole 6  par 4  351 yd to centre, 362 yd along the hole line
-  hole 7  par 3  126 yd to centre, 117 yd along the hole line
-  hole 8  par 4  345 yd to centre, 356 yd along the hole line
-  hole 9  par 5  357 yd to centre, 428 yd along the hole line
-  hole 10  par 3  175 yd to centre, 171 yd along the hole line
-  hole 11  par 4  329 yd to centre, 348 yd along the hole line
-  hole 12  par 5  365 yd to centre, 398 yd along the hole line
-  hole 13  par 4  328 yd to centre, 333 yd along the hole line
-  hole 14  par 3  169 yd to centre, 164 yd along the hole line
-  hole 15  par 3  163 yd to centre, 171 yd along the hole line
-  hole 16  par 4  342 yd to centre, 335 yd along the hole line
-  hole 17  par 4  292 yd to centre, 288 yd along the hole line
-  hole 18  par 5  469 yd to centre, 524 yd along the hole line
-  total par 71, 5330 yd
-
-== Oakville Golf Club way/34246463 43.4561,-79.7015
-   tags: {"leisure":"golf_course","name":"Oakville Golf Club","source":"Yahoo"}
-   outlines within 2.5 km: Glen Abbey way/32837716 | Oakville Golf Club way/34246463
-  [maps.mail.ru HTTP 504]
-  [overpass.private.coffee TimeoutError]
-  [overpass.kumi.systems TimeoutError]
-   hole ways in outline: 0
-  [maps.mail.ru HTTP 504]
-  [overpass.private.coffee TimeoutError]
-  [overpass.kumi.systems TimeoutError]
-  [overpass-api.de HTTP 502]
-   (wide search)
-   loops: 0
-
-== Oakville Executive Golf Course way/125388410 43.4826,-79.7844
-   tags: {"leisure":"golf_course","name":"Oakville Executive Golf Course","source":"Bing"}
-   outlines within 2.5 km: Rattle Snake Point Golf & County Club way/24761152 | Oakville Executive Golf Course way/125388410
-   hole ways in outline: 0
-   (wide search)
-   loops: 0
-
-== Angus Glen Golf Club relation/16662983 43.8984,-79.3327
-   tags: {"addr:city":"Markham","addr:housenumber":"10080","addr:postcode":"L6C 1N9","addr:street":"Kennedy Road","leisure":"golf_course","name":"Angus Glen Golf Club","source":"Bing","type":"multipolygon","website":"https://angusglen.com/"}
-   outlines within 2.5 km: Fairtree Golf Centre way/339225052 | Angus Glen Golf Club relation/16662983
-   hole ways in outline: 36
-     {"golf:course:name":"South","par":"4","ref":"10"}
-     {"golf:course:name":"North","par":"4","ref":"10"}
-     {"golf:course:name":"South","par":"4","ref":"11"}
-     {"golf:course:name":"North","par":"5","ref":"11"}
-     {"golf:course:name":"South","par":"3","ref":"12"}
-     {"golf:course:name":"North","par":"4","ref":"12"}
-     {"golf:course:name":"North","par":"4","ref":"13"}
-     {"golf:course:name":"South","par":"4","ref":"13"}
-     {"golf:course:name":"North","name":"North Hole 14","par":"3","ref":"14"}
-     {"golf:course:name":"South","par":"5","ref":"14"}
-     {"golf:course:name":"South","par":"4","ref":"15"}
-     {"golf:course:name":"North","par":"5","ref":"15"}
-     {"golf:course:name":"South","par":"5","ref":"16"}
-     {"golf:course:name":"North","par":"4","ref":"16"}
-     {"golf:course:name":"North","par":"3","ref":"17"}
-     {"golf:course:name":"South","par":"3","ref":"17"}
-     {"golf:course:name":"North","par":"4","ref":"18"}
-     {"golf:course:name":"South","par":"4","ref":"18"}
-     {"golf:course:name":"South","par":"4","ref":"1"}
-     {"golf:course:name":"North","par":"5","ref":"1"}
-     {"golf:course:name":"North","par":"4","ref":"2"}
-     {"golf:course:name":"South","par":"3","ref":"2"}
-     {"golf:course:name":"South","par":"4","ref":"3"}
-     {"golf:course:name":"North","par":"4","ref":"3"}
-     {"golf:course:name":"North","par":"3","ref":"4"}
-     {"golf:course:name":"South","par":"4","ref":"4"}
-     {"golf:course:name":"South","par":"4","ref":"5"}
-     {"golf:course:name":"North","par":"5","ref":"5"}
-     {"golf:course:name":"South","par":"3","ref":"6"}
-     {"golf:course:name":"North","par":"4","ref":"6"}
-     {"golf:course:name":"South","par":"5","ref":"7"}
-     {"golf:course:name":"North","par":"4","ref":"7"}
-     {"golf:course:name":"North","par":"3","ref":"8"}
-     {"golf:course:name":"South","par":"4","ref":"8"}
-     {"golf:course:name":"North","par":"4","ref":"9"}
-     {"golf:course:name":"South","par":"5","ref":"9"}
-   loops: 2 named South, North
-     loop 1: 18 holes, par 72 :: 1:p4:482 2:p3:180 3:p4:388 4:p4:428 5:p4:406 6:p3:206 7:p5:520 8:p4:417 9:p5:564 10:p4:430 11:p4:431 12:p3:249 13:p4:442 14:p5:570 15:p4:357 16:p5:544 17:p3:201 18:p4:431
-     loop 2: 18 holes, par 72 :: 1:p5:598 2:p4:435 3:p4:333 4:p3:205 5:p5:526 6:p4:461 7:p4:401 8:p3:211 9:p4:362 10:p4:434 11:p5:524 12:p4:424 13:p4:407 14:p3:142 15:p5:538 16:p4:461 17:p3:223 18:p4:449
-
-== Cardinal Golf Complex relation/21453791 44.0391,-79.5706
-   tags: {"leisure":"golf_course","name":"Cardinal Golf Complex","type":"multipolygon"}
-   outlines within 2.5 km: Red Crest Golf Club way/1557670111 | Cardinal Golf Complex relation/21453791
-   hole ways in outline: 36
-     {"par":"5","ref":"1"}
-     {"par":"3","ref":"2"}
-     {"par":"4","ref":"3"}
-     {"par":"4","ref":"4"}
-     {"par":"4","ref":"5"}
-     {"par":"4","ref":"6"}
-     {"par":"3","ref":"7"}
-     {"par":"5","ref":"8"}
-     {"par":"3","ref":"9"}
-     {"par":"5","ref":"10"}
-     {"par":"4","ref":"11"}
-     {"par":"5","ref":"12"}
-     {"par":"4","ref":"13"}
-     {"par":"4","ref":"14"}
-     {"par":"3","ref":"15"}
-     {"par":"4","ref":"16"}
-     {"par":"3","ref":"17"}
-     {"par":"4","ref":"18"}
-     {"par":"4","ref":"1"}
-     {"par":"3","ref":"2"}
-     {"par":"4","ref":"3"}
-     {"par":"5","ref":"4"}
-     {"par":"3","ref":"5"}
-     {"par":"5","ref":"6"}
-     {"par":"3","ref":"7"}
-     {"par":"4","ref":"8"}
-     {"par":"5","ref":"9"}
-     {"par":"4","ref":"10"}
-     {"par":"4","ref":"11"}
-     {"par":"5","ref":"12"}
-     {"par":"4","ref":"13"}
-     {"par":"3","ref":"14"}
-     {"par":"4","ref":"15"}
-     {"par":"4","ref":"16"}
-     {"par":"3","ref":"17"}
-     {"par":"4","ref":"18"}
-   loops: 2 named East, West
-     loop 1: 18 holes, par 71 :: 1:p5:487 2:p3:183 3:p4:382 4:p4:391 5:p4:294 6:p4:337 7:p3:164 8:p5:533 9:p3:185 10:p5:529 11:p4:372 12:p5:456 13:p4:404 14:p4:355 15:p3:163 16:p4:336 17:p3:210 18:p4:418
-     loop 2: 18 holes, par 71 :: 1:p4:365 2:p3:158 3:p4:393 4:p5:486 5:p3:165 6:p5:509 7:p3:142 8:p4:368 9:p5:504 10:p4:347 11:p4:415 12:p5:534 13:p4:385 14:p3:156 15:p4:414 16:p4:423 17:p3:176 18:p4:340
+  [overpass-api.de HTTP 502 453 ms]
+  [overpass.private.coffee TimeoutError 40000 ms]
+  [maps.mail.ru HTTP 504 1289 ms]
+  [overpass.kumi.systems TimeoutError 40000 ms]
+  [overpass-api.de TimeoutError 40000 ms]
+  [overpass.private.coffee TimeoutError 40001 ms]
+  [maps.mail.ru TimeoutError 40001 ms]
+  [overpass.kumi.systems TimeoutError 40000 ms]
+FAILED: all servers failed
