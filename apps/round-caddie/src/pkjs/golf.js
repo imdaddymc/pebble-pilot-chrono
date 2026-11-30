@@ -171,7 +171,7 @@ function parseCourse(json, course) {
 
   var all = [];
   holeWays.forEach(function (h) {
-    var n = parseInt(h.tags.ref, 10);
+    var n = holeNumber(h.tags);
     if (!(n >= 1 && n <= 36)) { return; }
     var line = h.line.slice();
     var first = line[0], last = line[line.length - 1];
@@ -182,11 +182,64 @@ function parseCourse(json, course) {
     if (dFirst < dLast) { line.reverse(); first = line[0]; gLast = gFirst; }
     var green = gLast || { center: line[line.length - 1], pin: null, poly: null };
     all.push({ ref: n, par: parseInt(h.tags.par, 10) || 0, tee: first, green: green,
-               length: lineLength(line) });
+               length: lineLength(line), course: courseKey(h.tags) });
   });
 
-  var loops = splitLoops(all);
-  return { holes: loops[0] || [], loops: loops, loopNames: loopNames(loops), greens: greens };
+  // Holes that say which course they belong to (golf:course:name, or a name such as
+  // "Stadium 1") are grouped by it; the rest are chained by position.
+  var groups = {}, order = [];
+  all.forEach(function (h) {
+    var k = h.course || '';
+    if (!groups[k]) { groups[k] = []; order.push(k); }
+    groups[k].push(h);
+  });
+  var loops = [], keys = [];
+  order.forEach(function (k) {
+    splitLoops(groups[k]).forEach(function (l) { loops.push(l); keys.push(k); });
+  });
+  // Longest first; drop scraps of a single stray hole when real loops exist.
+  var idx = loops.map(function (l, i) { return i; }).sort(function (a, b) { return loops[b].length - loops[a].length; });
+  idx = idx.filter(function (i) { return loops[i].length > 1 || loops[idx[0]].length === 1; });
+  loops = idx.map(function (i) { return loops[i]; });
+  keys = idx.map(function (i) { return keys[i]; });
+  return { holes: loops[0] || [], loops: loops, loopNames: namesFor(loops, keys), greens: greens };
+}
+
+// The hole number: "7", "Black - 7", "Stadium 7", "B7" all give 7.
+function holeNumber(t) {
+  var n = parseInt(t.ref, 10);
+  if (n >= 1) { return n; }
+  var m = /(\d+)\s*$/.exec(t.ref || '') || /(\d+)\s*$/.exec(t.name || '');
+  return m ? parseInt(m[1], 10) : NaN;
+}
+
+// Which course of a club a hole belongs to, when the map says so.
+function courseKey(t) {
+  var k = t['golf:course:name'] || t['golf:course'] || '';
+  if (!k) {
+    var src = /\D\s*\d+\s*$/.test(t.ref || '') ? t.ref : (t.name || '');
+    k = src.replace(/\d+\s*$/, '').replace(/\bhole\b/i, '').replace(/[\s\-#:,.]+$/, '').trim();
+  }
+  k = k.replace(/\s+course$/i, '').trim();
+  return /^[A-Za-z]/.test(k) && k.length <= 24 ? k : '';
+}
+
+function namesFor(loops, keys) {
+  if (loops.length < 2) { return undefined; }
+  var counts = {};
+  keys.forEach(function (k) { counts[k] = (counts[k] || 0) + 1; });
+  var named = keys.every(function (k) { return k && counts[k] === 1; });
+  if (named) { return keys.slice(); }
+  // Mixed or unnamed: map names where they are unique, compass names for the rest.
+  var compass = loopNames(loops);
+  var used = {};
+  var names = loops.map(function (l, i) {
+    var k = keys[i];
+    var n = (k && counts[k] === 1) ? k : compass[i];
+    return n;
+  });
+  names.forEach(function (n) { used[n] = (used[n] || 0) + 1; });
+  return names.map(function (n, i) { return used[n] > 1 ? 'Course ' + String.fromCharCode(65 + i) : n; });
 }
 
 // Map data has no names for the courses inside one club, so name each by where it

@@ -36,3 +36,28 @@ var pick = g.pickLoop(parsed.loops, pt(1000, -10));
 assert(Math.abs(parsed.loops[pick][0].tee.lon - pt(1000, 0).lon) < 1e-9, 'picked loop by nearest tee');
 console.log('loops OK');
 console.log('geometry OK');
+
+// Clubs whose holes say which course they are on: "Black - 1" refs with golf:course:name
+// (Bethpage), or names like "Stadium 1" next to untagged holes (TPC Sawgrass).
+function tagged(tags, tx, ty, gx, gy) {
+  var h = hole(1, tx, ty, gx, gy);
+  h[0].tags = Object.assign({ golf: 'hole', par: '4' }, tags);
+  return h;
+}
+var club = { elements: [].concat(
+  tagged({ ref: 'Black - 1', 'golf:course:name': 'Black' }, 0, 0, 0, 300),
+  tagged({ ref: 'Black - 2', 'golf:course:name': 'Black' }, 30, 300, 30, 600),
+  // Red's first tee sits right next to Black's first green: chaining alone would mix them.
+  tagged({ ref: 'Red - 1', 'golf:course:name': 'Red' }, 10, 310, 300, 310),
+  tagged({ ref: 'Red - 2', 'golf:course:name': 'Red' }, 300, 320, 600, 320)) };
+var cp = g.parseCourse(club, pt(0, 0));
+assert.equal(cp.loops.length, 2);
+assert.deepEqual(cp.loopNames.slice().sort(), ['Black', 'Red']);
+cp.loops.forEach(function (l, i) { assert.deepEqual(l.map(function (h) { return h.ref; }), [1, 2]); });
+var tpc = { elements: [].concat(
+  tagged({ ref: '1', name: 'Stadium 1' }, 0, 0, 0, 300), tagged({ ref: '2', name: 'Stadium 2' }, 20, 310, 20, 600),
+  tagged({ ref: '1' }, 1000, 0, 1000, 300), tagged({ ref: '2' }, 1020, 310, 1020, 600)) };
+var tp = g.parseCourse(tpc, pt(0, 0));
+assert.equal(tp.loops.length, 2);
+assert(tp.loopNames.indexOf('Stadium') >= 0 && tp.loopNames.length === 2, 'named Stadium: ' + tp.loopNames);
+console.log('course names from map tags OK');

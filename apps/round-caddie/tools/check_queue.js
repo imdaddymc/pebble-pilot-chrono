@@ -105,7 +105,7 @@ async function checkOne(c) {
     outline = named[0];
   }
   var lines = [];
-  lines.push('outlines near: ' + (outlines.map(function (o) { return o.name + ' ' + o.id; }).join(' | ') || 'none'));
+  lines.push('outlines near: ' + (outlines.map(function (o) { return o.name + ' ' + o.id + ' (' + Math.round(g.distance(here, g.centroid(o.polys[0]))) + ' m)'; }).join(' | ') || 'none'));
   if (!outline) { lines.push('RESULT: course outline not found in OpenStreetMap, so it would not appear in the app\'s list'); return lines; }
   lines.push('outline used: ' + outline.name + ' ' + outline.id);
 
