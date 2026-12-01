@@ -1,59 +1,4 @@
-Course check 2026-11-30: 10 courses
-
-== Glen Abbey Golf Club (Oakville, ON) 43.444,-79.7225
-outlines near: Glen Abbey way/32837716 (999 m) | Oakville Golf Club way/34246463 (2155 m)
-outline used: Glen Abbey way/32837716
-18 hole lines (inside outline), 33 greens, 0 pins
-PICKER: no (one course)
-LOOP : 18 holes, par 73, 7247 yd (tee to green centre)
-  1:p5:537 2:p4:416 3:p3:163 4:p4:412 5:p5:506 6:p4:488 7:p3:197 8:p4:436 9:p4:462 10:p4:441 11:p4:422 12:p3:204 13:p5:547 14:p4:435 15:p3:142 16:p5:503 17:p4:434 18:p5:502
-
-== Hamilton Golf and Country Club (Ancaster, ON) 43.2125,-79.979
-outlines near: Hamilton Golf & Country Club way/20152024 (584 m)
-outline used: Hamilton Golf & Country Club way/20152024
-18 hole lines (inside outline), 36 greens, 15 pins
-PICKER: no (one course)
-LOOP : 18 holes, par 70, 6924 yd (tee to green centre)
-  1:p4:385 2:p4:450 3:p4:400 4:p5:535 5:p4:313 6:p3:257 7:p4:442 8:p3:208 9:p4:429 10:p4:384 11:p4:461 12:p4:384 13:p3:228 14:p4:466 15:p4:353 16:p3:183 17:p5:589 18:p4:457
-
-== Banff Springs Golf Course (Banff, AB) 51.167,-115.553
-outlines near: The Fairmont Banff Springs Golf Course way/24306565 (1302 m)
-outline used: The Fairmont Banff Springs Golf Course way/24306565
-  hole tags x22: ref=…
-  hole tags x1: par=… ref=…
-23 hole lines (inside outline), 25 greens, 20 pins
-PICKER: yes, 2 courses: West, East
-LOOP West: 15 holes, par 0, 5814 yd (tee to green centre)
-  1:p?:411 2:p?:357 3:p?:443 7:p?:586 8:p?:147 9:p?:488 10:p?:218 11:p?:418 12:p?:428 13:p?:216 14:p?:432 15:p?:392 16:p?:407 17:p?:363 18:p?:508
-  ISSUES: 1 no par; 2 no par; 3 no par; 7 no par; 8 no par; 9 no par; 10 no par; 11 no par; 12 no par; 13 no par; 14 no par; 15 no par; 16 no par; 17 no par; 18 no par
-LOOP East: 8 holes, par 3, 2835 yd (tee to green centre)
-  1:p?:376 2:p3:166 3:p?:509 5:p?:377 6:p?:476 7:p?:387 8:p?:132 9:p?:412
-  ISSUES: 1 no par; 3 no par; 3 no green outline; 5 no par; 6 no par; 6 no green outline; 7 no par; 8 no par; 9 no par
-
-== Jasper Park Lodge Golf Club (Jasper, AB) 52.887,-118.056
-outlines near: Fairmont Jasper Park Lodge Golf Course way/1568766580 (773 m)
-outline used: Fairmont Jasper Park Lodge Golf Course way/1568766580
-18 hole lines (inside outline), 18 greens, 0 pins
-PICKER: no (one course)
-LOOP : 18 holes, par 71, 6219 yd (tee to green centre)
-  1:p4:367 2:p5:454 3:p4:385 4:p3:221 5:p5:438 6:p4:375 7:p3:153 8:p4:412 9:p3:218 10:p5:470 11:p4:388 12:p3:181 13:p5:597 14:p4:345 15:p3:121 16:p4:348 17:p4:341 18:p4:405
-
-== Highlands Links (Ingonish, NS) 46.656,-60.399
-outlines near: Highland Links Golf Course way/116983433 (447 m)
-outline used: Highland Links Golf Course way/116983433
-17 hole lines (inside outline), 17 greens, 0 pins
-PICKER: no (one course)
-LOOP : 17 holes, par 68, 6159 yd (tee to green centre)
-  1:p4:441 2:p4:432 3:p3:152 4:p4:265 5:p3:160 6:p5:458 7:p5:552 8:p4:322 9:p4:316 11:p5:521 12:p3:239 13:p4:365 14:p4:369 15:p5:538 16:p4:447 17:p3:191 18:p4:391
-  ISSUES: 9 no green outline
-
-== Chambers Bay (University Place, WA) 47.201,-122.572
-outlines near: Chambers Bay Golf Course way/26787026 (652 m) | Oakbrook Golf & Country Club relation/417687 (2879 m)
-outline used: Chambers Bay Golf Course way/26787026
-18 hole lines (inside outline), 19 greens, 18 pins
-PICKER: no (one course)
-LOOP : 18 holes, par 72, 7423 yd (tee to green centre)
-  1:p4:491 2:p4:392 3:p3:198 4:p5:511 5:p4:482 6:p4:472 7:p4:433 8:p5:603 9:p3:220 10:p4:387 11:p4:516 12:p4:292 13:p5:468 14:p4:507 15:p3:239 16:p4:413 17:p3:206 18:p5:593
+Course check 2026-11-30 recheck: 3 courses
 
 == Whistling Straits (Haven, WI) 43.851,-87.734
 outlines near: Whistling Straits way/205111637 (17 m)
@@ -67,83 +12,20 @@ outline used: Whistling Straits way/205111637
   hole tags x1: handicap=9 name=Shipwreck par=… ref=…
   hole tags x1: handicap=3 name=On The Rocks par=… ref=…
 36 hole lines (inside outline), 39 greens, 18 pins
-PICKER: yes, 36 courses: Outward Bound, Voyageur, Snake, Glory, Gremlin's Ear, O' Man, Shipwreck, On The Rocks, Cross Country, Down and Dirty, Dyeabolical, Sand Box, Pinched Nerve, Cliff Hanger, Widow's Watch, Pop Up, Grand Strand, Endless Bite, High Ground, Giants Leap, Sleeper, Sandbanks, Devil's Elbow, Mulligan's Watch, Troll, Garden Creek, Last Gaspe, Shepherd's Post, Lamb Chop, Highland Trek, Blind Man's Bluff, Tullamore Dew, Frog Water, Deep Dye, Irish Mist, Black and Tan
-LOOP Outward Bound: 1 holes, par 4, 401 yd (tee to green centre)
-  1:p4:401
-LOOP Voyageur: 1 holes, par 4, 354 yd (tee to green centre)
-  10:p4:354
-LOOP Snake: 1 holes, par 5, 485 yd (tee to green centre)
-  5:p5:485
-LOOP Glory: 1 holes, par 4, 477 yd (tee to green centre)
-  4:p4:477
-LOOP Gremlin's Ear: 1 holes, par 4, 389 yd (tee to green centre)
-  6:p4:389
-LOOP O' Man: 1 holes, par 3, 183 yd (tee to green centre)
-  3:p3:183
-LOOP Shipwreck: 1 holes, par 3, 222 yd (tee to green centre)
-  7:p3:222
-LOOP On The Rocks: 1 holes, par 4, 476 yd (tee to green centre)
-  8:p4:476
-LOOP Cross Country: 1 holes, par 5, 588 yd (tee to green centre)
-  2:p5:588
-LOOP Down and Dirty: 1 holes, par 4, 442 yd (tee to green centre)
-  9:p4:442
-LOOP Dyeabolical: 1 holes, par 4, 466 yd (tee to green centre)
-  18:p4:466
-LOOP Sand Box: 1 holes, par 5, 600 yd (tee to green centre)
-  11:p5:600
-LOOP Pinched Nerve: 1 holes, par 3, 245 yd (tee to green centre)
-  17:p3:245
-LOOP Cliff Hanger: 1 holes, par 4, 384 yd (tee to green centre)
-  13:p4:384
-LOOP Widow's Watch: 1 holes, par 4, 368 yd (tee to green centre)
-  14:p4:368
-LOOP Pop Up: 1 holes, par 3, 134 yd (tee to green centre)
-  12:p3:134
-LOOP Grand Strand: 1 holes, par 4, 500 yd (tee to green centre)
-  15:p4:500
-LOOP Endless Bite: 1 holes, par 5, 530 yd (tee to green centre)
-  16:p5:530
-LOOP High Ground: 1 holes, par 4, 389 yd (tee to green centre)
-  1:p4:389
-LOOP Giants Leap: 1 holes, par 4, 347 yd (tee to green centre)
-  2:p4:347
-LOOP Sleeper: 1 holes, par 3, 142 yd (tee to green centre)
-  3:p3:142
-LOOP Sandbanks: 1 holes, par 4, 417 yd (tee to green centre)
-  4:p4:417
-LOOP Devil's Elbow: 1 holes, par 5, 457 yd (tee to green centre)
-  5:p5:457
-LOOP Mulligan's Watch: 1 holes, par 3, 153 yd (tee to green centre)
-  6:p3:153
-LOOP Troll: 1 holes, par 4, 337 yd (tee to green centre)
-  7:p4:337
-LOOP Garden Creek: 1 holes, par 5, 474 yd (tee to green centre)
-  8:p5:474
-LOOP Last Gaspe: 1 holes, par 4, 468 yd (tee to green centre)
-  9:p4:468
-LOOP Shepherd's Post: 1 holes, par 4, 382 yd (tee to green centre)
-  10:p4:382
-LOOP Lamb Chop: 1 holes, par 3, 201 yd (tee to green centre)
-  11:p3:201
-LOOP Highland Trek: 1 holes, par 4, 402 yd (tee to green centre)
-  12:p4:402
-LOOP Blind Man's Bluff: 1 holes, par 3, 167 yd (tee to green centre)
-  13:p3:167
-LOOP Tullamore Dew: 1 holes, par 5, 541 yd (tee to green centre)
-  14:p5:541
-LOOP Frog Water: 1 holes, par 4, 444 yd (tee to green centre)
-  15:p4:444
-LOOP Deep Dye: 1 holes, par 4, 458 yd (tee to green centre)
-  16:p4:458
-LOOP Irish Mist: 1 holes, par 4, 344 yd (tee to green centre)
-  17:p4:344
-LOOP Black and Tan: 1 holes, par 5, 546 yd (tee to green centre)
-  18:p5:546
+PICKER: yes, 2 courses: East, West
+LOOP East: 18 holes, par 72, 7244 yd (tee to green centre)
+  1:p4:401 2:p5:588 3:p3:183 4:p4:477 5:p5:485 6:p4:389 7:p3:222 8:p4:476 9:p4:442 10:p4:354 11:p5:600 12:p3:134 13:p4:384 14:p4:368 15:p4:500 16:p5:530 17:p3:245 18:p4:466
+LOOP West: 18 holes, par 72, 6669 yd (tee to green centre)
+  1:p4:389 2:p4:347 3:p3:142 4:p4:417 5:p5:457 6:p3:153 7:p4:337 8:p5:474 9:p4:468 10:p4:382 11:p3:201 12:p4:402 13:p3:167 14:p5:541 15:p4:444 16:p4:458 17:p4:344 18:p5:546
 
-== Kiawah Island Ocean Course (Kiawah Island, SC) 32.593,-80.045
-outlines near: Osprey Point Golf Course way/1557222314 (2846 m)
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
+== Kiawah Island Ocean Course (Kiawah Island, SC) 32.6085,-80.0235
+outlines near: Kiawah Island Golf Resort - The Ocean Course relation/17647608 (722 m)
+outline used: Kiawah Island Golf Resort - The Ocean Course relation/17647608
+15 hole lines (inside outline), 17 greens, 0 pins
+PICKER: no (one course)
+LOOP : 15 holes, par 61, 6446 yd (tee to green centre)
+  1:p4:394 2:p5:507 3:p4:368 7:p5:549 8:p3:194 9:p4:470 10:p4:433 11:p5:570 12:p4:478 13:p4:477 14:p3:238 15:p4:465 16:p5:600 17:p3:228 18:p4:475
+  ISSUES: 3 no green outline
 
 == TPC Harding Park (San Francisco, CA) 37.724,-122.493
 outlines near: TPC Harding Park way/16753068 (302 m)
@@ -162,23 +44,3 @@ LOOP South: 18 holes, par 72, 7152 yd (tee to green centre)
   1:p4:414 2:p4:465 3:p3:187 4:p5:577 5:p4:400 6:p4:466 7:p4:339 8:p3:245 9:p5:584 10:p5:558 11:p3:201 12:p5:491 13:p4:430 14:p4:478 15:p4:389 16:p4:334 17:p3:172 18:p4:422
 LOOP Fleming: 9 holes, par 30, 2119 yd (tee to green centre)
   1:p4:392 2:p3:141 3:p3:190 4:p3:142 5:p3:226 6:p3:206 7:p4:421 8:p4:260 9:p3:141
-
-== Bandon Dunes (Bandon, OR) 43.188,-124.394
-outlines near: Bandon Trails way/362513476 (1108 m) | Bandon Dunes Golf Resort way/362513477 (1250 m) | Practice Center way/362513478 (1249 m) | Bandon Preserve way/674855473 (504 m) | Shortys way/1540940976 (1042 m)
-outline used: Bandon Dunes Golf Resort way/362513477
-  hole tags x1: dist:black=370 yd dist:gold=287 yd dist:green=304 yd dist:orange=253 yd dist:royal_blue=200 yd handicap:men=9 handicap:women=9 name=Pacific Dunes Hole 1 par=… ref=…
-  hole tags x1: dist:black=368 yd dist:gold=335 yd dist:green=335 yd dist:orange=275 yd dist:royal_blue=180 yd handicap:men=11 handicap:women=13 name=Pacific Dunes Hole 2 par=… ref=…
-  hole tags x1: dist:black=499 yd dist:gold=476 yd dist:green=476 yd dist:orange=452 yd dist:royal_blue=309 yd handicap:men=7 handicap:women=1 name=Pacific Dunes Hole 3 par=… ref=…
-  hole tags x1: dist:black=463 yd dist:gold=410 yd dist:green=449 yd dist:orange=369 yd dist:royal_blue=320 yd handicap:men=3 handicap:women=3 name=Pacific Dunes Hole 4 par=… ref=…
-  hole tags x1: dist:black=199 yd dist:gold=163 yd dist:green=181 yd dist:orange=133 yd dist:royal_blue=115 yd handicap:men=17 handicap:women=17 name=Pacific Dunes  Hole 5 par=… ref=…
-  hole tags x1: dist:black=316 yd dist:gold=288 yd dist:green=288 yd dist:orange=267 yd dist:royal_blue=167 yd handicap:men=13 handicap:women=11 name=Pacific Dunes Hole 6 par=… ref=…
-  hole tags x1: dist:black=464 yd dist:gold=377 yd dist:green=436 yd dist:orange=314 yd dist:royal_blue=239 yd handicap:men=1 handicap:women=7 name=Pacific Dunes Hole 7 par=… ref=…
-  hole tags x1: dist:black=400 yd dist:gold=349 yd dist:green=369 yd dist:orange=296 yd dist:royal_blue=240 yd handicap:men=5 handicap:women=5 name=Pacific Dunes  Hole 8 par=… ref=…
-42 hole lines (inside outline), 54 greens, 44 pins
-PICKER: yes, 3 courses: Bandon Dunes, Pacific Dunes, Old Macdonald
-LOOP Bandon Dunes: 18 holes, par 72, 6923 yd (tee to green centre)
-  1:p4:380 2:p3:207 3:p5:557 4:p4:423 5:p4:432 6:p3:219 7:p4:382 8:p4:377 9:p5:564 10:p4:350 11:p4:463 12:p3:238 13:p5:539 14:p4:309 15:p3:207 16:p4:330 17:p4:404 18:p5:542
-LOOP Pacific Dunes: 17 holes, par 68, 6376 yd (tee to green centre)
-  1:p4:309 2:p4:369 3:p5:499 4:p4:469 5:p3:198 6:p4:306 7:p4:432 8:p4:358 9:p4:397 10:p3:206 11:p3:148 12:p5:515 13:p4:512 15:p5:542 16:p4:333 17:p3:205 18:p5:578
-LOOP Old Macdonald: 7 holes, par 28, 3113 yd (tee to green centre)
-  1:p4:454 4:p4:513 5:p3:165 6:p5:516 10:p4:473 11:p4:525 18:p4:467
