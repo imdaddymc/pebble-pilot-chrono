@@ -217,7 +217,10 @@ function holeNumber(t) {
 function courseKey(t) {
   var k = t['golf:course:name'] || t['golf:course'] || '';
   if (!k) {
-    var src = /\D\s*\d+\s*$/.test(t.ref || '') ? t.ref : (t.name || '');
+    // Only text that ends in the hole number ("Stadium 1", "Black - 7") names a course;
+    // a hole's own name ("Outward Bound") does not.
+    var src = /\D\s*\d+\s*$/.test(t.ref || '') ? t.ref :
+              (/\D\s*\d+\s*$/.test(t.name || '') ? t.name : '');
     k = src.replace(/\d+\s*$/, '').replace(/\bhole\b/i, '').replace(/[\s\-#:,.]+$/, '').trim();
   }
   k = k.replace(/\s+course$/i, '').trim();

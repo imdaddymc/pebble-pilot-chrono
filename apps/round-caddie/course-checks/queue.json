@@ -1,12 +1,5 @@
-{"date": "2026-11-30", "courses": [
- {"name": "Glen Abbey Golf Club", "place": "Oakville, ON", "lat": 43.4440, "lon": -79.7225},
- {"name": "Hamilton Golf and Country Club", "place": "Ancaster, ON", "lat": 43.2125, "lon": -79.9790},
- {"name": "Banff Springs Golf Course", "place": "Banff, AB", "lat": 51.1670, "lon": -115.5530},
- {"name": "Jasper Park Lodge Golf Club", "place": "Jasper, AB", "lat": 52.8870, "lon": -118.0560},
- {"name": "Highlands Links", "place": "Ingonish, NS", "lat": 46.6560, "lon": -60.3990},
- {"name": "Chambers Bay", "place": "University Place, WA", "lat": 47.2010, "lon": -122.5720},
+{"date": "2026-11-30 recheck", "courses": [
  {"name": "Whistling Straits", "place": "Haven, WI", "lat": 43.8510, "lon": -87.7340},
- {"name": "Kiawah Island Ocean Course", "place": "Kiawah Island, SC", "lat": 32.5930, "lon": -80.0450},
- {"name": "TPC Harding Park", "place": "San Francisco, CA", "lat": 37.7240, "lon": -122.4930},
- {"name": "Bandon Dunes", "place": "Bandon, OR", "lat": 43.1880, "lon": -124.3940}
+ {"name": "Kiawah Island Ocean Course", "place": "Kiawah Island, SC", "lat": 32.6085, "lon": -80.0235},
+ {"name": "TPC Harding Park", "place": "San Francisco, CA", "lat": 37.7240, "lon": -122.4930}
 ]}

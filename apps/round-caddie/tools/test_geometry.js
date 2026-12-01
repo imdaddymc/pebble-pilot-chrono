@@ -61,3 +61,12 @@ var tp = g.parseCourse(tpc, pt(0, 0));
 assert.equal(tp.loops.length, 2);
 assert(tp.loopNames.indexOf('Stadium') >= 0 && tp.loopNames.length === 2, 'named Stadium: ' + tp.loopNames);
 console.log('course names from map tags OK');
+
+// Holes with their own names ("Outward Bound") are one course, not one course per hole.
+var named = { elements: [].concat(
+  tagged({ ref: '1', name: 'Outward Bound' }, 0, 0, 0, 300), tagged({ ref: '2', name: 'Cross Country' }, 20, 310, 20, 600),
+  tagged({ ref: '1', name: 'High Ground' }, 1000, 0, 1000, 300), tagged({ ref: '2', name: 'Giants Leap' }, 1020, 310, 1020, 600)) };
+var np = g.parseCourse(named, pt(0, 0));
+assert.equal(np.loops.length, 2, 'hole names split courses: ' + np.loopNames);
+np.loops.forEach(function (l) { assert.equal(l.length, 2); });
+console.log('hole names are not course names OK');
