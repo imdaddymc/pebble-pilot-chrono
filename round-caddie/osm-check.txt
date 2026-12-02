@@ -1,8 +1,10 @@
 
 == Don Valley (way/24158446)
-  [overpass-api.de ECONNREFUSED 383 ms]
-  [overpass.private.coffee TimeoutError 40002 ms]
-  [maps.mail.ru 18337 ms]
+  [overpass-api.de HTTP 502 600 ms]
+  [overpass.private.coffee TimeoutError 40001 ms]
+  [maps.mail.ru HTTP 504 39167 ms]
+  [overpass.kumi.systems TimeoutError 40001 ms]
+  [overpass-api.de 30926 ms]
 1 loop(s): 18 holes, par 72
 18 holes, 17 greens, 17 pins
   hole 1  par 4  263 yd to centre, 278 yd along the hole line
@@ -26,9 +28,7 @@
   total par 72, 5510 yd
 
 == Tam O'Shanter (way/24885329)
-  [overpass-api.de ECONNREFUSED 337 ms]
-  [overpass.private.coffee TimeoutError 40000 ms]
-  [maps.mail.ru 25112 ms]
+  [overpass-api.de 38962 ms]
 1 loop(s): 18 holes, par 72
 18 holes, 18 greens, 14 pins
   hole 1  par 4  321 yd to centre, 322 yd along the hole line
@@ -52,13 +52,7 @@
   total par 72, 5513 yd
 
 == Scarlett Woods (way/31812131)
-  [overpass-api.de ECONNREFUSED 337 ms]
-  [overpass.private.coffee TimeoutError 40001 ms]
-  [maps.mail.ru HTTP 504 23397 ms]
-  [overpass.kumi.systems TimeoutError 40001 ms]
-  [overpass-api.de ECONNREFUSED 336 ms]
-  [overpass.private.coffee TimeoutError 40000 ms]
-  [maps.mail.ru 22518 ms]
+  [overpass-api.de 32311 ms]
 1 loop(s): 18 holes, par 61
 18 holes, 18 greens, 18 pins
   hole 1  par 4  291 yd to centre, 297 yd along the hole line
@@ -82,13 +76,7 @@
   total par 61, 3318 yd
 
 == Angus Glen (relation/16662983)
-  [overpass-api.de ECONNREFUSED 336 ms]
-  [overpass.private.coffee TimeoutError 40002 ms]
-  [maps.mail.ru TimeoutError 40000 ms]
-  [overpass.kumi.systems TimeoutError 40001 ms]
-  [overpass-api.de ECONNREFUSED 336 ms]
-  [overpass.private.coffee TimeoutError 40002 ms]
-  [maps.mail.ru 15614 ms]
+  [overpass-api.de 35081 ms]
 2 loop(s): 18 holes, par 72; 18 holes, par 72
 18 holes, 36 greens, 0 pins
   hole 1  par 4  465 yd to centre, 482 yd along the hole line
@@ -113,9 +101,9 @@
   loop 2: 1:p5 598  2:p4 435  3:p4 333  4:p3 205  5:p5 526  6:p4 461  7:p4 401  8:p3 211  9:p4 362  10:p4 434  11:p5 524  12:p4 424  13:p4 407  14:p3 142  15:p5 538  16:p4 461  17:p3 223  18:p4 449
 
 == Royal Woodbine (relation/21436619)
-  [overpass-api.de ECONNREFUSED 337 ms]
+  [overpass-api.de HTTP 502 99 ms]
   [overpass.private.coffee TimeoutError 40001 ms]
-  [maps.mail.ru 8343 ms]
+  [maps.mail.ru 25354 ms]
 1 loop(s): 18 holes, par 71
 18 holes, 19 greens, 0 pins
   hole 1  par 4  340 yd to centre, 359 yd along the hole line
@@ -137,14 +125,6 @@
   hole 17  par 4  292 yd to centre, 288 yd along the hole line
   hole 18  par 5  469 yd to centre, 524 yd along the hole line
   total par 71, 5330 yd
-  [maps.mail.ru HTTP 504]
-  [overpass.private.coffee TimeoutError]
-  [overpass.kumi.systems HTTP 502]
-  [overpass-api.de ECONNREFUSED]
-  [maps.mail.ru HTTP 504]
-  [overpass.private.coffee TimeoutError]
-  [overpass.kumi.systems TimeoutError]
-  [overpass-api.de ECONNREFUSED]
 
 == Oakville Golf Club way/34246463 43.4561,-79.7015
    tags: {"leisure":"golf_course","name":"Oakville Golf Club","source":"Yahoo"}
@@ -152,9 +132,67 @@
   [maps.mail.ru HTTP 504]
   [overpass.private.coffee TimeoutError]
   [overpass.kumi.systems TimeoutError]
-  [overpass-api.de ECONNREFUSED]
+   hole ways in outline: 0
   [maps.mail.ru HTTP 504]
   [overpass.private.coffee TimeoutError]
-  [overpass.kumi.systems HTTP 504]
-  [overpass-api.de ECONNREFUSED]
+  [overpass.kumi.systems TimeoutError]
+   (wide search)
+   loops: 0
+
+== Oakville Executive Golf Course way/125388410 43.4826,-79.7844
+   tags: {"leisure":"golf_course","name":"Oakville Executive Golf Course","source":"Bing"}
+   outlines within 2.5 km: Rattle Snake Point Golf & County Club way/24761152 | Oakville Executive Golf Course way/125388410
    hole ways in outline: 0
+   (wide search)
+   loops: 0
+
+== Angus Glen Golf Club relation/16662983 43.8984,-79.3327
+   tags: {"addr:city":"Markham","addr:housenumber":"10080","addr:postcode":"L6C 1N9","addr:street":"Kennedy Road","leisure":"golf_course","name":"Angus Glen Golf Club","source":"Bing","type":"multipolygon","website":"https://angusglen.com/"}
+   outlines within 2.5 km: Fairtree Golf Centre way/339225052 | Angus Glen Golf Club relation/16662983
+  [maps.mail.ru HTTP 504]
+  [overpass.private.coffee TimeoutError]
+  [overpass.kumi.systems TimeoutError]
+   hole ways in outline: 36
+     {"golf:course:name":"South","par":"4","ref":"10"}
+     {"golf:course:name":"North","par":"4","ref":"10"}
+     {"golf:course:name":"South","par":"4","ref":"11"}
+     {"golf:course:name":"North","par":"5","ref":"11"}
+     {"golf:course:name":"South","par":"3","ref":"12"}
+     {"golf:course:name":"North","par":"4","ref":"12"}
+     {"golf:course:name":"North","par":"4","ref":"13"}
+     {"golf:course:name":"South","par":"4","ref":"13"}
+     {"golf:course:name":"North","name":"North Hole 14","par":"3","ref":"14"}
+     {"golf:course:name":"South","par":"5","ref":"14"}
+     {"golf:course:name":"South","par":"4","ref":"15"}
+     {"golf:course:name":"North","par":"5","ref":"15"}
+     {"golf:course:name":"South","par":"5","ref":"16"}
+     {"golf:course:name":"North","par":"4","ref":"16"}
+     {"golf:course:name":"North","par":"3","ref":"17"}
+     {"golf:course:name":"South","par":"3","ref":"17"}
+     {"golf:course:name":"North","par":"4","ref":"18"}
+     {"golf:course:name":"South","par":"4","ref":"18"}
+     {"golf:course:name":"South","par":"4","ref":"1"}
+     {"golf:course:name":"North","par":"5","ref":"1"}
+     {"golf:course:name":"North","par":"4","ref":"2"}
+     {"golf:course:name":"South","par":"3","ref":"2"}
+     {"golf:course:name":"South","par":"4","ref":"3"}
+     {"golf:course:name":"North","par":"4","ref":"3"}
+     {"golf:course:name":"North","par":"3","ref":"4"}
+     {"golf:course:name":"South","par":"4","ref":"4"}
+     {"golf:course:name":"South","par":"4","ref":"5"}
+     {"golf:course:name":"North","par":"5","ref":"5"}
+     {"golf:course:name":"South","par":"3","ref":"6"}
+     {"golf:course:name":"North","par":"4","ref":"6"}
+     {"golf:course:name":"South","par":"5","ref":"7"}
+     {"golf:course:name":"North","par":"4","ref":"7"}
+     {"golf:course:name":"North","par":"3","ref":"8"}
+     {"golf:course:name":"South","par":"4","ref":"8"}
+     {"golf:course:name":"North","par":"4","ref":"9"}
+     {"golf:course:name":"South","par":"5","ref":"9"}
+   loops: 2 named South, North
+     loop 1: 18 holes, par 72 :: 1:p4:482 2:p3:180 3:p4:388 4:p4:428 5:p4:406 6:p3:206 7:p5:520 8:p4:417 9:p5:564 10:p4:430 11:p4:431 12:p3:249 13:p4:442 14:p5:570 15:p4:357 16:p5:544 17:p3:201 18:p4:431
+     loop 2: 18 holes, par 72 :: 1:p5:598 2:p4:435 3:p4:333 4:p3:205 5:p5:526 6:p4:461 7:p4:401 8:p3:211 9:p4:362 10:p4:434 11:p5:524 12:p4:424 13:p4:407 14:p3:142 15:p5:538 16:p4:461 17:p3:223 18:p4:449
+
+== Cardinal Golf Complex relation/21453791 44.0391,-79.5706
+   tags: {"leisure":"golf_course","name":"Cardinal Golf Complex","type":"multipolygon"}
+  [maps.mail.ru HTTP 504]
