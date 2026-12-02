@@ -1,5 +1,12 @@
-{"date": "2026-11-30 recheck", "courses": [
- {"name": "Whistling Straits", "place": "Haven, WI", "lat": 43.8510, "lon": -87.7340},
- {"name": "Kiawah Island Ocean Course", "place": "Kiawah Island, SC", "lat": 32.6085, "lon": -80.0235},
- {"name": "TPC Harding Park", "place": "San Francisco, CA", "lat": 37.7240, "lon": -122.4930}
+{"date": "2026-12-01", "courses": [
+ {"name": "Cabot Links", "place": "Inverness, NS", "lat": 46.2390, "lon": -61.3070},
+ {"name": "Cabot Cliffs", "place": "Inverness, NS", "lat": 46.2600, "lon": -61.2880},
+ {"name": "Royal Montreal Golf Club (Blue, Red, Dixie)", "place": "Île-Bizard, QC", "lat": 45.4930, "lon": -73.8930},
+ {"name": "Capilano Golf and Country Club", "place": "West Vancouver, BC", "lat": 49.3470, "lon": -123.1150},
+ {"name": "Muskoka Bay Club", "place": "Gravenhurst, ON", "lat": 44.9330, "lon": -79.3480},
+ {"name": "Augusta National Golf Club", "place": "Augusta, GA", "lat": 33.5030, "lon": -82.0220},
+ {"name": "Oakmont Country Club", "place": "Oakmont, PA", "lat": 40.5270, "lon": -79.8270},
+ {"name": "Merion Golf Club East", "place": "Ardmore, PA", "lat": 40.0060, "lon": -75.3120},
+ {"name": "Shinnecock Hills Golf Club", "place": "Southampton, NY", "lat": 40.8930, "lon": -72.4430},
+ {"name": "Erin Hills", "place": "Erin, WI", "lat": 43.2440, "lon": -88.3410}
 ]}
