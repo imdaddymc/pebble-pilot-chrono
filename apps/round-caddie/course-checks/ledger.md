@@ -41,3 +41,13 @@ NONE = no holes mapped, so the app only offers Nearest green.
 | 2026-11-30 | Kiawah Island Ocean Course | Kiawah Island, SC | US | MAP | holes 4-6 not mapped; other pars match |
 | 2026-11-30 | TPC Harding Park (Harding, Fleming 9) | San Francisco, CA | US | OK | Harding all 18 pars match; Fleming 9 offered in picker. Harding shows as "South" (map gives no course name) |
 | 2026-11-30 | Bandon Dunes resort (Bandon Dunes, Pacific Dunes, Old Macdonald) | Bandon, OR | US | MAP | picker names all 3 from the map; Bandon Dunes all 18 pars match; Pacific Dunes hole 14 not mapped (others match); Old Macdonald only 7 holes mapped |
+| 2026-12-01 | Cabot Links | Inverness, NS | Canada | OK | par 70, all 18 pars match |
+| 2026-12-01 | Cabot Cliffs | Inverness, NS | Canada | OK | par 72, all 18 pars match; hole 2 maps ~110 yd short of the back-tee card (map tee placement) |
+| 2026-12-01 | Royal Montreal (Blue, Red, Dixie) | Île-Bizard, QC | Canada | MAP | only 33 holes mapped, no course names: Blue hole 7, Red 13-16 and Dixie 2-8 missing, so picker shows North (Blue, pars match), East (Red 1-12, pars match) and a 4-hole West scrap |
+| 2026-12-01 | Capilano | West Vancouver, BC | Canada | OK | par 70, all 18 pars match the card row; hole 17 has no green outline (pin still mapped) |
+| 2026-12-01 | Muskoka Bay Club | Gravenhurst, ON | Canada | MAP | no course outline found near the point used; recheck with a wider search |
+| 2026-12-01 | Augusta National (+ Par 3) | Augusta, GA | US | OK | par 72, all 18 pars match; picker also offers the 9-hole Par 3 course |
+| 2026-12-01 | Oakmont CC | Oakmont, PA | US | OK | par 71, all 18 pars match |
+| 2026-12-01 | Merion East | Ardmore, PA | US | OK | par 70, all 18 pars match |
+| 2026-12-01 | Shinnecock Hills | Southampton, NY | US | MAP | hole 12 mapped par 5, card par 4 (map total 71 vs 70); others match |
+| 2026-12-01 | Erin Hills | Erin, WI | US | MAP | no course outline found near the point used; recheck with a wider search |
