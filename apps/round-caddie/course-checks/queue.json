@@ -1,12 +1,12 @@
-{"date": "2026-12-01", "courses": [
- {"name": "Cabot Links", "place": "Inverness, NS", "lat": 46.2390, "lon": -61.3070},
- {"name": "Cabot Cliffs", "place": "Inverness, NS", "lat": 46.2600, "lon": -61.2880},
- {"name": "Royal Montreal Golf Club (Blue, Red, Dixie)", "place": "Île-Bizard, QC", "lat": 45.4930, "lon": -73.8930},
- {"name": "Capilano Golf and Country Club", "place": "West Vancouver, BC", "lat": 49.3470, "lon": -123.1150},
- {"name": "Muskoka Bay Club", "place": "Gravenhurst, ON", "lat": 44.9330, "lon": -79.3480},
- {"name": "Augusta National Golf Club", "place": "Augusta, GA", "lat": 33.5030, "lon": -82.0220},
- {"name": "Oakmont Country Club", "place": "Oakmont, PA", "lat": 40.5270, "lon": -79.8270},
- {"name": "Merion Golf Club East", "place": "Ardmore, PA", "lat": 40.0060, "lon": -75.3120},
- {"name": "Shinnecock Hills Golf Club", "place": "Southampton, NY", "lat": 40.8930, "lon": -72.4430},
- {"name": "Erin Hills", "place": "Erin, WI", "lat": 43.2440, "lon": -88.3410}
+{"date": "2026-12-02", "courses": [
+ {"name": "Muskoka Bay Club", "place": "Gravenhurst, Ontario", "lat": 44.9330, "lon": -79.3480},
+ {"name": "Erin Hills", "place": "Erin, Wisconsin", "lat": 43.2440, "lon": -88.3410},
+ {"name": "Toronto Golf Club", "place": "Mississauga, Ontario", "lat": 43.5620, "lon": -79.5930},
+ {"name": "Fox Harb'r Golf Resort", "place": "Wallace, Nova Scotia", "lat": 45.8590, "lon": -63.4550},
+ {"name": "Predator Ridge (Predator, Ridge)", "place": "Vernon, British Columbia", "lat": 50.1890, "lon": -119.3220},
+ {"name": "Stewart Creek Golf Club", "place": "Canmore, Alberta", "lat": 51.0710, "lon": -115.3800},
+ {"name": "Winged Foot Golf Club (West, East)", "place": "Mamaroneck, New York", "lat": 40.9550, "lon": -73.7560},
+ {"name": "Riviera Country Club", "place": "Pacific Palisades, California", "lat": 34.0490, "lon": -118.5020},
+ {"name": "Medinah Country Club", "place": "Medinah, Illinois", "lat": 41.9690, "lon": -88.0560},
+ {"name": "Southern Hills Country Club", "place": "Tulsa, Oklahoma", "lat": 36.0450, "lon": -95.9460}
 ]}

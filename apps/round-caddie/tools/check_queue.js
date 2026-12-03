@@ -173,12 +173,33 @@ async function checkOne(c) {
   return lines;
 }
 
+async function findByName(c) {
+  var q = c.name.replace(/\s*\(.*\)\s*/g, ' ').trim() + (c.place ? ', ' + c.place : '');
+  try {
+    var r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&q=' + encodeURIComponent(q), { headers: UA });
+    var j = await r.json();
+    var golf = j.filter(function (x) { return x.type === 'golf_course' || x.category === 'leisure'; })[0] || j[0];
+    return golf ? { lat: parseFloat(golf.lat), lon: parseFloat(golf.lon), label: golf.display_name.split(',')[0] } : null;
+  } catch (e) { return null; }
+}
+
 (async function () {
   var list = queue.courses || queue;
   console.log('Course check ' + (queue.date || '') + ': ' + list.length + ' courses');
   for (var c of list) {
     console.log('\n== ' + c.name + (c.place ? ' (' + c.place + ')' : '') + ' ' + c.lat + ',' + c.lon);
-    try { (await checkOne(c)).forEach(function (l) { console.log(l); }); }
+    try {
+      var out = await checkOne(c);
+      // Point may be off the course: ask the OSM geocoder for a golf course with this name and retry there.
+      if (out.some(function (l) { return /^RESULT: course outline not found/.test(l); })) {
+        var hit = await findByName(c);
+        if (hit) {
+          out.push('retry at geocoded point ' + hit.lat.toFixed(4) + ',' + hit.lon.toFixed(4) + ' (' + hit.label + ')');
+          out = out.concat(await checkOne({ name: c.name, lat: hit.lat, lon: hit.lon }));
+        } else out.push('geocoder found no golf course named "' + c.name + '"');
+      }
+      out.forEach(function (l) { console.log(l); });
+    }
     catch (e) { console.log('FAILED: ' + e.message); }
     await new Promise(function (res) { setTimeout(res, 1500); });
   }
