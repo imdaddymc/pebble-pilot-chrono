@@ -51,3 +51,13 @@ NONE = no holes mapped, so the app only offers Nearest green.
 | 2026-12-01 | Merion East | Ardmore, PA | US | OK | par 70, all 18 pars match |
 | 2026-12-01 | Shinnecock Hills | Southampton, NY | US | MAP | hole 12 mapped par 5, card par 4 (map total 71 vs 70); others match |
 | 2026-12-01 | Erin Hills | Erin, WI | US | MAP | no course outline found near the point used; recheck with a wider search |
+| 2026-12-02 | Muskoka Bay Club (recheck) | Gravenhurst, ON | Canada | MAP | found once searched by name (12-01 point was 4 km off); holes 14 and 18 pars swapped in the map (14 mapped 4, card 5; 18 mapped 5, card 4); others match |
+| 2026-12-02 | Erin Hills (recheck) | Erin, WI | US | OK | found once searched by name (12-01 point was 5 km off); par 72, all 18 pars match |
+| 2026-12-02 | Toronto Golf Club (Colt, Watson 9) | Mississauga, ON | Canada | NONE | no course outline near the point and none found by name, so it would not appear in the app |
+| 2026-12-02 | Fox Harb'r Resort | Wallace, NS | Canada | MAP | only 9 holes mapped, under a "Hybrid Course" outline; those 9 match the championship front nine |
+| 2026-12-02 | Predator Ridge (Predator, Ridge) | Vernon, BC | Canada | OK | each course has its own outline; Predator par 71, all 18 pars match (hole 14 maps ~120 yd short of the back tee). Ridge not compared hole by hole |
+| 2026-12-02 | Stewart Creek | Canmore, AB | Canada | NONE | no course outline near the point and none found by name |
+| 2026-12-02 | Winged Foot (West, East) | Mamaroneck, NY | US | MAP | only West mapped and holes 4-7 missing (14 holes, pars match); East not mapped, so no picker |
+| 2026-12-02 | Riviera CC | Pacific Palisades, CA | US | MAP | holes 6 and 16 not mapped; other 16 pars match |
+| 2026-12-02 | Medinah CC (No. 1, 2, 3) | Medinah, IL | US | MAP | picker names all 3 from the map. No. 1 all 18 pars match. No. 2 has no pars mapped. No. 3 par 72 but holes 8, 9 and 11-18 differ from the GolfPass card; No. 3 was redesigned recently, so the card may be the stale one (unverified) |
+| 2026-12-02 | Southern Hills CC | Tulsa, OK | US | OK | main course all 18 pars match; picker also offers the 9-hole course. Map has no course names, so they show as East (main) and West (9-hole) |
