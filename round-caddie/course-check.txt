@@ -78,11 +78,14 @@ LOOP : 18 holes, par 70, 7156 yd (tee to green centre)
 
 == Oakland Hills Country Club (Bloomfield Hills, Michigan) 42.544,-83.24
 outlines near: Birmingham Country Club way/294239607 (1215 m) | Lincoln Hills Golf Course way/294239614 (1258 m)
-outline used: Lincoln Hills Golf Course way/294239614
-8 hole lines (inside outline), 7 greens, 0 pins
+RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
+retry at geocoded point 42.5420,-83.2717 (Oakland Hills Country Club)
+outlines near: North Course at Oakland Hills Country Club way/1053337533 (715 m) | Oakland Hills Country Club relation/14059170 (29 m)
+outline used: Oakland Hills Country Club relation/14059170
+18 hole lines (inside outline), 19 greens, 17 pins
 PICKER: no (one course)
-LOOP : 8 holes, par 32, 2682 yd (tee to green centre)
-  1:p5:489 2:p3:146 3:p4:374 4:p4:319 5:p4:340 6:p4:333 7:p3:199 8:p5:482
+LOOP : 18 holes, par 72, 7256 yd (tee to green centre)
+  1:p4:425 2:p5:536 3:p3:218 4:p4:473 5:p4:489 6:p4:387 7:p4:421 8:p5:471 9:p3:254 10:p4:445 11:p4:452 12:p5:576 13:p3:183 14:p4:467 15:p4:377 16:p4:374 17:p3:236 18:p5:472
 
 == Quail Hollow Club (Charlotte, North Carolina) 35.106,-80.853
 outlines near: Quail Hollow Club way/877659537 (1352 m)
