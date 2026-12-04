@@ -1,12 +1,12 @@
-{"date": "2026-12-02", "courses": [
- {"name": "Muskoka Bay Club", "place": "Gravenhurst, Ontario", "lat": 44.9330, "lon": -79.3480},
- {"name": "Erin Hills", "place": "Erin, Wisconsin", "lat": 43.2440, "lon": -88.3410},
- {"name": "Toronto Golf Club", "place": "Mississauga, Ontario", "lat": 43.5620, "lon": -79.5930},
- {"name": "Fox Harb'r Golf Resort", "place": "Wallace, Nova Scotia", "lat": 45.8590, "lon": -63.4550},
- {"name": "Predator Ridge (Predator, Ridge)", "place": "Vernon, British Columbia", "lat": 50.1890, "lon": -119.3220},
- {"name": "Stewart Creek Golf Club", "place": "Canmore, Alberta", "lat": 51.0710, "lon": -115.3800},
- {"name": "Winged Foot Golf Club (West, East)", "place": "Mamaroneck, New York", "lat": 40.9550, "lon": -73.7560},
- {"name": "Riviera Country Club", "place": "Pacific Palisades, California", "lat": 34.0490, "lon": -118.5020},
- {"name": "Medinah Country Club", "place": "Medinah, Illinois", "lat": 41.9690, "lon": -88.0560},
- {"name": "Southern Hills Country Club", "place": "Tulsa, Oklahoma", "lat": 36.0450, "lon": -95.9460}
+{"date": "2026-12-03", "courses": [
+ {"name": "Westmount Golf and Country Club", "place": "Kitchener, Ontario", "lat": 43.4640, "lon": -80.5400},
+ {"name": "Beacon Hall Golf Club", "place": "Aurora, Ontario", "lat": 44.0090, "lon": -79.4120},
+ {"name": "Shaughnessy Golf and Country Club", "place": "Vancouver, British Columbia", "lat": 49.2280, "lon": -123.2000},
+ {"name": "Kananaskis Country Golf Course (Mt. Kidd, Mt. Lorette)", "place": "Kananaskis, Alberta", "lat": 50.9300, "lon": -115.1400},
+ {"name": "Club Laval-sur-le-Lac", "place": "Laval, Quebec", "lat": 45.5200, "lon": -73.8800},
+ {"name": "Pine Valley Golf Club", "place": "Pine Valley, New Jersey", "lat": 39.7870, "lon": -74.9720},
+ {"name": "Baltusrol Golf Club (Lower, Upper)", "place": "Springfield, New Jersey", "lat": 40.7020, "lon": -74.3420},
+ {"name": "The Olympic Club (Lake, Ocean)", "place": "San Francisco, California", "lat": 37.7110, "lon": -122.4950},
+ {"name": "Oakland Hills Country Club", "place": "Bloomfield Hills, Michigan", "lat": 42.5440, "lon": -83.2400},
+ {"name": "Quail Hollow Club", "place": "Charlotte, North Carolina", "lat": 35.1060, "lon": -80.8530}
 ]}
