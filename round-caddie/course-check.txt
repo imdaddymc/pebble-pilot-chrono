@@ -1,111 +1,94 @@
-Course check 2026-12-02: 10 courses
+Course check 2026-12-03: 10 courses
 
-== Muskoka Bay Club (Gravenhurst, Ontario) 44.933,-79.348
+== Westmount Golf and Country Club (Kitchener, Ontario) 43.464,-80.54
 outlines near: none
 RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 44.9038,-79.3837 (Muskoka Bay Club)
-outlines near: Muskoka Bay Club way/329704799 (184 m)
-outline used: Muskoka Bay Club way/329704799
-18 hole lines (inside outline), 18 greens, 0 pins
-PICKER: no (one course)
-LOOP : 18 holes, par 72, 7142 yd (tee to green centre)
-  1:p4:398 2:p3:207 3:p4:398 4:p4:408 5:p5:519 6:p3:223 7:p4:436 8:p5:500 9:p4:415 10:p4:418 11:p3:173 12:p5:552 13:p4:383 14:p4:573 15:p4:444 16:p4:435 17:p3:205 18:p5:455
+geocoder found no golf course named "Westmount Golf and Country Club"
 
-== Erin Hills (Erin, Wisconsin) 43.244,-88.341
-outlines near: none
+== Beacon Hall Golf Club (Aurora, Ontario) 44.009,-79.412
+outlines near: Magna Golf Club way/23167250 (1170 m) | Westview Golf Club way/43934795 (2060 m)
 RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 43.2450,-88.4018 (Erin Hills)
-outlines near: Erin Hills way/172725497 (257 m)
-outline used: Erin Hills way/172725497
-18 hole lines (inside outline), 19 greens, 18 pins
+retry at geocoded point 43.9765,-79.4449 (Beacon Hall Golf Club)
+outlines near: Beacon Hall Golf Club way/23271616 (402 m) | Bloomington Downs Golf Course way/43934801 (1945 m) | Lebovic Golf Club relation/21197436 (2124 m)
+outline used: Beacon Hall Golf Club way/23271616
+18 hole lines (inside outline), 22 greens, 0 pins
 PICKER: no (one course)
-LOOP : 18 holes, par 72, 7814 yd (tee to green centre)
-  1:p5:505 2:p4:361 3:p4:509 4:p4:443 5:p4:496 6:p3:240 7:p5:604 8:p4:478 9:p3:166 10:p4:520 11:p4:460 12:p4:476 13:p3:225 14:p5:619 15:p4:369 16:p3:190 17:p4:512 18:p5:641
+LOOP : 18 holes, par 72, 6879 yd (tee to green centre)
+  1:p4:401 2:p4:343 3:p3:214 4:p5:625 5:p4:424 6:p4:333 7:p5:491 8:p3:185 9:p4:444 10:p5:577 11:p3:173 12:p4:521 13:p4:408 14:p3:195 15:p5:488 16:p3:240 17:p4:401 18:p5:416
 
-== Toronto Golf Club (Mississauga, Ontario) 43.562,-79.593
-outlines near: Mississaugua Golf & Country Club way/488031921 (2720 m)
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-geocoder found no golf course named "Toronto Golf Club"
-
-== Fox Harb'r Golf Resort (Wallace, Nova Scotia) 45.859,-63.455
-outlines near: Fox Harb’r Hybrid Course way/1575575945 (215 m)
-outline used: Fox Harb’r Hybrid Course way/1575575945
-9 hole lines (wide search), 11 greens, 0 pins
+== Shaughnessy Golf and Country Club (Vancouver, British Columbia) 49.228,-123.2
+outlines near: Point Grey Golf & Country Club way/31399643 (1187 m) | Musqueam Golf & Learning Academy way/58801882 (642 m) | Shaughnessy Golf Course relation/1425001 (943 m)
+outline used: Shaughnessy Golf Course relation/1425001
+18 hole lines (inside outline), 21 greens, 18 pins
 PICKER: no (one course)
-LOOP : 9 holes, par 36, 3571 yd (tee to green centre)
-  1:p4:437 2:p5:543 3:p4:464 4:p3:171 5:p4:405 6:p4:428 7:p3:213 8:p4:346 9:p5:564
+LOOP : 18 holes, par 73, 6494 yd (tee to green centre)
+  1:p5:469 2:p4:382 3:p3:198 4:p4:375 5:p5:437 6:p4:364 7:p5:507 8:p3:181 9:p4:377 10:p4:453 11:p5:468 12:p3:156 13:p4:400 14:p4:300 15:p5:531 16:p4:317 17:p3:143 18:p4:436
 
-== Predator Ridge (Predator, Ridge) (Vernon, British Columbia) 50.189,-119.322
-outlines near: none
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 50.1940,-119.3935 (Predator Ridge)
-outlines near: Predator Ridge – Predator Course relation/17796634 (1268 m) | Predator Ridge – Ridge Course relation/21982084 (1288 m)
-outline used: Predator Ridge – Predator Course relation/17796634
-18 hole lines (inside outline), 20 greens, 2 pins
-PICKER: no (one course)
-LOOP : 18 holes, par 71, 6523 yd (tee to green centre)
-  1:p4:371 2:p4:400 3:p4:403 4:p3:174 5:p4:374 6:p3:241 7:p4:393 8:p5:516 9:p4:437 10:p5:554 11:p4:341 12:p4:319 13:p3:169 14:p5:416 15:p4:374 16:p4:393 17:p3:217 18:p4:431
+== Kananaskis Country Golf Course (Mt. Kidd, Mt. Lorette) (Kananaskis, Alberta) 50.93,-115.14
+outlines near: Kananaskis Country Golf Course relation/2454914 (3040 m)
+outline used: Kananaskis Country Golf Course relation/2454914
+RESULT: no holes mapped (0 hole lines nearby); the app offers Nearest green only
 
-== Stewart Creek Golf Club (Canmore, Alberta) 51.071,-115.38
-outlines near: none
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-geocoder found no golf course named "Stewart Creek Golf Club"
-
-== Winged Foot Golf Club (West, East) (Mamaroneck, New York) 40.955,-73.756
-outlines near: Quaker Ridge Golf Club way/122734578 (1686 m) | Winged Foot Golf Club way/122734591 (848 m) | Bonnie Briar Country Club way/122734665 (869 m)
-outline used: Winged Foot Golf Club way/122734591
-14 hole lines (inside outline), 25 greens, 12 pins
-PICKER: no (one course)
-LOOP : 14 holes, par 55, 5858 yd (tee to green centre)
-  1:p4:445 2:p4:464 3:p3:232 8:p4:483 9:p5:570 10:p3:190 11:p4:384 12:p5:618 13:p3:220 14:p4:447 15:p4:424 16:p4:479 17:p4:461 18:p4:441
-  ISSUES: 15 no green outline
-
-== Riviera Country Club (Pacific Palisades, California) 34.049,-118.502
-outlines near: Riviera Country Club way/44652700 (355 m)
-outline used: Riviera Country Club way/44652700
-16 hole lines (inside outline), 21 greens, 15 pins
-PICKER: no (one course)
-LOOP : 16 holes, par 65, 6953 yd (tee to green centre)
-  1:p5:497 2:p4:511 3:p4:439 4:p3:235 5:p4:459 7:p4:404 8:p4:417 9:p4:465 10:p4:299 11:p5:578 12:p4:484 13:p4:451 14:p3:189 15:p4:470 17:p5:592 18:p4:463
-
-== Medinah Country Club (Medinah, Illinois) 41.969,-88.056
-outlines near: Medinah Country Club way/143789356 (940 m) | Eaglewood Resort and Spa way/143789570 (1840 m) | Bloomingdale Golf Club way/776803168 (2034 m)
-outline used: Medinah Country Club way/143789356
-  hole tags x18: golf:course:name=Medinah 3 par=… ref=…
-  hole tags x1: golf:course:name=Medinah #1 handicap=9 par=… ref=…
-  hole tags x1: golf:course:name=Medinah #1 handicap=13 par=… ref=…
-  hole tags x1: golf:course:name=Medinah #1 handicap=17 par=… ref=…
-  hole tags x1: golf:course:name=Medinah #1 handicap=3 par=… ref=…
-  hole tags x1: golf:course:name=Medinah #1 handicap=11 par=… ref=…
-  hole tags x1: golf:course:name=Medinah #1 handicap=1 par=… ref=…
-  hole tags x1: golf:course:name=Medinah #1 handicap=15 par=… ref=…
-54 hole lines (inside outline), 56 greens, 37 pins
-PICKER: yes, 3 courses: Medinah 3, Medinah #1, Medinah #2
-LOOP Medinah 3: 18 holes, par 72, 7410 yd (tee to green centre)
-  1:p4:426 2:p3:188 3:p4:405 4:p4:454 5:p5:529 6:p4:495 7:p5:588 8:p3:195 9:p4:410 10:p5:616 11:p4:402 12:p4:458 13:p3:212 14:p5:607 15:p4:370 16:p4:424 17:p3:188 18:p4:443
-LOOP Medinah #1: 18 holes, par 71, 6760 yd (tee to green centre)
-  1:p5:509 2:p4:393 3:p4:306 4:p4:473 5:p3:165 6:p4:430 7:p3:206 8:p4:452 9:p5:606 10:p4:363 11:p4:405 12:p4:434 13:p4:304 14:p4:370 15:p3:145 16:p4:445 17:p5:553 18:p3:201
-LOOP Medinah #2: 18 holes, par 0, 6009 yd (tee to green centre)
-  1:p?:311 2:p?:304 3:p?:331 4:p?:474 5:p?:319 6:p?:187 7:p?:394 8:p?:182 9:p?:346 10:p?:388 11:p?:402 12:p?:136 13:p?:299 14:p?:305 15:p?:147 16:p?:576 17:p?:446 18:p?:462
-  ISSUES: 1 no par; 2 no par; 3 no par; 4 no par; 5 no par; 6 no par; 7 no par; 8 no par; 9 no par; 10 no par; 11 no par; 12 no par; 13 no par; 14 no par; 15 no par; 16 no par; 17 no par; 18 no par
-
-== Southern Hills Country Club (Tulsa, Oklahoma) 36.045,-95.946
-outlines near: none
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 36.0728,-95.9497 (Southern Hills Country Club)
-outlines near: Southern Hills Country Club relation/19140582 (51 m)
-outline used: Southern Hills Country Club relation/19140582
-  hole tags x1: golf:course:name=Southern Hills Country Club – Championship Course name=Championship 1 par=… ref=…
-  hole tags x1: golf:course:name=Southern Hills Country Club – Championship Course name=Championship 2 par=… ref=…
-  hole tags x1: golf:course:name=Southern Hills Country Club – Championship Course name=Championship 3 par=… ref=…
-  hole tags x1: golf:course:name=Southern Hills Country Club – Championship Course name=Championship 4 par=… ref=…
-  hole tags x1: golf:course:name=Southern Hills Country Club – Championship Course name=Championship 5 par=… ref=…
-  hole tags x1: golf:course:name=Southern Hills Country Club – Championship Course name=Championship 6 par=… ref=…
-  hole tags x1: golf:course:name=Southern Hills Country Club – Championship Course name=Championship 7 par=… ref=…
-  hole tags x1: golf:course:name=Southern Hills Country Club – Championship Course name=Championship 8 par=… ref=…
-27 hole lines (inside outline), 36 greens, 0 pins
+== Club Laval-sur-le-Lac (Laval, Quebec) 45.52,-73.88
+outlines near: Laval-Sur-Le-Lac way/30425959 (1383 m) | Club de Golf Islesmere way/44664423 (2524 m) | Club de Golf St-Raphaël Blue relation/1203801 (2128 m)
+outline used: Laval-Sur-Le-Lac way/30425959
+  hole tags x2: handicap=10 par=… ref=…
+  hole tags x1: handicap=16 par=… ref=…
+  hole tags x2: handicap=2 par=… ref=…
+  hole tags x2: handicap=12 par=… ref=…
+  hole tags x3: handicap=18 par=… ref=…
+  hole tags x2: handicap=4 par=… ref=…
+  hole tags x2: handicap=14 par=… ref=…
+  hole tags x3: handicap=6 par=… ref=…
+36 hole lines (inside outline), 41 greens, 0 pins
 PICKER: yes, 2 courses: East, West
-LOOP East: 18 holes, par 71, 7083 yd (tee to green centre)
-  1:p4:454 2:p4:487 3:p4:393 4:p4:371 5:p5:630 6:p3:207 7:p4:479 8:p3:244 9:p4:372 10:p4:412 11:p3:170 12:p4:399 13:p5:525 14:p3:221 15:p4:408 16:p5:503 17:p4:357 18:p4:451
-LOOP West: 9 holes, par 35, 3224 yd (tee to green centre)
-  1:p4:379 2:p3:190 3:p5:501 4:p3:198 5:p5:487 6:p4:450 7:p4:445 8:p3:143 9:p4:431
+LOOP East: 18 holes, par 73, 6964 yd (tee to green centre)
+  1:p5:557 2:p4:420 3:p3:176 4:p5:560 5:p4:377 6:p3:229 7:p4:329 8:p4:438 9:p4:458 10:p5:471 11:p4:442 12:p4:353 13:p5:561 14:p3:147 15:p4:410 16:p4:371 17:p3:192 18:p5:473
+LOOP West: 18 holes, par 71, 6608 yd (tee to green centre)
+  1:p5:585 2:p3:146 3:p4:389 4:p4:353 5:p5:530 6:p4:448 7:p3:181 8:p4:403 9:p4:365 10:p5:490 11:p3:180 12:p4:448 13:p3:167 14:p4:354 15:p4:403 16:p4:420 17:p3:207 18:p5:539
+
+== Pine Valley Golf Club (Pine Valley, New Jersey) 39.787,-74.972
+outlines near: Pine Valley Country Club way/820204638 (180 m)
+outline used: Pine Valley Country Club way/820204638
+  hole tags x18: par=… ref=…
+  hole tags x10: course_name=Short Course par=… ref=…
+  hole tags x2: 
+30 hole lines (inside outline), 35 greens, 0 pins
+PICKER: yes, 2 courses: East, West
+LOOP East: 18 holes, par 70, 6859 yd (tee to green centre)
+  1:p4:358 2:p4:367 3:p3:198 4:p4:482 5:p3:232 6:p4:374 7:p5:635 8:p4:317 9:p4:457 10:p3:159 11:p4:388 12:p4:326 13:p4:474 14:p3:209 15:p5:611 16:p4:473 17:p4:328 18:p4:471
+LOOP West: 10 holes, par 30, 1923 yd (tee to green centre)
+  1:p3:134 2:p3:175 3:p3:189 4:p3:178 5:p3:324 6:p3:180 7:p3:230 8:p3:164 9:p3:159 10:p3:190
+
+== Baltusrol Golf Club (Lower, Upper) (Springfield, New Jersey) 40.702,-74.342
+outlines near: Baltusrol Golf Course way/39835869 (883 m)
+outline used: Baltusrol Golf Course way/39835869
+18 hole lines (inside outline), 27 greens, 18 pins
+PICKER: no (one course)
+LOOP : 18 holes, par 72, 7211 yd (tee to green centre)
+  1:p5:474 2:p4:359 3:p4:491 4:p3:191 5:p4:415 6:p4:474 7:p5:468 8:p4:383 9:p3:208 10:p4:458 11:p4:384 12:p3:211 13:p4:436 14:p4:414 15:p4:455 16:p3:234 17:p5:638 18:p5:518
+
+== The Olympic Club (Lake, Ocean) (San Francisco, California) 37.711,-122.495
+outlines near: TPC Harding Park way/16753068 (1378 m) | San Francisco Golf Club way/16753994 (1544 m) | Olympic Club Lake Course way/1417078425 (165 m) | Olympic Club Golf Course relation/3573537 (397 m)
+outline used: Olympic Club Lake Course way/1417078425
+18 hole lines (inside outline), 28 greens, 26 pins
+PICKER: no (one course)
+LOOP : 18 holes, par 70, 7156 yd (tee to green centre)
+  1:p5:524 2:p4:446 3:p3:262 4:p4:417 5:p4:494 6:p4:498 7:p4:315 8:p3:213 9:p4:451 10:p4:411 11:p4:441 12:p4:463 13:p3:201 14:p4:414 15:p3:159 16:p5:581 17:p4:521 18:p4:345
+
+== Oakland Hills Country Club (Bloomfield Hills, Michigan) 42.544,-83.24
+outlines near: Birmingham Country Club way/294239607 (1215 m) | Lincoln Hills Golf Course way/294239614 (1258 m)
+outline used: Lincoln Hills Golf Course way/294239614
+8 hole lines (inside outline), 7 greens, 0 pins
+PICKER: no (one course)
+LOOP : 8 holes, par 32, 2682 yd (tee to green centre)
+  1:p5:489 2:p3:146 3:p4:374 4:p4:319 5:p4:340 6:p4:333 7:p3:199 8:p5:482
+
+== Quail Hollow Club (Charlotte, North Carolina) 35.106,-80.853
+outlines near: Quail Hollow Club way/877659537 (1352 m)
+outline used: Quail Hollow Club way/877659537
+12 hole lines (inside outline), 17 greens, 0 pins
+PICKER: no (one course)
+LOOP : 12 holes, par 49, 5352 yd (tee to green centre)
+  1:p4:490 2:p4:427 3:p4:537 5:p4:438 6:p3:247 7:p5:541 8:p4:344 9:p4:484 10:p5:547 11:p4:414 12:p4:440 18:p4:443
+  ISSUES: 10 no green outline
