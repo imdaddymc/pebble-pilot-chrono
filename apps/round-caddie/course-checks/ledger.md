@@ -61,3 +61,13 @@ NONE = no holes mapped, so the app only offers Nearest green.
 | 2026-12-02 | Riviera CC | Pacific Palisades, CA | US | MAP | holes 6 and 16 not mapped; other 16 pars match |
 | 2026-12-02 | Medinah CC (No. 1, 2, 3) | Medinah, IL | US | MAP | picker names all 3 from the map. No. 1 all 18 pars match. No. 2 has no pars mapped. No. 3 par 72 but holes 8, 9 and 11-18 differ from the GolfPass card; No. 3 was redesigned recently, so the card may be the stale one (unverified) |
 | 2026-12-02 | Southern Hills CC | Tulsa, OK | US | OK | main course all 18 pars match; picker also offers the 9-hole course. Map has no course names, so they show as East (main) and West (9-hole) |
+| 2026-12-03 | Westmount G&CC | Kitchener, ON | Canada | NONE | no course outline near the point and none found by name |
+| 2026-12-03 | Beacon Hall | Aurora, ON | Canada | MAP | found by name; holes 12 and 18 pars swapped in the map (12 mapped 4, card 5; 18 mapped 5, card 4); others match |
+| 2026-12-03 | Shaughnessy G&CC | Vancouver, BC | Canada | OK | par 73, all 18 pars match |
+| 2026-12-03 | Kananaskis Country (Mt. Kidd, Mt. Lorette) | Kananaskis, AB | Canada | MAP | outline mapped but no holes, so the app offers Nearest green only |
+| 2026-12-03 | Laval-sur-le-Lac (Blue, Green) | Laval, QC | Canada | MAP | picker shows both (as East = Blue, West = Green; map has no course names). Green all 18 pars match; Blue holes 10 and 18 mapped par 5, card par 4 |
+| 2026-12-03 | Pine Valley (+ Short Course) | Pine Valley, NJ | US | OK | main course all 18 pars match; picker also offers the 10-hole short course (as East/West, no names in the map) |
+| 2026-12-03 | Baltusrol (Lower, Upper) | Springfield, NJ | US | MAP | only Lower mapped (all 18 pars match); Upper not mapped, so no picker |
+| 2026-12-03 | Olympic Club Lake (Ocean separate) | San Francisco, CA | US | OK | Lake has its own outline; pars match except 17 mapped par 4 (championship setup, par 70) vs member card par 5. Ocean not compared |
+| 2026-12-03 | Oakland Hills (South, North) | Bloomfield Hills, MI | US | NONE | no Oakland Hills outline near the point; the checker wrongly took Lincoln Hills by a shared word (checker fixed). Recheck by name |
+| 2026-12-03 | Quail Hollow Club | Charlotte, NC | US | MAP | holes 4 and 13-17 not mapped; other 12 pars match the 2025 PGA card |

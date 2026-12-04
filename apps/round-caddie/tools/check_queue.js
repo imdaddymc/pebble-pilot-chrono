@@ -95,12 +95,13 @@ async function checkOne(c) {
   });
   var here = { lat: c.lat, lon: c.lon };
   // The app's course list: outlines near the point. Pick the one holding the point,
-  // else the nearest whose name shares a word with the requested name.
+  // else the nearest whose name contains the first distinctive word of the requested name
+  // (any shared word was too loose: "Hills" matched Lincoln Hills for Oakland Hills).
   var holding = outlines.filter(function (o) { return o.polys.some(function (p) { return g.pointInPoly(here, p); }); });
   var outline = holding[0];
   if (!outline) {
     var words = c.name.toLowerCase().split(/\W+/).filter(function (w) { return w.length > 3 && !/golf|club|course|country/.test(w); });
-    var named = outlines.filter(function (o) { return words.some(function (w) { return o.name.toLowerCase().indexOf(w) >= 0; }); });
+    var named = outlines.filter(function (o) { return words.length && o.name.toLowerCase().indexOf(words[0]) >= 0; });
     named.sort(function (a, b) { return g.distance(here, g.centroid(a.polys[0])) - g.distance(here, g.centroid(b.polys[0])); });
     outline = named[0];
   }
