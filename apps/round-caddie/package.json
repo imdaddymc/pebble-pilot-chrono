@@ -1,0 +1,87 @@
+{
+  "name": "round-caddie",
+  "author": "Hussain",
+  "version": "1.0.1",
+  "keywords": [
+    "pebble-app"
+  ],
+  "private": true,
+  "dependencies": {
+    "@rebble/clay": "^1.1.0"
+  },
+  "pebble": {
+    "displayName": "Round Caddie",
+    "uuid": "b49ab220-0413-47cc-9ad0-6dbf0f951583",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "targetPlatforms": [
+      "gabbro"
+    ],
+    "watchapp": {
+      "watchface": false
+    },
+    "capabilities": [
+      "configurable",
+      "location"
+    ],
+    "messageKeys": [
+      "Cmd",
+      "Arg",
+      "Type",
+      "Text",
+      "Sub",
+      "Index",
+      "Count",
+      "Hole",
+      "HoleCount",
+      "Par",
+      "Front",
+      "Center",
+      "Back",
+      "Accuracy",
+      "Strokes",
+      "Shot",
+      "FromMark",
+      "Units",
+      "Vibe",
+      "AutoAdvance",
+      "Prev",
+      "Next"
+    ],
+    "resources": {
+      "media": [
+        {
+          "type": "font",
+          "name": "FONT_BIG_72",
+          "file": "fonts/BarlowSemiCondensed-Bold.ttf",
+          "characterRegex": "[0-9-]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_MED_24",
+          "file": "fonts/BarlowSemiCondensed-Bold.ttf",
+          "characterRegex": "[0-9A-Z -]"
+        }
+      ]
+    },
+    "usesPermissions": [
+      {
+        "name": "Location",
+        "reason": "Measures your distance to the green and the length of each shot.",
+        "required": true
+      },
+      {
+        "name": "Internet",
+        "reason": "Looks up golf courses, holes and greens from OpenStreetMap.",
+        "required": true,
+        "parameters": {
+          "domains": [
+            "overpass-api.de",
+            "overpass.private.coffee",
+            "maps.mail.ru"
+          ]
+        }
+      }
+    ]
+  }
+}

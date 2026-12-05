@@ -2,7 +2,7 @@ name: Build watch face
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'claude/**']
     tags: ['v*']
   pull_request:
   workflow_dispatch:
@@ -95,3 +95,116 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME}" --notes "Watch faces ${GITHUB_REF_NAME}" 2>/dev/null || true
           gh release upload "${GITHUB_REF_NAME}" build/*.pbw --clobber
+
+  app:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [round-caddie]
+    defaults:
+      run:
+        working-directory: apps/${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Unit tests
+        run: node tools/test_geometry.js
+
+      - name: Phone-side flow tests (scripted round)
+        run: node tools/test_flows.js
+
+      - name: Daily course check (queue from course-checks/queue.json, main OSM API)
+        continue-on-error: true
+        timeout-minutes: 10
+        run: node tools/check_queue.js 2>&1 | tee course-check.txt
+
+      - name: Live course data check (OpenStreetMap, Greater Toronto Area)
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          node tools/check_courses.js \
+            "Don Valley|way/24158446|43.7475|-79.4167" \
+            "Tam O'Shanter|way/24885329|43.7892|-79.2960" \
+            "Scarlett Woods|way/31812131|43.6818|-79.5042" \
+            "Angus Glen|relation/16662983|43.8984|-79.3327" \
+            "Royal Woodbine|relation/21436619|43.6869|-79.5888" 2>&1 | tee osm-check.txt
+          node tools/inspect_clubs.js "Oakville|Cardinal|Angus" 2>&1 | tee -a osm-check.txt
+
+      - name: Install Pebble SDK
+        run: |
+          uv tool install pebble-tool --python 3.13
+          yes | pebble sdk install latest
+          pebble --version
+
+      - name: Screenshot build with sample data
+        continue-on-error: true
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsdl2-2.0-0 libglib2.0-0 libpixman-1-0 zlib1g
+          DEMO=1 pebble build
+          mkdir -p screenshots
+          for plat in $(node -p "require('./package.json').pebble.targetPlatforms.join(' ')"); do
+            pebble install --emulator $plat --vnc
+            sleep 5
+            pebble screenshot --emulator $plat --vnc --no-open screenshots/$plat-hole.png
+            pebble emu-tap --emulator $plat --vnc || true
+            sleep 3
+            pebble screenshot --emulator $plat --vnc --no-open screenshots/$plat-help.png
+            pebble emu-tap --emulator $plat --vnc || true
+            sleep 3
+            pebble screenshot --emulator $plat --vnc --no-open screenshots/$plat-scorecard.png
+            pebble emu-tap --emulator $plat --vnc || true
+            sleep 3
+            pebble screenshot --emulator $plat --vnc --no-open screenshots/$plat-courses.png
+            pebble emu-tap --emulator $plat --vnc || true
+            sleep 3
+            pebble screenshot --emulator $plat --vnc --no-open screenshots/$plat-pick-course.png
+            pebble kill || true
+          done
+          pebble clean
+
+      - name: Build .pbw
+        run: pebble build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app }}
+          path: |
+            apps/${{ matrix.app }}/build/*.pbw
+            apps/${{ matrix.app }}/screenshots/*.png
+            apps/${{ matrix.app }}/osm-check.txt
+            apps/${{ matrix.app }}/course-check.txt
+          if-no-files-found: warn
+
+      - name: Publish build-output branch (latest .pbw and screenshots)
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/claude/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP: ${{ matrix.app }}
+        run: |
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          SRC="$PWD"
+          cd "$RUNNER_TEMP"
+          for attempt in 1 2 3 4 5; do
+            rm -rf out
+            if git clone -q --depth 1 -b build-output "$REMOTE" out 2>/dev/null; then :; else
+              mkdir out && git -C out init -q -b build-output
+            fi
+            rm -rf "out/$APP" && mkdir -p "out/$APP"
+            cp "$SRC"/build/*.pbw "out/$APP/"
+            cp "$SRC"/screenshots/*.png "out/$APP/" 2>/dev/null || true
+            cp "$SRC"/osm-check.txt "out/$APP/" 2>/dev/null || true
+          cp "$SRC"/course-check.txt "out/$APP/" 2>/dev/null || true
+            git -C out add -A
+            git -C out -c user.name="github-actions" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Build of ${GITHUB_SHA::7} ($APP)" || exit 0
+            if git -C out push -q "$REMOTE" build-output; then exit 0; fi
+            sleep $((attempt * 3))
+          done
+          exit 1

@@ -1,0 +1,48 @@
+# Round Caddie
+
+Golf GPS app for Pebble Round 2. Pick a nearby course, then the watch shows the distance to the
+front, centre and back of the green for the hole you are on, counts your strokes and measures
+each shot with GPS.
+
+Get it free on the [Pebble store](https://apps.repebble.com/c9ef57cafae2496b950b9797). If it helps your game, you can [tip the developer on Ko-fi](https://ko-fi.com/roundcaddie).
+
+## Buttons on the hole screen
+
+| Button | Press | Hold |
+| --- | --- | --- |
+| Up | Previous hole | Undo last stroke |
+| Select | Mark a shot here (counts a stroke and saves the GPS spot) | Add a stroke without GPS (putt or penalty) |
+| Down | Next hole | Scorecard |
+| Back | Course list | |
+
+Hints sit next to each button on every screen: arrows by Up and Down (with the neighbouring
+hole numbers on the hole screen), a dot by Select, and a back arrow on the left. The first time
+you open a hole, a card shows the hold actions. The dot by "GPS" shows fix quality: green is
+within 8 m, amber within 20 m, red worse.
+"SO FAR" is how far you have walked from your last marked shot, so you can read how far the
+ball went before you hit the next one. "LAST" is the length of your previous marked shot.
+
+In the course list, hold Select to search again. In the scorecard, hold Select on "End round".
+
+## Where the data comes from
+
+- **Location** comes from your phone's GPS, through the Pebble app. The watch has no GPS.
+  Allow the Pebble app to use location (on Android, "Allow all the time" keeps it working with
+  the phone screen off).
+- **Courses, holes and greens** come from OpenStreetMap (golf=hole lines, golf=green outlines,
+  golf=pin points) through the free Overpass API. Coverage varies: if a course has greens but
+  no hole lines, use "Nearest green". Anyone can add a course at openstreetmap.org.
+- A loaded course is cached on the phone, so it works with weak signal on later rounds.
+- The round lives on the phone and resumes for 14 hours if you leave the app.
+
+## Battery
+
+The watch only redraws when a new distance arrives (about once a second while GPS is moving).
+The GPS cost is on the phone.
+
+## Building
+
+CI builds it with `pebble build`. `DEMO=1 pebble build` makes a screenshot build with sample
+data where a tap cycles hole, scorecard and course list.
+`node tools/test_geometry.js` checks the distance maths offline, and
+`node tools/test_overpass.js <lat> <lon>` checks live course data.
