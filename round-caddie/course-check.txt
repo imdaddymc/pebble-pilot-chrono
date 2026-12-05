@@ -1,83 +1,7 @@
-Course check 2026-12-03: 10 courses
+Course check 2026-12-04: 10 courses
 
-== Westmount Golf and Country Club (Kitchener, Ontario) 43.464,-80.54
+== Oakland Hills Country Club (South, North) (Bloomfield Hills, Michigan) 42.564,-83.256
 outlines near: none
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-geocoder found no golf course named "Westmount Golf and Country Club"
-
-== Beacon Hall Golf Club (Aurora, Ontario) 44.009,-79.412
-outlines near: Magna Golf Club way/23167250 (1170 m) | Westview Golf Club way/43934795 (2060 m)
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 43.9765,-79.4449 (Beacon Hall Golf Club)
-outlines near: Beacon Hall Golf Club way/23271616 (402 m) | Bloomington Downs Golf Course way/43934801 (1945 m) | Lebovic Golf Club relation/21197436 (2124 m)
-outline used: Beacon Hall Golf Club way/23271616
-18 hole lines (inside outline), 22 greens, 0 pins
-PICKER: no (one course)
-LOOP : 18 holes, par 72, 6879 yd (tee to green centre)
-  1:p4:401 2:p4:343 3:p3:214 4:p5:625 5:p4:424 6:p4:333 7:p5:491 8:p3:185 9:p4:444 10:p5:577 11:p3:173 12:p4:521 13:p4:408 14:p3:195 15:p5:488 16:p3:240 17:p4:401 18:p5:416
-
-== Shaughnessy Golf and Country Club (Vancouver, British Columbia) 49.228,-123.2
-outlines near: Point Grey Golf & Country Club way/31399643 (1187 m) | Musqueam Golf & Learning Academy way/58801882 (642 m) | Shaughnessy Golf Course relation/1425001 (943 m)
-outline used: Shaughnessy Golf Course relation/1425001
-18 hole lines (inside outline), 21 greens, 18 pins
-PICKER: no (one course)
-LOOP : 18 holes, par 73, 6494 yd (tee to green centre)
-  1:p5:469 2:p4:382 3:p3:198 4:p4:375 5:p5:437 6:p4:364 7:p5:507 8:p3:181 9:p4:377 10:p4:453 11:p5:468 12:p3:156 13:p4:400 14:p4:300 15:p5:531 16:p4:317 17:p3:143 18:p4:436
-
-== Kananaskis Country Golf Course (Mt. Kidd, Mt. Lorette) (Kananaskis, Alberta) 50.93,-115.14
-outlines near: Kananaskis Country Golf Course relation/2454914 (3040 m)
-outline used: Kananaskis Country Golf Course relation/2454914
-RESULT: no holes mapped (0 hole lines nearby); the app offers Nearest green only
-
-== Club Laval-sur-le-Lac (Laval, Quebec) 45.52,-73.88
-outlines near: Laval-Sur-Le-Lac way/30425959 (1383 m) | Club de Golf Islesmere way/44664423 (2524 m) | Club de Golf St-Raphaël Blue relation/1203801 (2128 m)
-outline used: Laval-Sur-Le-Lac way/30425959
-  hole tags x2: handicap=10 par=… ref=…
-  hole tags x1: handicap=16 par=… ref=…
-  hole tags x2: handicap=2 par=… ref=…
-  hole tags x2: handicap=12 par=… ref=…
-  hole tags x3: handicap=18 par=… ref=…
-  hole tags x2: handicap=4 par=… ref=…
-  hole tags x2: handicap=14 par=… ref=…
-  hole tags x3: handicap=6 par=… ref=…
-36 hole lines (inside outline), 41 greens, 0 pins
-PICKER: yes, 2 courses: East, West
-LOOP East: 18 holes, par 73, 6964 yd (tee to green centre)
-  1:p5:557 2:p4:420 3:p3:176 4:p5:560 5:p4:377 6:p3:229 7:p4:329 8:p4:438 9:p4:458 10:p5:471 11:p4:442 12:p4:353 13:p5:561 14:p3:147 15:p4:410 16:p4:371 17:p3:192 18:p5:473
-LOOP West: 18 holes, par 71, 6608 yd (tee to green centre)
-  1:p5:585 2:p3:146 3:p4:389 4:p4:353 5:p5:530 6:p4:448 7:p3:181 8:p4:403 9:p4:365 10:p5:490 11:p3:180 12:p4:448 13:p3:167 14:p4:354 15:p4:403 16:p4:420 17:p3:207 18:p5:539
-
-== Pine Valley Golf Club (Pine Valley, New Jersey) 39.787,-74.972
-outlines near: Pine Valley Country Club way/820204638 (180 m)
-outline used: Pine Valley Country Club way/820204638
-  hole tags x18: par=… ref=…
-  hole tags x10: course_name=Short Course par=… ref=…
-  hole tags x2: 
-30 hole lines (inside outline), 35 greens, 0 pins
-PICKER: yes, 2 courses: East, West
-LOOP East: 18 holes, par 70, 6859 yd (tee to green centre)
-  1:p4:358 2:p4:367 3:p3:198 4:p4:482 5:p3:232 6:p4:374 7:p5:635 8:p4:317 9:p4:457 10:p3:159 11:p4:388 12:p4:326 13:p4:474 14:p3:209 15:p5:611 16:p4:473 17:p4:328 18:p4:471
-LOOP West: 10 holes, par 30, 1923 yd (tee to green centre)
-  1:p3:134 2:p3:175 3:p3:189 4:p3:178 5:p3:324 6:p3:180 7:p3:230 8:p3:164 9:p3:159 10:p3:190
-
-== Baltusrol Golf Club (Lower, Upper) (Springfield, New Jersey) 40.702,-74.342
-outlines near: Baltusrol Golf Course way/39835869 (883 m)
-outline used: Baltusrol Golf Course way/39835869
-18 hole lines (inside outline), 27 greens, 18 pins
-PICKER: no (one course)
-LOOP : 18 holes, par 72, 7211 yd (tee to green centre)
-  1:p5:474 2:p4:359 3:p4:491 4:p3:191 5:p4:415 6:p4:474 7:p5:468 8:p4:383 9:p3:208 10:p4:458 11:p4:384 12:p3:211 13:p4:436 14:p4:414 15:p4:455 16:p3:234 17:p5:638 18:p5:518
-
-== The Olympic Club (Lake, Ocean) (San Francisco, California) 37.711,-122.495
-outlines near: TPC Harding Park way/16753068 (1378 m) | San Francisco Golf Club way/16753994 (1544 m) | Olympic Club Lake Course way/1417078425 (165 m) | Olympic Club Golf Course relation/3573537 (397 m)
-outline used: Olympic Club Lake Course way/1417078425
-18 hole lines (inside outline), 28 greens, 26 pins
-PICKER: no (one course)
-LOOP : 18 holes, par 70, 7156 yd (tee to green centre)
-  1:p5:524 2:p4:446 3:p3:262 4:p4:417 5:p4:494 6:p4:498 7:p4:315 8:p3:213 9:p4:451 10:p4:411 11:p4:441 12:p4:463 13:p3:201 14:p4:414 15:p3:159 16:p5:581 17:p4:521 18:p4:345
-
-== Oakland Hills Country Club (Bloomfield Hills, Michigan) 42.544,-83.24
-outlines near: Birmingham Country Club way/294239607 (1215 m) | Lincoln Hills Golf Course way/294239614 (1258 m)
 RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
 retry at geocoded point 42.5420,-83.2717 (Oakland Hills Country Club)
 outlines near: North Course at Oakland Hills Country Club way/1053337533 (715 m) | Oakland Hills Country Club relation/14059170 (29 m)
@@ -87,11 +11,79 @@ PICKER: no (one course)
 LOOP : 18 holes, par 72, 7256 yd (tee to green centre)
   1:p4:425 2:p5:536 3:p3:218 4:p4:473 5:p4:489 6:p4:387 7:p4:421 8:p5:471 9:p3:254 10:p4:445 11:p4:452 12:p5:576 13:p3:183 14:p4:467 15:p4:377 16:p4:374 17:p3:236 18:p5:472
 
-== Quail Hollow Club (Charlotte, North Carolina) 35.106,-80.853
-outlines near: Quail Hollow Club way/877659537 (1352 m)
-outline used: Quail Hollow Club way/877659537
-12 hole lines (inside outline), 17 greens, 0 pins
+== Mississaugua Golf and Country Club (Mississauga, Ontario) 43.566,-79.617
+outlines near: Mississaugua Golf & Country Club way/488031921 (1648 m) | Credit Valley Golf & Country Club way/488447108 (2733 m)
+outline used: Mississaugua Golf & Country Club way/488031921
+12 hole lines (inside outline), 20 greens, 1 pins
 PICKER: no (one course)
-LOOP : 12 holes, par 49, 5352 yd (tee to green centre)
-  1:p4:490 2:p4:427 3:p4:537 5:p4:438 6:p3:247 7:p5:541 8:p4:344 9:p4:484 10:p5:547 11:p4:414 12:p4:440 18:p4:443
+LOOP : 12 holes, par 48, 4693 yd (tee to green centre)
+  1:p4:431 8:p4:423 9:p4:421 10:p3:132 11:p4:479 12:p5:583 13:p5:544 14:p3:182 15:p4:362 16:p4:394 17:p4:314 18:p4:428
+
+== Victoria Golf Club (Oak Bay, British Columbia) 48.417,-123.297
+outlines near: Victoria Golf Club relation/2579054 (337 m)
+outline used: Victoria Golf Club relation/2579054
+18 hole lines (inside outline), 19 greens, 18 pins
+PICKER: no (one course)
+LOOP : 18 holes, par 70, 6066 yd (tee to green centre)
+  1:p5:515 2:p3:140 3:p4:401 4:p4:379 5:p4:333 6:p4:346 7:p4:361 8:p3:121 9:p3:193 10:p4:343 11:p4:462 12:p5:537 13:p3:161 14:p3:193 15:p4:361 16:p4:386 17:p5:449 18:p4:385
+
+== Royal Colwood Golf Club (Victoria, British Columbia) 48.447,-123.457
+outlines near: Juan de Fuca Golf Course way/25730654 (226 m) | Royal Colwood Golf Club relation/2557711 (1974 m)
+outline used: Royal Colwood Golf Club relation/2557711
+RESULT: no holes mapped (0 hole lines nearby); the app offers Nearest green only
+
+== Bear Mountain (Mountain, Valley) (Langford, British Columbia) 48.466,-123.531
+outlines near: Bear Mountain Resort - Mountain Course relation/2045136 (788 m) | Bear Mountain Resort - Valley Course relation/6103426 (2190 m)
+outline used: Bear Mountain Resort - Mountain Course relation/2045136
+18 hole lines (inside outline), 21 greens, 11 pins
+PICKER: no (one course)
+LOOP : 18 holes, par 70, 6194 yd (tee to green centre)
+  1:p5:481 2:p4:352 3:p4:366 4:p3:137 5:p4:346 6:p4:399 7:p3:157 8:p4:446 9:p4:413 10:p3:112 11:p4:410 12:p4:463 13:p5:465 14:p3:133 15:p4:450 16:p3:168 17:p4:313 18:p5:583
+
+== Ashburn Golf Club (Halifax, Nova Scotia) 44.66,-63.63
+outlines near: Ashburn Golf Club Old Course relation/14109939 (1558 m)
+outline used: Ashburn Golf Club Old Course relation/14109939
+3 hole lines (inside outline), 3 greens, 1 pins
+PICKER: no (one course)
+LOOP : 3 holes, par 10, 636 yd (tee to green centre)
+  1:p4:297 2:p3:175 8:p3:164
+  ISSUES: 8 no green outline
+
+== Valhalla Golf Club (Louisville, Kentucky) 38.247,-85.484
+outlines near: Valhalla Golf Club way/59737644 (1180 m) | Lake Forest Country Club relation/20433393 (2907 m)
+outline used: Valhalla Golf Club way/59737644
+13 hole lines (inside outline), 14 greens, 0 pins
+PICKER: no (one course)
+LOOP : 13 holes, par 54, 5316 yd (tee to green centre)
+  1:p4:425 2:p5:488 3:p3:205 4:p4:344 5:p4:435 6:p4:459 7:p5:534 8:p3:167 9:p4:399 10:p5:583 12:p4:443 13:p4:338 18:p5:496
   ISSUES: 10 no green outline
+
+== Congressional Country Club (Blue, Gold) (Bethesda, Maryland) 39.006,-77.173
+outlines near: Burning Tree Country Club way/45759322 (2077 m) | Bethesda Country Club way/45759323 (2091 m) | Congressional Country Club way/907803844 (1365 m) | TPC Potomac at Avanel Farm relation/357652 (2867 m)
+outline used: Congressional Country Club way/907803844
+  hole tags x18: golf:course:name=Blue at Congressional par=… ref=…
+  hole tags x8: golf:course:name=Gold ref=…
+  hole tags x1: 
+27 hole lines (inside outline), 29 greens, 24 pins
+PICKER: yes, 2 courses: Blue at Congressional, Gold
+LOOP Blue at Congressional: 18 holes, par 70, 7566 yd (tee to green centre)
+  1:p4:388 2:p3:267 3:p4:464 4:p4:463 5:p4:411 6:p5:559 7:p3:187 8:p4:368 9:p5:653 10:p3:161 11:p4:540 12:p4:429 13:p3:196 14:p4:435 15:p4:484 16:p4:592 17:p4:452 18:p4:517
+LOOP Gold: 8 holes, par 0, 2820 yd (tee to green centre)
+  1:p?:432 2:p?:357 3:p?:226 4:p?:399 15:p?:411 16:p?:384 17:p?:404 18:p?:207
+  ISSUES: 1 no par; 2 no par; 3 no par; 4 no par; 15 no par; 16 no par; 17 no par; 18 no par
+
+== East Lake Golf Club (Atlanta, Georgia) 33.744,-84.302
+outlines near: East Lake Golf Club way/25587469 (175 m) | The Villages of East Lake way/257979924 (1005 m) | Charlie Yates Golf Course relation/142998 (1564 m)
+outline used: East Lake Golf Club way/25587469
+18 hole lines (inside outline), 27 greens, 18 pins
+PICKER: no (one course)
+LOOP : 18 holes, par 70, 7006 yd (tee to green centre)
+  1:p4:475 2:p3:200 3:p4:412 4:p4:427 5:p4:440 6:p5:488 7:p4:490 8:p4:351 9:p3:225 10:p4:421 11:p3:202 12:p4:352 13:p4:445 14:p4:570 15:p3:158 16:p4:448 17:p4:335 18:p5:567
+
+== Bay Hill Club (Orlando, Florida) 28.46,-81.512
+outlines near: Bay Hill Golf Club relation/5462405 (564 m) | Isleworth Country Club relation/21236557 (2887 m)
+outline used: Bay Hill Golf Club relation/5462405
+18 hole lines (inside outline), 22 greens, 18 pins
+PICKER: no (one course)
+LOOP : 18 holes, par 72, 6900 yd (tee to green centre)
+  1:p4:442 2:p3:227 3:p4:386 4:p5:490 5:p4:381 6:p5:355 7:p3:196 8:p4:441 9:p4:482 10:p4:377 11:p4:395 12:p5:566 13:p4:374 14:p3:212 15:p4:438 16:p5:501 17:p3:178 18:p4:459
