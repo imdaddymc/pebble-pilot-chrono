@@ -1,12 +1,12 @@
-{"date": "2026-12-03", "courses": [
- {"name": "Westmount Golf and Country Club", "place": "Kitchener, Ontario", "lat": 43.4640, "lon": -80.5400},
- {"name": "Beacon Hall Golf Club", "place": "Aurora, Ontario", "lat": 44.0090, "lon": -79.4120},
- {"name": "Shaughnessy Golf and Country Club", "place": "Vancouver, British Columbia", "lat": 49.2280, "lon": -123.2000},
- {"name": "Kananaskis Country Golf Course (Mt. Kidd, Mt. Lorette)", "place": "Kananaskis, Alberta", "lat": 50.9300, "lon": -115.1400},
- {"name": "Club Laval-sur-le-Lac", "place": "Laval, Quebec", "lat": 45.5200, "lon": -73.8800},
- {"name": "Pine Valley Golf Club", "place": "Pine Valley, New Jersey", "lat": 39.7870, "lon": -74.9720},
- {"name": "Baltusrol Golf Club (Lower, Upper)", "place": "Springfield, New Jersey", "lat": 40.7020, "lon": -74.3420},
- {"name": "The Olympic Club (Lake, Ocean)", "place": "San Francisco, California", "lat": 37.7110, "lon": -122.4950},
- {"name": "Oakland Hills Country Club", "place": "Bloomfield Hills, Michigan", "lat": 42.5440, "lon": -83.2400},
- {"name": "Quail Hollow Club", "place": "Charlotte, North Carolina", "lat": 35.1060, "lon": -80.8530}
+{"date": "2026-12-04", "courses": [
+ {"name": "Oakland Hills Country Club (South, North)", "place": "Bloomfield Hills, Michigan", "lat": 42.5640, "lon": -83.2560},
+ {"name": "Mississaugua Golf and Country Club", "place": "Mississauga, Ontario", "lat": 43.5660, "lon": -79.6170},
+ {"name": "Victoria Golf Club", "place": "Oak Bay, British Columbia", "lat": 48.4170, "lon": -123.2970},
+ {"name": "Royal Colwood Golf Club", "place": "Victoria, British Columbia", "lat": 48.4470, "lon": -123.4570},
+ {"name": "Bear Mountain (Mountain, Valley)", "place": "Langford, British Columbia", "lat": 48.4660, "lon": -123.5310},
+ {"name": "Ashburn Golf Club", "place": "Halifax, Nova Scotia", "lat": 44.6600, "lon": -63.6300},
+ {"name": "Valhalla Golf Club", "place": "Louisville, Kentucky", "lat": 38.2470, "lon": -85.4840},
+ {"name": "Congressional Country Club (Blue, Gold)", "place": "Bethesda, Maryland", "lat": 39.0060, "lon": -77.1730},
+ {"name": "East Lake Golf Club", "place": "Atlanta, Georgia", "lat": 33.7440, "lon": -84.3020},
+ {"name": "Bay Hill Club", "place": "Orlando, Florida", "lat": 28.4600, "lon": -81.5120}
 ]}
