@@ -71,3 +71,13 @@ NONE = no holes mapped, so the app only offers Nearest green.
 | 2026-12-03 | Olympic Club Lake (Ocean separate) | San Francisco, CA | US | OK | Lake has its own outline; pars match except 17 mapped par 4 (championship setup, par 70) vs member card par 5. Ocean not compared |
 | 2026-12-03 | Oakland Hills (South, North) | Bloomfield Hills, MI | US | NONE | no Oakland Hills outline near the point; the checker wrongly took Lincoln Hills by a shared word (checker fixed). Recheck by name |
 | 2026-12-03 | Quail Hollow Club | Charlotte, NC | US | MAP | holes 4 and 13-17 not mapped; other 12 pars match the 2025 PGA card |
+| 2026-12-04 | Oakland Hills (South, North) (recheck) | Bloomfield Hills, MI | US | OK | found by name. South par 72, pars match the member card (8 and 18 par 5; 4 in championship setup). North has its own outline, so it shows as a separate course |
+| 2026-12-04 | Mississaugua G&CC | Mississauga, ON | Canada | MAP | holes 2-7 not mapped; other 12 pars match |
+| 2026-12-04 | Victoria Golf Club | Oak Bay, BC | Canada | OK | par 70, all 18 pars match |
+| 2026-12-04 | Royal Colwood | Victoria, BC | Canada | MAP | outline mapped but no holes, so Nearest green only |
+| 2026-12-04 | Bear Mountain (Mountain, Valley) | Langford, BC | Canada | MAP | each course has its own outline. Mountain hole 12 mapped par 4, card par 5; others match. Valley not compared |
+| 2026-12-04 | Ashburn Golf Club (Old) | Halifax, NS | Canada | MAP | only 3 holes mapped |
+| 2026-12-04 | Valhalla | Louisville, KY | US | MAP | holes 11 and 14-17 not mapped; other 13 pars match |
+| 2026-12-04 | Congressional (Blue, Gold) | Bethesda, MD | US | MAP | picker shows "Blue at Congressional" and "Gold". Blue mapped at the par-70 championship setup (11 and 17 par 4; older member card has them par 5). Gold only 8 holes, no pars |
+| 2026-12-04 | East Lake | Atlanta, GA | US | OK | mapped at Tour Championship par 70 (1 and 14 par 4); member card has them par 5 |
+| 2026-12-04 | Bay Hill (Championship; Charger 9 not mapped) | Orlando, FL | US | OK | par 72, all 18 pars match; hole 6 line ~230 yd short (drawn across the water) |
