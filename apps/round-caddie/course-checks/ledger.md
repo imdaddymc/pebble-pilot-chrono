@@ -81,3 +81,11 @@ NONE = no holes mapped, so the app only offers Nearest green.
 | 2026-12-04 | Congressional (Blue, Gold) | Bethesda, MD | US | MAP | picker shows "Blue at Congressional" and "Gold". Blue mapped at the par-70 championship setup (11 and 17 par 4; older member card has them par 5). Gold only 8 holes, no pars |
 | 2026-12-04 | East Lake | Atlanta, GA | US | OK | mapped at Tour Championship par 70 (1 and 14 par 4); member card has them par 5 |
 | 2026-12-04 | Bay Hill (Championship; Charger 9 not mapped) | Orlando, FL | US | OK | par 72, all 18 pars match; hole 6 line ~230 yd short (drawn across the water) |
+| 2026-12-05 | London Hunt & CC | London, ON | Canada | MAP | found by name; hole 10 mapped par 4, card par 5; others match |
+| 2026-12-05 | Credit Valley G&CC | Mississauga, ON | Canada | NONE | no course outline near the point and none found by name |
+| 2026-12-05 | Lambton G&CC | Toronto, ON | Canada | MAP | all 18 holes mapped but no pars |
+| 2026-12-05 | Royal Ottawa (Main, Royal Nine) | Gatineau, QC | Canada | MAP | 27 holes with no course names: picker shows an 18 made of the Royal Nine + Main back nine (back nine pars match) and the Main front nine on its own (holes 5 and 9 pars differ from the card) |
+| 2026-12-05 | Marine Drive GC | Vancouver, BC | Canada | MAP | holes 4-7 not mapped; hole 13 mapped par 4, card par 5; others match |
+| 2026-12-05 | Harbour Town Golf Links | Hilton Head Island, SC | US | OK | par 71, all 18 pars match |
+| 2026-12-05 | Colonial CC | Fort Worth, TX | US | MAP | holes 3, 4, 5 and 8 not mapped; other 14 pars match |
+| 2026-12-05 | Muirfield Village | Dublin, OH | US | OK | par 72, all 18 pars match |
