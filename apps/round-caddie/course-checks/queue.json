@@ -1,12 +1,12 @@
-{"date": "2026-12-04", "courses": [
- {"name": "Oakland Hills Country Club (South, North)", "place": "Bloomfield Hills, Michigan", "lat": 42.5640, "lon": -83.2560},
- {"name": "Mississaugua Golf and Country Club", "place": "Mississauga, Ontario", "lat": 43.5660, "lon": -79.6170},
- {"name": "Victoria Golf Club", "place": "Oak Bay, British Columbia", "lat": 48.4170, "lon": -123.2970},
- {"name": "Royal Colwood Golf Club", "place": "Victoria, British Columbia", "lat": 48.4470, "lon": -123.4570},
- {"name": "Bear Mountain (Mountain, Valley)", "place": "Langford, British Columbia", "lat": 48.4660, "lon": -123.5310},
- {"name": "Ashburn Golf Club", "place": "Halifax, Nova Scotia", "lat": 44.6600, "lon": -63.6300},
- {"name": "Valhalla Golf Club", "place": "Louisville, Kentucky", "lat": 38.2470, "lon": -85.4840},
- {"name": "Congressional Country Club (Blue, Gold)", "place": "Bethesda, Maryland", "lat": 39.0060, "lon": -77.1730},
- {"name": "East Lake Golf Club", "place": "Atlanta, Georgia", "lat": 33.7440, "lon": -84.3020},
- {"name": "Bay Hill Club", "place": "Orlando, Florida", "lat": 28.4600, "lon": -81.5120}
+{"date": "2026-12-05", "courses": [
+ {"name": "London Hunt and Country Club", "place": "London, Ontario", "lat": 42.9460, "lon": -81.3420},
+ {"name": "Credit Valley Golf and Country Club", "place": "Mississauga, Ontario", "lat": 43.5810, "lon": -79.6560},
+ {"name": "Lambton Golf and Country Club", "place": "Toronto, Ontario", "lat": 43.6680, "lon": -79.5130},
+ {"name": "Royal Ottawa Golf Club", "place": "Gatineau, Quebec", "lat": 45.4560, "lon": -75.7580},
+ {"name": "Marine Drive Golf Club", "place": "Vancouver, British Columbia", "lat": 49.2160, "lon": -123.1840},
+ {"name": "Sea Island Golf Club (Seaside, Plantation)", "place": "St. Simons Island, Georgia", "lat": 31.1530, "lon": -81.3900},
+ {"name": "Harbour Town Golf Links", "place": "Hilton Head Island, South Carolina", "lat": 32.1360, "lon": -80.8110},
+ {"name": "Colonial Country Club", "place": "Fort Worth, Texas", "lat": 32.7090, "lon": -97.3700},
+ {"name": "Muirfield Village Golf Club", "place": "Dublin, Ohio", "lat": 40.1380, "lon": -83.1370},
+ {"name": "Torrey Pines North", "place": "La Jolla, California", "lat": 32.9030, "lon": -117.2470}
 ]}
