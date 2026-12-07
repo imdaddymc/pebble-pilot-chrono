@@ -1,12 +1,12 @@
-{"date": "2026-12-05", "courses": [
- {"name": "London Hunt and Country Club", "place": "London, Ontario", "lat": 42.9460, "lon": -81.3420},
- {"name": "Credit Valley Golf and Country Club", "place": "Mississauga, Ontario", "lat": 43.5810, "lon": -79.6560},
- {"name": "Lambton Golf and Country Club", "place": "Toronto, Ontario", "lat": 43.6680, "lon": -79.5130},
- {"name": "Royal Ottawa Golf Club", "place": "Gatineau, Quebec", "lat": 45.4560, "lon": -75.7580},
- {"name": "Marine Drive Golf Club", "place": "Vancouver, British Columbia", "lat": 49.2160, "lon": -123.1840},
- {"name": "Sea Island Golf Club (Seaside, Plantation)", "place": "St. Simons Island, Georgia", "lat": 31.1530, "lon": -81.3900},
- {"name": "Harbour Town Golf Links", "place": "Hilton Head Island, South Carolina", "lat": 32.1360, "lon": -80.8110},
- {"name": "Colonial Country Club", "place": "Fort Worth, Texas", "lat": 32.7090, "lon": -97.3700},
- {"name": "Muirfield Village Golf Club", "place": "Dublin, Ohio", "lat": 40.1380, "lon": -83.1370},
- {"name": "Torrey Pines North", "place": "La Jolla, California", "lat": 32.9030, "lon": -117.2470}
+{"date": "2026-12-06", "courses": [
+ {"name": "Torrey Pines North", "place": "La Jolla, California", "lat": 32.9030, "lon": -117.2470},
+ {"name": "Sea Island Seaside", "place": "St. Simons Island, Georgia", "lat": 31.1530, "lon": -81.3900},
+ {"name": "Sea Island Plantation", "place": "St. Simons Island, Georgia", "lat": 31.1530, "lon": -81.3900},
+ {"name": "Ottawa Hunt and Golf Club", "place": "Ottawa, Ontario", "lat": 45.3700, "lon": -75.7000},
+ {"name": "Weston Golf and Country Club", "place": "Toronto, Ontario", "lat": 43.6930, "lon": -79.5250},
+ {"name": "Rosedale Golf Club", "place": "Toronto, Ontario", "lat": 43.7270, "lon": -79.3940},
+ {"name": "Point Grey Golf and Country Club", "place": "Vancouver, British Columbia", "lat": 49.2180, "lon": -123.1950},
+ {"name": "TPC Scottsdale Stadium", "place": "Scottsdale, Arizona", "lat": 33.6410, "lon": -111.9130},
+ {"name": "Pasatiempo Golf Club", "place": "Santa Cruz, California", "lat": 36.9940, "lon": -122.0270},
+ {"name": "Kapalua Plantation Course", "place": "Lahaina, Hawaii", "lat": 21.0090, "lon": -156.6490}
 ]}

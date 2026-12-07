@@ -94,17 +94,18 @@ async function checkOne(c) {
     if (polys.length) outlines.push({ id: 'relation/' + r.id, name: r.tags.name || '?', polys: polys });
   });
   var here = { lat: c.lat, lon: c.lon };
-  // The app's course list: outlines near the point. Pick the one holding the point,
-  // else the nearest whose name contains the first distinctive word of the requested name
-  // (any shared word was too loose: "Hills" matched Lincoln Hills for Oakland Hills).
-  var holding = outlines.filter(function (o) { return o.polys.some(function (p) { return g.pointInPoly(here, p); }); });
-  var outline = holding[0];
-  if (!outline) {
-    var words = c.name.toLowerCase().split(/\W+/).filter(function (w) { return w.length > 3 && !/golf|club|course|country/.test(w); });
-    var named = outlines.filter(function (o) { return words.length && o.name.toLowerCase().indexOf(words[0]) >= 0; });
-    named.sort(function (a, b) { return g.distance(here, g.centroid(a.polys[0])) - g.distance(here, g.centroid(b.polys[0])); });
-    outline = named[0];
-  }
+  // The app's course list: outlines near the point. Score each outline by how many
+  // distinctive words of the requested name it contains (so "Torrey Pines North" picks the
+  // North outline even when the point sits in South). Ties go to the outline holding the
+  // point, then the nearest. With no word match, fall back to the outline holding the point.
+  var words = c.name.toLowerCase().split(/\W+/).filter(function (w) { return w.length > 3 && !/golf|club|course|country|links/.test(w); });
+  function score(o) { var n = o.name.toLowerCase(); return words.filter(function (w) { return n.indexOf(w) >= 0; }).length; }
+  function holds(o) { return o.polys.some(function (p) { return g.pointInPoly(here, p); }); }
+  var ranked = outlines.slice().sort(function (a, b) {
+    return (score(b) - score(a)) || ((holds(b) ? 1 : 0) - (holds(a) ? 1 : 0)) ||
+      (g.distance(here, g.centroid(a.polys[0])) - g.distance(here, g.centroid(b.polys[0])));
+  });
+  var outline = ranked.length && score(ranked[0]) > 0 ? ranked[0] : outlines.filter(holds)[0];
   var lines = [];
   lines.push('outlines near: ' + (outlines.map(function (o) { return o.name + ' ' + o.id + ' (' + Math.round(g.distance(here, g.centroid(o.polys[0]))) + ' m)'; }).join(' | ') || 'none'));
   if (!outline) { lines.push('RESULT: course outline not found in OpenStreetMap, so it would not appear in the app\'s list'); return lines; }
