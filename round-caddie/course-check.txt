@@ -1,86 +1,90 @@
-Course check 2026-12-05: 10 courses
-
-== London Hunt and Country Club (London, Ontario) 42.946,-81.342
-outlines near: none
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 42.9764,-81.3398 (London Hunt and Country Club)
-outlines near: Riverbend Golf Club way/124946524 (1218 m) | London Hunt and Country Club way/124951239 (117 m)
-outline used: London Hunt and Country Club way/124951239
-18 hole lines (inside outline), 25 greens, 18 pins
-PICKER: no (one course)
-LOOP : 18 holes, par 71, 6967 yd (tee to green centre)
-  1:p4:417 2:p3:210 3:p4:379 4:p5:480 5:p4:420 6:p4:447 7:p5:602 8:p3:127 9:p4:405 10:p4:575 11:p4:374 12:p4:437 13:p3:197 14:p4:398 15:p4:349 16:p5:523 17:p3:252 18:p4:375
-
-== Credit Valley Golf and Country Club (Mississauga, Ontario) 43.581,-79.656
-outlines near: none
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-geocoder found no golf course named "Credit Valley Golf and Country Club"
-
-== Lambton Golf and Country Club (Toronto, Ontario) 43.668,-79.513
-outlines near: Lambton Golf & Country Club way/31812130 (458 m)
-outline used: Lambton Golf & Country Club way/31812130
-18 hole lines (inside outline), 17 greens, 0 pins
-PICKER: no (one course)
-LOOP : 18 holes, par 0, 6273 yd (tee to green centre)
-  1:p?:449 2:p?:343 3:p?:322 4:p?:395 5:p?:153 6:p?:491 7:p?:467 8:p?:185 9:p?:339 10:p?:490 11:p?:353 12:p?:117 13:p?:292 14:p?:381 15:p?:447 16:p?:410 17:p?:220 18:p?:419
-  ISSUES: 1 no par; 2 no par; 3 no par; 4 no par; 5 no par; 6 no par; 7 no par; 8 no par; 9 no par; 10 no par; 11 no par; 12 no par; 13 no par; 14 no par; 15 no par; 16 no par; 17 no par; 18 no par
-
-== Royal Ottawa Golf Club (Gatineau, Quebec) 45.456,-75.758
-outlines near: none
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 45.4177,-75.7703 (Royal Ottawa Golf Club)
-outlines near: Club de Golf Champlain way/39285216 (876 m) | Club de Golf Rivermead way/87362601 (2778 m) | Royal Ottawa Golf Club way/87363604 (97 m) | Club de Golf Chaudière relation/4423315 (1327 m)
-outline used: Royal Ottawa Golf Club way/87363604
-  hole tags x26: par=… ref=…
-  hole tags x1: handicap=1 par=… ref=…
-27 hole lines (inside outline), 30 greens, 9 pins
-PICKER: yes, 2 courses: East, West
-LOOP East: 18 holes, par 71, 6406 yd (tee to green centre)
-  1:p4:344 2:p3:126 3:p5:467 4:p4:299 5:p5:546 6:p3:151 7:p4:355 8:p3:207 9:p4:466 10:p4:325 11:p3:166 12:p3:157 13:p4:491 14:p5:507 15:p4:437 16:p4:389 17:p4:400 18:p5:573
-LOOP West: 9 holes, par 35, 3085 yd (tee to green centre)
-  1:p5:557 2:p4:450 3:p3:186 4:p4:440 5:p4:333 6:p3:183 7:p4:324 8:p3:165 9:p5:447
-
-== Marine Drive Golf Club (Vancouver, British Columbia) 49.216,-123.184
-outlines near: Point Grey Golf & Country Club way/31399643 (865 m) | McCleery Golf Course way/37058592 (1239 m) | Marine Drive Golf Club way/37058593 (1698 m) | Musqueam Golf & Learning Academy way/58801882 (1130 m) | Shaughnessy Golf Course relation/1425001 (2712 m)
-outline used: Marine Drive Golf Club way/37058593
-14 hole lines (inside outline), 17 greens, 4 pins
-PICKER: no (one course)
-LOOP : 14 holes, par 55, 4972 yd (tee to green centre)
-  1:p4:326 2:p5:508 3:p4:392 8:p4:293 9:p4:398 10:p4:374 11:p3:164 12:p5:491 13:p4:453 14:p3:142 15:p4:417 16:p3:159 17:p4:415 18:p4:440
-
-== Sea Island Golf Club (Seaside, Plantation) (St. Simons Island, Georgia) 31.153,-81.39
-outlines near: Plantation Course way/301551411 (1752 m) | Seaside Course way/301551447 (1995 m) | Retreat Course relation/4007877 (1111 m)
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-geocoder found no golf course named "Sea Island Golf Club (Seaside, Plantation)"
-
-== Harbour Town Golf Links (Hilton Head Island, South Carolina) 32.136,-80.811
-outlines near: Harbour Town Golf Links relation/4813858 (719 m) | The Sea Pines Resort relation/6343167 (1932 m)
-outline used: Harbour Town Golf Links relation/4813858
-18 hole lines (inside outline), 31 greens, 18 pins
-PICKER: no (one course)
-LOOP : 18 holes, par 71, 6880 yd (tee to green centre)
-  1:p4:407 2:p5:495 3:p4:434 4:p3:192 5:p5:519 6:p4:403 7:p3:196 8:p4:453 9:p4:325 10:p4:439 11:p4:432 12:p4:418 13:p4:366 14:p3:188 15:p5:562 16:p4:371 17:p3:214 18:p4:466
-
-== Colonial Country Club (Fort Worth, Texas) 32.709,-97.37
-outlines near: Colonial Country Club way/27865544 (1153 m)
-outline used: Colonial Country Club way/27865544
-14 hole lines (inside outline), 14 greens, 11 pins
-PICKER: no (one course)
-LOOP : 14 holes, par 56, 5686 yd (tee to green centre)
-  1:p5:536 2:p4:366 6:p4:397 7:p4:524 9:p4:385 10:p4:408 11:p5:585 12:p4:429 13:p3:184 14:p4:443 15:p4:426 16:p3:192 17:p4:376 18:p4:435
-
-== Muirfield Village Golf Club (Dublin, Ohio) 40.138,-83.137
-outlines near: The Country Club at Muirfield Village relation/337417 (1659 m) | Muirfield Village Golf Club relation/337418 (710 m) | The Club at Tartan Fields relation/7421433 (2805 m) | Safari Golf Club relation/13691164 (2433 m)
-outline used: Muirfield Village Golf Club relation/337418
-18 hole lines (inside outline), 22 greens, 0 pins
-PICKER: no (one course)
-LOOP : 18 holes, par 72, 7337 yd (tee to green centre)
-  1:p4:477 2:p4:454 3:p4:367 4:p3:205 5:p5:484 6:p4:450 7:p5:562 8:p3:197 9:p4:412 10:p4:463 11:p5:572 12:p3:173 13:p4:436 14:p4:352 15:p5:555 16:p3:195 17:p4:495 18:p4:488
+Course check 2026-12-06: 10 courses
 
 == Torrey Pines North (La Jolla, California) 32.903,-117.247
 outlines near: Torrey Pines North Course way/35679009 (601 m) | Torrey Pines South Course relation/21909524 (624 m)
-outline used: Torrey Pines South Course relation/21909524
-18 hole lines (inside outline), 24 greens, 20 pins
+outline used: Torrey Pines North Course way/35679009
+18 hole lines (inside outline), 24 greens, 21 pins
 PICKER: no (one course)
-LOOP : 18 holes, par 72, 7704 yd (tee to green centre)
-  1:p4:443 2:p4:385 3:p3:200 4:p4:488 5:p4:450 6:p5:568 7:p4:450 8:p3:175 9:p5:617 10:p4:417 11:p3:222 12:p4:500 13:p5:615 14:p4:427 15:p4:515 16:p3:226 17:p4:437 18:p5:569
+LOOP : 18 holes, par 72, 6917 yd (tee to green centre)
+  1:p4:417 2:p4:488 3:p3:238 4:p4:444 5:p5:516 6:p4:412 7:p4:320 8:p3:213 9:p5:399 10:p5:530 11:p4:329 12:p3:200 13:p4:455 14:p4:398 15:p3:199 16:p4:381 17:p5:492 18:p4:486
+
+== Sea Island Seaside (St. Simons Island, Georgia) 31.153,-81.39
+outlines near: Plantation Course way/301551411 (1752 m) | Seaside Course way/301551447 (1995 m) | Retreat Course relation/4007877 (1111 m)
+outline used: Seaside Course way/301551447
+11 hole lines (inside outline), 16 greens, 13 pins
+PICKER: no (one course)
+LOOP : 11 holes, par 43, 4057 yd (tee to green centre)
+  1:p4:376 2:p4:389 3:p3:214 4:p4:335 7:p5:578 8:p4:299 9:p4:393 10:p4:438 16:p4:368 17:p3:193 18:p4:474
+
+== Sea Island Plantation (St. Simons Island, Georgia) 31.153,-81.39
+outlines near: Plantation Course way/301551411 (1752 m) | Seaside Course way/301551447 (1995 m) | Retreat Course relation/4007877 (1111 m)
+outline used: Plantation Course way/301551411
+18 hole lines (inside outline), 24 greens, 19 pins
+PICKER: no (one course)
+LOOP : 18 holes, par 0, 6745 yd (tee to green centre)
+  1:p?:366 2:p?:378 3:p?:217 4:p?:573 5:p?:417 6:p?:404 7:p?:159 8:p?:474 9:p?:477 10:p?:445 11:p?:224 12:p?:376 13:p?:431 14:p?:527 15:p?:313 16:p?:157 17:p?:320 18:p?:487
+  ISSUES: 1 no par; 2 no par; 3 no par; 4 no par; 5 no par; 6 no par; 7 no par; 8 no par; 9 no par; 10 no par; 11 no par; 12 no par; 13 no par; 14 no par; 15 no par; 16 no par; 17 no par; 18 no par
+
+== Ottawa Hunt and Golf Club (Ottawa, Ontario) 45.37,-75.7
+outlines near: none
+RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
+retry at geocoded point 45.3417,-75.6818 (Ottawa Hunt and Golf Club)
+outlines near: Ottawa Hunt and Golf Club way/10619002 (56 m)
+outline used: Ottawa Hunt and Golf Club way/10619002
+  hole tags x27: par=… ref=…
+27 hole lines (inside outline), 31 greens, 0 pins
+PICKER: yes, 3 courses: East, West, North
+LOOP East: 9 holes, par 36, 3081 yd (tee to green centre)
+  1:p4:384 2:p4:232 3:p4:340 4:p4:350 5:p3:162 6:p5:518 7:p4:420 8:p3:152 9:p5:523
+LOOP West: 9 holes, par 35, 2781 yd (tee to green centre)
+  1:p5:492 2:p4:334 3:p4:354 4:p3:128 5:p4:326 6:p3:158 7:p4:365 8:p3:116 9:p5:508
+LOOP North: 9 holes, par 36, 2970 yd (tee to green centre)
+  1:p5:454 2:p3:152 3:p4:394 4:p4:352 5:p4:326 6:p4:357 7:p4:346 8:p3:158 9:p5:431
+
+== Weston Golf and Country Club (Toronto, Ontario) 43.693,-79.525
+outlines near: none
+RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
+retry at geocoded point 43.7040,-79.5401 (Weston Golf and Country Club)
+outlines near: Weston Golf and Country Club way/32171484 (28 m)
+outline used: Weston Golf and Country Club way/32171484
+18 hole lines (inside outline), 62 greens, 18 pins
+PICKER: no (one course)
+LOOP : 18 holes, par 72, 6736 yd (tee to green centre)
+  1:p4:409 2:p4:314 3:p5:460 4:p3:153 5:p4:439 6:p4:369 7:p5:561 8:p3:136 9:p4:442 10:p4:359 11:p3:235 12:p5:519 13:p4:377 14:p4:439 15:p3:194 16:p5:533 17:p4:352 18:p4:445
+
+== Rosedale Golf Club (Toronto, Ontario) 43.727,-79.394
+outlines near: Rosedale Golf Club way/3979646 (1074 m)
+outline used: Rosedale Golf Club way/3979646
+2 hole lines (inside outline), 1 greens, 1 pins
+PICKER: no (one course)
+LOOP : 2 holes, par 9, 879 yd (tee to green centre)
+  7:p4:370 8:p5:509
+
+== Point Grey Golf and Country Club (Vancouver, British Columbia) 49.218,-123.195
+outlines near: Point Grey Golf & Country Club way/31399643 (967 m) | McCleery Golf Course way/37058592 (1980 m) | Musqueam Golf & Learning Academy way/58801882 (603 m) | Shaughnessy Golf Course relation/1425001 (2066 m)
+outline used: Point Grey Golf & Country Club way/31399643
+RESULT: no holes mapped (0 hole lines nearby); the app offers Nearest green only
+
+== TPC Scottsdale Stadium (Scottsdale, Arizona) 33.641,-111.913
+outlines near: TPC Scottsdale Stadium Course way/78388948 (248 m) | TPC Scottsdale Champions Course way/78388952 (1476 m)
+outline used: TPC Scottsdale Stadium Course way/78388948
+18 hole lines (inside outline), 25 greens, 18 pins
+PICKER: no (one course)
+LOOP : 18 holes, par 71, 7230 yd (tee to green centre)
+  1:p4:410 2:p4:449 3:p5:558 4:p3:186 5:p4:474 6:p4:421 7:p3:220 8:p4:471 9:p4:455 10:p4:396 11:p4:469 12:p3:196 13:p5:552 14:p4:477 15:p5:560 16:p3:167 17:p4:330 18:p4:439
+
+== Pasatiempo Golf Club (Santa Cruz, California) 36.994,-122.027
+outlines near: ? way/1211505823 (578 m) | Pasatiempo Golf Course relation/13921737 (1003 m)
+outline used: Pasatiempo Golf Course relation/13921737
+10 hole lines (inside outline), 13 greens, 9 pins
+PICKER: no (one course)
+LOOP : 10 holes, par 39, 3800 yd (tee to green centre)
+  1:p4:461 2:p4:496 3:p3:226 4:p4:385 5:p3:192 6:p5:565 7:p4:347 8:p3:178 9:p5:486 10:p4:464
+
+== Kapalua Plantation Course (Lahaina, Hawaii) 21.009,-156.649
+outlines near: The Plantation Course relation/12152889 (1077 m) | Bay Golf Course relation/12152890 (2065 m)
+outline used: The Plantation Course relation/12152889
+18 hole lines (inside outline), 20 greens, 18 pins
+PICKER: no (one course)
+LOOP : 18 holes, par 73, 7015 yd (tee to green centre)
+  1:p4:516 2:p3:219 3:p4:420 4:p4:416 5:p5:428 6:p4:421 7:p5:482 8:p3:168 9:p5:528 10:p4:365 11:p3:161 12:p3:361 13:p4:372 14:p4:286 15:p5:515 16:p4:346 17:p4:455 18:p5:556
