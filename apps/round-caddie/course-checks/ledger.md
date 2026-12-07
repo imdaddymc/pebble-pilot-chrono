@@ -89,3 +89,13 @@ NONE = no holes mapped, so the app only offers Nearest green.
 | 2026-12-05 | Harbour Town Golf Links | Hilton Head Island, SC | US | OK | par 71, all 18 pars match |
 | 2026-12-05 | Colonial CC | Fort Worth, TX | US | MAP | holes 3, 4, 5 and 8 not mapped; other 14 pars match |
 | 2026-12-05 | Muirfield Village | Dublin, OH | US | OK | par 72, all 18 pars match |
+| 2026-12-06 | Torrey Pines North | La Jolla, CA | US | OK | par 72, all 18 pars match (checker now picks the outline by name) |
+| 2026-12-06 | Sea Island Seaside | St. Simons Island, GA | US | MAP | holes 5, 6 and 11-15 not mapped; other 11 pars match |
+| 2026-12-06 | Sea Island Plantation | St. Simons Island, GA | US | MAP | all 18 holes mapped but no pars |
+| 2026-12-06 | Ottawa Hunt (South, West, North nines) | Ottawa, ON | Canada | OK | picker offers the three nines; all 27 pars match. Map has no nine names, so South shows as "East" |
+| 2026-12-06 | Weston G&CC | Toronto, ON | Canada | OK | found by name; par 72, all 18 pars match |
+| 2026-12-06 | Rosedale GC | Toronto, ON | Canada | MAP | only 2 holes mapped |
+| 2026-12-06 | Point Grey G&CC | Vancouver, BC | Canada | MAP | outline mapped but no holes, so Nearest green only |
+| 2026-12-06 | TPC Scottsdale Stadium | Scottsdale, AZ | US | OK | par 71, all 18 pars match; Champions course has its own outline |
+| 2026-12-06 | Pasatiempo | Santa Cruz, CA | US | MAP | only holes 1-10 mapped (pars match) |
+| 2026-12-06 | Kapalua Plantation | Lahaina, HI | US | MAP | hole 7 mapped par 5 (card 4), hole 12 mapped par 3 (card 4); others match |
