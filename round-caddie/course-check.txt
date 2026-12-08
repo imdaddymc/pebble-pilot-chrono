@@ -66,8 +66,9 @@ outlines near: Inverness Club way/91905528 (1307 m)
 outline used: Inverness Club way/91905528
 18 hole lines (inside outline), 21 greens, 18 pins
 PICKER: no (one course)
-LOOP : 18 holes, par 86, 7317 yd (tee to green centre)
-  1:p4:391 2:p4:476 3:p3:265 4:p4:501 5:p3:168 6:p4:455 7:p4:472 8:p5:538 9:p4:403 10:p4:379 11:p4:371 12:p18:229 13:p5:516 14:p4:478 15:p4:463 16:p4:404 17:p4:459 18:p4:349
+LOOP : 18 holes, par 68, 7317 yd (tee to green centre)
+  1:p4:391 2:p4:476 3:p3:265 4:p4:501 5:p3:168 6:p4:455 7:p4:472 8:p5:538 9:p4:403 10:p4:379 11:p4:371 12:p?:229 13:p5:516 14:p4:478 15:p4:463 16:p4:404 17:p4:459 18:p4:349
+  ISSUES: 12 no par
 
 == Los Angeles Country Club North (Los Angeles, California) 34.07,-118.418
 outlines near: Los Angeles Country Club way/56135439 (379 m)
