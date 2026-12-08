@@ -1,12 +1,12 @@
-{"date": "2026-12-06", "courses": [
- {"name": "Torrey Pines North", "place": "La Jolla, California", "lat": 32.9030, "lon": -117.2470},
- {"name": "Sea Island Seaside", "place": "St. Simons Island, Georgia", "lat": 31.1530, "lon": -81.3900},
- {"name": "Sea Island Plantation", "place": "St. Simons Island, Georgia", "lat": 31.1530, "lon": -81.3900},
- {"name": "Ottawa Hunt and Golf Club", "place": "Ottawa, Ontario", "lat": 45.3700, "lon": -75.7000},
- {"name": "Weston Golf and Country Club", "place": "Toronto, Ontario", "lat": 43.6930, "lon": -79.5250},
- {"name": "Rosedale Golf Club", "place": "Toronto, Ontario", "lat": 43.7270, "lon": -79.3940},
- {"name": "Point Grey Golf and Country Club", "place": "Vancouver, British Columbia", "lat": 49.2180, "lon": -123.1950},
- {"name": "TPC Scottsdale Stadium", "place": "Scottsdale, Arizona", "lat": 33.6410, "lon": -111.9130},
- {"name": "Pasatiempo Golf Club", "place": "Santa Cruz, California", "lat": 36.9940, "lon": -122.0270},
- {"name": "Kapalua Plantation Course", "place": "Lahaina, Hawaii", "lat": 21.0090, "lon": -156.6490}
+{"date": "2026-12-07", "courses": [
+ {"name": "Northview Golf and Country Club (Ridge, Canal)", "place": "Surrey, British Columbia", "lat": 49.1220, "lon": -122.7130},
+ {"name": "Sagebrush Golf and Sporting Club", "place": "Quilchena, British Columbia", "lat": 50.1600, "lon": -120.4900},
+ {"name": "Silvertip Resort", "place": "Canmore, Alberta", "lat": 51.0960, "lon": -115.3740},
+ {"name": "Le Géant Mont-Tremblant", "place": "Mont-Tremblant, Quebec", "lat": 46.2270, "lon": -74.5810},
+ {"name": "Le Diable Mont-Tremblant", "place": "Mont-Tremblant, Quebec", "lat": 46.1980, "lon": -74.6130},
+ {"name": "Seminole Golf Club", "place": "Juno Beach, Florida", "lat": 26.8780, "lon": -80.0590},
+ {"name": "Cypress Point Club", "place": "Pebble Beach, California", "lat": 36.5800, "lon": -121.9660},
+ {"name": "Spyglass Hill Golf Course", "place": "Pebble Beach, California", "lat": 36.5840, "lon": -121.9540},
+ {"name": "Inverness Club", "place": "Toledo, Ohio", "lat": 41.6390, "lon": -83.6390},
+ {"name": "Los Angeles Country Club North", "place": "Los Angeles, California", "lat": 34.0700, "lon": -118.4180}
 ]}
