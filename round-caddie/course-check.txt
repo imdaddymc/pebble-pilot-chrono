@@ -1,90 +1,82 @@
-Course check 2026-12-06: 10 courses
+Course check 2026-12-07: 10 courses
 
-== Torrey Pines North (La Jolla, California) 32.903,-117.247
-outlines near: Torrey Pines North Course way/35679009 (601 m) | Torrey Pines South Course relation/21909524 (624 m)
-outline used: Torrey Pines North Course way/35679009
-18 hole lines (inside outline), 24 greens, 21 pins
-PICKER: no (one course)
-LOOP : 18 holes, par 72, 6917 yd (tee to green centre)
-  1:p4:417 2:p4:488 3:p3:238 4:p4:444 5:p5:516 6:p4:412 7:p4:320 8:p3:213 9:p5:399 10:p5:530 11:p4:329 12:p3:200 13:p4:455 14:p4:398 15:p3:199 16:p4:381 17:p5:492 18:p4:486
-
-== Sea Island Seaside (St. Simons Island, Georgia) 31.153,-81.39
-outlines near: Plantation Course way/301551411 (1752 m) | Seaside Course way/301551447 (1995 m) | Retreat Course relation/4007877 (1111 m)
-outline used: Seaside Course way/301551447
-11 hole lines (inside outline), 16 greens, 13 pins
-PICKER: no (one course)
-LOOP : 11 holes, par 43, 4057 yd (tee to green centre)
-  1:p4:376 2:p4:389 3:p3:214 4:p4:335 7:p5:578 8:p4:299 9:p4:393 10:p4:438 16:p4:368 17:p3:193 18:p4:474
-
-== Sea Island Plantation (St. Simons Island, Georgia) 31.153,-81.39
-outlines near: Plantation Course way/301551411 (1752 m) | Seaside Course way/301551447 (1995 m) | Retreat Course relation/4007877 (1111 m)
-outline used: Plantation Course way/301551411
-18 hole lines (inside outline), 24 greens, 19 pins
-PICKER: no (one course)
-LOOP : 18 holes, par 0, 6745 yd (tee to green centre)
-  1:p?:366 2:p?:378 3:p?:217 4:p?:573 5:p?:417 6:p?:404 7:p?:159 8:p?:474 9:p?:477 10:p?:445 11:p?:224 12:p?:376 13:p?:431 14:p?:527 15:p?:313 16:p?:157 17:p?:320 18:p?:487
-  ISSUES: 1 no par; 2 no par; 3 no par; 4 no par; 5 no par; 6 no par; 7 no par; 8 no par; 9 no par; 10 no par; 11 no par; 12 no par; 13 no par; 14 no par; 15 no par; 16 no par; 17 no par; 18 no par
-
-== Ottawa Hunt and Golf Club (Ottawa, Ontario) 45.37,-75.7
+== Northview Golf and Country Club (Ridge, Canal) (Surrey, British Columbia) 49.122,-122.713
 outlines near: none
 RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 45.3417,-75.6818 (Ottawa Hunt and Golf Club)
-outlines near: Ottawa Hunt and Golf Club way/10619002 (56 m)
-outline used: Ottawa Hunt and Golf Club way/10619002
-  hole tags x27: par=… ref=…
-27 hole lines (inside outline), 31 greens, 0 pins
-PICKER: yes, 3 courses: East, West, North
-LOOP East: 9 holes, par 36, 3081 yd (tee to green centre)
-  1:p4:384 2:p4:232 3:p4:340 4:p4:350 5:p3:162 6:p5:518 7:p4:420 8:p3:152 9:p5:523
-LOOP West: 9 holes, par 35, 2781 yd (tee to green centre)
-  1:p5:492 2:p4:334 3:p4:354 4:p3:128 5:p4:326 6:p3:158 7:p4:365 8:p3:116 9:p5:508
-LOOP North: 9 holes, par 36, 2970 yd (tee to green centre)
-  1:p5:454 2:p3:152 3:p4:394 4:p4:352 5:p4:326 6:p4:357 7:p4:346 8:p3:158 9:p5:431
+geocoder found no golf course named "Northview Golf and Country Club (Ridge, Canal)"
 
-== Weston Golf and Country Club (Toronto, Ontario) 43.693,-79.525
+== Sagebrush Golf and Sporting Club (Quilchena, British Columbia) 50.16,-120.49
+outlines near: Quilchena Golf Course way/113338523 (1807 m)
+RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
+geocoder found no golf course named "Sagebrush Golf and Sporting Club"
+
+== Silvertip Resort (Canmore, Alberta) 51.096,-115.374
+outlines near: Canmore Golf Club way/23315292 (1043 m) | Silvertip way/156123203 (2580 m)
+outline used: Silvertip way/156123203
+2 hole lines (inside outline), 2 greens, 2 pins
+PICKER: no (one course)
+LOOP : 2 holes, par 9, 780 yd (tee to green centre)
+  1:p4:313 2:p5:467
+
+== Le Géant Mont-Tremblant (Mont-Tremblant, Quebec) 46.227,-74.581
 outlines near: none
 RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 43.7040,-79.5401 (Weston Golf and Country Club)
-outlines near: Weston Golf and Country Club way/32171484 (28 m)
-outline used: Weston Golf and Country Club way/32171484
-18 hole lines (inside outline), 62 greens, 18 pins
+retry at geocoded point 46.1964,-74.5880 (Golf Le Géant)
+outlines near: Golf Le Diable way/446596670 (2162 m) | Golf Le Géant relation/15308105 (148 m) | Golf Le Diable relation/18343459 (900 m)
+outline used: Golf Le Géant relation/15308105
+17 hole lines (inside outline), 19 greens, 0 pins
 PICKER: no (one course)
-LOOP : 18 holes, par 72, 6736 yd (tee to green centre)
-  1:p4:409 2:p4:314 3:p5:460 4:p3:153 5:p4:439 6:p4:369 7:p5:561 8:p3:136 9:p4:442 10:p4:359 11:p3:235 12:p5:519 13:p4:377 14:p4:439 15:p3:194 16:p5:533 17:p4:352 18:p4:445
+LOOP : 17 holes, par 69, 6403 yd (tee to green centre)
+  1:p5:487 2:p4:424 3:p3:180 4:p4:390 5:p4:373 6:p3:167 7:p5:563 8:p4:467 9:p4:394 11:p4:269 12:p5:510 13:p4:324 14:p4:354 15:p4:385 16:p3:199 17:p5:480 18:p4:437
 
-== Rosedale Golf Club (Toronto, Ontario) 43.727,-79.394
-outlines near: Rosedale Golf Club way/3979646 (1074 m)
-outline used: Rosedale Golf Club way/3979646
-2 hole lines (inside outline), 1 greens, 1 pins
+== Le Diable Mont-Tremblant (Mont-Tremblant, Quebec) 46.198,-74.613
+outlines near: Golf Le Diable way/446596670 (2142 m) | Golf Le Géant relation/15308105 (1788 m) | Golf Le Diable relation/18343459 (1776 m)
+outline used: Golf Le Diable relation/18343459
+8 hole lines (inside outline), 7 greens, 0 pins
 PICKER: no (one course)
-LOOP : 2 holes, par 9, 879 yd (tee to green centre)
-  7:p4:370 8:p5:509
+LOOP : 8 holes, par 33, 3329 yd (tee to green centre)
+  10:p4:443 11:p4:384 12:p3:204 13:p4:378 14:p4:392 15:p5:596 17:p4:426 18:p5:506
 
-== Point Grey Golf and Country Club (Vancouver, British Columbia) 49.218,-123.195
-outlines near: Point Grey Golf & Country Club way/31399643 (967 m) | McCleery Golf Course way/37058592 (1980 m) | Musqueam Golf & Learning Academy way/58801882 (603 m) | Shaughnessy Golf Course relation/1425001 (2066 m)
-outline used: Point Grey Golf & Country Club way/31399643
-RESULT: no holes mapped (0 hole lines nearby); the app offers Nearest green only
-
-== TPC Scottsdale Stadium (Scottsdale, Arizona) 33.641,-111.913
-outlines near: TPC Scottsdale Stadium Course way/78388948 (248 m) | TPC Scottsdale Champions Course way/78388952 (1476 m)
-outline used: TPC Scottsdale Stadium Course way/78388948
-18 hole lines (inside outline), 25 greens, 18 pins
+== Seminole Golf Club (Juno Beach, Florida) 26.878,-80.059
+outlines near: Seminole Golf Club way/125329140 (1879 m) | The Bears Club relation/4062340 (2760 m)
+outline used: Seminole Golf Club way/125329140
+15 hole lines (inside outline), 12 greens, 12 pins
 PICKER: no (one course)
-LOOP : 18 holes, par 71, 7230 yd (tee to green centre)
-  1:p4:410 2:p4:449 3:p5:558 4:p3:186 5:p4:474 6:p4:421 7:p3:220 8:p4:471 9:p4:455 10:p4:396 11:p4:469 12:p3:196 13:p5:552 14:p4:477 15:p5:560 16:p3:167 17:p4:330 18:p4:439
+LOOP : 15 holes, par 60, 5606 yd (tee to green centre)
+  1:p4:360 2:p4:382 3:p5:480 4:p4:460 5:p3:201 6:p4:406 10:p4:395 11:p4:468 12:p4:364 13:p3:169 14:p5:511 15:p5:497 16:p4:363 17:p3:171 18:p4:379
 
-== Pasatiempo Golf Club (Santa Cruz, California) 36.994,-122.027
-outlines near: ? way/1211505823 (578 m) | Pasatiempo Golf Course relation/13921737 (1003 m)
-outline used: Pasatiempo Golf Course relation/13921737
-10 hole lines (inside outline), 13 greens, 9 pins
+== Cypress Point Club (Pebble Beach, California) 36.58,-121.966
+outlines near: Cypress Point Golf Course way/36435651 (118 m) | Spyglass Hill Golf Course way/281477606 (1042 m) | Monterey Peninsula Country Club - Shore Course way/397895551 (2059 m)
+outline used: Cypress Point Golf Course way/36435651
+18 hole lines (inside outline), 23 greens, 18 pins
 PICKER: no (one course)
-LOOP : 10 holes, par 39, 3800 yd (tee to green centre)
-  1:p4:461 2:p4:496 3:p3:226 4:p4:385 5:p3:192 6:p5:565 7:p4:347 8:p3:178 9:p5:486 10:p4:464
+LOOP : 18 holes, par 72, 6366 yd (tee to green centre)
+  1:p4:415 2:p5:541 3:p3:156 4:p4:389 5:p5:453 6:p5:506 7:p3:175 8:p4:311 9:p4:288 10:p5:475 11:p4:447 12:p4:371 13:p4:388 14:p4:383 15:p3:142 16:p3:234 17:p4:354 18:p4:338
 
-== Kapalua Plantation Course (Lahaina, Hawaii) 21.009,-156.649
-outlines near: The Plantation Course relation/12152889 (1077 m) | Bay Golf Course relation/12152890 (2065 m)
-outline used: The Plantation Course relation/12152889
-18 hole lines (inside outline), 20 greens, 18 pins
+== Spyglass Hill Golf Course (Pebble Beach, California) 36.584,-121.954
+outlines near: Cypress Point Golf Course way/36435651 (1244 m) | Spyglass Hill Golf Course way/281477606 (218 m) | Monterey Peninsula Country Club - Shore Course way/397895551 (1494 m) | The Hay way/1065983050 (1379 m) | Poppy Hills Golf Course relation/11841797 (1288 m)
+outline used: Spyglass Hill Golf Course way/281477606
+18 hole lines (inside outline), 21 greens, 18 pins
 PICKER: no (one course)
-LOOP : 18 holes, par 73, 7015 yd (tee to green centre)
-  1:p4:516 2:p3:219 3:p4:420 4:p4:416 5:p5:428 6:p4:421 7:p5:482 8:p3:168 9:p5:528 10:p4:365 11:p3:161 12:p3:361 13:p4:372 14:p4:286 15:p5:515 16:p4:346 17:p4:455 18:p5:556
+LOOP : 18 holes, par 72, 6658 yd (tee to green centre)
+  1:p5:524 2:p4:311 3:p3:169 4:p4:338 5:p3:206 6:p4:432 7:p5:516 8:p4:397 9:p4:413 10:p4:396 11:p5:496 12:p3:181 13:p4:453 14:p5:556 15:p3:126 16:p4:439 17:p4:297 18:p4:408
+
+== Inverness Club (Toledo, Ohio) 41.639,-83.639
+outlines near: Inverness Club way/91905528 (1307 m)
+outline used: Inverness Club way/91905528
+18 hole lines (inside outline), 21 greens, 18 pins
+PICKER: no (one course)
+LOOP : 18 holes, par 86, 7317 yd (tee to green centre)
+  1:p4:391 2:p4:476 3:p3:265 4:p4:501 5:p3:168 6:p4:455 7:p4:472 8:p5:538 9:p4:403 10:p4:379 11:p4:371 12:p18:229 13:p5:516 14:p4:478 15:p4:463 16:p4:404 17:p4:459 18:p4:349
+
+== Los Angeles Country Club North (Los Angeles, California) 34.07,-118.418
+outlines near: Los Angeles Country Club way/56135439 (379 m)
+outline used: Los Angeles Country Club way/56135439
+  hole tags x33: par=… ref=…
+33 hole lines (inside outline), 40 greens, 30 pins
+PICKER: yes, 2 courses: North, South
+LOOP North: 17 holes, par 66, 6989 yd (tee to green centre)
+  1:p5:569 2:p4:496 3:p4:394 4:p3:231 5:p4:494 7:p3:330 8:p5:524 9:p3:180 10:p4:380 11:p3:290 12:p4:369 13:p4:530 14:p5:613 15:p3:130 16:p4:447 17:p4:523 18:p4:489
+  ISSUES: 13 no green outline
+LOOP South: 16 holes, par 64, 5766 yd (tee to green centre)
+  1:p4:340 2:p4:394 3:p5:553 5:p4:454 6:p4:427 8:p5:472 9:p3:171 10:p5:533 11:p3:172 12:p4:309 13:p4:342 14:p3:159 15:p4:417 16:p5:471 17:p3:149 18:p4:403

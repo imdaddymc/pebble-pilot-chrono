@@ -1,78 +1,75 @@
 
 == Don Valley (way/24158446)
-  [overpass-api.de 37031 ms]
+  [overpass-api.de HTTP 502 601 ms]
+  [overpass.private.coffee HTTP 504 33388 ms]
+  [maps.mail.ru HTTP 504 1240 ms]
+  [overpass.kumi.systems 2346 ms]
 1 loop(s): 18 holes, par 72
-18 holes, 17 greens, 17 pins
+18 holes, 17 greens, 0 pins
   hole 1  par 4  263 yd to centre, 278 yd along the hole line
   hole 2  par 4  396 yd to centre, 404 yd along the hole line
-  hole 3  par 5  435 yd to centre, 443 yd along the hole line
+  hole 3  par 5  434 yd to centre, 443 yd along the hole line
   hole 4  par 4  375 yd to centre, 395 yd along the hole line
-  hole 5  par 3  162 yd to centre, 162 yd along the hole line
-  hole 6  par 5  475 yd to centre, 510 yd along the hole line
-  hole 7  par 3  150 yd to centre, 150 yd along the hole line
-  hole 8  par 5  454 yd to centre, 478 yd along the hole line
-  hole 9  par 4  293 yd to centre, 310 yd along the hole line
-  hole 10  par 4  280 yd to centre, 295 yd along the hole line
+  hole 5  par 3  163 yd to centre, 162 yd along the hole line
+  hole 6  par 5  476 yd to centre, 510 yd along the hole line
+  hole 7  par 3  152 yd to centre, 150 yd along the hole line
+  hole 8  par 5  453 yd to centre, 478 yd along the hole line
+  hole 9  par 4  297 yd to centre, 310 yd along the hole line
+  hole 10  par 4  278 yd to centre, 295 yd along the hole line
   hole 11  par 4  318 yd to centre, 334 yd along the hole line
-  hole 12  par 5  470 yd to centre, 476 yd along the hole line
+  hole 12  par 5  469 yd to centre, 476 yd along the hole line
   hole 13  par 3  143 yd to centre, 143 yd along the hole line
   hole 14  par 4  326 yd to centre, 365 yd along the hole line
-  hole 15  par 3  128 yd to centre, 128 yd along the hole line
+  hole 15  par 3  129 yd to centre, 128 yd along the hole line
   hole 16  par 4  288 yd to centre, 298 yd along the hole line
   hole 17  par 4  276 yd to centre, 277 yd along the hole line
-  hole 18  par 4  278 yd to centre, 280 yd along the hole line
-  total par 72, 5510 yd
+  hole 18  par 4  284 yd to centre, 280 yd along the hole line
+  total par 72, 5520 yd
 
 == Tam O'Shanter (way/24885329)
-  [overpass-api.de 30808 ms]
+  [overpass-api.de HTTP 502 393 ms]
+  [overpass.private.coffee SyntaxError 147 ms]
+  [maps.mail.ru HTTP 504 25390 ms]
+  [overpass.kumi.systems SyntaxError 397 ms]
+  [overpass-api.de HTTP 502 394 ms]
+  [overpass.private.coffee 1593 ms]
 1 loop(s): 18 holes, par 72
-18 holes, 18 greens, 14 pins
-  hole 1  par 4  321 yd to centre, 322 yd along the hole line
-  hole 2  par 4  367 yd to centre, 374 yd along the hole line
+18 holes, 18 greens, 0 pins
+  hole 1  par 4  332 yd to centre, 322 yd along the hole line
+  hole 2  par 4  370 yd to centre, 374 yd along the hole line
   hole 3  par 3  141 yd to centre, 148 yd along the hole line
-  hole 4  par 4  237 yd to centre, 280 yd along the hole line
+  hole 4  par 4  241 yd to centre, 280 yd along the hole line
   hole 5  par 5  396 yd to centre, 396 yd along the hole line
   hole 6  par 3  169 yd to centre, 172 yd along the hole line
-  hole 7  par 4  289 yd to centre, 301 yd along the hole line
-  hole 8  par 5  483 yd to centre, 497 yd along the hole line
-  hole 9  par 4  327 yd to centre, 343 yd along the hole line
-  hole 10  par 5  432 yd to centre, 434 yd along the hole line
-  hole 11  par 3  148 yd to centre, 148 yd along the hole line
-  hole 12  par 4  344 yd to centre, 370 yd along the hole line
-  hole 13  par 5  459 yd to centre, 463 yd along the hole line
-  hole 14  par 3  154 yd to centre, 154 yd along the hole line
+  hole 7  par 4  301 yd to centre, 301 yd along the hole line
+  hole 8  par 5  485 yd to centre, 497 yd along the hole line
+  hole 9  par 4  317 yd to centre, 343 yd along the hole line
+  hole 10  par 5  441 yd to centre, 434 yd along the hole line
+  hole 11  par 3  149 yd to centre, 148 yd along the hole line
+  hole 12  par 4  337 yd to centre, 370 yd along the hole line
+  hole 13  par 5  471 yd to centre, 463 yd along the hole line
+  hole 14  par 3  151 yd to centre, 154 yd along the hole line
   hole 15  par 4  336 yd to centre, 356 yd along the hole line
-  hole 16  par 3  129 yd to centre, 129 yd along the hole line
-  hole 17  par 4  302 yd to centre, 303 yd along the hole line
-  hole 18  par 5  479 yd to centre, 488 yd along the hole line
-  total par 72, 5513 yd
+  hole 16  par 3  140 yd to centre, 129 yd along the hole line
+  hole 17  par 4  304 yd to centre, 303 yd along the hole line
+  hole 18  par 5  469 yd to centre, 488 yd along the hole line
+  total par 72, 5550 yd
 
 == Scarlett Woods (way/31812131)
-  [overpass-api.de 38010 ms]
-1 loop(s): 18 holes, par 61
-18 holes, 18 greens, 18 pins
-  hole 1  par 4  291 yd to centre, 297 yd along the hole line
-  hole 2  par 3  153 yd to centre, 153 yd along the hole line
-  hole 3  par 3  156 yd to centre, 156 yd along the hole line
-  hole 4  par 3  110 yd to centre, 110 yd along the hole line
-  hole 5  par 3  118 yd to centre, 118 yd along the hole line
-  hole 6  par 3  144 yd to centre, 144 yd along the hole line
-  hole 7  par 4  298 yd to centre, 333 yd along the hole line
-  hole 8  par 3  149 yd to centre, 149 yd along the hole line
-  hole 9  par 3  167 yd to centre, 167 yd along the hole line
-  hole 10  par 3  97 yd to centre, 97 yd along the hole line
-  hole 11  par 4  247 yd to centre, 251 yd along the hole line
-  hole 12  par 4  277 yd to centre, 296 yd along the hole line
-  hole 13  par 3  96 yd to centre, 96 yd along the hole line
-  hole 14  par 4  321 yd to centre, 336 yd along the hole line
-  hole 15  par 4  219 yd to centre, 229 yd along the hole line
-  hole 16  par 3  73 yd to centre, 73 yd along the hole line
-  hole 17  par 3  140 yd to centre, 140 yd along the hole line
-  hole 18  par 4  262 yd to centre, 268 yd along the hole line
-  total par 61, 3318 yd
+  [overpass-api.de HTTP 502 128 ms]
+  [overpass.private.coffee SyntaxError 146 ms]
+  [maps.mail.ru HTTP 504 462 ms]
+  [overpass.kumi.systems SyntaxError 148 ms]
+  [overpass-api.de HTTP 502 129 ms]
+  [overpass.private.coffee SyntaxError 155 ms]
+  [maps.mail.ru HTTP 504 471 ms]
+  [overpass.kumi.systems SyntaxError 144 ms]
+FAILED: all servers failed
 
 == Angus Glen (relation/16662983)
-  [overpass-api.de 29994 ms]
+  [overpass-api.de TimeoutError 40001 ms]
+  [overpass.private.coffee SyntaxError 425 ms]
+  [maps.mail.ru 12495 ms]
 2 loop(s): 18 holes, par 72; 18 holes, par 72
 18 holes, 36 greens, 0 pins
   hole 1  par 4  465 yd to centre, 482 yd along the hole line
@@ -97,7 +94,13 @@
   loop 2: 1:p5 598  2:p4 435  3:p4 333  4:p3 205  5:p5 526  6:p4 461  7:p4 401  8:p3 211  9:p4 362  10:p4 434  11:p5 524  12:p4 424  13:p4 407  14:p3 142  15:p5 538  16:p4 461  17:p3 223  18:p4 449
 
 == Royal Woodbine (relation/21436619)
-  [overpass-api.de 31391 ms]
+  [overpass-api.de HTTP 502 375 ms]
+  [overpass.private.coffee SyntaxError 414 ms]
+  [maps.mail.ru HTTP 504 460 ms]
+  [overpass.kumi.systems SyntaxError 415 ms]
+  [overpass-api.de TimeoutError 40001 ms]
+  [overpass.private.coffee SyntaxError 410 ms]
+  [maps.mail.ru 27741 ms]
 1 loop(s): 18 holes, par 71
 18 holes, 19 greens, 0 pins
   hole 1  par 4  340 yd to centre, 359 yd along the hole line
@@ -122,5 +125,7 @@
 
 == Oakville Golf Club way/34246463 43.4561,-79.7015
    tags: {"leisure":"golf_course","name":"Oakville Golf Club","source":"Yahoo"}
+   outlines within 2.5 km: Glen Abbey way/32837716 | Oakville Golf Club way/34246463
+   hole ways in outline: 0
   [maps.mail.ru HTTP 504]
 FAILED Unexpected token '<', "<?xml vers"... is not valid JSON
