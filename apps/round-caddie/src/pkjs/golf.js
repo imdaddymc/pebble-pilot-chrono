@@ -181,7 +181,7 @@ function parseCourse(json, course) {
     var dLast = gLast ? distance(last, gLast.center) : 1e9;
     if (dFirst < dLast) { line.reverse(); first = line[0]; gLast = gFirst; }
     var green = gLast || { center: line[line.length - 1], pin: null, poly: null };
-    all.push({ ref: n, par: parseInt(h.tags.par, 10) || 0, tee: first, green: green,
+    all.push({ ref: n, par: sanePar(h.tags.par), tee: first, green: green,
                length: lineLength(line), course: courseKey(h.tags) });
   });
 
@@ -206,6 +206,10 @@ function parseCourse(json, course) {
 }
 
 // The hole number: "7", "Black - 7", "Stadium 7", "B7" all give 7.
+// A typo in the map (par=18, par=44) would show on the watch as-is; anything outside
+// par 3-6 is treated as unknown so the watch shows "par ?" instead.
+function sanePar(v) { var p = parseInt(v, 10); return p >= 3 && p <= 6 ? p : 0; }
+
 function holeNumber(t) {
   var n = parseInt(t.ref, 10);
   if (n >= 1) { return n; }

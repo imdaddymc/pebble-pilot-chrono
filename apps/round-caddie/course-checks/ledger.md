@@ -99,3 +99,13 @@ NONE = no holes mapped, so the app only offers Nearest green.
 | 2026-12-06 | TPC Scottsdale Stadium | Scottsdale, AZ | US | OK | par 71, all 18 pars match; Champions course has its own outline |
 | 2026-12-06 | Pasatiempo | Santa Cruz, CA | US | MAP | only holes 1-10 mapped (pars match) |
 | 2026-12-06 | Kapalua Plantation | Lahaina, HI | US | MAP | hole 7 mapped par 5 (card 4), hole 12 mapped par 3 (card 4); others match |
+| 2026-12-07 | Northview (Ridge, Canal) | Surrey, BC | Canada | NONE | no outline near the point and none found by name |
+| 2026-12-07 | Sagebrush G&SC | Quilchena, BC | Canada | NONE | not in the map (GolfPass says the club closed in 2014) |
+| 2026-12-07 | Silvertip | Canmore, AB | Canada | MAP | only 2 holes mapped |
+| 2026-12-07 | Le Géant | Mont-Tremblant, QC | Canada | MAP | found by name; hole 10 not mapped; other 17 pars match |
+| 2026-12-07 | Le Diable | Mont-Tremblant, QC | Canada | MAP | only 8 holes of the back nine mapped |
+| 2026-12-07 | Seminole | Juno Beach, FL | US | MAP | holes 7-9 not mapped; hole 15 mapped par 5 (card 4); others match |
+| 2026-12-07 | Cypress Point | Pebble Beach, CA | US | OK | par 72, all 18 pars match |
+| 2026-12-07 | Spyglass Hill | Pebble Beach, CA | US | OK | par 72, all 18 pars match |
+| 2026-12-07 | Inverness Club | Toledo, OH | US | APP | hole 12 tagged par=18 in the map, which the watch showed as-is; app now treats par outside 3-6 as unknown (fixed, see next commit). Other 17 pars match |
+| 2026-12-07 | Los Angeles CC (North, South) | Los Angeles, CA | US | MAP | picker shows North and South from the map. North hole 6 missing; hole 13 mapped par 4 (card 5), hole 14 par 5 (card 4); others match. South missing 4 and 7 |

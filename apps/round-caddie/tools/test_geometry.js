@@ -70,3 +70,9 @@ var np = g.parseCourse(named, pt(0, 0));
 assert.equal(np.loops.length, 2, 'hole names split courses: ' + np.loopNames);
 np.loops.forEach(function (l) { assert.equal(l.length, 2); });
 console.log('hole names are not course names OK');
+
+// A mistyped par in the map (Inverness 12 has par=18) is treated as unknown.
+var typo = { elements: [].concat(tagged({ ref: '1', par: '18' }, 0, 0, 0, 300), tagged({ ref: '2', par: '4' }, 20, 310, 20, 600)) };
+var tq = g.parseCourse(typo, pt(0, 0));
+assert.deepEqual(tq.holes.map(function (h) { return h.par; }), [0, 4]);
+console.log('out-of-range par ignored OK');
