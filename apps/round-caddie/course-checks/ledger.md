@@ -109,3 +109,13 @@ NONE = no holes mapped, so the app only offers Nearest green.
 | 2026-12-07 | Spyglass Hill | Pebble Beach, CA | US | OK | par 72, all 18 pars match |
 | 2026-12-07 | Inverness Club | Toledo, OH | US | APP | hole 12 tagged par=18 in the map, which the watch showed as-is; app now treats par outside 3-6 as unknown (fixed, see next commit). Other 17 pars match |
 | 2026-12-07 | Los Angeles CC (North, South) | Los Angeles, CA | US | MAP | picker shows North and South from the map. North hole 6 missing; hole 13 mapped par 4 (card 5), hole 14 par 5 (card 4); others match. South missing 4 and 7 |
+| 2026-12-08 | Nicklaus North | Whistler, BC | Canada | OK | par 71, all 18 pars match, yardages within 20 yd of the back tees |
+| 2026-12-08 | Taboo Muskoka | Gravenhurst, ON | Canada | MAP | all 18 pars match (71), but every hole line is drawn about 20% short of the card (5,569 vs 7,340 yd); GPS-to-green unaffected |
+| 2026-12-08 | Eagles Nest | Maple, ON | Canada | MAP | holes 11 and 13 not mapped; 10 and 16 have no green outline; the 16 mapped pars match |
+| 2026-12-08 | Wolf Creek (Links) | Ponoka, AB | Canada | NONE | outline found only by name (point was off), no holes mapped |
+| 2026-12-08 | Bigwin Island | Lake of Bays, ON | Canada | NONE | no course outline in the map, so it does not appear in the list |
+| 2026-12-08 | Medalist | Hobe Sound, FL | US | MAP | checker first picked the neighbouring Medalist Village outline (checker fixed, dad32c0). Map par 72 but 8 pars differ from the GolfPass card (3/4, 7/8/9, 15/16/17 swapped around); card may predate the redesign |
+| 2026-12-08 | Streamsong Red | Bowling Green, FL | US | MAP | Red and Blue share one outline; picker shows "Streamsong Red" and "North" (Blue has no course name). Red holes 2-4 not mapped, hole 15 mapped par 5 (card 4); other 14 match |
+| 2026-12-08 | Sand Valley | Nekoosa, WI | US | NONE | no course outline in the map |
+| 2026-12-08 | Prairie Dunes | Hutchinson, KS | US | OK | found by name (point was off). Par 70, all 18 pars match |
+| 2026-12-08 | Shadow Creek | North Las Vegas, NV | US | OK | found by name. Par 72, all 18 pars match; hole 4 line 83 yd short of the back tee |
