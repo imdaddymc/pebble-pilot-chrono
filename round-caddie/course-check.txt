@@ -1,73 +1,54 @@
-Course check 2026-12-08: 10 courses
+Course check 2026-12-08 recheck: 5 courses
+
+== Medalist Golf Club (Hobe Sound, Florida) 27.08,-80.17
+outlines near: McArthur Golf Club way/304704002 (1490 m) | Medalist Golf Club way/304704003 (1575 m) | Medalist Village Club & Spa way/304704004 (1076 m) | Hobe Sound Golf Club relation/4061690 (3059 m)
+outline used: Medalist Golf Club way/304704003
+18 hole lines (inside outline), 16 greens, 16 pins
+PICKER: no (one course)
+LOOP : 18 holes, par 72, 7039 yd (tee to green centre)
+  1:p4:496 2:p4:457 3:p5:543 4:p3:181 5:p4:386 6:p4:467 7:p5:506 8:p3:194 9:p4:487 10:p4:422 11:p4:303 12:p3:198 13:p5:573 14:p4:290 15:p4:372 16:p3:246 17:p5:450 18:p4:468
+  ISSUES: 18 no green outline
 
 == Bigwin Island Golf Club (Lake of Bays, Ontario) 45.315,-79.031
 outlines near: none
 RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
 geocoder found no golf course named "Bigwin Island Golf Club"
 
-== Taboo Muskoka (Gravenhurst, Ontario) 44.994,-79.479
-outlines near: none
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 44.9643,-79.3707 (Taboo Muskoka)
-outlines near: Taboo Muskoka Golf Course way/1547983698 (940 m)
-outline used: Taboo Muskoka Golf Course way/1547983698
-18 hole lines (inside outline), 18 greens, 0 pins
-PICKER: no (one course)
-LOOP : 18 holes, par 71, 5569 yd (tee to green centre)
-  1:p4:331 2:p4:324 3:p3:137 4:p5:428 5:p4:337 6:p4:318 7:p3:153 8:p5:420 9:p4:368 10:p4:362 11:p3:138 12:p4:322 13:p4:314 14:p4:363 15:p3:123 16:p4:387 17:p4:311 18:p5:433
-
-== Eagles Nest Golf Club (Maple, Ontario) 43.878,-79.513
-outlines near: Eagles Nest Golf Club way/121758800 (1985 m) | Maple Downs Golf & Country Club way/912955098 (2450 m)
-outline used: Eagles Nest Golf Club way/121758800
-16 hole lines (inside outline), 15 greens, 0 pins
-PICKER: no (one course)
-LOOP : 16 holes, par 65, 6434 yd (tee to green centre)
-  1:p5:504 2:p4:443 3:p4:435 4:p4:376 5:p3:185 6:p4:340 7:p4:393 8:p3:156 9:p5:574 10:p4:413 12:p4:457 14:p4:428 15:p3:240 16:p5:531 17:p5:544 18:p4:415
-  ISSUES: 10 no green outline; 16 no green outline
-
-== Nicklaus North Golf Course (Whistler, British Columbia) 50.138,-122.953
-outlines near: Nicklaus North Golf Course way/24689936 (333 m) | Fairmont Chateau Whistler Golf Club way/24690880 (1618 m) | Whistler Golf Course relation/15033081 (2673 m)
-outline used: Nicklaus North Golf Course way/24689936
-18 hole lines (inside outline), 18 greens, 17 pins
-PICKER: no (one course)
-LOOP : 18 holes, par 71, 6883 yd (tee to green centre)
-  1:p4:389 2:p3:182 3:p5:514 4:p4:460 5:p4:405 6:p3:216 7:p4:360 8:p5:513 9:p4:418 10:p3:184 11:p5:526 12:p3:222 13:p5:565 14:p4:413 15:p4:428 16:p4:442 17:p3:215 18:p4:431
-
-== Wolf Creek Golf Resort (Ponoka, Alberta) 52.627,-113.577
-outlines near: none
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 52.5833,-113.6418 (Wolf Creek Golf Resort)
-outlines near: Wolf Creek Golf Resort way/922310679 (599 m)
-outline used: Wolf Creek Golf Resort way/922310679
-RESULT: no holes mapped (0 hole lines nearby); the app offers Nearest green only
-
-== Medalist Golf Club (Hobe Sound, Florida) 27.08,-80.17
-outlines near: McArthur Golf Club way/304704002 (1490 m) | Medalist Golf Club way/304704003 (1575 m) | Medalist Village Club & Spa way/304704004 (1076 m) | Hobe Sound Golf Club relation/4061690 (3059 m)
-outline used: Medalist Village Club & Spa way/304704004
-RESULT: no holes mapped (0 hole lines nearby); the app offers Nearest green only
-
 == Streamsong Red (Bowling Green, Florida) 27.644,-81.989
 outlines near: none
 RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-geocoder found no golf course named "Streamsong Red"
+retry at geocoded point 27.6925,-81.9342 (Streamsong Resort)
+outlines near: Streamsong Resort - Red and Blue Courses way/1351613365 (1297 m)
+outline used: Streamsong Resort - Red and Blue Courses way/1351613365
+  hole tags x1: golf:course:name=Streamsong Red handicap=4 par=… ref=…
+  hole tags x1: golf:course:name=Streamsong Red handicap=6 par=… ref=…
+  hole tags x1: golf:course:name=Streamsong Red handicap=18 par=… ref=…
+  hole tags x1: golf:course:name=Streamsong Red handicap=12 par=… ref=…
+  hole tags x1: golf:course:name=Streamsong Red handicap=10 par=… ref=…
+  hole tags x1: golf:course:name=Streamsong Red handicap=8 par=… ref=…
+  hole tags x1: golf:course:name=Streamsong Red handicap=9 par=… ref=…
+  hole tags x1: golf:course:name=Streamsong Red handicap=5 par=… ref=…
+33 hole lines (inside outline), 35 greens, 32 pins
+PICKER: yes, 2 courses: North, Streamsong Red
+LOOP North: 18 holes, par 72, 6751 yd (tee to green centre)
+  1:p4:332 2:p5:545 3:p4:344 4:p4:419 5:p3:156 6:p4:312 7:p3:189 8:p4:427 9:p5:584 10:p3:130 11:p4:490 12:p4:306 13:p4:292 14:p5:528 15:p4:433 16:p3:230 17:p5:578 18:p4:456
+LOOP Streamsong Red: 15 holes, par 60, 5628 yd (tee to green centre)
+  1:p4:503 5:p4:433 6:p3:182 7:p5:511 8:p3:101 9:p4:296 10:p4:477 11:p4:413 12:p4:466 13:p5:516 14:p3:177 15:p5:482 16:p3:227 17:p4:381 18:p5:463
 
 == Sand Valley Golf Resort (Nekoosa, Wisconsin) 44.224,-89.897
 outlines near: none
 RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-geocoder found no golf course named "Sand Valley Golf Resort"
+retry at geocoded point 44.2016,-89.8104 (Sand Valley Business Operations)
+outlines near: Lake Arrowhead - Pines relation/3769462 (1409 m) | Lake Arrowhead - Lakes relation/3770684 (2778 m)
+RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
 
 == Prairie Dunes Country Club (Hutchinson, Kansas) 38.092,-97.88
 outlines near: none
 RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-geocoder found no golf course named "Prairie Dunes Country Club"
-
-== Shadow Creek Golf Course (North Las Vegas, Nevada) 36.275,-115.135
-outlines near: none
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 36.2580,-115.1061 (Shadow Creek Golf Course)
-outlines near: Shadow Creek Golf Course way/98834098 (5 m)
-outline used: Shadow Creek Golf Course way/98834098
-18 hole lines (inside outline), 30 greens, 18 pins
+retry at geocoded point 38.0933,-97.8483 (Prairie Dunes)
+outlines near: Prairie Dunes way/778336759 (124 m)
+outline used: Prairie Dunes way/778336759
+18 hole lines (inside outline), 26 greens, 0 pins
 PICKER: no (one course)
-LOOP : 18 holes, par 72, 7214 yd (tee to green centre)
-  1:p4:381 2:p4:428 3:p4:476 4:p5:498 5:p3:196 6:p4:500 7:p5:538 8:p3:196 9:p4:457 10:p4:410 11:p4:302 12:p4:403 13:p3:258 14:p4:484 15:p4:473 16:p5:582 17:p3:149 18:p5:483
+LOOP : 18 holes, par 70, 6685 yd (tee to green centre)
+  1:p4:430 2:p3:162 3:p4:344 4:p3:167 5:p4:478 6:p4:385 7:p5:505 8:p4:431 9:p4:449 10:p3:186 11:p4:433 12:p4:394 13:p4:419 14:p4:376 15:p3:198 16:p4:414 17:p5:519 18:p4:395
