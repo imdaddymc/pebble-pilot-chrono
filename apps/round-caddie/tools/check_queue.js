@@ -100,9 +100,11 @@ async function checkOne(c) {
   // point, then the nearest. With no word match, fall back to the outline holding the point.
   var words = c.name.toLowerCase().split(/\W+/).filter(function (w) { return w.length > 3 && !/golf|club|course|country|links/.test(w); });
   function score(o) { var n = o.name.toLowerCase(); return words.filter(function (w) { return n.indexOf(w) >= 0; }).length; }
+  // Fewer extra words breaks ties, so "Medalist Golf Club" beats "Medalist Village Club & Spa".
+  function extra(o) { return o.name.toLowerCase().split(/\W+/).filter(function (w) { return w.length > 3 && !/golf|club|course|country|links/.test(w) && words.indexOf(w) < 0; }).length; }
   function holds(o) { return o.polys.some(function (p) { return g.pointInPoly(here, p); }); }
   var ranked = outlines.slice().sort(function (a, b) {
-    return (score(b) - score(a)) || ((holds(b) ? 1 : 0) - (holds(a) ? 1 : 0)) ||
+    return (score(b) - score(a)) || (extra(a) - extra(b)) || ((holds(b) ? 1 : 0) - (holds(a) ? 1 : 0)) ||
       (g.distance(here, g.centroid(a.polys[0])) - g.distance(here, g.centroid(b.polys[0])));
   });
   var outline = ranked.length && score(ranked[0]) > 0 ? ranked[0] : outlines.filter(holds)[0];
@@ -176,6 +178,16 @@ async function checkOne(c) {
 }
 
 async function findByName(c) {
+  var names = [c.name].concat(c.alt || []);
+  for (var i = 0; i < names.length; i++) {
+    var hit = await geocode(names[i], c.place);
+    if (hit) return hit;
+  }
+  return null;
+}
+
+async function geocode(name, place) {
+  var c = { name: name, place: place };
   var q = c.name.replace(/\s*\(.*\)\s*/g, ' ').trim() + (c.place ? ', ' + c.place : '');
   try {
     var r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&q=' + encodeURIComponent(q), { headers: UA });

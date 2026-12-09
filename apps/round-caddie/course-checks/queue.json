@@ -1,12 +1,7 @@
-{"date": "2026-12-08", "courses": [
- {"name": "Bigwin Island Golf Club", "place": "Lake of Bays, Ontario", "lat": 45.3150, "lon": -79.0310},
- {"name": "Taboo Muskoka", "place": "Gravenhurst, Ontario", "lat": 44.9940, "lon": -79.4790},
- {"name": "Eagles Nest Golf Club", "place": "Maple, Ontario", "lat": 43.8780, "lon": -79.5130},
- {"name": "Nicklaus North Golf Course", "place": "Whistler, British Columbia", "lat": 50.1380, "lon": -122.9530},
- {"name": "Wolf Creek Golf Resort", "place": "Ponoka, Alberta", "lat": 52.6270, "lon": -113.5770},
+{"date": "2026-12-08 recheck", "courses": [
  {"name": "Medalist Golf Club", "place": "Hobe Sound, Florida", "lat": 27.0800, "lon": -80.1700},
- {"name": "Streamsong Red", "place": "Bowling Green, Florida", "lat": 27.6440, "lon": -81.9890},
- {"name": "Sand Valley Golf Resort", "place": "Nekoosa, Wisconsin", "lat": 44.2240, "lon": -89.8970},
- {"name": "Prairie Dunes Country Club", "place": "Hutchinson, Kansas", "lat": 38.0920, "lon": -97.8800},
- {"name": "Shadow Creek Golf Course", "place": "North Las Vegas, Nevada", "lat": 36.2750, "lon": -115.1350}
+ {"name": "Bigwin Island Golf Club", "place": "Lake of Bays, Ontario", "lat": 45.3150, "lon": -79.0310, "alt": ["Bigwin Island"]},
+ {"name": "Streamsong Red", "place": "Bowling Green, Florida", "lat": 27.6440, "lon": -81.9890, "alt": ["Streamsong Resort", "Streamsong"]},
+ {"name": "Sand Valley Golf Resort", "place": "Nekoosa, Wisconsin", "lat": 44.2240, "lon": -89.8970, "alt": ["Sand Valley"]},
+ {"name": "Prairie Dunes Country Club", "place": "Hutchinson, Kansas", "lat": 38.0920, "lon": -97.8800, "alt": ["Prairie Dunes"]}
 ]}
