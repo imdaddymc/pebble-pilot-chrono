@@ -1,83 +1,73 @@
-Course check 2026-12-07: 10 courses
+Course check 2026-12-08: 10 courses
 
-== Northview Golf and Country Club (Ridge, Canal) (Surrey, British Columbia) 49.122,-122.713
+== Bigwin Island Golf Club (Lake of Bays, Ontario) 45.315,-79.031
 outlines near: none
 RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-geocoder found no golf course named "Northview Golf and Country Club (Ridge, Canal)"
+geocoder found no golf course named "Bigwin Island Golf Club"
 
-== Sagebrush Golf and Sporting Club (Quilchena, British Columbia) 50.16,-120.49
-outlines near: Quilchena Golf Course way/113338523 (1807 m)
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-geocoder found no golf course named "Sagebrush Golf and Sporting Club"
-
-== Silvertip Resort (Canmore, Alberta) 51.096,-115.374
-outlines near: Canmore Golf Club way/23315292 (1043 m) | Silvertip way/156123203 (2580 m)
-outline used: Silvertip way/156123203
-2 hole lines (inside outline), 2 greens, 2 pins
-PICKER: no (one course)
-LOOP : 2 holes, par 9, 780 yd (tee to green centre)
-  1:p4:313 2:p5:467
-
-== Le Géant Mont-Tremblant (Mont-Tremblant, Quebec) 46.227,-74.581
+== Taboo Muskoka (Gravenhurst, Ontario) 44.994,-79.479
 outlines near: none
 RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 46.1964,-74.5880 (Golf Le Géant)
-outlines near: Golf Le Diable way/446596670 (2162 m) | Golf Le Géant relation/15308105 (148 m) | Golf Le Diable relation/18343459 (900 m)
-outline used: Golf Le Géant relation/15308105
-17 hole lines (inside outline), 19 greens, 0 pins
+retry at geocoded point 44.9643,-79.3707 (Taboo Muskoka)
+outlines near: Taboo Muskoka Golf Course way/1547983698 (940 m)
+outline used: Taboo Muskoka Golf Course way/1547983698
+18 hole lines (inside outline), 18 greens, 0 pins
 PICKER: no (one course)
-LOOP : 17 holes, par 69, 6403 yd (tee to green centre)
-  1:p5:487 2:p4:424 3:p3:180 4:p4:390 5:p4:373 6:p3:167 7:p5:563 8:p4:467 9:p4:394 11:p4:269 12:p5:510 13:p4:324 14:p4:354 15:p4:385 16:p3:199 17:p5:480 18:p4:437
+LOOP : 18 holes, par 71, 5569 yd (tee to green centre)
+  1:p4:331 2:p4:324 3:p3:137 4:p5:428 5:p4:337 6:p4:318 7:p3:153 8:p5:420 9:p4:368 10:p4:362 11:p3:138 12:p4:322 13:p4:314 14:p4:363 15:p3:123 16:p4:387 17:p4:311 18:p5:433
 
-== Le Diable Mont-Tremblant (Mont-Tremblant, Quebec) 46.198,-74.613
-outlines near: Golf Le Diable way/446596670 (2142 m) | Golf Le Géant relation/15308105 (1788 m) | Golf Le Diable relation/18343459 (1776 m)
-outline used: Golf Le Diable relation/18343459
-8 hole lines (inside outline), 7 greens, 0 pins
+== Eagles Nest Golf Club (Maple, Ontario) 43.878,-79.513
+outlines near: Eagles Nest Golf Club way/121758800 (1985 m) | Maple Downs Golf & Country Club way/912955098 (2450 m)
+outline used: Eagles Nest Golf Club way/121758800
+16 hole lines (inside outline), 15 greens, 0 pins
 PICKER: no (one course)
-LOOP : 8 holes, par 33, 3329 yd (tee to green centre)
-  10:p4:443 11:p4:384 12:p3:204 13:p4:378 14:p4:392 15:p5:596 17:p4:426 18:p5:506
+LOOP : 16 holes, par 65, 6434 yd (tee to green centre)
+  1:p5:504 2:p4:443 3:p4:435 4:p4:376 5:p3:185 6:p4:340 7:p4:393 8:p3:156 9:p5:574 10:p4:413 12:p4:457 14:p4:428 15:p3:240 16:p5:531 17:p5:544 18:p4:415
+  ISSUES: 10 no green outline; 16 no green outline
 
-== Seminole Golf Club (Juno Beach, Florida) 26.878,-80.059
-outlines near: Seminole Golf Club way/125329140 (1879 m) | The Bears Club relation/4062340 (2760 m)
-outline used: Seminole Golf Club way/125329140
-15 hole lines (inside outline), 12 greens, 12 pins
+== Nicklaus North Golf Course (Whistler, British Columbia) 50.138,-122.953
+outlines near: Nicklaus North Golf Course way/24689936 (333 m) | Fairmont Chateau Whistler Golf Club way/24690880 (1618 m) | Whistler Golf Course relation/15033081 (2673 m)
+outline used: Nicklaus North Golf Course way/24689936
+18 hole lines (inside outline), 18 greens, 17 pins
 PICKER: no (one course)
-LOOP : 15 holes, par 60, 5606 yd (tee to green centre)
-  1:p4:360 2:p4:382 3:p5:480 4:p4:460 5:p3:201 6:p4:406 10:p4:395 11:p4:468 12:p4:364 13:p3:169 14:p5:511 15:p5:497 16:p4:363 17:p3:171 18:p4:379
+LOOP : 18 holes, par 71, 6883 yd (tee to green centre)
+  1:p4:389 2:p3:182 3:p5:514 4:p4:460 5:p4:405 6:p3:216 7:p4:360 8:p5:513 9:p4:418 10:p3:184 11:p5:526 12:p3:222 13:p5:565 14:p4:413 15:p4:428 16:p4:442 17:p3:215 18:p4:431
 
-== Cypress Point Club (Pebble Beach, California) 36.58,-121.966
-outlines near: Cypress Point Golf Course way/36435651 (118 m) | Spyglass Hill Golf Course way/281477606 (1042 m) | Monterey Peninsula Country Club - Shore Course way/397895551 (2059 m)
-outline used: Cypress Point Golf Course way/36435651
-18 hole lines (inside outline), 23 greens, 18 pins
+== Wolf Creek Golf Resort (Ponoka, Alberta) 52.627,-113.577
+outlines near: none
+RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
+retry at geocoded point 52.5833,-113.6418 (Wolf Creek Golf Resort)
+outlines near: Wolf Creek Golf Resort way/922310679 (599 m)
+outline used: Wolf Creek Golf Resort way/922310679
+RESULT: no holes mapped (0 hole lines nearby); the app offers Nearest green only
+
+== Medalist Golf Club (Hobe Sound, Florida) 27.08,-80.17
+outlines near: McArthur Golf Club way/304704002 (1490 m) | Medalist Golf Club way/304704003 (1575 m) | Medalist Village Club & Spa way/304704004 (1076 m) | Hobe Sound Golf Club relation/4061690 (3059 m)
+outline used: Medalist Village Club & Spa way/304704004
+RESULT: no holes mapped (0 hole lines nearby); the app offers Nearest green only
+
+== Streamsong Red (Bowling Green, Florida) 27.644,-81.989
+outlines near: none
+RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
+geocoder found no golf course named "Streamsong Red"
+
+== Sand Valley Golf Resort (Nekoosa, Wisconsin) 44.224,-89.897
+outlines near: none
+RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
+geocoder found no golf course named "Sand Valley Golf Resort"
+
+== Prairie Dunes Country Club (Hutchinson, Kansas) 38.092,-97.88
+outlines near: none
+RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
+geocoder found no golf course named "Prairie Dunes Country Club"
+
+== Shadow Creek Golf Course (North Las Vegas, Nevada) 36.275,-115.135
+outlines near: none
+RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
+retry at geocoded point 36.2580,-115.1061 (Shadow Creek Golf Course)
+outlines near: Shadow Creek Golf Course way/98834098 (5 m)
+outline used: Shadow Creek Golf Course way/98834098
+18 hole lines (inside outline), 30 greens, 18 pins
 PICKER: no (one course)
-LOOP : 18 holes, par 72, 6366 yd (tee to green centre)
-  1:p4:415 2:p5:541 3:p3:156 4:p4:389 5:p5:453 6:p5:506 7:p3:175 8:p4:311 9:p4:288 10:p5:475 11:p4:447 12:p4:371 13:p4:388 14:p4:383 15:p3:142 16:p3:234 17:p4:354 18:p4:338
-
-== Spyglass Hill Golf Course (Pebble Beach, California) 36.584,-121.954
-outlines near: Cypress Point Golf Course way/36435651 (1244 m) | Spyglass Hill Golf Course way/281477606 (218 m) | Monterey Peninsula Country Club - Shore Course way/397895551 (1494 m) | The Hay way/1065983050 (1379 m) | Poppy Hills Golf Course relation/11841797 (1288 m)
-outline used: Spyglass Hill Golf Course way/281477606
-18 hole lines (inside outline), 21 greens, 18 pins
-PICKER: no (one course)
-LOOP : 18 holes, par 72, 6658 yd (tee to green centre)
-  1:p5:524 2:p4:311 3:p3:169 4:p4:338 5:p3:206 6:p4:432 7:p5:516 8:p4:397 9:p4:413 10:p4:396 11:p5:496 12:p3:181 13:p4:453 14:p5:556 15:p3:126 16:p4:439 17:p4:297 18:p4:408
-
-== Inverness Club (Toledo, Ohio) 41.639,-83.639
-outlines near: Inverness Club way/91905528 (1307 m)
-outline used: Inverness Club way/91905528
-18 hole lines (inside outline), 21 greens, 18 pins
-PICKER: no (one course)
-LOOP : 18 holes, par 68, 7317 yd (tee to green centre)
-  1:p4:391 2:p4:476 3:p3:265 4:p4:501 5:p3:168 6:p4:455 7:p4:472 8:p5:538 9:p4:403 10:p4:379 11:p4:371 12:p?:229 13:p5:516 14:p4:478 15:p4:463 16:p4:404 17:p4:459 18:p4:349
-  ISSUES: 12 no par
-
-== Los Angeles Country Club North (Los Angeles, California) 34.07,-118.418
-outlines near: Los Angeles Country Club way/56135439 (379 m)
-outline used: Los Angeles Country Club way/56135439
-  hole tags x33: par=… ref=…
-33 hole lines (inside outline), 40 greens, 30 pins
-PICKER: yes, 2 courses: North, South
-LOOP North: 17 holes, par 66, 6989 yd (tee to green centre)
-  1:p5:569 2:p4:496 3:p4:394 4:p3:231 5:p4:494 7:p3:330 8:p5:524 9:p3:180 10:p4:380 11:p3:290 12:p4:369 13:p4:530 14:p5:613 15:p3:130 16:p4:447 17:p4:523 18:p4:489
-  ISSUES: 13 no green outline
-LOOP South: 16 holes, par 64, 5766 yd (tee to green centre)
-  1:p4:340 2:p4:394 3:p5:553 5:p4:454 6:p4:427 8:p5:472 9:p3:171 10:p5:533 11:p3:172 12:p4:309 13:p4:342 14:p3:159 15:p4:417 16:p5:471 17:p3:149 18:p4:403
+LOOP : 18 holes, par 72, 7214 yd (tee to green centre)
+  1:p4:381 2:p4:428 3:p4:476 4:p5:498 5:p3:196 6:p4:500 7:p5:538 8:p3:196 9:p4:457 10:p4:410 11:p4:302 12:p4:403 13:p3:258 14:p4:484 15:p4:473 16:p5:582 17:p3:149 18:p5:483
