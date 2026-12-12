@@ -119,3 +119,13 @@ NONE = no holes mapped, so the app only offers Nearest green.
 | 2026-12-08 | Sand Valley | Nekoosa, WI | US | NONE | no course outline in the map |
 | 2026-12-08 | Prairie Dunes | Hutchinson, KS | US | OK | found by name (point was off). Par 70, all 18 pars match |
 | 2026-12-08 | Shadow Creek | North Las Vegas, NV | US | OK | found by name. Par 72, all 18 pars match; hole 4 line 83 yd short of the back tee |
+| 2026-12-12 | Furry Creek | Furry Creek, BC | Canada | OK | par 71, all 18 pars match; hole 7 line 68 yd long, 16 75 yd short |
+| 2026-12-12 | Devil's Paintbrush | Caledon, ON | Canada | OK | found by name (point was off). Par 72, all 18 pars match; hole 11 77 yd short |
+| 2026-12-12 | Algonquin | St. Andrews, NB | Canada | OK | par 72, all 18 pars match |
+| 2026-12-12 | Fairmont Chateau Whistler | Whistler, BC | Canada | NONE | outline mapped, no holes; Nearest green only |
+| 2026-12-12 | TPC Toronto at Osprey Valley | Caledon, ON | Canada | MAP | only one 18 mapped (par 72, not Heathlands' par 71 card), no names, so no picker for the club's three courses |
+| 2026-12-12 | Bandon Trails | Bandon, OR | US | OK | par 71, all 18 pars match |
+| 2026-12-12 | Blackwolf Run (River, Meadow Valleys, par-3) | Kohler, WI | US | MAP | holes carry no course names, so picker shows Course A-D. A = River, all 18 pars match. B = Meadow Valleys 1-16 (pars match); its 17-18 split off into a 3-hole D. C = 10-hole par-3 course |
+| 2026-12-12 | Harbor Shores | Benton Harbor, MI | US | APP | holes 7 and 10-14 unmapped; the app showed the course as two ("West", "East"). Fixed (ea18d95): a course split by a gap in its hole numbers stays one course. 12 mapped pars match |
+| 2026-12-12 | Pinehurst No. 4 | Pinehurst, NC | US | MAP | checker first picked No. 2 (checker fixed, ea18d95). Holes 11, 12, 15 missing; 5 holes no par; 2 mapped par 4 (card 5), 5 par 5 (card 4); 17 line 587 yd vs card 321 |
+| 2026-12-12 | Wolf Creek | Mesquite, NV | US | MAP | all 18 holes mapped but none has a par, so the watch shows "par ?" |
