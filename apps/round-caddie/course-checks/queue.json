@@ -1,7 +1,12 @@
-{"date": "2026-12-08 recheck", "courses": [
- {"name": "Medalist Golf Club", "place": "Hobe Sound, Florida", "lat": 27.0800, "lon": -80.1700},
- {"name": "Bigwin Island Golf Club", "place": "Lake of Bays, Ontario", "lat": 45.3150, "lon": -79.0310, "alt": ["Bigwin Island"]},
- {"name": "Streamsong Red", "place": "Bowling Green, Florida", "lat": 27.6440, "lon": -81.9890, "alt": ["Streamsong Resort", "Streamsong"]},
- {"name": "Sand Valley Golf Resort", "place": "Nekoosa, Wisconsin", "lat": 44.2240, "lon": -89.8970, "alt": ["Sand Valley"]},
- {"name": "Prairie Dunes Country Club", "place": "Hutchinson, Kansas", "lat": 38.0920, "lon": -97.8800, "alt": ["Prairie Dunes"]}
+{"date": "2026-12-12", "courses": [
+ {"name": "Fairmont Chateau Whistler Golf Club", "place": "Whistler, British Columbia", "lat": 50.1200, "lon": -122.9420, "alt": ["Chateau Whistler Golf Club"]},
+ {"name": "Furry Creek Golf & Country Club", "place": "Squamish-Lillooet, British Columbia", "lat": 49.5860, "lon": -123.2240, "alt": ["Furry Creek"]},
+ {"name": "Devil's Paintbrush", "place": "Caledon, Ontario", "lat": 43.9220, "lon": -80.0350, "alt": ["Devils Paintbrush"]},
+ {"name": "Osprey Valley", "place": "Caledon, Ontario", "lat": 43.9210, "lon": -80.0570, "alt": ["TPC Toronto at Osprey Valley"]},
+ {"name": "Algonquin Golf Course", "place": "Saint Andrews, New Brunswick", "lat": 45.0870, "lon": -67.0630, "alt": ["The Algonquin"]},
+ {"name": "Pinehurst No. 4", "place": "Pinehurst, North Carolina", "lat": 35.1930, "lon": -79.4690, "alt": ["Pinehurst Resort"]},
+ {"name": "Bandon Trails", "place": "Bandon, Oregon", "lat": 43.1830, "lon": -124.3880},
+ {"name": "Blackwolf Run", "place": "Kohler, Wisconsin", "lat": 43.7250, "lon": -87.7760},
+ {"name": "Harbor Shores", "place": "Benton Harbor, Michigan", "lat": 42.1100, "lon": -86.4650},
+ {"name": "Wolf Creek Golf Club", "place": "Mesquite, Nevada", "lat": 36.8320, "lon": -114.0540}
 ]}
