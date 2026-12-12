@@ -1,109 +1,18 @@
-Course check 2026-12-12: 10 courses
-
-== Fairmont Chateau Whistler Golf Club (Whistler, British Columbia) 50.12,-122.942
-outlines near: Nicklaus North Golf Course way/24689936 (2463 m) | Fairmont Chateau Whistler Golf Club way/24690880 (1233 m) | Whistler Golf Course relation/15033081 (1772 m)
-outline used: Fairmont Chateau Whistler Golf Club way/24690880
-RESULT: no holes mapped (0 hole lines nearby); the app offers Nearest green only
-
-== Furry Creek Golf & Country Club (Squamish-Lillooet, British Columbia) 49.586,-123.224
-outlines near: Furry Creek Golf and Country Club relation/15902493 (676 m)
-outline used: Furry Creek Golf and Country Club relation/15902493
-18 hole lines (inside outline), 18 greens, 17 pins
-PICKER: no (one course)
-LOOP : 18 holes, par 71, 5760 yd (tee to green centre)
-  1:p4:342 2:p3:109 3:p5:470 4:p5:567 5:p3:107 6:p5:451 7:p3:306 8:p3:194 9:p4:288 10:p3:174 11:p5:462 12:p4:342 13:p4:455 14:p3:205 15:p5:481 16:p3:92 17:p5:435 18:p4:280
-
-== Devil's Paintbrush (Caledon, Ontario) 43.922,-80.035
-outlines near: ? way/285491738 (1927 m)
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 43.8780,-79.9182 (Devil's Paintbrush)
-outlines near: Devil's Paintbrush way/188985375 (32 m)
-outline used: Devil's Paintbrush way/188985375
-18 hole lines (inside outline), 18 greens, 0 pins
-PICKER: no (one course)
-LOOP : 18 holes, par 72, 6572 yd (tee to green centre)
-  1:p4:372 2:p5:485 3:p4:291 4:p3:184 5:p4:426 6:p4:412 7:p3:196 8:p5:566 9:p4:369 10:p4:343 11:p5:514 12:p4:373 13:p3:217 14:p5:497 15:p4:370 16:p3:163 17:p4:407 18:p4:387
-
-== Osprey Valley (Caledon, Ontario) 43.921,-80.057
-outlines near: ? way/285491738 (2058 m)
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 43.8478,-80.0389 (TPC Toronto at Osprey Valley)
-outlines near: TPC Toronto at Osprey Valley relation/17057039 (34 m)
-outline used: TPC Toronto at Osprey Valley relation/17057039
-18 hole lines (inside outline), 23 greens, 0 pins
-PICKER: no (one course)
-LOOP : 18 holes, par 72, 6908 yd (tee to green centre)
-  1:p5:516 2:p4:467 3:p4:400 4:p3:155 5:p4:440 6:p4:344 7:p3:234 8:p5:524 9:p4:422 10:p4:414 11:p3:170 12:p4:347 13:p5:549 14:p3:175 15:p4:335 16:p4:462 17:p4:423 18:p5:531
-
-== Algonquin Golf Course (Saint Andrews, New Brunswick) 45.087,-67.063
-outlines near: Algonquin Golf Course way/448564302 (1030 m)
-outline used: Algonquin Golf Course way/448564302
-18 hole lines (inside outline), 19 greens, 17 pins
-PICKER: no (one course)
-LOOP : 18 holes, par 72, 6801 yd (tee to green centre)
-  1:p4:396 2:p4:373 3:p3:202 4:p4:439 5:p5:531 6:p4:404 7:p4:444 8:p3:195 9:p5:486 10:p3:224 11:p5:547 12:p3:166 13:p5:483 14:p3:198 15:p4:369 16:p4:446 17:p5:526 18:p4:372
+Course check 2026-12-12 recheck: 2 courses
 
 == Pinehurst No. 4 (Pinehurst, North Carolina) 35.193,-79.469
 outlines near: Pinehurst Course No.1 way/286113630 (1721 m) | Pinehurst Course No.7 way/286194275 (1899 m) | The Cradle way/844710542 (645 m) | Pinehurst No. 4 way/845405482 (1240 m) | Pinehurst No. 2 way/1358696570 (665 m) | Pinehurst relation/13969631 (1303 m) | ? relation/14003355 (1080 m)
-outline used: Pinehurst No. 2 way/1358696570
-  hole tags x1: handicap=11 par=… ref=… - #2
-  hole tags x1: handicap=3 par=… ref=… - #2
-  hole tags x1: handicap=9 par=… ref=… - #2
-  hole tags x1: handicap=1 par=… ref=… - #2
-  hole tags x1: handicap=15 par=… ref=… - #2
-  hole tags x1: handicap=5 par=… ref=… - #2
-  hole tags x1: handicap=7 par=… ref=… - #2
-  hole tags x1: handicap=17 par=… ref=… - #2
-19 hole lines (inside outline), 36 greens, 0 pins
+outline used: Pinehurst No. 4 way/845405482
+15 hole lines (inside outline), 26 greens, 0 pins
 PICKER: no (one course)
-LOOP : 18 holes, par 72, 7200 yd (tee to green centre)
-  1:p4:399 2:p4:475 3:p4:379 4:p4:502 5:p5:565 6:p3:228 7:p4:350 8:p5:485 9:p3:161 10:p5:613 11:p4:377 12:p4:445 13:p4:375 14:p4:469 15:p3:211 16:p5:520 17:p3:203 18:p4:443
-
-== Bandon Trails (Bandon, Oregon) 43.183,-124.388
-outlines near: Bandon Trails way/362513476 (403 m) | Bandon Dunes Golf Resort way/362513477 (1800 m) | Practice Center way/362513478 (1517 m) | Bandon Preserve way/674855473 (586 m) | Shortys way/1540940976 (707 m)
-outline used: Bandon Trails way/362513476
-18 hole lines (inside outline), 28 greens, 23 pins
-PICKER: no (one course)
-LOOP : 18 holes, par 71, 6732 yd (tee to green centre)
-  1:p4:350 2:p3:208 3:p5:555 4:p4:403 5:p3:129 6:p4:409 7:p4:441 8:p4:327 9:p5:566 10:p4:404 11:p4:449 12:p3:244 13:p4:399 14:p4:320 15:p4:392 16:p5:531 17:p3:189 18:p4:416
-
-== Blackwolf Run (Kohler, Wisconsin) 43.725,-87.776
-outlines near: Blackwolf Run relation/12871002 (174 m)
-outline used: Blackwolf Run relation/12871002
-  hole tags x1: name=Gotcha par=… ref=…
-  hole tags x1: name=Snake par=… ref=…
-  hole tags x1: name=Burial Mounds par=… ref=…
-  hole tags x1: name=The Sand Pit par=… ref=…
-  hole tags x1: name=Made in Heaven par=… ref=…
-  hole tags x1: name=Swan Lake par=… ref=…
-  hole tags x1: name=Jackknife par=… ref=…
-  hole tags x1: name=Glencary par=… ref=…
-47 hole lines (inside outline), 50 greens, 0 pins
-PICKER: yes, 4 courses: Course A, Course B, Course C, Course D
-LOOP Course A: 18 holes, par 72, 6816 yd (tee to green centre)
-  1:p5:597 2:p4:371 3:p4:388 4:p3:192 5:p4:416 6:p4:351 7:p4:368 8:p5:460 9:p4:337 10:p3:222 11:p5:496 12:p4:481 13:p3:228 14:p4:318 15:p4:368 16:p5:597 17:p3:168 18:p4:458
-LOOP Course B: 16 holes, par 65, 6410 yd (tee to green centre)
-  1:p4:380 2:p4:443 3:p3:175 4:p5:510 5:p4:404 6:p4:470 7:p5:520 8:p3:237 9:p4:465 10:p4:359 11:p5:506 12:p4:448 13:p4:325 14:p4:381 15:p3:220 16:p5:567
-LOOP Course C: 10 holes, par 30, 1365 yd (tee to green centre)
-  1:p3:135 2:p3:80 3:p3:156 4:p3:147 5:p3:100 6:p3:142 7:p3:195 8:p3:141 9:p3:158 10:p3:111
-LOOP Course D: 3 holes, par 11, 864 yd (tee to green centre)
-  1:p4:371 17:p3:185 18:p4:308
+LOOP : 15 holes, par 41, 5724 yd (tee to green centre)
+  1:p4:378 2:p4:463 3:p4:422 4:p3:151 5:p5:413 6:p?:179 7:p4:331 8:p?:400 9:p?:527 10:p?:409 13:p5:489 14:p3:204 16:p?:299 17:p4:587 18:p5:472
+  ISSUES: 6 no par; 8 no par; 9 no par; 10 no par; 16 no par
 
 == Harbor Shores (Benton Harbor, Michigan) 42.11,-86.465
 outlines near: Harbor Shores way/295089153 (1589 m)
 outline used: Harbor Shores way/295089153
 12 hole lines (inside outline), 14 greens, 0 pins
-PICKER: yes, 2 courses: West, East
-LOOP West: 8 holes, par 32, 2919 yd (tee to green centre)
-  1:p4:410 2:p3:166 3:p4:300 4:p3:200 5:p5:556 6:p4:405 8:p4:361 9:p5:521
-LOOP East: 4 holes, par 16, 1460 yd (tee to green centre)
-  15:p5:515 16:p4:351 17:p3:191 18:p4:403
-
-== Wolf Creek Golf Club (Mesquite, Nevada) 36.832,-114.054
-outlines near: Palms Golf Course way/262479305 (2442 m) | Wolf Creek Golf Club way/676428903 (833 m) | The Oasis - Canyons Course relation/3523875 (971 m) | The Oasis - Palmer Course relation/3523876 (2127 m)
-outline used: Wolf Creek Golf Club way/676428903
-18 hole lines (inside outline), 21 greens, 0 pins
 PICKER: no (one course)
-LOOP : 18 holes, par 0, 6473 yd (tee to green centre)
-  1:p?:581 2:p?:371 3:p?:216 4:p?:347 5:p?:447 6:p?:357 7:p?:295 8:p?:239 9:p?:302 10:p?:459 11:p?:184 12:p?:612 13:p?:296 14:p?:400 15:p?:125 16:p?:399 17:p?:536 18:p?:307
-  ISSUES: 1 no par; 2 no par; 3 no par; 4 no par; 5 no par; 6 no par; 7 no par; 8 no par; 9 no par; 10 no par; 11 no par; 12 no par; 13 no par; 14 no par; 15 no par; 16 no par; 17 no par; 18 no par
+LOOP : 12 holes, par 48, 4379 yd (tee to green centre)
+  1:p4:410 2:p3:166 3:p4:300 4:p3:200 5:p5:556 6:p4:405 8:p4:361 9:p5:521 15:p5:515 16:p4:351 17:p3:191 18:p4:403
