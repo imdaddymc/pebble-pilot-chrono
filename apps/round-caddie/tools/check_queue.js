@@ -98,10 +98,12 @@ async function checkOne(c) {
   // distinctive words of the requested name it contains (so "Torrey Pines North" picks the
   // North outline even when the point sits in South). Ties go to the outline holding the
   // point, then the nearest. With no word match, fall back to the outline holding the point.
-  var words = c.name.toLowerCase().split(/\W+/).filter(function (w) { return w.length > 3 && !/golf|club|course|country|links/.test(w); });
-  function score(o) { var n = o.name.toLowerCase(); return words.filter(function (w) { return n.indexOf(w) >= 0; }).length; }
+  // Numbers count too, so "Pinehurst No. 4" picks the No. 4 outline over No. 2.
+  function distinct(name) { return (name || '').toLowerCase().split(/\W+/).filter(function (w) { return (w.length > 3 || /^\d+$/.test(w)) && !/golf|club|course|country|links/.test(w); }); }
+  var words = distinct(c.name);
+  function score(o) { var n = distinct(o.name); return words.filter(function (w) { return /^\d+$/.test(w) ? n.indexOf(w) >= 0 : (o.name || '').toLowerCase().indexOf(w) >= 0; }).length; }
   // Fewer extra words breaks ties, so "Medalist Golf Club" beats "Medalist Village Club & Spa".
-  function extra(o) { return o.name.toLowerCase().split(/\W+/).filter(function (w) { return w.length > 3 && !/golf|club|course|country|links/.test(w) && words.indexOf(w) < 0; }).length; }
+  function extra(o) { return distinct(o.name).filter(function (w) { return words.indexOf(w) < 0; }).length; }
   function holds(o) { return o.polys.some(function (p) { return g.pointInPoly(here, p); }); }
   var ranked = outlines.slice().sort(function (a, b) {
     return (score(b) - score(a)) || (extra(a) - extra(b)) || ((holds(b) ? 1 : 0) - (holds(a) ? 1 : 0)) ||

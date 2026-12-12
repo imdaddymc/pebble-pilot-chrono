@@ -76,3 +76,17 @@ var typo = { elements: [].concat(tagged({ ref: '1', par: '18' }, 0, 0, 0, 300), 
 var tq = g.parseCourse(typo, pt(0, 0));
 assert.deepEqual(tq.holes.map(function (h) { return h.par; }), [0, 4]);
 console.log('out-of-range par ignored OK');
+
+// Harbor Shores: holes 7 and 10-14 unmapped, the back nine 3 km away. One course, no picker.
+var gappy = { elements: [].concat(
+  tagged({ ref: '1' }, 0, 0, 0, 300), tagged({ ref: '2' }, 20, 310, 20, 600),
+  tagged({ ref: '15' }, 3000, 0, 3000, 300), tagged({ ref: '16' }, 3020, 310, 3020, 600)) };
+var gq = g.parseCourse(gappy, pt(0, 0));
+assert.equal(gq.loops.length, 1);
+assert.deepEqual(gq.holes.map(function (h) { return h.ref; }), [1, 2, 15, 16]);
+// Two separate nines numbered on from each other (1-2 and 3-4) still split when far apart.
+var nines = { elements: [].concat(
+  tagged({ ref: '1' }, 0, 0, 0, 300), tagged({ ref: '2' }, 20, 310, 20, 600),
+  tagged({ ref: '3' }, 3000, 0, 3000, 300), tagged({ ref: '4' }, 3020, 310, 3020, 600)) };
+assert.equal(g.parseCourse(nines, pt(0, 0)).loops.length, 2);
+console.log('gap in hole numbers joins one course OK');

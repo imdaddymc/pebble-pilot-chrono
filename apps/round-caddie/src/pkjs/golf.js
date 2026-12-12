@@ -310,6 +310,22 @@ function splitLoops(holes) {
     });
     cands.forEach(function (h, hi) { if (!usedH[hi]) { chains.push([h]); } });
   });
+  // A course whose middle holes are unmapped (Harbor Shores maps 1-9 and 15-18) can leave
+  // a gap too long to chain across. A chain that picks up the numbering after a gap where
+  // exactly one other chain ends is the same course, not a second one.
+  function follows(a, b) {
+    return b[0].ref > a[a.length - 1].ref + 1 && b[b.length - 1].ref <= 18 && a.length + b.length <= 18;
+  }
+  for (var bi = 0; bi < chains.length; bi++) {
+    var before = chains.filter(function (a, ai) { return ai !== bi && follows(a, chains[bi]); });
+    if (before.length !== 1) { continue; }
+    var a = before[0], ai = chains.indexOf(a);
+    var after = chains.filter(function (b, j) { return j !== ai && follows(a, b); });
+    if (after.length !== 1) { continue; }
+    chains[ai] = a.concat(chains[bi]);
+    chains.splice(bi, 1);
+    bi = -1;
+  }
   // Longest loop first; drop scraps of a single stray hole when real loops exist.
   chains.sort(function (a, b) { return b.length - a.length; });
   return chains.filter(function (c) { return c.length > 1 || chains[0].length === 1; });
