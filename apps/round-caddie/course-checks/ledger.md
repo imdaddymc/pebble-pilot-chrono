@@ -129,3 +129,13 @@ NONE = no holes mapped, so the app only offers Nearest green.
 | 2026-12-12 | Harbor Shores | Benton Harbor, MI | US | APP | holes 7 and 10-14 unmapped; the app showed the course as two ("West", "East"). Fixed (ea18d95): a course split by a gap in its hole numbers stays one course. 12 mapped pars match |
 | 2026-12-12 | Pinehurst No. 4 | Pinehurst, NC | US | MAP | checker first picked No. 2 (checker fixed, ea18d95). Holes 11, 12, 15 missing; 5 holes no par; 2 mapped par 4 (card 5), 5 par 5 (card 4); 17 line 587 yd vs card 321 |
 | 2026-12-12 | Wolf Creek | Mesquite, NV | US | MAP | all 18 holes mapped but none has a par, so the watch shows "par ?" |
+| 2026-12-13 | Whistle Bear | Cambridge, ON | Canada | OK | found by name. Par 72, all 18 pars match |
+| 2026-12-13 | Cobble Beach | Kemble, ON | Canada | OK | found by name. Par 72, all 18 pars match |
+| 2026-12-13 | Fairmont Le Chateau Montebello | Montebello, QC | Canada | MAP | hole 17 not mapped (17 of 18 holes); no scorecard found to compare pars |
+| 2026-12-13 | Redtail | Port Stanley, ON | Canada | NONE | no course outline in the map |
+| 2026-12-13 | Glencoe (Forest, Meadows) | Calgary, AB | Canada | NONE | no outline found by point or by name |
+| 2026-12-13 | Arcadia Bluffs (Bluffs) | Arcadia, MI | US | OK | found by name. Par 72, all 18 pars match. South Course is its own outline (not checked) |
+| 2026-12-13 | We-Ko-Pa (Cholla, Saguaro) | Fort McDowell, AZ | US | OK | picker shows Cholla and Saguaro; all 36 pars match (72, 71) |
+| 2026-12-13 | Ballyneal | Holyoke, CO | US | OK | found by name. 18 holes, par 71 matches the published total (no hole-by-hole card found) |
+| 2026-12-13 | Crystal Downs | Frankfort, MI | US | NONE | no course outline in the map |
+| 2026-12-13 | Forest Dunes | Roscommon, MI | US | NONE | no course outline in the map |
