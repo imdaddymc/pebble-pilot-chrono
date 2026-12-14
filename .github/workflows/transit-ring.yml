@@ -31,7 +31,7 @@ jobs:
         timeout-minutes: 5
         run: |
           node tools/probe_api.js 2>&1 | tee api-probe.txt
-          node tools/probe_subway.js 2>&1 | tee subway-probe.txt
+          node tools/subway_table.js > subway-table.txt 2> subway-table-log.txt || true; cat subway-table-log.txt
 
       - name: Phone-side tests
         if: hashFiles('apps/transit-ring/tools/test_phone.js') != ''
