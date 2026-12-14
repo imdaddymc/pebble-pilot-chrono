@@ -12,7 +12,6 @@ LW | Union Station GO 23:47 - West Harbour GO 01:12 | 2026-12-14T04:47:00Z | 202
 KI | Union Station GO 23:48 - Mount Pleasant GO 00:37 | 2026-12-14T04:48:00Z | 2026-12-14T04:48:00Z | false | NO_RT_DATA | 
 
 ### https://api.transitous.org/api/v6/stoptimes?stopId=ca-on-Metrolinx-gotransit_OA&n=10 -> 200
-LW | Oakville GO 22:00 - Aldershot GO 22:27 | 2026-12-14T03:00:00Z | 2026-12-14T03:00:00Z | false | NO_RT_DATA | 
 LW | Oakville GO 22:01 - Union Station GO 22:45 | 2026-12-14T03:01:00Z | 2026-12-14T03:01:00Z | false | NO_RT_DATA | 
 LW | Oakville GO 22:30 - West Harbour GO 23:10 | 2026-12-14T03:30:00Z | 2026-12-14T03:30:00Z | false | NO_RT_DATA | 
 LW | Oakville GO 22:31 - Union Station GO 23:15 | 2026-12-14T03:31:00Z | 2026-12-14T03:31:00Z | false | NO_RT_DATA | 
@@ -22,6 +21,7 @@ LW | Oakville GO 23:30 - West Harbour GO 00:10 | 2026-12-14T04:30:00Z | 2026-12-
 LW | Oakville GO 23:31 - Union Station GO 00:15 | 2026-12-14T04:31:00Z | 2026-12-14T04:31:00Z | false | NO_RT_DATA | 
 LW | Oakville GO 00:01 - Aldershot GO 00:28 | 2026-12-14T05:01:00Z | 2026-12-14T05:01:00Z | false | NO_RT_DATA | 
 LW | Oakville GO 00:01 - Union Station GO 00:38 | 2026-12-14T05:01:00Z | 2026-12-14T05:01:00Z | false | NO_RT_DATA | 
+LW | Oakville GO 00:32 - West Harbour GO 01:12 | 2026-12-14T05:32:00Z | 2026-12-14T05:32:00Z | false | NO_RT_DATA | 
 
 ### https://api.transitous.org/api/v6/stoptimes?stopId=ca-on-Metrolinx-gotransit_MI&n=10 -> 200
 LW | Mimico GO 22:03 - West Harbour GO 23:10 | 2026-12-14T03:03:00Z | 2026-12-14T03:03:00Z | false | NO_RT_DATA | 
