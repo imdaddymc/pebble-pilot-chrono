@@ -1,0 +1,348 @@
+
+### GET /api/v1/health  -> 200 in 974 ms, 23 bytes
+{
+ "rt": true,
+ "gbfs": true
+}
+
+### GET /api/v6/map/stops?min=43.6415,-79.3897&max=43.649499999999996,-79.40090000000001  -> 200 in 184 ms, 4610 bytes
+map/stops works on v6, 20 stops
+[
+ {
+  "name": "Spadina Ave at King St West",
+  "stopId": "ca-on-TTC_8126",
+  "importance": 0.0000011506499504321255,
+  "lat": 43.64567,
+  "lon": -79.39517,
+  "tz": "America/Toronto",
+  "stopCode": "8126",
+  "vertexType": "TRANSIT",
+  "modes": [
+   "TRAM"
+  ]
+ },
+ {
+  "name": "Spadina Ave at Front St West North Side",
+  "stopId": "ca-on-TTC_7346",
+  "importance": 8.874578156792268e-7,
+  "lat": 43.64318,
+  "lon": -79.39403,
+  "tz": "America/Toronto",
+  "stopCode": "7346",
+  "vertexType": "TRANSIT",
+  "modes": [
+   "TRAM"
+  ]
+ },
+ {
+  "name": "Spadina Ave at Front St West",
+  "stopId": "ca-on-TTC_8123",
+  "importance": 8.874578156792268e-7,
+  "lat": 43.642933000000006,
+  "lon": -79.39403,
+  "tz": "America/Toronto",
+  "stopCode": "8123",
+  "vertexType": "TRANSIT",
+  "modes": [
+   "TRAM"
+  ]
+ },
+ {
+  "name": "Queen St West at Spadina Ave",
+  "stopId": "ca-on-TTC_6853",
+  "importance": 0.000011158476809214335,
+  "lat": 43.64838,
+  "lon": -79.39760600000001,
+  "tz": "America/Toronto",
+  "stopCode": "6853",
+  "vertexType": "TRANSIT",
+  "modes": [
+   "TRAM"
+  ]
+ }
+]
+ca-on-TTC_8126 | Spadina Ave at King St West |  | TRAM 0.0000011506499504321255
+ca-on-TTC_7346 | Spadina Ave at Front St West North Side |  | TRAM 8.874578156792268e-7
+ca-on-TTC_8123 | Spadina Ave at Front St West |  | TRAM 8.874578156792268e-7
+ca-on-TTC_6853 | Queen St West at Spadina Ave |  | TRAM 0.000011158476809214335
+ca-on-TTC_3088 | Queen St West at Spadina Ave |  | TRAM 0.000011158476809214335
+ca-on-TTC_3087 | Queen St West at Soho St |  | TRAM 0.000008857176908350084
+ca-on-TTC_6829 | Queen St West at Peter St |  | TRAM 0.000008857176908350084
+ca-on-TTC_6826 | Queen St West at Augusta Ave |  | TRAM 0.000010271019164065365
+ca-on-TTC_3080 | Queen St West at Augusta Ave |  | TRAM 0.000010271019164065365
+ca-on-TTC_7353 | Spadina Ave at King St West North Side |  | TRAM 0.000005037628397985827
+ca-on-TTC_7355 | Spadina Ave at Queen St West North Side |  | TRAM 0.000011158476809214335
+ca-on-TTC_8129 | Spadina Ave at Queen St West South Side |  | TRAM 0.000011158476809214335
+ca-on-TTC_11985 | Spadina Ave at Richmond St West |  | TRAM 0.0000011506499504321255
+ca-on-TTC_15646 | King St West at Blue Jays Way East Side |  | TRAM 0.0000022969495603319956
+ca-on-TTC_15643 | King St West at John St West Side |  | TRAM 0.000004593899120663991
+ca-on-TTC_4181 | King St West at Peter St |  | TRAM 0.0000022969495603319956
+ca-on-TTC_15648 | King St West at Spadina Ave East Side |  | TRAM 0.000005037628397985827
+ca-on-TTC_15647 | King St West at Spadina Ave West Side |  | TRAM 0.000005037628397985827
+ca-on-TTC_10176 | King St West at Portland St |  | TRAM 0.000003180057092322386
+ca-on-TTC_15649 | King St West at Portland St East Side |  | TRAM 0.000003180057092322386
+
+### GET /api/v6/stoptimes?stopId=ca-on-TTC_8126&n=8&center=43.6455,-79.3953&radius=150  -> 200 in 185 ms, 15224 bytes
+stoptimes works on v6
+[
+ {
+  "place": {
+   "name": "Spadina Ave at King St West North Side",
+   "stopId": "ca-on-TTC_7353",
+   "importance": 0.000005037628397985827,
+   "lat": 43.645996000000004,
+   "lon": -79.39515,
+   "tz": "America/Toronto",
+   "departure": "2026-12-20T09:44:00Z",
+   "scheduledDeparture": "2026-12-20T09:44:00Z",
+   "stopCode": "7353",
+   "vertexType": "TRANSIT",
+   "pickupType": "NORMAL",
+   "dropoffType": "NORMAL",
+   "cancelled": false,
+   "departureTimestampReason": "NO_RT_DATA",
+   "modes": [
+    "TRAM"
+   ]
+  },
+  "mode": "TRAM",
+  "realTime": false,
+  "headsign": "North - 310 Spadina towards Spadina Station",
+  "tripFrom": {
+   "name": "Spadina Ave at King St West North Side",
+   "stopId": "ca-on-TTC_7353",
+   "importance": 0.000005037628397985827,
+   "lat": 43.645996000000004,
+   "lon": -79.39515,
+   "tz": "America/Toronto",
+   "stopCode": "7353",
+   "vertexType": "TRANSIT",
+   "pickupType": "NORMAL",
+   "dropoffType": "NORMAL",
+   "cancelled": false,
+   "departureTimestampReason": "NO_RT_DATA",
+   "modes": [
+    "TRAM"
+   ]
+  },
+  "tripTo": {
+   "name": "Spadina Station",
+   "stopId": "ca-on-TTC_14816",
+   "importance": 0.0002466654113959521,
+   "lat": 43.66722,
+   "lon": -79.40366000000002,
+   "tz": "America/Toronto",
+   "stopCode": "14816",
+   "vertexType": "TRANSIT",
+   "pickupType": "NORMAL",
+   "dropoffType": "NORMAL",
+   "cancelled": false,
+   "arrivalTimestampReason": "NO_RT_DATA",
+   "departureTimestampReason": "NO_RT_DATA",
+   "modes": [
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ]
+  },
+  "agencyId": "1",
+  "agencyName": "TTC",
+  "agencyUrl": "https://www.ttc.ca",
+  "routeId": "ca-on-TTC_310",
+  "routeUrl": "",
+  "directionId": "1",
+  "routeColor": "0054a6",
+  "routeTextColor": "ffffff",
+  "tripId": "20261220_04:44_ca-on-TTC_51144042",
+  "routeType": 0,
+  "routeShortName": "310",
+  "routeLongName": "Spadina",
+  "tripShortName": "",
+  "displayName": "310",
+  "pickupDropoffType": "NORMAL",
+  "cancelled": false,
+  "tripCancelled": false,
+  "bikesAllowed": false,
+  "wheelchairAccessible": "ACCESSIBLE",
+  "reservation": "NONE",
+  "source": "ca-on_TTC.gtfs.zip/stop_times.txt:788574:788584"
+ },
+ {
+  "place": {
+   "name": "Spadina Ave at King St West North Side",
+   "stopId": "ca-on-TTC_7353",
+   "importance": 0.000005037628397985827,
+   "lat": 43.645996000000004,
+   "lon": -79.39515,
+   "tz": "America/Toronto",
+   "arrival": "2026-12-20T09:45:00Z",
+   "departure": "2026-12-20T09:45:00Z",
+   "scheduledArrival": "2026-12-20T09:45:00Z",
+   "scheduledDeparture": "2026-12-20T09:45:00Z",
+   "stopCode": "7353",
+   "vertexType": "TRANSIT",
+   "pickupType": "NORMAL",
+   "dropoffType": "NORMAL",
+   "cancelled": false,
+   "arrivalTimestampReason": "NO_RT_DATA",
+   "departureTimestampReason": "NO_RT_DATA",
+   "modes": [
+    "TRAM"
+   ]
+  },
+  "mode": "TRAM",
+  "realTime": false,
+  "headsign": "West - 304 King towards Dundas West Station",
+  "tripFrom": {
+   "name": "Broadview Ave at Queen St East",
+   "stopId": "ca-on-TTC_3374",
+   "importance": 0.000024311559172929265,
+   "lat": 43.659107,
+   "lon": -79.35002,
+   "tz": "America/Toronto",
+   "stopCode": "3374",
+   "vertexType": "TRANSIT",
+   "pickupType": "NORMAL",
+   "dropoffType": "NORMAL",
+   "cancelled": false,
+   "departureTimestampReason": "NO_RT_DATA",
+   "modes": [
+    "TRAM"
+   ]
+  },
+  "tripTo": {
+   "name": "Dundas West Station",
+   "stopId": "ca-on-TTC_14665",
+   "importance": 0.0002522475551813841,
+   "lat": 43.656822,
+   "lon": -79.45346,
+   "level": 0,
+   "tz": "America/Toronto",
+   "stopCode": "14665",
+   "vertexType": "TRANSIT",
+   "pickupType": "NORMAL",
+   "dropoffType": "NORMAL",
+   "cancelled": false,
+   "arrivalTimestampReason": "NO_RT_DATA",
+   "departureTimestampReason": "NO_RT_DATA",
+   "modes": [
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ]
+  },
+  "agencyId": "1",
+  "agencyName": "TTC",
+  "agencyUrl": "https://www.ttc.ca",
+  "routeId": "ca-on-TTC_304",
+  "routeUrl": "",
+  "directionId": "1",
+  "routeColor": "0054a6",
+  "routeTextColor": "ffffff",
+  "tripId": "202
+310 | 310 | North - 310 Spadina towards Spadina Station | TRAM | 2026-12-20T09:44:00Z 2026-12-20T09:44:00Z false | 0054a6 | TTC | Spadina Ave at King St West North Side
+304 | 304 | West - 304 King towards Dundas West Station | TRAM | 2026-12-20T09:45:00Z 2026-12-20T09:45:00Z false | 0054a6 | TTC | Spadina Ave at King St West North Side
+304 | 304 | East - 304C King Replacement Bus towards Distillery (Front & Cherry) | TRAM | 2026-12-20T09:51:00Z 2026-12-20T09:51:00Z false | 0054a6 | TTC | King St West at Spadina Ave East Side
+304 | 304 | West - 304 King towards Dundas West Station | TRAM | 2026-12-20T09:59:00Z 2026-12-20T09:59:00Z false | 0054a6 | TTC | Spadina Ave at King St West North Side
+310 | 310 | North - 310 Spadina towards Spadina Station | TRAM | 2026-12-20T10:00:00Z 2026-12-20T10:00:00Z false | 0054a6 | TTC | Spadina Ave at King St West North Side
+304 | 304 | East - 304C King Replacement Bus towards Distillery (Front & Cherry) | TRAM | 2026-12-20T10:11:00Z 2026-12-20T10:11:00Z false | 0054a6 | TTC | King St West at Spadina Ave East Side
+310 | 310 | South - 310 Spadina towards Union Station | TRAM | 2026-12-20T10:12:00Z 2026-12-20T10:12:00Z false | 0054a6 | TTC | Spadina Ave at King St West
+304 | 304 | West - 304 King towards Dundas West Station | TRAM | 2026-12-20T10:13:00Z 2026-12-20T10:13:00Z false | 0054a6 | TTC | Spadina Ave at King St West North Side
+
+### GET /api/v6/stoptimes?center=43.6453,-79.3806&n=12&radius=200  -> 200 in 187 ms, 24118 bytes
+LW | LW | Union Station GO 21:17 - Aldershot GO 22:27 | REGIONAL_RAIL | 2026-12-14T02:17:00Z false | GO Transit | Union Station GO
+KI | KI | Union Station GO 21:18 - Bramalea GO 21:54 | REGIONAL_RAIL | 2026-12-14T02:18:00Z false | GO Transit | Union Station GO
+LW | LW | Union Station GO 21:47 - West Harbour GO 23:10 | REGIONAL_RAIL | 2026-12-14T02:47:00Z false | GO Transit | Union Station GO
+KI | KI | Union Station GO 21:48 - Mount Pleasant GO 22:37 | REGIONAL_RAIL | 2026-12-14T02:48:00Z false | GO Transit | Union Station GO
+LE | LE | Union Station GO 21:50 - Durham College Oshawa GO 22:53 | REGIONAL_RAIL | 2026-12-14T02:50:00Z false | GO Transit | Union Station GO
+LW | LW | Union Station GO 22:17 - Aldershot GO 23:27 | REGIONAL_RAIL | 2026-12-14T03:17:00Z false | GO Transit | Union Station GO
+KI | KI | Union Station GO 22:18 - Bramalea GO 22:54 | REGIONAL_RAIL | 2026-12-14T03:18:00Z false | GO Transit | Union Station GO
+LW | LW | Union Station GO 22:47 - West Harbour GO 00:10 | REGIONAL_RAIL | 2026-12-14T03:47:00Z false | GO Transit | Union Station GO
+KI | KI | Union Station GO 22:48 - Georgetown GO 23:52 | REGIONAL_RAIL | 2026-12-14T03:48:00Z false | GO Transit | Union Station GO
+LE | LE | Union Station GO 22:50 - Durham College Oshawa GO 23:53 | REGIONAL_RAIL | 2026-12-14T03:50:00Z false | GO Transit | Union Station GO
+BR | BR | Union Station GO 22:54 - Allandale Waterfront GO 00:37 | REGIONAL_RAIL | 2026-12-14T03:54:00Z false | GO Transit | Union Station GO
+LW | LW | Union Station GO 23:17 - Aldershot GO 00:28 | REGIONAL_RAIL | 2026-12-14T04:17:00Z false | GO Transit | Union Station GO
+
+### GET /api/v1/geocode?text=Yorkdale&place=43.6455,-79.3953&numResults=5  -> 200 in 244 ms, 3442 bytes
+STOP | YORKDALE | 43.72495000000001 -79.44881000000001 | Canada, Ontario, Toronto, North York, Eglinton—Lawrence, Yorkdale-Glen Park
+PLACE | Yorkdale Mart | 43.7207273 -79.4558022 | Canada, Ontario, Toronto, North York, Eglinton—Lawrence, Yorkdale-Glen Park
+STOP | Yorkdale Bus Terminal | 43.724937000000004 -79.448875 | Canada, Ontario, Toronto, North York, Eglinton—Lawrence, Yorkdale-Glen Park
+STOP | Yorkdale Spar | 51.55367699999999 -3.3540499999999995 | United Kingdom, Cymru / Wales, Rhondda Cynon Taf, Llantrisant
+PLACE | Yorkdale | 34.906535 -80.9289647 | United States, South Carolina, York County
+{
+ "type": "STOP",
+ "tokens": [
+  [
+   0,
+   8
+  ]
+ ],
+ "name": "YORKDALE",
+ "id": "ca-on-Ontario-Northland_210",
+ "lat": 43.72495000000001,
+ "lon": -79.44881000000001,
+ "level": 0,
+ "country": "CA",
+ "tz": "America/Toronto",
+ "areas": [
+  {
+   "name": "Canada",
+   "adminLevel": 2,
+   "matched": false,
+   "unique": false,
+   "default": false
+  },
+  {
+   "name": "Ontario",
+   "adminLevel": 4,
+   "matched": false,
+   "unique": false,
+   "default": false
+  },
+  {
+   "name": "Toronto",
+   "adminLevel": 6,
+   "matched": false,
+   "unique": false,
+   "default": false
+  },
+  {
+   "name": "North York",
+   "adminLevel": 8,
+   "matched": false,
+   "unique": true,
+   "default": true
+  },
+  {
+   "name": "Eglinton—Lawrence",
+   "adminLevel": 9,
+   "matched": false,
+   "unique": false,
+   "default": false
+  },
+  {
+   "name": "Yorkdale-Glen Park",
+   "adminLevel": 10,
+   "matched": false,
+   "unique": false,
+   "default": false
+  }
+ ],
+ "score": -19.600000381469727,
+ "modes": [
+  "BUS"
+ ],
+ "importance": 0.000007450585599144688
+}
+
+### GET /api/v6/plan?fromPlace=43.6455,-79.3953&toPlace=43.7254,-79.4520&detailedTransfers=false&detailedLegs=false&maxItineraries=3  -> 400 in 186 ms, 47 bytes
+
+### GET /api/v5/plan?fromPlace=43.6455,-79.3953&toPlace=43.7254,-79.4520&detailedTransfers=false&detailedLegs=false&maxItineraries=3  -> 400 in 185 ms, 47 bytes
+
+### GET /api/v4/plan?fromPlace=43.6455,-79.3953&toPlace=43.7254,-79.4520&detailedTransfers=false&detailedLegs=false&maxItineraries=3  -> 400 in 184 ms, 47 bytes
+
+### GET /api/v3/plan?fromPlace=43.6455,-79.3953&toPlace=43.7254,-79.4520&detailedTransfers=false&detailedLegs=false&maxItineraries=3  -> 400 in 184 ms, 47 bytes
+
+### GET /api/v2/plan?fromPlace=43.6455,-79.3953&toPlace=43.7254,-79.4520&detailedTransfers=false&detailedLegs=false&maxItineraries=3  -> 400 in 183 ms, 47 bytes
+
+### GET /api/v1/plan?fromPlace=43.6455,-79.3953&toPlace=43.7254,-79.4520&detailedTransfers=false&detailedLegs=false&maxItineraries=3  -> 400 in 184 ms, 47 bytes
