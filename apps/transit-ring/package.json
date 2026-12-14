@@ -1,0 +1,93 @@
+{
+  "name": "transit-ring",
+  "author": "Hussain",
+  "version": "1.0.0",
+  "keywords": [
+    "pebble-app"
+  ],
+  "private": true,
+  "dependencies": {
+    "@rebble/clay": "^1.1.0"
+  },
+  "pebble": {
+    "displayName": "Transit Ring",
+    "uuid": "9148fd8f-b9ab-499b-8f32-b2459b79cc72",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "targetPlatforms": [
+      "gabbro"
+    ],
+    "watchapp": {
+      "watchface": false
+    },
+    "capabilities": [
+      "configurable",
+      "location"
+    ],
+    "messageKeys": [
+      "Cmd",
+      "Arg",
+      "Type",
+      "Text",
+      "Sub",
+      "Index",
+      "Count",
+      "Route",
+      "Epoch",
+      "End",
+      "Live",
+      "Color",
+      "Kind",
+      "HomeAddr",
+      "WorkAddr",
+      "Fav1Name",
+      "Fav1Addr",
+      "Fav2Name",
+      "Fav2Addr",
+      "Fav3Name",
+      "Fav3Addr"
+    ],
+    "resources": {
+      "media": [
+        {
+          "type": "font",
+          "name": "FONT_BIG_64",
+          "file": "fonts/BarlowSemiCondensed-Bold.ttf",
+          "characterRegex": "[0-9:-]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_ROUTE_28",
+          "file": "fonts/BarlowSemiCondensed-Bold.ttf",
+          "characterRegex": "[0-9A-Za-z -]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_ROUTE_20",
+          "file": "fonts/BarlowSemiCondensed-Bold.ttf",
+          "characterRegex": "[0-9A-Za-z -]"
+        }
+      ]
+    },
+    "usesPermissions": [
+      {
+        "name": "Location",
+        "reason": "Finds the stops and stations near you and plans trips from where you are.",
+        "required": true
+      },
+      {
+        "name": "Internet",
+        "reason": "Gets live departures from the TTC and Transitous, and plans trips.",
+        "required": true,
+        "parameters": {
+          "domains": [
+            "api.transitous.org",
+            "retro.umoiq.com",
+            "webservices.umoiq.com",
+            "gtfsrt.ttc.ca"
+          ]
+        }
+      }
+    ]
+  }
+}
