@@ -8,145 +8,128 @@
     stop 5: King St W / Blue Jays Way | 301 m · Streetcar
     stop 6: Spadina Ave / Queen St W | 311 m · Streetcar
     stop 7: King St W / Portland St | 358 m · Streetcar
-    status: Finding you...
+    dep 510 | Spadina Stn | Northbound | 0 min | live | #ff0000 | kind 1
     dep 510 | Union Stn | Southbound | 1 min | live | #ff0000 | kind 1
-    dep 504 | Dundas West Stn | Westbound | 2 min | live | #ff0000 | kind 1
     dep 510 | Spadina Stn | Northbound | 3 min | live | #ff0000 | kind 1
-    dep 510 | Union Stn | Southbound | 4 min | live | #ff0000 | kind 1
-    dep 510 | Spadina Stn | Northbound | 5 min | live | #ff0000 | kind 1
-    dep 510 | Union Stn | Southbound | 10 min | live | #ff0000 | kind 1
-    dep 504 | Broadview Stn | Eastbound | 12 min | live | #ff0000 | kind 1
-    dep 504 | Dundas West Stn | Westbound | 13 min | live | #ff0000 | kind 1
-    dep 510 | Union Stn | Southbound | 17 min | sched | #ff0000 | kind 1
-    dep 504 | Broadview Stn | Eastbound | 18 min | live | #ff0000 | kind 1
-    dep 504 | Dundas West Stn | Westbound | 19 min | live | #ff0000 | kind 1
+    dep 510 | Union Stn | Southbound | 6 min | live | #ff0000 | kind 1
+    dep 504 | Broadview Stn | Eastbound | 10 min | live | #ff0000 | kind 1
+    dep 504 | Dundas West Stn | Westbound | 10 min | live | #ff0000 | kind 1
+    dep 510 | Union Stn | Southbound | 13 min | live | #ff0000 | kind 1
+    dep 504 | Broadview Stn | Eastbound | 16 min | live | #ff0000 | kind 1
+    dep 504 | Dundas West Stn | Westbound | 16 min | live | #ff0000 | kind 1
+    dep 510 | Union Stn | Southbound | 19 min | sched | #ff0000 | kind 1
     dep 510 | Spadina Stn | Northbound | 21 min | sched | #ff0000 | kind 1
+    dep 504 | Broadview Stn | Eastbound | 24 min | live | #ff0000 | kind 1
   ok   nearby stops found
   ok   departures for the nearest stop
   -- stop 1
-    dep 504 | Broadview Stn | Eastbound | 0 min | live | #ff0000 | kind 1
-    dep 504C | Roncesvalles | Westbound | 5 min | live | #ff0000 | kind 1
-    dep 503 | Victoria Park | Eastbound | 5 min | live | #ff0000 | kind 1
-    dep 503 | Dufferin Gate | Westbound | 6 min | live | #ff0000 | kind 1
-    dep 504C | Roncesvalles | Westbound | 10 min | live | #ff0000 | kind 1
-    dep 504C | Distillery (Front & Cherry) | Eastbound | 10 min | sched | #ff0000 | kind 1
-    dep 503 | Victoria Park | Eastbound | 13 min | sched | #ff0000 | kind 1
-    dep 504 | Broadview Stn | Eastbound | 13 min | live | #ff0000 | kind 1
-    dep 503 | Dufferin Gate | Westbound | 14 min | live | #ff0000 | kind 1
-    dep 504C | Distillery (Front & Cherry) | Eastbound | 14 min | sched | #ff0000 | kind 1
-    dep 504C | Roncesvalles | Westbound | 16 min | sched | #ff0000 | kind 1
-    dep 504 | Broadview Stn | Eastbound | 19 min | live | #ff0000 | kind 1
+    dep 503 | Dufferin Gate | Westbound | 1 min | live | #ff0000 | kind 1
+    dep 504C | Roncesvalles | Westbound | 2 min | live | #ff0000 | kind 1
+    dep 503 | Victoria Park | Eastbound | 3 min | live | #ff0000 | kind 1
+    dep 504C | Roncesvalles | Westbound | 6 min | live | #ff0000 | kind 1
+    dep 503 | Victoria Park | Eastbound | 10 min | sched | #ff0000 | kind 1
+    dep 504C | Distillery (Front & Cherry) | Eastbound | 10 min | live | #ff0000 | kind 1
+    dep 504 | Broadview Stn | Eastbound | 10 min | live | #ff0000 | kind 1
+    dep 504C | Distillery (Front & Cherry) | Eastbound | 11 min | sched | #ff0000 | kind 1
+    dep 503 | Dufferin Gate | Westbound | 11 min | live | #ff0000 | kind 1
+    dep 504C | Roncesvalles | Westbound | 13 min | live | #ff0000 | kind 1
+    dep 504 | Broadview Stn | Eastbound | 16 min | live | #ff0000 | kind 1
+    dep 503 | Dufferin Gate | Westbound | 19 min | live | #ff0000 | kind 1
 
 == St George (subway)
-    stop 0: Spadina Ave / King St W | 22 m · Streetcar
-    stop 1: King St W / Spadina Ave | 44 m · Streetcar
-    stop 2: Spadina Ave / Richmond St W | 237 m · Streetcar
-    stop 3: King St W / Peter St | 275 m · Streetcar
-    stop 4: Spadina Ave / Front St W | 277 m · Streetcar
-    stop 5: King St W / Blue Jays Way | 301 m · Streetcar
-    stop 6: Spadina Ave / Queen St W | 311 m · Streetcar
-    stop 7: King St W / Portland St | 358 m · Streetcar
-    dep 510 | Union Stn | Southbound | 0 min | live | #ff0000 | kind 1
-    dep 504 | Dundas West Stn | Westbound | 2 min | live | #ff0000 | kind 1
-    dep 510 | Spadina Stn | Northbound | 3 min | live | #ff0000 | kind 1
-    dep 510 | Union Stn | Southbound | 3 min | live | #ff0000 | kind 1
-    dep 510 | Spadina Stn | Northbound | 5 min | live | #ff0000 | kind 1
-    dep 510 | Union Stn | Southbound | 10 min | live | #ff0000 | kind 1
-    dep 504 | Broadview Stn | Eastbound | 13 min | live | #ff0000 | kind 1
-    dep 504 | Dundas West Stn | Westbound | 13 min | live | #ff0000 | kind 1
-    dep 510 | Union Stn | Southbound | 17 min | sched | #ff0000 | kind 1
-    dep 504 | Broadview Stn | Eastbound | 19 min | live | #ff0000 | kind 1
-    dep 504 | Dundas West Stn | Westbound | 20 min | live | #ff0000 | kind 1
-    dep 510 | Spadina Stn | Northbound | 21 min | sched | #ff0000 | kind 1
+    stop 0: St George Stn | 5 m · Subway
+    stop 1: St George Stn | 142 m · Bus
+    stop 2: Bloor St W / Bedford Rd - St. George Stn | 156 m · Bus
+    stop 3: Bloor St W / Bedford Rd | 175 m · Bus
+    stop 4: Spadina Stn | 353 m · Subway
+    stop 5: Bedford Rd / Lowther Ave | 255 m · Bus
+    stop 6: Spadina Stn | 337 m · Bus + Streetcar
+    stop 7: Bloor St W / Spadina Rd | 356 m · Bus
+    dep 2 | Main Street | Eastbound | 0 min | live | #a651 | kind 2
+    dep 2 | Old Mill | Westbound | 0 min | live | #a651 | kind 2
+    dep 1 | King | Northbound | 0 min | live | #ffcc00 | kind 2
+    dep 1 | St Andrew | Northbound | 3 min | live | #ffcc00 | kind 2
+    dep 1 | Cedarvale | Southbound | 3 min | live | #ffcc00 | kind 2
+    dep 2 | Lansdowne | Westbound | 5 min | live | #a651 | kind 2
+    dep 1 | St Clair West | Southbound | 5 min | live | #ffcc00 | kind 2
+    dep 2 | Greenwood | Eastbound | 6 min | live | #a651 | kind 2
+    dep 1 | St Patrick | Northbound | 8 min | live | #ffcc00 | kind 2
+    dep 2 | Ossington | Westbound | 9 min | live | #a651 | kind 2
+    dep 2 | Castle Frank | Eastbound | 13 min | live | #a651 | kind 2
   ok   nearby stops found
   ok   departures for the nearest stop
   -- stop 1
-    dep 504 | Broadview Stn | Eastbound | 0 min | live | #ff0000 | kind 1
-    dep 504C | Roncesvalles | Westbound | 5 min | live | #ff0000 | kind 1
-    dep 503 | Victoria Park | Eastbound | 5 min | live | #ff0000 | kind 1
-    dep 503 | Dufferin Gate | Westbound | 6 min | live | #ff0000 | kind 1
-    dep 504C | Roncesvalles | Westbound | 9 min | live | #ff0000 | kind 1
-    dep 504C | Distillery (Front & Cherry) | Eastbound | 10 min | sched | #ff0000 | kind 1
-    dep 503 | Victoria Park | Eastbound | 13 min | sched | #ff0000 | kind 1
-    dep 504 | Broadview Stn | Eastbound | 13 min | live | #ff0000 | kind 1
-    dep 503 | Dufferin Gate | Westbound | 14 min | live | #ff0000 | kind 1
-    dep 504C | Distillery (Front & Cherry) | Eastbound | 14 min | sched | #ff0000 | kind 1
-    dep 504C | Roncesvalles | Westbound | 16 min | sched | #ff0000 | kind 1
-    dep 504 | Broadview Stn | Eastbound | 19 min | live | #ff0000 | kind 1
+    dep 26 | Jane Stn | Westbound | 7 min | sched | #ff0000 | kind 0
+    dep 26 | Jane Stn | Westbound | 31 min | sched | #ff0000 | kind 0
+    dep 26 | Jane Stn | Westbound | 55 min | sched | #ff0000 | kind 0
 
 == Union (GO + subway)
-    stop 0: Spadina Ave / King St W | 22 m · Streetcar
-    stop 1: King St W / Spadina Ave | 44 m · Streetcar
-    stop 2: Spadina Ave / Richmond St W | 237 m · Streetcar
-    stop 3: King St W / Peter St | 275 m · Streetcar
-    stop 4: Spadina Ave / Front St W | 277 m · Streetcar
-    stop 5: King St W / Blue Jays Way | 301 m · Streetcar
-    stop 6: Spadina Ave / Queen St W | 311 m · Streetcar
-    stop 7: King St W / Portland St | 358 m · Streetcar
-    dep 510 | Union Stn | Southbound | 0 min | live | #ff0000 | kind 1
-    dep 504 | Dundas West Stn | Westbound | 2 min | live | #ff0000 | kind 1
-    dep 510 | Spadina Stn | Northbound | 3 min | live | #ff0000 | kind 1
-    dep 510 | Union Stn | Southbound | 3 min | live | #ff0000 | kind 1
-    dep 510 | Spadina Stn | Northbound | 5 min | live | #ff0000 | kind 1
-    dep 510 | Union Stn | Southbound | 10 min | live | #ff0000 | kind 1
-    dep 504 | Broadview Stn | Eastbound | 13 min | live | #ff0000 | kind 1
-    dep 504 | Dundas West Stn | Westbound | 13 min | live | #ff0000 | kind 1
-    dep 510 | Union Stn | Southbound | 17 min | sched | #ff0000 | kind 1
-    dep 504 | Broadview Stn | Eastbound | 19 min | live | #ff0000 | kind 1
-    dep 504 | Dundas West Stn | Westbound | 19 min | live | #ff0000 | kind 1
-    dep 510 | Spadina Stn | Northbound | 21 min | sched | #ff0000 | kind 1
+    stop 0: Union Stn GO | 12 m · Train
+    stop 1: Toronto | 19 m · Bus + Train
+    stop 2: Union Stn | 76 m · Subway
+    stop 3: TORONTO - UNION STATION TRAIN | 46 m · Bus
+    stop 4: UP Express Union Stn | 265 m · Train
+    stop 5: Union Stn | 119 m · Streetcar
+    stop 6: Bay St / Front St W - Union Stn | 130 m · Bus
+    stop 7: Front St W / Bay St | 172 m · Bus
+    dep LW | West Harbour GO | GO Transit | 20 min | sched | #98002e | kind 3
+    dep KI | Mount Pleasant GO | GO Transit | 21 min | sched | #aa55 | kind 3
+    dep LE | Durham College Oshawa GO | GO Transit | 23 min | sched | #ff0d00 | kind 3
+    dep LW | Aldershot GO | GO Transit | 50 min | sched | #98002e | kind 3
+    dep KI | Bramalea GO | GO Transit | 51 min | sched | #aa55 | kind 3
+    dep LW | West Harbour GO | GO Transit | 80 min | sched | #98002e | kind 3
+    dep KI | Georgetown GO | GO Transit | 81 min | sched | #aa55 | kind 3
+    dep LE | Durham College Oshawa GO | GO Transit | 83 min | sched | #ff0d00 | kind 3
+    dep BR | Allandale Waterfront GO | GO Transit | 87 min | sched | #aa55 | kind 3
+    dep LW | Aldershot GO | GO Transit | 110 min | sched | #98002e | kind 3
   ok   nearby stops found
   ok   departures for the nearest stop
   -- stop 1
-    dep 504 | Broadview Stn | Eastbound | 0 min | live | #ff0000 | kind 1
-    dep 504C | Roncesvalles | Westbound | 5 min | live | #ff0000 | kind 1
-    dep 503 | Victoria Park | Eastbound | 5 min | live | #ff0000 | kind 1
-    dep 503 | Dufferin Gate | Westbound | 6 min | live | #ff0000 | kind 1
-    dep 504C | Roncesvalles | Westbound | 9 min | live | #ff0000 | kind 1
-    dep 504C | Distillery (Front & Cherry) | Eastbound | 10 min | sched | #ff0000 | kind 1
-    dep 503 | Victoria Park | Eastbound | 13 min | sched | #ff0000 | kind 1
-    dep 504 | Broadview Stn | Eastbound | 13 min | live | #ff0000 | kind 1
-    dep 503 | Dufferin Gate | Westbound | 14 min | live | #ff0000 | kind 1
-    dep 504C | Distillery (Front & Cherry) | Eastbound | 14 min | sched | #ff0000 | kind 1
-    dep 504C | Roncesvalles | Westbound | 16 min | sched | #ff0000 | kind 1
-    dep 504 | Broadview Stn | Eastbound | 19 min | live | #ff0000 | kind 1
+    dep VIA R… | Montréal | VIA Rail | 545 min | sched | #ffcb06 | kind 3
+    dep VIA R… | Ottawa | VIA Rail | 545 min | sched | #ffcb06 | kind 3
+    dep VIA R… | Windsor | VIA Rail | 563 min | sched | #ffcb06 | kind 3
+    dep ADT N… | New York (P.A.B.T.) | Adirondack Trailways | 633 min | sched | #ff0000 | kind 0
+    dep VIA R… | Niagara Falls | VIA Rail | 653 min | sched | #ffcb06 | kind 3
+    dep VIA R… | Montréal | VIA Rail | 665 min | sched | #ffcb06 | kind 3
+    dep VIA R… | Ottawa | VIA Rail | 665 min | sched | #ffcb06 | kind 3
+    dep VIA R… | Ottawa | VIA Rail | 791 min | sched | #ffcb06 | kind 3
+    dep VIA R… | Windsor | VIA Rail | 848 min | sched | #ffcb06 | kind 3
+    dep VIA R… | Montréal | VIA Rail | 851 min | sched | #ffcb06 | kind 3
+    dep VIA R… | Montréal | VIA Rail | 851 min | sched | #ffcb06 | kind 3
+    dep ADT N… | New York (P.A.B.T.) | Adirondack Trailways | 1353 min | sched | #ff0000 | kind 0
+  -- subway stop 2
+    dep 1 | Summerhill | Northbound | 0 min | live | #ffcc00 | kind 2
+    dep 1 | St Clair West | Southbound | 0 min | live | #ffcc00 | kind 2
+    dep 1 | College | Northbound | 1 min | live | #ffcc00 | kind 2
+    dep 1 | St George | Southbound | 3 min | live | #ffcc00 | kind 2
+    dep 1 | King | Northbound | 6 min | live | #ffcc00 | kind 2
+    dep 1 | Osgoode | Southbound | 6 min | live | #ffcc00 | kind 2
+  ok   live subway trains
 
 == Finch West (bus + LRT)
-    stop 0: Spadina Ave / King St W | 22 m · Streetcar
-    stop 1: King St W / Spadina Ave | 44 m · Streetcar
-    stop 2: Spadina Ave / Richmond St W | 237 m · Streetcar
-    stop 3: King St W / Peter St | 275 m · Streetcar
-    stop 4: Spadina Ave / Front St W | 277 m · Streetcar
-    stop 5: King St W / Blue Jays Way | 301 m · Streetcar
-    stop 6: Spadina Ave / Queen St W | 311 m · Streetcar
-    stop 7: King St W / Portland St | 358 m · Streetcar
-    dep 510 | Union Stn | Southbound | 0 min | live | #ff0000 | kind 1
-    dep 504 | Dundas West Stn | Westbound | 2 min | live | #ff0000 | kind 1
-    dep 510 | Spadina Stn | Northbound | 3 min | live | #ff0000 | kind 1
-    dep 510 | Union Stn | Southbound | 3 min | live | #ff0000 | kind 1
-    dep 510 | Spadina Stn | Northbound | 5 min | live | #ff0000 | kind 1
-    dep 510 | Union Stn | Southbound | 10 min | live | #ff0000 | kind 1
-    dep 504 | Broadview Stn | Eastbound | 13 min | live | #ff0000 | kind 1
-    dep 504 | Dundas West Stn | Westbound | 13 min | live | #ff0000 | kind 1
-    dep 510 | Union Stn | Southbound | 17 min | sched | #ff0000 | kind 1
-    dep 504 | Broadview Stn | Eastbound | 19 min | live | #ff0000 | kind 1
-    dep 504 | Dundas West Stn | Westbound | 19 min | live | #ff0000 | kind 1
-    dep 510 | Spadina Stn | Northbound | 21 min | sched | #ff0000 | kind 1
+    stop 0: Finch West Stn | 19 m · Subway
+    stop 1: Finch West Stn | 14 m · Bus
+    stop 2: Keele St / Four Winds Dr - Finch West S… | 60 m · Bus
+    stop 3: Keele St / Finch Ave W | 101 m · Bus
+    stop 4: Keele St / Four Winds Dr | 117 m · Bus
+    stop 5: Keele St / Finch Ave W - Finch West Stn | 121 m · Bus
+    stop 6: Finch Ave W / Keele St | 148 m · Bus
+    stop 7: Finch West Stn LRT Platform | 185 m · Streetcar
+    dep 1 | Sheppard West | Northbound | 2 min | live | #ffcc00 | kind 2
+    dep 1 | Highway 407 | Southbound | 12 min | live | #ffcc00 | kind 2
   ok   nearby stops found
   ok   departures for the nearest stop
   -- stop 1
-    dep 504 | Broadview Stn | Eastbound | 0 min | live | #ff0000 | kind 1
-    dep 504C | Roncesvalles | Westbound | 5 min | live | #ff0000 | kind 1
-    dep 503 | Victoria Park | Eastbound | 5 min | live | #ff0000 | kind 1
-    dep 503 | Dufferin Gate | Westbound | 6 min | live | #ff0000 | kind 1
-    dep 504C | Roncesvalles | Westbound | 9 min | live | #ff0000 | kind 1
-    dep 504C | Distillery (Front & Cherry) | Eastbound | 10 min | sched | #ff0000 | kind 1
-    dep 503 | Victoria Park | Eastbound | 13 min | sched | #ff0000 | kind 1
-    dep 504 | Broadview Stn | Eastbound | 13 min | live | #ff0000 | kind 1
-    dep 503 | Dufferin Gate | Westbound | 14 min | live | #ff0000 | kind 1
-    dep 504C | Distillery (Front & Cherry) | Eastbound | 14 min | sched | #ff0000 | kind 1
-    dep 504C | Roncesvalles | Westbound | 16 min | sched | #ff0000 | kind 1
-    dep 504 | Broadview Stn | Eastbound | 19 min | live | #ff0000 | kind 1
+    dep 36 | Finch Stn | Eastbound | 4 min | sched | #ff0000 | kind 0
+    dep 107 | Sheppard West Stn | Southbound | 7 min | sched | #ff0000 | kind 0
+    dep 36 | Finch Stn | Eastbound | 12 min | sched | #ff0000 | kind 0
+    dep 101A | Stanley Greene via Downsview … | Southbound | 18 min | sched | #ff0000 | kind 0
+    dep 36 | Finch Stn | Eastbound | 22 min | sched | #ff0000 | kind 0
+    dep 36 | Finch Stn | Eastbound | 34 min | sched | #ff0000 | kind 0
+    dep 107 | Sheppard West Stn | Southbound | 39 min | sched | #ff0000 | kind 0
+    dep 36 | Finch Stn | Eastbound | 46 min | sched | #ff0000 | kind 0
+    dep 101A | Stanley Greene via Downsview … | Southbound | 50 min | sched | #ff0000 | kind 0
+    dep 101A | Stanley Greene via Downsview … | Southbound | 74 min | sched | #ff0000 | kind 0
 
 == Spoken place search and trip planning from Union
     status: Searching...
@@ -158,8 +141,16 @@
     place 5: Oakville Place | Stop
   ok   place search results
     status: Planning...
-    status: No route found right now
-  FAIL trip options
+    trip 0: LW | 2:46–3:38 · 52 min | board in 20 min
+    trip 1: LW | 3:16–4:08 · 52 min | board in 50 min
+    trip 2: LW | 3:46–4:38 · 52 min | board in 80 min
+    trip 3: LW | 4:16–5:09 · 53 min | board in 110 min
+  ok   trip options (GO train)
+    step 0: [-] Walk 1 min | to Union Stn GO · 10 m | in 19 min
+    step 1: [LW] LW Lakeshore West to West Harbour GO | Board at Union Stn GO | in 20 min
+    step 2: [LW] Get off at Oakville GO | 6 stops · 43 min ride | in 63 min
+    step 3: [-] Walk 8 min | to your destination · 560 m | in 63 min
+    step 4: [-] Arrive | at 3:38 | in 71 min
 
 == Trip inside Toronto (Spadina & King to Yorkdale), needs the TTC timetable
     status: Searching...
@@ -172,4 +163,4 @@
     status: Planning...
     status: No route found right now
 
-1 check(s) failed
+All checks passed
