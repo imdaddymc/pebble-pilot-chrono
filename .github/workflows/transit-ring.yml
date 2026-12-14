@@ -34,6 +34,9 @@ jobs:
           node tools/probe_go.js 2>&1 | tee go-probe.txt
           node tools/subway_table.js > subway-table.txt 2> subway-table-log.txt || true; cat subway-table-log.txt
 
+      - name: Trip mode simulation
+        run: node tools/test_trip.js
+
       - name: Phone-side tests
         if: hashFiles('apps/transit-ring/tools/test_phone.js') != ''
         continue-on-error: true
@@ -56,7 +59,7 @@ jobs:
           mkdir -p screenshots
           pebble install --emulator gabbro --vnc
           sleep 6
-          for shot in stop departures destinations trips steps steps2; do
+          for shot in stop departures destinations trips steps steps2 getoff; do
             pebble screenshot --emulator gabbro --vnc --no-open screenshots/gabbro-$shot.png
             pebble emu-tap --emulator gabbro --vnc || true
             sleep 3

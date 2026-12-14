@@ -15,11 +15,13 @@ var SUBWAY_FEED = 'https://gtfsrt.ttc.ca/trips/subway?format=text';
 var GO_API = 'https://api.openmetrolinx.com/OpenDataAPI/api/V1/Stop/NextService/';
 var TORONTO = { lat: 43.6532, lon: -79.3832 };
 
-var CMD = { HELLO: 0, STOP: 1, REFRESH: 2, PLACES: 3, GO: 4, TRIP: 5, SPOKEN: 6 };
-var TYPE = { STATUS: 1, STOP: 2, DEP: 3, PLACE: 4, TRIP: 5, STEP: 6 };
+var CMD = { HELLO: 0, STOP: 1, REFRESH: 2, PLACES: 3, GO: 4, TRIP: 5, SPOKEN: 6, TRIP_END: 7 };
+var TYPE = { STATUS: 1, STOP: 2, DEP: 3, PLACE: 4, TRIP: 5, STEP: 6, PROGRESS: 7 };
 var SCREEN = { STOPS: 0, PLACES: 1, TRIPS: 2 };
 
-var here = null, gpsWatch = null;
+var here = null, gpsWatch = null, gpsPrecise = false, lastFixAt = 0;
+var active = null;        // trip being followed: {idx, trip, tracker, timer}
+var paused = null;        // the last followed trip, so reopening its steps carries on where it was
 var stops = [], stopsAt = null, stopsBusy = false;
 var places = [];          // what the watch's destination menu shows, in order
 var trips = [];           // last planned trips
@@ -74,17 +76,26 @@ function all(tasks, done) {
 
 // ---------- GPS ----------
 
-function startGps() {
-  if (gpsWatch !== null) { return; }
+// Normal use asks for a rough fix; a trip being followed asks for a precise one, which costs
+// more phone battery, so only while the trip's steps are open on the watch.
+function startGps(precise) {
+  precise = !!precise || !!active;
+  if (gpsWatch !== null && gpsPrecise === precise) { return; }
+  if (gpsWatch !== null) { try { navigator.geolocation.clearWatch(gpsWatch); } catch (e) {} gpsWatch = null; }
+  gpsPrecise = precise;
+  var opts = precise ? { enableHighAccuracy: true, maximumAge: 3000, timeout: 20000 }
+                     : { enableHighAccuracy: false, maximumAge: 15000, timeout: 20000 };
   gpsWatch = navigator.geolocation.watchPosition(onFix, function (err) {
     console.log('GPS error ' + err.code + ' ' + err.message);
     if (!here) { status(err.code === 1 ? 'Allow location for the Pebble app on your phone' : 'Finding you...'); }
-  }, { enableHighAccuracy: false, maximumAge: 15000, timeout: 20000 });
+  }, opts);
 }
 
 function onFix(pos) {
-  here = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-  save('lastFix', here);
+  here = { lat: pos.coords.latitude, lon: pos.coords.longitude, speed: pos.coords.speed || 0 };
+  lastFixAt = Date.now();
+  save('lastFix', { lat: here.lat, lon: here.lon });
+  if (active) { follow(); }
   // Walked a block or more since the list was made: find stops again.
   if (!stopsAt || T.distance(stopsAt, here) > 150) { findStops(); }
 }
@@ -287,6 +298,40 @@ function geocode(text, near, done) {
   });
 }
 
+// ---------- trip mode ----------
+
+function follow() {
+  if (!active) { return; }
+  var nowS = Math.floor(Date.now() / 1000);
+  var fix = here ? { lat: here.lat, lon: here.lon, speed: here.speed, stale: Date.now() - lastFixAt > 60000 } : null;
+  var ev = T.update(active.tracker, fix, nowS);
+  if (!ev) { return; }
+  send({ Type: TYPE.PROGRESS, Index: ev.step, Arg: ev.alert, Text: cut(ev.text, 60) });
+  if (ev.alert === T.ALERT.ARRIVED) { stopFollowing(); }
+}
+
+function startFollowing(i) {
+  if (active && active.idx === i) { return; }
+  stopFollowing();
+  var t = trips[i];
+  if (!t) { return; }
+  var tracker = paused && paused.trip === t ? paused.tracker : T.newTracker(t.steps);
+  active = { idx: i, trip: t, tracker: tracker };
+  // The clock moves things along where GPS can't (subway tunnels).
+  active.timer = setInterval(follow, 20000);
+  startGps(true);
+  send({ Type: TYPE.PROGRESS, Index: tracker.cur, Arg: 0, Text: '' });
+  follow();
+}
+
+function stopFollowing() {
+  if (!active) { return; }
+  clearInterval(active.timer);
+  paused = active;
+  active = null;
+  startGps(false);
+}
+
 // ---------- settings ----------
 
 function saveGoKey(s) {
@@ -341,7 +386,8 @@ Pebble.addEventListener('appmessage', function (e) {
   else if (cmd === CMD.REFRESH) { stopsAt = null; findStops(); }
   else if (cmd === CMD.PLACES) { sendPlaces(savedPlaces().concat(load('recent') || []), false); }
   else if (cmd === CMD.GO) { if (places[arg]) { plan(places[arg]); } }
-  else if (cmd === CMD.TRIP) { sendSteps(arg); }
+  else if (cmd === CMD.TRIP) { sendSteps(arg); startFollowing(arg); }
+  else if (cmd === CMD.TRIP_END) { stopFollowing(); }
   else if (cmd === CMD.SPOKEN) {
     status('Searching...', SCREEN.PLACES);
     geocode(p.Text || '', here, function (r) { sendPlaces(r || [], true); });

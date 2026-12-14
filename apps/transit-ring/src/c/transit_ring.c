@@ -7,8 +7,9 @@
 
 #include <pebble.h>
 
-enum { CMD_HELLO, CMD_STOP, CMD_REFRESH, CMD_PLACES, CMD_GO, CMD_TRIP, CMD_SPOKEN };
-enum { TYPE_STATUS = 1, TYPE_STOP, TYPE_DEP, TYPE_PLACE, TYPE_TRIP, TYPE_STEP };
+enum { CMD_HELLO, CMD_STOP, CMD_REFRESH, CMD_PLACES, CMD_GO, CMD_TRIP, CMD_SPOKEN, CMD_TRIP_END };
+enum { TYPE_STATUS = 1, TYPE_STOP, TYPE_DEP, TYPE_PLACE, TYPE_TRIP, TYPE_STEP, TYPE_PROGRESS };
+enum { ALERT_NONE, ALERT_AT_STOP, ALERT_ON_BOARD, ALERT_GET_OFF_NEXT, ALERT_OFF, ALERT_ARRIVED };
 enum { SCREEN_STOPS, SCREEN_PLACES, SCREEN_TRIPS };
 enum { KIND_BUS, KIND_STREETCAR, KIND_SUBWAY, KIND_RAIL, KIND_OTHER, KIND_WALK, KIND_ARRIVE };
 
@@ -50,6 +51,10 @@ static char s_status[64] = "Finding stops near you...";
 static char s_place_status[64] = "Loading places...";
 static char s_trip_status[64] = "Planning...";
 static char s_place_name[31];
+static bool s_following;            // the phone is following this trip by GPS
+static char s_banner[61];
+static int s_banner_alert;
+static AppTimer *s_banner_timer;
 
 static GFont s_big, s_route28, s_route20, s_g14, s_g14b, s_g18, s_g18b, s_g24b, s_g28b;
 static AppTimer *s_refresh;
@@ -702,7 +707,8 @@ static void step_update(Layer *layer, GContext *ctx) {
   Step *s = &s_steps[s_step];
   int dy = s_step_slide.value;
   char eyebrow[24];
-  snprintf(eyebrow, sizeof(eyebrow), "STEP %d OF %d", s_step + 1, s_step_count);
+  snprintf(eyebrow, sizeof(eyebrow), s_following ? "STEP %d OF %d \xc2\xb7 FOLLOWING" : "STEP %d OF %d",
+           s_step + 1, s_step_count);
   centered(ctx, eyebrow, s_g14b, 26 + dy, 18, ACCENT);
 
   if (s->kind == KIND_ARRIVE) {
@@ -714,7 +720,15 @@ static void step_update(Layer *layer, GContext *ctx) {
     chip(ctx, s->route, s->kind == KIND_WALK ? GColorLightGray : s->colour, s->kind, s_route28, C, 70 + dy, 34);
   }
   text(ctx, s->title, s_g24b, GRect(36, 90 + dy, W - 72, 60), GTextAlignmentCenter, INK);
-  text(ctx, s->sub, s_g18, GRect(40, 148 + dy, W - 80, 44), GTextAlignmentCenter, MUTED);
+  if (s_banner[0]) {
+    // What the phone just noticed (at the stop, get off next...), in a band over the details.
+    GColor bg = s_banner_alert == ALERT_GET_OFF_NEXT ? GColorChromeYellow : ACCENT;
+    graphics_context_set_fill_color(ctx, bg);
+    graphics_fill_rect(ctx, GRect(30, 146, W - 60, 48), 8, GCornersAll);
+    text(ctx, s_banner, s_g18b, GRect(36, 147, W - 72, 46), GTextAlignmentCenter, GColorBlack);
+  } else {
+    text(ctx, s->sub, s_g18, GRect(40, 148 + dy, W - 80, 44), GTextAlignmentCenter, MUTED);
+  }
 
   char clk[8], when[32];
   fmt_clock(clk, sizeof(clk), s->epoch);
@@ -764,6 +778,9 @@ static void step_load(Window *w) {
 }
 static void step_unload(Window *w) {
   if (s_step_timer) { app_timer_cancel(s_step_timer); s_step_timer = NULL; }
+  // Leaving the steps stops the phone's precise GPS.
+  if (s_following) { send_cmd(CMD_TRIP_END, 0); s_following = false; }
+  s_banner[0] = 0;
   if (s_step_slide.anim) { animation_unschedule(s_step_slide.anim); s_step_slide.anim = NULL; }
   s_step_slide.layer = NULL;
   layer_destroy(s_step_layer);
@@ -850,6 +867,32 @@ static GColor get_colour(DictionaryIterator *it) {
   return GColorFromHEX(c < 0 ? 0x5555AA : c);
 }
 
+static void banner_clear(void *data) {
+  s_banner_timer = NULL;
+  s_banner[0] = 0;
+  if (s_step_layer) { layer_mark_dirty(s_step_layer); }
+}
+
+static void on_progress(int step, int alert, const char *msg) {
+  s_following = alert != ALERT_ARRIVED;
+  if (step >= 0 && step < s_step_count) { s_step = step; }
+  if (alert == ALERT_NONE) { return; }
+  snprintf(s_banner, sizeof(s_banner), "%s", msg);
+  s_banner_alert = alert;
+  if (s_banner_timer) { app_timer_cancel(s_banner_timer); }
+  s_banner_timer = app_timer_register(alert == ALERT_GET_OFF_NEXT ? 60000 : 15000, banner_clear, NULL);
+  light_enable_interaction();
+  if (alert == ALERT_GET_OFF_NEXT || alert == ALERT_ARRIVED) {
+    static const uint32_t segs[] = { 500, 150, 500, 150, 500 };
+    vibes_enqueue_custom_pattern((VibePattern){ .durations = segs, .num_segments = 5 });
+  } else if (alert == ALERT_AT_STOP) {
+    vibes_double_pulse();
+  } else {
+    vibes_short_pulse();
+  }
+  if (window_stack_get_top_window() != s_step_win) { window_stack_push(s_step_win, true); }
+}
+
 static void dirty_all(void) {
   if (s_stop_layer) { layer_mark_dirty(s_stop_layer); }
   list_dirty(&s_dep_list);
@@ -910,6 +953,12 @@ static void inbox(DictionaryIterator *it, void *ctx) {
       s_trips[i].end = geti(it, MESSAGE_KEY_End, 0);
       s_trip_count = i + 1;
       break;
+    case TYPE_PROGRESS: {
+      char msg[61];
+      get_str(it, MESSAGE_KEY_Text, msg, sizeof(msg));
+      on_progress(i, geti(it, MESSAGE_KEY_Arg, 0), msg);
+      break;
+    }
     case TYPE_STEP:
       if (i >= MAX_STEPS) { break; }
       get_str(it, MESSAGE_KEY_Route, s_steps[i].route, sizeof(s_steps[i].route));
@@ -1002,8 +1051,21 @@ static void demo_tap(AccelAxisType axis, int32_t dir) {
     case 1: list_open(&s_dep_list); break;
     case 2: s_place_results = false; list_open(&s_place_list); s_place_list.sel = 1; list_dirty(&s_place_list); break;
     case 3: list_open(&s_trip_list); break;
-    case 4: s_step = 1; show_steps(); break;
-    case 5: s_step = 3; if (s_step_layer) { layer_mark_dirty(s_step_layer); } break;
+    case 4:
+      s_step = 1;
+      s_following = true;
+      snprintf(s_banner, sizeof(s_banner), "At Spadina Ave / King St W. 510 in 3 min");
+      s_banner_alert = ALERT_AT_STOP;
+      show_steps();
+      break;
+    case 5: s_banner[0] = 0; s_step = 3; if (s_step_layer) { layer_mark_dirty(s_step_layer); } break;
+    case 6:
+      s_step = 4;
+      s_following = true;
+      snprintf(s_banner, sizeof(s_banner), "Get off next: King");
+      s_banner_alert = ALERT_GET_OFF_NEXT;
+      if (s_step_layer) { layer_mark_dirty(s_step_layer); }
+      break;
   }
 }
 #endif
