@@ -140,10 +140,11 @@ function umo(code, done) {
 function fetchDepartures(g, done) {
   var nowS = Math.floor(Date.now() / 1000);
   var tasks = [];
-  var ttcSurface = [], ttcSubway = [], other = [];
+  var ttcSurface = [], platforms = {}, nPlatforms = 0, other = [];
   g.ids.forEach(function (id) {
     if (!T.isTTC(id)) { other.push(id); }
-    else if (SUBWAY_NAMES[T.ttcCode(id)] && g.kinds[T.KIND.SUBWAY]) { ttcSubway.push(id); }
+    // Subway and LRT platforms are in the TTC's subway feed, not in NextBus.
+    else if (SUBWAY_NAMES[T.ttcCode(id)] && /Platform/.test(g.names[id] || '')) { platforms[id] = g.names[id]; nPlatforms++; }
     else { ttcSurface.push(id); }
   });
   // TTC buses and streetcars: live NextBus predictions, at most 4 stop codes per corner.
@@ -156,8 +157,8 @@ function fetchDepartures(g, done) {
       });
     });
   });
-  if (ttcSubway.length) {
-    tasks.push(function (cb) { subwayText(function (t) { cb(T.parseSubway(t, ttcSubway, nowS, SUBWAY_NAMES)); }); });
+  if (nPlatforms) {
+    tasks.push(function (cb) { subwayText(function (t) { cb(T.parseSubway(t, platforms, nowS)); }); });
   }
   // GO, UP Express, YRT, MiWay, Brampton and the rest: Transitous, with realtime where the agency has it.
   other.slice(0, 3).forEach(function (id) {

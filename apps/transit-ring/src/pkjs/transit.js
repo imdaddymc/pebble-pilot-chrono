@@ -48,7 +48,9 @@ var KIND_WORD = ['Bus', 'Streetcar', 'Subway', 'Train', 'Transit'];
 // (and every platform of a station) become one entry on the watch.
 function baseName(name) {
   var n = (name || '').trim();
-  if (/Platform/.test(n)) { n = n.replace(/\s*-\s*[^-]*Platform.*$/, ''); }
+  if (/Platform/.test(n)) { n = n.replace(/\s*-\s*[^-]*Platform.*$/, '').replace(/\s+(LRT|Subway|Streetcar|Bus)?\s*Platform.*$/i, ''); }
+  // "Keele St at Four Winds Dr - Finch West Station" is a street stop that serves a station.
+  if (/ at /.test(n)) { n = n.replace(/\s+-\s+[^-]*St(ation|n)\.?$/i, ''); }
   n = n.replace(/\s+(North|South|East|West)\s+Side\b/i, '')
        .replace(/\s+(North|South|East|West)bound\b/i, '');
   return n;
@@ -76,13 +78,28 @@ function groupStops(places, here, max) {
     var d = distance(here, p);
     var g = groups[key];
     if (!g) {
-      g = groups[key] = { name: baseName(p.name), ids: [], lat: p.lat, lon: p.lon, dist: d, kinds: {} };
+      g = groups[key] = { name: baseName(p.name), ids: [], names: {}, lat: p.lat, lon: p.lon, dist: d, kinds: {}, subway: subway };
     }
-    if (g.ids.indexOf(p.stopId) < 0) { g.ids.push(p.stopId); }
+    if (g.ids.indexOf(p.stopId) < 0) { g.ids.push(p.stopId); g.names[p.stopId] = p.name; }
     if (d < g.dist) { g.dist = d; g.lat = p.lat; g.lon = p.lon; }
     modes.forEach(function (m) { g.kinds[kindOfMode(m)] = true; });
   });
   var list = Object.keys(groups).map(function (k) { return groups[k]; });
+  // Interchanges where each line's platforms carry their own name (Bloor and Yonge) become one.
+  list.sort(function (a, b) { return a.dist - b.dist; });
+  for (var i = 0; i < list.length; i++) {
+    for (var j = i + 1; j < list.length; j++) {
+      var a = list[i], b = list[j];
+      if (!a.subway || !b.subway || distance(a, b) > 200) { continue; }
+      if (a.name !== b.name && a.name.indexOf(b.name.replace(/ Station$/, '')) < 0) {
+        a.name = (a.name.replace(/ Station$/, '') + '-' + b.name).replace(/^Yonge-Bloor/, 'Bloor-Yonge');
+      }
+      b.ids.forEach(function (id) { a.ids.push(id); a.names[id] = b.names[id]; });
+      Object.keys(b.kinds).forEach(function (k) { a.kinds[k] = true; });
+      list.splice(j, 1);
+      j--;
+    }
+  }
   // A subway station beats a bus stop a little further away: people walk further for trains.
   list.sort(function (a, b) { return score(a) - score(b); });
   return list.slice(0, max || 8);
@@ -172,33 +189,56 @@ function parseUmo(json, nowS) {
   return out;
 }
 
-// gtfsrt.ttc.ca/trips/subway?format=text (protobuf text format). Returns arrivals at `ids`.
-function parseSubway(text, ids, nowS, names) {
+// Line 1 is a U: which way a platform's trains end up depends on the side of the U it is on.
+var UNIVERSITY_SIDE = /^(St Andrew|Osgoode|St Patrick|Queen's Park|Museum|St George|Spadina|Dupont|St Clair West|Cedarvale|Eglinton West|Glencairn|Lawrence West|Yorkdale|Wilson|Sheppard West|Downsview Park|Finch West|York University|Pioneer Village|Highway 407|Vaughan)/;
+var LINE_ENDS = {
+  '2': { East: 'Kennedy', West: 'Kipling' },
+  '4': { East: 'Don Mills', West: 'Sheppard-Yonge' },
+  '5': { East: 'Kennedy', West: 'Mount Dennis' },
+  '6': { East: 'Finch West', West: 'Humber College' }
+};
+
+// Where a train from this platform is heading, from the platform's own name.
+function platformHeading(route, platformName, feedDir) {
+  var name = platformName || '';
+  var towards = (name.match(/Towards\s+(.+)$/i) || [])[1];
+  var dir = (name.match(/(North|South|East|West)bound/i) || [])[1] || '';
+  // Platforms without a direction in their name (the LRT ones): trust the feed on a straight line.
+  if (!dir && route !== '1' && feedDir) { dir = feedDir; }
+  dir = dir ? dir.charAt(0).toUpperCase() + dir.slice(1).toLowerCase() : '';
+  var to = '';
+  if (towards) { to = towards.replace(/Vaughan Metropolitan Centre/, 'Vaughan'); }
+  else if (route === '1' && dir) {
+    var uni = UNIVERSITY_SIDE.test(baseName(name));
+    to = (dir === 'North') === uni ? 'Vaughan' : 'Finch';
+  } else if (LINE_ENDS[route] && dir) { to = LINE_ENDS[route][dir] || ''; }
+  return { to: to.replace(/\s+Station$/, ''), dir: dir };
+}
+
+// gtfsrt.ttc.ca/trips/subway?format=text (protobuf text format). Returns arrivals at the
+// platforms in `platforms` ({stopId: platform name}).
+function parseSubway(text, platforms, nowS) {
   var want = {};
-  ids.forEach(function (id) { want[ttcCode(id)] = true; });
+  Object.keys(platforms || {}).forEach(function (id) { want[ttcCode(id)] = platforms[id]; });
   var out = [];
-  var blocks = String(text || '').split(/\nentity \{/);
-  blocks.forEach(function (b) {
+  String(text || '').split(/\nentity \{/).forEach(function (b) {
     var route = (b.match(/route_id: "([^"]+)"/) || [])[1];
-    var dir = (b.match(/id: "[^"|]*\|(\w+)"/) || [])[1] || '';
     var trip = (b.match(/trip_id: "([^"]+)"/) || [])[1] || '';
+    var feedDir = (b.match(/id: "[^"|]*\|(North|South|East|West)/) || [])[1] || '';
     if (!route) { return; }
-    var re = /stop_id: "(\d+)"[\s\S]*?(?:arrival|departure) \{\s*time: (\d+)/g, m, stops = [];
-    while ((m = re.exec(b))) { stops.push({ id: m[1], t: Number(m[2]) }); }
-    if (!stops.length) { return; }
-    var last = stops[stops.length - 1].id;
-    var seen = {};
-    stops.forEach(function (s) {
-      if (!want[s.id] || seen[s.id] || s.t < nowS - 30 || s.t > nowS + 3 * 3600) { return; }
-      seen[s.id] = true;
-      if (s.id === last) { return; }   // the train ends here
-      var to = (names && names[last]) || (dir ? dir + 'bound' : 'Line ' + route);
+    var re = /stop_id: "(\d+)"[\s\S]*?(?:arrival|departure) \{\s*time: (\d+)/g, m, seen = {};
+    while ((m = re.exec(b))) {
+      var id = m[1], t = Number(m[2]);
+      if (want[id] === undefined || seen[id] || t < nowS - 30 || t > nowS + 3 * 3600) { continue; }
+      seen[id] = true;
+      var h = platformHeading(route, want[id], feedDir);
       out.push({
-        route: route, to: to.replace(/\s+Station$/, ''), sub: dir ? dir + 'bound' : '', name: 'Line ' + route,
-        epoch: s.t, live: true, kind: KIND.SUBWAY, colour: colourFor(route, KIND.SUBWAY, null, true),
-        key: 'sub' + trip + s.id
+        route: route, to: h.to || (h.dir ? h.dir + 'bound' : 'Line ' + route),
+        sub: h.dir ? h.dir + 'bound' : '', name: 'Line ' + route,
+        epoch: t, live: true, kind: KIND.SUBWAY, colour: colourFor(route, KIND.SUBWAY, null, true),
+        key: 'sub' + trip + id
       });
-    });
+    }
   });
   return out;
 }
@@ -216,7 +256,9 @@ function parseStoptimes(json, nowS) {
     if (s.tripTo && s.tripTo.stopId === p.stopId) { return; }
     var kind = kindOfMode(s.mode);
     var ttc = isTTC(p.stopId);
+    if (epoch > nowS + 3 * 3600) { return; }
     var route = s.routeShortName || s.displayName || s.tripShortName || '';
+    if (route.length > 5) { route = route.split(/\s+/)[0].substring(0, 5); }
     var h = ttc ? splitTTCHeadsign(s.headsign) : null;
     var to = ttc ? h.to : cleanHeadsign(s.headsign || (s.tripTo && s.tripTo.name) || s.routeLongName);
     out.push({
@@ -346,7 +388,7 @@ function legsToSteps(legs, end) {
 module.exports = {
   KIND: KIND, distance: distance, box: box, isTTC: isTTC, ttcCode: ttcCode, baseName: baseName,
   shortName: shortName, groupStops: groupStops, stopSub: stopSub, parseUmo: parseUmo,
-  parseSubway: parseSubway, parseStoptimes: parseStoptimes, mergeDepartures: mergeDepartures,
+  parseSubway: parseSubway, platformHeading: platformHeading, parseStoptimes: parseStoptimes, mergeDepartures: mergeDepartures,
   parseGeocode: parseGeocode, parsePlan: parsePlan, clock: clock, splitTTCHeadsign: splitTTCHeadsign,
   cleanHeadsign: cleanHeadsign, kindOfMode: kindOfMode
 };
