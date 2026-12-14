@@ -24,6 +24,21 @@ On a planned trip, each boarding step is matched to the live vehicle you'll catc
 with a key) and refreshed every 30 seconds while the steps are open; the get-off time moves with
 it, and the step shows the signal mark and any delay.
 
+## Trip mode
+
+While a trip's steps are open on the watch, the phone follows you with precise GPS (only then,
+to save phone battery) and moves through the steps by itself:
+
+- **At the stop:** a double buzz and "At Spadina Ave / King St W. 510 in 3 min" with the live time.
+- **On board:** a short buzz once you move away from the stop, and the step switches to where to
+  get off.
+- **Get off next:** a long buzz and a yellow banner as you near the stop before yours. Underground,
+  where GPS can't see, it goes by the (live) arrival time and warns 2 minutes before.
+- **Off and arrived:** it moves to the walking step, and buzzes when you reach the destination.
+
+You can still step through by hand with Up and Down. Going back from the steps stops following;
+opening the same trip again carries on where it was. The app has to stay open on the watch.
+
 ## Where the data comes from
 
 - **TTC buses and streetcars:** the TTC's live NextBus feed (UmoIQ), by stop code.

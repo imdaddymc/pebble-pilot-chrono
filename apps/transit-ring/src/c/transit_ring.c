@@ -706,8 +706,8 @@ static void step_update(Layer *layer, GContext *ctx) {
   }
   Step *s = &s_steps[s_step];
   int dy = s_step_slide.value;
-  char eyebrow[24];
-  snprintf(eyebrow, sizeof(eyebrow), s_following ? "STEP %d OF %d \xc2\xb7 FOLLOWING" : "STEP %d OF %d",
+  char eyebrow[32];
+  snprintf(eyebrow, sizeof(eyebrow), s_following ? "%d OF %d \xc2\xb7 FOLLOWING" : "STEP %d OF %d",
            s_step + 1, s_step_count);
   centered(ctx, eyebrow, s_g14b, 26 + dy, 18, ACCENT);
 
@@ -724,8 +724,8 @@ static void step_update(Layer *layer, GContext *ctx) {
     // What the phone just noticed (at the stop, get off next...), in a band over the details.
     GColor bg = s_banner_alert == ALERT_GET_OFF_NEXT ? GColorChromeYellow : ACCENT;
     graphics_context_set_fill_color(ctx, bg);
-    graphics_fill_rect(ctx, GRect(30, 146, W - 60, 48), 8, GCornersAll);
-    text(ctx, s_banner, s_g18b, GRect(36, 147, W - 72, 46), GTextAlignmentCenter, GColorBlack);
+    graphics_fill_rect(ctx, GRect(46, 146, W - 92, 48), 8, GCornersAll);
+    text(ctx, s_banner, s_g18b, GRect(50, 147, W - 100, 46), GTextAlignmentCenter, GColorBlack);
   } else {
     text(ctx, s->sub, s_g18, GRect(40, 148 + dy, W - 80, 44), GTextAlignmentCenter, MUTED);
   }
