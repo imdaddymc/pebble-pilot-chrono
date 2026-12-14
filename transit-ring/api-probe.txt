@@ -1,6 +1,6 @@
-now 2026-12-14T02:13:10.186Z
+now 2026-12-14T02:15:04.029Z
 
-### GET https://api.transitous.org/api/v6/stoptimes?center=43.6476,-79.3848&n=10&radius=250  -> 200 application/json in 1087 ms, 18853 bytes
+### GET https://api.transitous.org/api/v6/stoptimes?center=43.6476,-79.3848&n=10&radius=250  -> 200 application/json in 1045 ms, 18853 bytes
 St Andrew
   501 | East - 501 Queen towards Neville Park | TRAM | 2026-12-20T09:28:00Z | 2026-12-20T09:28:00Z | false | NO_RT_DATA | TTC | York St at Adelaide St West | ca-on-TTC_16716
   501 | East - 501 Queen towards Neville Park | TRAM | 2026-12-20T09:38:00Z | 2026-12-20T09:38:00Z | false | NO_RT_DATA | TTC | York St at Adelaide St West | ca-on-TTC_16716
@@ -13,7 +13,7 @@ St Andrew
   501 | East - 501 Queen towards Neville Park | TRAM | 2026-12-20T10:08:00Z | 2026-12-20T10:08:00Z | false | NO_RT_DATA | TTC | York St at Adelaide St West | ca-on-TTC_16716
   304 | East - 304C King Replacement Bus towards Distillery (Front & Cherry) | TRAM | 2026-12-20T10:14:00Z | 2026-12-20T10:14:00Z | false | NO_RT_DATA | TTC | King St West at York St - St Andrew Station | ca-on-TTC_15642
 
-### GET https://api.transitous.org/api/v6/stoptimes?center=43.6709,-79.3857&n=10&radius=250  -> 200 application/json in 199 ms, 18877 bytes
+### GET https://api.transitous.org/api/v6/stoptimes?center=43.6709,-79.3857&n=10&radius=250  -> 200 application/json in 196 ms, 18877 bytes
 Bloor-Yonge
   320 | North - 320B Yonge towards York Mills/Wilson | BUS | 2026-12-20T09:06:00Z | 2026-12-20T09:06:00Z | false | NO_RT_DATA | TTC | Yonge St at Charles St East | ca-on-TTC_3216
   320 | South - 320 Yonge towards Queens Quay | BUS | 2026-12-20T09:06:00Z | 2026-12-20T09:06:00Z | false | NO_RT_DATA | TTC | Yonge St at Bloor St West - Bloor Station | ca-on-TTC_3214
@@ -26,7 +26,7 @@ Bloor-Yonge
   320 | North - 320B Yonge towards York Mills/Wilson | BUS | 2026-12-20T09:22:00Z | 2026-12-20T09:22:00Z | false | NO_RT_DATA | TTC | Yonge St at Bloor St East North Side - Bloor Station | ca-on-TTC_3213
   320 | South - 320 Yonge towards Queens Quay | BUS | 2026-12-20T09:22:00Z | 2026-12-20T09:22:00Z | false | NO_RT_DATA | TTC | Yonge St at Charles St West | ca-on-TTC_3217
 
-### GET https://api.transitous.org/api/v6/stoptimes?center=43.6455,-79.3953&n=10&radius=250  -> 200 application/json in 199 ms, 18786 bytes
+### GET https://api.transitous.org/api/v6/stoptimes?center=43.6455,-79.3953&n=10&radius=250  -> 200 application/json in 201 ms, 18786 bytes
 Spadina/King
   310 | North - 310 Spadina towards Spadina Station | TRAM | 2026-12-20T09:44:00Z | 2026-12-20T09:44:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West North Side | ca-on-TTC_7353
   304 | West - 304 King towards Dundas West Station | TRAM | 2026-12-20T09:45:00Z | 2026-12-20T09:45:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West North Side | ca-on-TTC_7353
@@ -39,7 +39,7 @@ Spadina/King
   310 | North - 310 Spadina towards Spadina Station | TRAM | 2026-12-20T10:01:00Z | 2026-12-20T10:01:00Z | false | NO_RT_DATA | TTC | Spadina Ave at Richmond St West | ca-on-TTC_11985
   304 | East - 304C King Replacement Bus towards Distillery (Front & Cherry) | TRAM | 2026-12-20T10:11:00Z | 2026-12-20T10:11:00Z | false | NO_RT_DATA | TTC | King St West at Spadina Ave East Side | ca-on-TTC_15648
 
-### GET https://api.transitous.org/api/v6/stoptimes?center=43.7650,-79.4910&n=10&radius=250  -> 200 application/json in 198 ms, 9771 bytes
+### GET https://api.transitous.org/api/v6/stoptimes?center=43.7650,-79.4910&n=10&radius=250  -> 200 application/json in 192 ms, 9771 bytes
 Finch W bus
   336 | West - 336 Finch West towards Woodbine Race Track | BUS | 2026-12-20T09:22:00Z | 2026-12-20T09:22:00Z | false | NO_RT_DATA | TTC | Finch Ave West at Keele St | ca-on-TTC_2611
   336 | West - 336 Finch West towards Woodbine Race Track | BUS | 2026-12-20T09:42:00Z | 2026-12-20T09:42:00Z | false | NO_RT_DATA | TTC | Finch Ave West at Keele St | ca-on-TTC_2611
@@ -47,7 +47,7 @@ Finch W bus
   336 | West - 336 Finch West towards Woodbine Race Track | BUS | 2026-12-20T10:02:00Z | 2026-12-20T10:02:00Z | false | NO_RT_DATA | TTC | Finch Ave West at Keele St | ca-on-TTC_2611
   341 | South - 341 Keele towards Keele Station | BUS | 2026-12-20T10:05:00Z | 2026-12-20T10:05:00Z | false | NO_RT_DATA | TTC | Keele St at Finch Ave West - Finch West Station | ca-on-TTC_11321
 
-### GET https://api.transitous.org/api/v6/stoptimes?stopId=ca-on-TTC_8126&n=6&time=2026-12-14T02:13:11.874Z  -> 200 application/json in 199 ms, 11747 bytes
+### GET https://api.transitous.org/api/v6/stoptimes?stopId=ca-on-TTC_8126&n=6&time=2026-12-14T02:15:05.670Z  -> 200 application/json in 191 ms, 11747 bytes
   310 | South - 310 Spadina towards Union Station | TRAM | 2026-12-20T10:12:00Z | 2026-12-20T10:12:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West | ca-on-TTC_8126
   310 | South - 310 Spadina towards Union Station | TRAM | 2026-12-20T10:28:00Z | 2026-12-20T10:28:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West | ca-on-TTC_8126
   310 | South - 310 Spadina towards Union Station | TRAM | 2026-12-20T10:43:00Z | 2026-12-20T10:43:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West | ca-on-TTC_8126
@@ -55,7 +55,7 @@ Finch W bus
   310 | South - 310 Spadina towards Union Station | TRAM | 2026-12-20T10:58:00Z | 2026-12-20T10:58:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West | ca-on-TTC_8126
   304 | East - 304 King towards Broadview Station | TRAM | 2026-12-20T11:00:00Z | 2026-12-20T11:00:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West | ca-on-TTC_8126
 
-### GET https://api.transitous.org/api/v6/map/stops?min=43.640,-79.389&max=43.651,-79.402&grouped=true  -> 200 application/json in 197 ms, 3311 bytes
+### GET https://api.transitous.org/api/v6/map/stops?min=43.640,-79.389&max=43.651,-79.402&grouped=true  -> 200 application/json in 193 ms, 3311 bytes
 14 grouped stops
   ca-on-TTC_15224 | Bathurst St at Niagara St |  | TRAM/BUS | 15224
   ca-on-TTC_15648 | King St West at Spadina Ave East Side |  | TRAM | 15648
@@ -72,21 +72,21 @@ Finch W bus
   ca-on-TTC_8126 | Spadina Ave at King St West |  | TRAM | 8126
   ca-on-TTC_11985 | Spadina Ave at Richmond St West |  | TRAM | 11985
 
-### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.6545,-79.3807&detailedTransfers=false  -> 200 application/json in 321 ms, 26672 bytes
+### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.6545,-79.3807&detailedTransfers=false  -> 200 application/json in 324 ms, 26672 bytes
 0 itineraries, direct 1
 
-### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6455,-79.3953&toPlace=43.7254,-79.4520  -> 200 application/json in 219 ms, 972 bytes
+### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6455,-79.3953&toPlace=43.7254,-79.4520  -> 200 application/json in 217 ms, 973 bytes
 0 itineraries, direct 0
 
-### GET https://api.transitous.org/api/v5/plan?fromPlace=43.6455,-79.3953&toPlace=43.7254,-79.4520  -> 200 application/json in 240 ms, 997 bytes
+### GET https://api.transitous.org/api/v5/plan?fromPlace=43.6455,-79.3953&toPlace=43.7254,-79.4520  -> 200 application/json in 215 ms, 996 bytes
 0 itineraries, direct 0
 
-### GET https://api.transitous.org/api/v5/plan?fromPlace=43.6455,-79.3953&toPlace=43.7254,-79.4520&maxItineraries=3&detailedTransfers=false  -> 400 application/json in 198 ms, 47 bytes
+### GET https://api.transitous.org/api/v5/plan?fromPlace=43.6455,-79.3953&toPlace=43.7254,-79.4520&maxItineraries=3&detailedTransfers=false  -> 400 application/json in 191 ms, 47 bytes
 {
  "error": "maxItineraries=3 < numItineraries=5"
 }
 
-### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.4637,-79.6871&detailedTransfers=false&timetableView=false  -> 200 application/json in 218 ms, 19635 bytes
+### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.4637,-79.6871&detailedTransfers=false&timetableView=false  -> 200 application/json in 215 ms, 19635 bytes
 1 itineraries, direct 0
 -- 2026-12-14T02:16:00Z 2026-12-14T10:10:00Z 28440 transfers 1
     WALK |  |  | START -> Union Station GO | 2026-12-14T02:16:00Z | 2026-12-14T02:17:00Z | 10m | false | 0 stops | 
@@ -95,7 +95,7 @@ Finch W bus
     BUS | 56 | 56 - DC Oshawa GO | Oakville GO Bus -> Trafalgar Rd. @ Iroquois Shore Rd. | 2026-12-14T10:05:00Z | 2026-12-14T10:07:00Z | 0m | false | 0 stops | 6f298d
     WALK |  |  | Trafalgar Rd. @ Iroquois Shore Rd. -> END | 2026-12-14T10:07:00Z | 2026-12-14T10:10:00Z | 178m | false | 0 stops | 
 
-### GET https://retro.umoiq.com/service/publicJSONFeed?command=predictions&a=ttc&stopId=8126  -> 200 application/json;charset=UTF-8 in 14 ms, 2922 bytes
+### GET https://retro.umoiq.com/service/publicJSONFeed?command=predictions&a=ttc&stopId=8126  -> 200 application/json;charset=UTF-8 in 18 ms, 2893 bytes
 {
  "copyright": "All data copyright Toronto Transit Commission 2026.",
  "predictions": [
@@ -116,44 +116,43 @@ Finch W bus
    "direction": {
     "prediction": [
      {
-      "seconds": "747",
+      "seconds": "626",
       "tripTag": "51026095",
-      "minutes": "12",
+      "minutes": "10",
       "isDeparture": "false",
       "block": "504_12_120",
       "dirTag": "504_0_504Acon",
       "branch": "504",
-      "epochTime": "1797215140800",
+      "epochTime": "1797215133781",
       "vehicle": "4514"
      },
      {
-      "seconds": "1163",
+      "seconds": "1054",
       "tripTag": "51026096",
-      "minutes": "19",
+      "minutes": "17",
       "isDeparture": "false",
       "block": "504_13_130",
       "dirTag": "504_0_504Acon",
       "branch": "504",
-      "epochTime": "1797215556885",
+      "epochTime": "1797215561695",
       "vehicle": "4425"
      },
      {
-      "affectedByLayover": "true",
-      "seconds": "1730",
+      "seconds": "1531",
       "tripTag": "51026097",
-      "minutes": "28",
+      "minutes": "25",
       "isDeparture": "false",
       "block": "504_15_150",
       "dirTag": "504_0_504Acon",
       "branch": "504",
-      "epochTime": "1797216123930",
+      "epochTime": "1797216038714",
       "vehicle": "4656"
      },
      {
       "affectedByLayover": "true",
-      "seconds": "2155",
+      "seconds": "2041",
       "tripTag": "51026098",
-      "minutes": "35",
+      "minutes": "34",
       "isDeparture": "false",
       "block": "504_16_160",
       "dirTag": "504_0_504Acon",
@@ -163,14 +162,14 @@ Finch W bus
      },
      {
       "affectedByLayover": "true",
-      "seconds": "2911",
+      "seconds": "2809",
       "tripTag": "51026099",
-      "minutes": "48",
+      "minutes": "46",
       "isDeparture": "false",
       "block": "504_17_170",
       "dirTag": "504_0_504Acon",
       "branch": "504",
-      "epochTime": "1797217305318",
+      "epochTime": "1797217316309",
       "vehicle": "4512"
      }
     ],
@@ -190,16 +189,18 @@ Finch W bus
    "stopTag": "10138",
    "routeTitle": "510-Spadina",
    "agencyTitle": "Toronto Transit Commission",
-   "stopTitle": "Spadina Ave At King St We
+   "stopTitle": "Spadina Ave At King St West",
+   "direction": {
+    "predict
 
-### GET https://webservices.umoiq.com/service/publicJSONFeed?command=predictions&a=ttc&stopId=8126  -> 200 application/json;charset=UTF-8 in 11 ms, 2922 bytes
+### GET https://webservices.umoiq.com/service/publicJSONFeed?command=predictions&a=ttc&stopId=8126  -> 200 application/json;charset=UTF-8 in 16 ms, 2893 bytes
 
-### GET https://gtfsrt.ttc.ca/trips/update?format=text  -> 200 text/plain; charset=utf-8 in 1167 ms, 5172826 bytes
+### GET https://gtfsrt.ttc.ca/trips/update?format=text  -> 200 text/plain; charset=utf-8 in 1181 ms, 5166754 bytes
 {
   "header": {
     "gtfsRealtimeVersion": "2.0",
     "incrementality": "FULL_DATASET",
-    "timestamp": "1797214384"
+    "timestamp": "1797214504"
   },
   "entity": [
     {
@@ -214,7 +215,7 @@ Finch W bus
           {
             "stopSequence": 2,
             "arrival": {
-              "time": "1797214388"
+              "time": "1797214500"
             },
             "stopId": "11181",
             "scheduleRelationship": "SCHEDULED"
@@ -222,12 +223,12 @@ Finch W bus
           {
          
 
-### GET https://gtfsrt.ttc.ca/trips/update  -> 200 text/plain; charset=utf-8 in 1016 ms, 5172826 bytes
+### GET https://gtfsrt.ttc.ca/trips/update  -> 200 text/plain; charset=utf-8 in 1109 ms, 5166754 bytes
 {
   "header": {
     "gtfsRealtimeVersion": "2.0",
     "incrementality": "FULL_DATASET",
-    "timestamp": "1797214384"
+    "timestamp": "1797214504"
   },
   "entity": [
     {
@@ -242,7 +243,7 @@ Finch W bus
           {
             "stopSequence": 2,
             "arrival": {
-              "time": "1797214388"
+              "time": "1797214500"
             },
             "stopId": "11181",
             "scheduleRelationship": "SCHEDULED"
@@ -250,21 +251,21 @@ Finch W bus
           {
          
 
-### GET https://bustime.ttc.ca/gtfsrt/trips  -> 200 application/x-google-protobuf in 835 ms, 491352 bytes
+### GET https://bustime.ttc.ca/gtfsrt/trips  -> 200 application/x-google-protobuf in 682 ms, 490777 bytes
 
 
 2.0 �����
 1�
 
-38356010  *31����"4386( ����"38709( â��"42823( Ѣ��"38652( ����"38658( ����"38651( ����"43267( 	ݥ��"203( 
-���"5210( ����"3954( Φ��"2135( ����"1315( ����"8233( ����"6663( ����"3787( 
+38356010  *31����"4386( ���"38709( ����"42823( ����"38652( ����"38658( ����"38651( ���"43267( 	Ħ��"203( 
+Φ��"5210( ����"3954( ����"2135( ���"1315( ����"8233( ����"6663( ����"3787( 
 8537 �����
 2�
 
--1382557872 *43����"42319( ����"982( ���"7294( ҡ��"10228( ����"8098( ����"8112( ����"2639( ����"5852( 	����"5370( 
-����"43168( ä��"5
+-1382557872 *43����"42319( ����"982( ���"7294( ����"10228( Ҝ��"8098( ����"8112( ���"2639( ����"5852( 	����"5370( 
+����"43168( ����"5
 
-### GET https://gtfsrt.ttc.ca/  -> 200 text/html; charset=utf-8 in 79 ms, 8300 bytes
+### GET https://gtfsrt.ttc.ca/  -> 200 text/html; charset=utf-8 in 85 ms, 8300 bytes
 
 
 

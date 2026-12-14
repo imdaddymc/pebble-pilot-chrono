@@ -1,154 +1,9 @@
 
-### https://retro.umoiq.com/service/publicJSONFeed?a=ttc&command=routeList -> 200 application/json;charset=UTF-8 8651 bytes 62 ms
-{"copyright":"All data copyright Toronto Transit Commission 2026.","route":[{"tag":"7","title":"7-Bathurst"},{"tag":"8","title":"8-Broadview"},{"tag":"9","title":"9-Bellamy"},{"tag":"10","title":"10-V
-7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 57 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 125 126 127 129 130 131 132 133 134 135 145 149 151 156 158 154 160 161 162 164 165 166 167 168 169 171 184 185 189 191 300 301 304 305 306 307 310 312 315 316 320 322 324 325 329 334 335 336 337 339 340 341 343 345 352 353 354 363 365 373 384 385 386 395 396 501 503 504 505 506 507 509 510 511 512 830 900 902 903 904 905 906 924 925 927 929 935 937 938 939 941 943 944 945 952 953 954 960 968 984 985 986 989 995 996
-
-### https://retro.umoiq.com/service/publicJSONFeed?a=ttc&command=routeConfig&r=1&terse -> 200 application/json;charset=UTF-8 194 bytes 6 ms
-{"copyright":"All data copyright Toronto Transit Commission 2026.","Error":{"shouldRetry":"false","content":"Could not get route \"1\" for agency tag \"ttc\". \nOne of the tags could be bad."}}
-
-
-### https://retro.umoiq.com/service/publicJSONFeed?a=ttc&command=predictions&stopId=14420 -> 200 application/json;charset=UTF-8 153 bytes 3 ms
-{"copyright":"All data copyright Toronto Transit Commission 2026.","Error":{"shouldRetry":"false","content":"stopId=14420 is not valid for agency=ttc"}}
-
-
-### https://gtfsrt.ttc.ca/ -> 200 text/html; charset=utf-8 8300 bytes 309 ms
-
-
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta name="robots" content="noindex">
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TTC GTFS-RT</title>
-    <style type="text/css">
-            * {
-                padding: 0;
-                margin: 0;
-                -moz-osx-font-smoothing: grayscale;
-                -webkit-font-smoothing: antialiased;
-            }
-
-                *,
-                *:before,
-                *:after {
-                    box-sizing: inherit;
-                }
-
-            html {
-                height: 100%;
-                box-sizing: border-box;
-            }
-
-            body {
-                font-family: "Swiss 721 W01 Medium", Arial, Helvetica, sans-serif;
-                font-size: 18px;
-                color: #1e1e1e;
-                margin: 0;
-                min-height: 100%;
-                position: relative;
-                overflow-x: hidden;
-                padding-bottom: 100px;
-                box-sizing: border-box;
-            }
-
-            .container {
-                max-width: 810px;
-                margin: auto;
-            }
-
-            .navbar .container {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-            }
-
-            .navbar {
-                background: #da251d;
-                border: none;
-                margin-bottom: 50px;
-            }
-
-            .body-content {
-                padding-left: 15px;
-                padding-right: 15px;
-            }
-
-            .footer-bottom {
-                position: absolute;
-                bottom: 0;
-                left: 0;
-                right: 0;
-            }
-
-            footer {
-                padding: 20px 15px;
-            }
-
-            .col-md-4 {
-                width: 33.33333333%;
-            }
-
-            .row {
-                margin-right: -15px;
-                margin-left: -15px;
-            }
-
-            .nobr {
-                white-space: nowrap;
-            }
-
-            hr {
-                margin: 20px 0;
-            }
-
-    </style>
-</head>
-<body>
-    <nav class="navbar navbar-inverse navbar-fixed-top">
-        <div class="container body-content">
-            <img alt="TTC Logo" width="122" height="80" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODUiIGhlaWdodD0iNzMiIHZpZXdCb3g9IjAgMCAxODUgNzMiPg0KICAgIDxnIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+DQogICAgICAgIDxwYXRoIGZpbGw9IiNGRkYiIGQ9Ik03MC41IDYzLjdIMjIuNkwuNCAzNC42aDUzLjNsLTEwLjEtMThoMTAuN0w0OC4yLjdoODguNmwtNi4xIDE1LjloMTAuN2wtMTAuMSAxOGg1My4zbC0yMi4xIDI5LjFoLTQ3LjljLTUuNiA2LTE0IDktMjIuMSA5LTgtLjEtMTYuNS0zLjEtMjItOXoiLz4NCiAgICAgICAgPHBhdGggZmlsbD0iI0RBMjUxRCIgZD0iTTgzLjMgMjcuNnYtM2gtLjlMNzkgMjkuMWwxIDFjLjItLjMuNi0uNi44LS45LjctLjcgMS42LTEuMiAyLjUtMS42em0yMy43LT
-
-### https://gtfsrt.ttc.ca/trips/update/subway?format=text -> 404  0 bytes 224 ms
-
-
-### https://gtfsrt.ttc.ca/subway/trips/update?format=text -> 404  0 bytes 80 ms
-
-
-### https://gtfsrt.ttc.ca/trips/update?format=text&route=1 -> 200 text/plain; charset=utf-8 5172826 bytes 808 ms
-{
-  "header": {
-    "gtfsRealtimeVersion": "2.0",
-    "incrementality": "FULL_DATASET",
-    "timestamp": "1797214384"
-  },
-  "entity": [
-    {
-      "id": "1",
-      "tripUpdate": {
-        "trip": {
-          "tripId": "38356010",
-          "scheduleRelationship": "SCHEDULED",
-          "routeId": "31"
-        },
-        "stopTimeUpdate": [
-          {
-            "stopSequence": 2,
-            "arrival": {
-              "time": "1797214388"
-            },
-            "stopId": "11181",
-            "scheduleRelationship": "SCHEDULED"
-          },
-          {
-         
-
-### https://gtfsrt.ttc.ca/trips/subway?format=text -> 200 text/plain; charset=utf-8 80632 bytes 260 ms
+### https://gtfsrt.ttc.ca/trips/subway?format=text -> 200 81889 bytes
 header {
   gtfs_realtime_version: "2.0"
   incrementality: FULL_DATASET
-  timestamp: 1797214398
+  timestamp: 1797214510
 }
 entity {
   id: "subway-102017445|West"
@@ -172,48 +27,145 @@ entity {
       arrival {
         time: 1796151588
       }
-      schedule_relationship: SCHEDU
-
-### https://gtfsrt.ttc.ca/alerts/subway?format=text -> 200 text/plain; charset=utf-8 6082 bytes 102 ms
-header {
-  gtfs_realtime_version: "2.0"
-  incrementality: FULL_DATASET
-  timestamp: 1797214398
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_id: "16300"
+      stop_sequence: 13
+      arrival {
+        time: 1796151588
+      }
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "15"
+      label: "15"
+    }
+  }
 }
 entity {
-  id: "82354"
-  alert {
-    active_period {
-      start: 1797566400
-      end: 1797582600
-    }
-    informed_entity {
+  id: "subway-102017975|North"
+  trip_update {
+    trip {
+      trip_id: "102017975"
       route_id: "1"
-      stop_id: "15656"
+      schedule_relationship: SCHEDULED
     }
-    informed_entity {
-      route_id: "1"
-      stop_id: "15657"
+    stop_time_update {
+      stop_id: "13831"
+      stop_sequence: 12
+      arrival {
+        time: 1797214510
+      }
+      schedule_relationship: SCHEDULED
     }
-    informed_entity {
-      route_id: "1"
-      stop_id: "15666"
+    stop_time_update {
+      stop_id: "13830"
+      stop_sequence: 13
+      arrival {
+        time: 1797214810
+      }
+      schedule_relationship: SCHEDULED
     }
-    informed_entity {
-      route_id: "1"
-      stop_id: "15667"
+    stop_time_update {
+      stop_id: "13827"
+      stop_sequence: 14
+      arrival {
+        time: 1797214930
+      }
+      schedule_relationship: SCHEDULED
     }
-    informed_entity {
-      route_id: "1"
-      stop_id: "15659"
+    stop_time_update {
+      stop_id: "13854"
+      stop_sequence: 15
+      arrival {
+        time: 1797214990
+      }
+      schedule_relationship: SCHEDULED
     }
-    informe
+    stop_time_update {
+      stop_id: "13857"
+      stop_sequence: 16
+      arrival {
+        time: 1797215110
+      }
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_id: "13826"
+      stop_sequence: 17
+      arrival {
+        time: 1797215170
+      }
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_id: "13823"
+      stop_sequence: 18
+      arrival {
+        time: 1797215230
+      }
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_id: "13822"
+      stop_sequence: 19
+      arrival {
+        time: 1797215290
+      }
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_id: "13819"
+      stop_sequence: 20
+      arrival {
+        time: 1797
+154 stop ids: "16302" "16300" "13831" "13830" "13827" "13854" "13857" "13826" "13823" "13822" "13819" "16294" "16290" "13798" "13799" "13802" "13803" "13864" "13806" "13807" "13810" "13811" "13814" "13815" "16319" "16321" "13785" "15663" "13782" "13783" "14948" "15662" "13791" "13859" "13790" "14944" "13817" "13820" "13821" "13824" "13825" "13858" "13853" "13828" "13839" "13838" "13835" "13834" "13781" "13780" "13777" "13776" "13773" "13772" "13769" "13768" "13765" "13764" "13761" "13760" "13852" "13856" "16292" "13757" "13756" "13753" "13752" "13829" "13846" "13843" "13861" "13865" "13735" "13734" "13732" "14947" "14109" "13818" "13816" "13813" "13812" "13832" "13833" "13836" "13837" "13840" "15660" "15657" "15667" "15658" "15665" "14110" "13749" "13748" "13746" "13743" "13742" "13739" "13738" "13767" "13770" "13771" "13774" "13775" "13778" "13779" "13741" "13744" "13745" "13747" "13750" "13751" "13754" "13755" "13758" "13855" "13851" "13759" "13762" "13763" "13766" "13733" "13736" "13737" "13740" "13731" "14945" "15664" "15659" "15666" "15656" "15661" "13860" "13792" "13793" "13795" "14111" "13809" "13808" "13805" "13863" "13804" "13801" "13800" "16323" "13845" "13848" "14949" "13862" "13797" "13796" "13794" "16315" "16317"
+routes {"route_id: \"6\"":11,"route_id: \"1\"":31,"route_id: \"2\"":19,"route_id: \"4\"":4}
+entities 65
 
-### https://gtfsrt.ttc.ca/subway?format=text -> 404  0 bytes 77 ms
+### https://api.transitous.org/api/v6/map/stops?min=43.666199999999996,-79.3977&max=43.6702,-79.40169999999999 -> 200 1424 bytes
+St George | ca-on-TTC_13857 | St George Station - Southbound Platform |  | SUBWAY | code 13857
+St George | ca-on-TTC_13856 | St George Station - Eastbound Platform |  | SUBWAY | code 13856
+St George | ca-on-TTC_14784 | St George Station |  | BUS | code 14784
+St George | ca-on-TTC_13855 | St George Station - Westbound Platform |  | SUBWAY | code 13855
+St George | ca-on-TTC_13858 | St George Station - Northbound Platform |  | SUBWAY | code 13858
+St George | ca-on-TTC_15527 | Bloor St West at Bedford Rd West Side - St. George Station |  | BUS | code 15527
 
+### https://api.transitous.org/api/v6/map/stops?min=43.6689,-79.3837&max=43.672900000000006,-79.3877 -> 200 2071 bytes
+Bloor-Yonge | ca-on-TTC_3213 | Yonge St at Bloor St East North Side - Bloor Station |  | BUS | code 3213
+Bloor-Yonge | ca-on-TTC_3214 | Yonge St at Bloor St West - Bloor Station |  | BUS | code 3214
+Bloor-Yonge | ca-on-TTC_13756 | Yonge Station - Eastbound Platform |  | SUBWAY | code 13756
+Bloor-Yonge | ca-on-TTC_13755 | Yonge Station - Westbound Platform |  | SUBWAY | code 13755
+Bloor-Yonge | ca-on-TTC_13863 | Bloor Station - Northbound Platform |  | SUBWAY | code 13863
+Bloor-Yonge | ca-on-TTC_13864 | Bloor Station - Southbound Platform |  | SUBWAY | code 13864
 
-### https://ntas.ttc.ca/api/ntas/get-next-train-time/1 -> 200 application/json; charset=utf-8 2 bytes 364 ms
-[]
+### https://api.transitous.org/api/v6/map/stops?min=43.643299999999996,-79.3786&max=43.6473,-79.3826 -> 200 2619 bytes
+Union | ca-on-Metrolinx-gotransit_UN | Union Station GO |  | REGIONAL_RAIL | code undefined
+Union | ca-on-TTC_13815 | Union Station - Northbound Platform Towards Vaughan Metropolitan Centre |  | SUBWAY | code 13815
+Union | ca-on-TTC_13816 | Union Station - Northbound Platform Towards Finch |  | SUBWAY | code 13816
+Union | ca-on-TTC_10935 | Union Station |  | TRAM | code 10935
+Union | ca-on-TTC_246 | Bay St at Front St West South Side - Union Station |  | BUS | code 246
+Union | ca-on-TTC_247 | Bay St at Front St West - Union Station |  | BUS | code 247
 
-### https://www.ttc.ca/ttcapi/routedetail/GetNextTrains?StationId=1 -> 404 application/json; charset=utf-8 136 bytes 362 ms
-{"Message":"No HTTP resource was found that matches the request URI 'https://www.ttc.ca/ttcapi/routedetail/GetNextTrains?StationId=1'."}
+### https://api.transitous.org/api/v6/map/stops?min=43.7786,-79.4135&max=43.7826,-79.41749999999999 -> 200 9304 bytes
+Finch | ca-on-TTC_3212 | Yonge St at Bishop Ave North Side - Finch Station |  | BUS | code 3212
+Finch | ca-on-TTC_9131 | Finch Ave East at Yonge St - Finch Station |  | BUS | code 9131
+Finch | ca-on-TTC_9132 | Finch Ave West at Yonge St - Finch Station |  | BUS | code 9132
+Finch | ca-on-TTC_14683 | Finch Station |  | BUS | code 14683
+Finch | ca-on-TTC_14684 | Finch Station |  | BUS | code 14684
+Finch | ca-on-TTC_14685 | Finch Station |  | BUS | code 14685
+Finch | ca-on-TTC_14686 | Finch Station |  | BUS | code 14686
+Finch | ca-on-TTC_14687 | Finch Station |  | BUS | code 14687
+Finch | ca-on-TTC_14688 | Finch Station |  | BUS | code 14688
+Finch | ca-on-TTC_14689 | Finch Station |  | BUS | code 14689
+Finch | ca-on-TTC_14690 | Finch Station |  | BUS | code 14690
+Finch | ca-on-TTC_14692 | Finch Station |  | BUS | code 14692
+Finch | ca-on-TTC_14955 | Finch Station |  | BUS | code 14955
+Finch | ca-on-TTC_14956 | Finch Station |  | BUS | code 14956
+Finch | ca-on-TTC_14111 | Finch Station - Southbound Platform |  | SUBWAY | code 14111
+Finch | ca-on-TTC_14944 | Finch Station - Subway Platform |  | SUBWAY | code 14944
+Finch | ca-on-TTC_8989 | Yonge St at Finch Ave West - Finch Station |  | BUS | code 8989
+
+### https://gtfsrt.ttc.ca/trips/update?format=text -> 200 5166754 bytes
+surface sample stop ids: stopId": "11181 stopId": "12415 stopId": "16158 stopId": "15064 stopId": "15240 stopId": "15063 stopId": "16928 stopId": "3668 stopId": "3677 stopId": "3679 stopId": "3688 stopId": "3675 stopId": "3682 stopId": "3671 stopId": "14694 stopId": "16393 stopId": "2280 stopId": "4129 stopId": "4126 stopId": "4068 stopId": "4117 stopId": "4115 stopId": "4083 stopId": "4095 stopId": "16724 stopId": "4085 stopId": "4123 stopId": "4102 stopId": "4073 stopId": "16377
