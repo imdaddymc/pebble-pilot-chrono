@@ -1,7 +1,7 @@
 {
   "name": "transit-ring",
   "author": "Hussain",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "keywords": [
     "pebble-app"
   ],
@@ -45,7 +45,9 @@
       "Fav2Name",
       "Fav2Addr",
       "Fav3Name",
-      "Fav3Addr"
+      "Fav3Addr",
+      "Delay",
+      "GoKey"
     ],
     "resources": {
       "media": [
@@ -84,7 +86,8 @@
             "api.transitous.org",
             "retro.umoiq.com",
             "webservices.umoiq.com",
-            "gtfsrt.ttc.ca"
+            "gtfsrt.ttc.ca",
+            "api.openmetrolinx.com"
           ]
         }
       }

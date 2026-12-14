@@ -17,10 +17,21 @@ module.exports = [
     ].concat(place(1), place(2), place(3))
   },
   {
+    type: 'section',
+    items: [
+      { type: 'heading', defaultValue: 'Live GO times' },
+      { type: 'text', defaultValue: 'GO trains and buses show the timetable unless you add a free Metrolinx Open Data access key. ' +
+        'With a key you get live departure times, delays and platforms. ' +
+        'Register at <a href="https://api.openmetrolinx.com/OpenDataAPI/Help/Index/en">Metrolinx Open Data</a>; the key arrives by email.' },
+      { type: 'input', messageKey: 'GoKey', label: 'Metrolinx access key', attributes: { placeholder: 'Paste your key' } }
+    ]
+  },
+  {
     type: 'text',
     defaultValue: 'Live TTC bus, streetcar and subway times come from the TTC\'s open data feeds. ' +
       'GO Transit, other agencies, place search and trip planning come from ' +
       '<a href="https://transitous.org/sources/">Transitous</a> (map data © OpenStreetMap contributors). ' +
+      'GO data is used with the permission of Metrolinx, which makes no warranties about it. ' +
       'Not affiliated with any transit agency.'
   },
   { type: 'submit', defaultValue: 'Save' }

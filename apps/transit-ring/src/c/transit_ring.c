@@ -30,10 +30,10 @@ enum { KIND_BUS, KIND_STREETCAR, KIND_SUBWAY, KIND_RAIL, KIND_OTHER, KIND_WALK, 
 #define BAND   GColorCobaltBlue
 
 typedef struct { char name[41]; char sub[32]; } Stop;
-typedef struct { char route[7]; char to[31]; char sub[25]; int32_t epoch; bool live; GColor colour; int kind; } Dep;
+typedef struct { char route[7]; char to[31]; char sub[25]; int32_t epoch; bool live; int8_t delay; GColor colour; int kind; } Dep;
 typedef struct { char title[31]; char sub[32]; } Place;
 typedef struct { char title[31]; char sub[32]; int32_t board, end; } Trip;
-typedef struct { char route[7]; char title[49]; char sub[49]; int32_t epoch; GColor colour; int kind; } Step;
+typedef struct { char route[7]; char title[49]; char sub[49]; int32_t epoch; bool live; int8_t delay; GColor colour; int kind; } Step;
 
 static Stop s_stops[MAX_STOPS];
 static int s_stop_count, s_stop;
@@ -214,10 +214,16 @@ static void draw_ring(GContext *ctx, GRect b) {
     if (secs < -30 || secs >= 3600) { continue; }
     if (secs < 0) { secs = 0; }
     GPoint p = gpoint_from_polar(mid, GOvalScaleModeFitCircle, TRIG_MAX_ANGLE * secs / 3600);
+    int r = i == first ? 7 : 5;
     graphics_context_set_fill_color(ctx, BG);
-    graphics_fill_circle(ctx, p, i == first ? 9 : 7);
+    graphics_fill_circle(ctx, p, r + 2);
     graphics_context_set_fill_color(ctx, s_deps[i].colour);
-    graphics_fill_circle(ctx, p, i == first ? 7 : 5);
+    graphics_fill_circle(ctx, p, r);
+    // Live times are solid dots; timetable times are rings.
+    if (!s_deps[i].live) {
+      graphics_context_set_fill_color(ctx, BG);
+      graphics_fill_circle(ctx, p, r - 3);
+    }
   }
 }
 
@@ -273,9 +279,11 @@ static void stop_update(Layer *layer, GContext *ctx) {
     char big[8];
     snprintf(big, sizeof(big), "%d", m);
     int bw = text_width(big, s_big);
-    text(ctx, big, s_big, GRect(C - bw / 2 - 20, 130 + dy, bw + 40, 70), GTextAlignmentCenter, INK);
+    // Live minutes are white with the signal mark; timetable minutes are grey, like the Transit app.
+    text(ctx, big, s_big, GRect(C - bw / 2 - 20, 130 + dy, bw + 40, 70), GTextAlignmentCenter, d->live ? INK : MUTED);
     text(ctx, "min", s_g18b, GRect(C + bw / 2 + 2, 172 + dy, 40, 22), GTextAlignmentLeft, MUTED);
     if (d->live) { live_mark(ctx, C - bw / 2 - 10, 180 + dy, ACCENT); }
+    else { text(ctx, "sched", s_g14b, GRect(C - bw / 2 - 46, 172 + dy, 42, 18), GTextAlignmentRight, MUTED); }
   } else {
     char clk[8];
     fmt_clock(clk, sizeof(clk), d->epoch);
@@ -292,7 +300,13 @@ static void stop_update(Layer *layer, GContext *ctx) {
     strncat(next, one, sizeof(next) - strlen(next) - 1);
     shown++;
   }
-  if (shown) { text(ctx, next, s_g18b, GRect(50, 198 + dy, W - 100, 22), GTextAlignmentCenter, MUTED); }
+  if (d->live && d->delay >= 2) {
+    char late[32];
+    snprintf(late, sizeof(late), "%d min late", d->delay);
+    text(ctx, late, s_g18b, GRect(50, 198 + dy, W - 100, 22), GTextAlignmentCenter, GColorChromeYellow);
+  } else if (shown) {
+    text(ctx, next, s_g18b, GRect(50, 198 + dy, W - 100, 22), GTextAlignmentCenter, MUTED);
+  }
   hints(ctx, s_stop > 0, s_stop + 1 < s_stop_count, true);
 }
 
@@ -533,7 +547,11 @@ static void deps_row(int i, Row *r) {
   if (m == 0) { snprintf(when, sizeof(when), "now"); }
   else if (m < 60) { snprintf(when, sizeof(when), "%d min", m); }
   else { fmt_clock(when, sizeof(when), d->epoch); }
-  snprintf(r->sub, sizeof(r->sub), "%s%s", when, d->live ? " \xc2\xb7 live" : "");
+  char state[16];
+  if (d->live && d->delay >= 2) { snprintf(state, sizeof(state), " live +%d", d->delay); }
+  else { snprintf(state, sizeof(state), "%s", d->live ? " live" : " sched"); }
+  if (d->sub[0]) { snprintf(r->sub, sizeof(r->sub), "%s%s \xc2\xb7 %s", when, state, d->sub); }
+  else { snprintf(r->sub, sizeof(r->sub), "%s%s", when, state); }
 }
 
 static void deps_head(char *e, size_t en, char *t, size_t tn) {
@@ -703,7 +721,16 @@ static void step_update(Layer *layer, GContext *ctx) {
   int m = mins_until(s->epoch);
   if (s->kind == KIND_ARRIVE || s->kind == KIND_WALK || m == 0 || m >= 60) { snprintf(when, sizeof(when), "%s", clk); }
   else { snprintf(when, sizeof(when), "%s \xc2\xb7 in %d min", clk, m); }
-  centered(ctx, when, s_g18b, 196 + dy, 24, INK);
+  if (s->live && s->delay >= 2) {
+    char late[16];
+    snprintf(late, sizeof(late), " \xc2\xb7 +%d", s->delay);
+    strncat(when, late, sizeof(when) - strlen(when) - 1);
+  }
+  int ww = text_width(when, s_g18b);
+  centered(ctx, when, s_g18b, 196 + dy, 24, s->live || s->kind == KIND_WALK || s->kind == KIND_ARRIVE ? INK : MUTED);
+  // A ride step tracked live gets the signal mark; one still on the timetable says so.
+  if (s->live) { live_mark(ctx, C - ww / 2 - 10, 212 + dy, ACCENT); }
+  else if (s->kind != KIND_WALK && s->kind != KIND_ARRIVE) { centered(ctx, "timetable", s_g14, 216 + dy, 18, MUTED); }
   hints(ctx, s_step > 0, s_step + 1 < s_step_count, false);
 }
 
@@ -719,14 +746,24 @@ static void step_clicks(void *ctx) {
   window_single_click_subscribe(BUTTON_ID_DOWN, step_down);
 }
 
+static AppTimer *s_step_timer;
+static void step_tick(void *data) {
+  s_step_timer = app_timer_register(REFRESH_MS, step_tick, NULL);
+  send_cmd(CMD_TRIP, s_trip);
+}
+
 static void step_load(Window *w) {
   Layer *root = window_get_root_layer(w);
   s_step_layer = layer_create(layer_get_bounds(root));
   layer_set_update_proc(s_step_layer, step_update);
   layer_add_child(root, s_step_layer);
   s_step_slide.layer = s_step_layer;
+#ifndef DEMO
+  s_step_timer = app_timer_register(REFRESH_MS, step_tick, NULL);
+#endif
 }
 static void step_unload(Window *w) {
+  if (s_step_timer) { app_timer_cancel(s_step_timer); s_step_timer = NULL; }
   if (s_step_slide.anim) { animation_unschedule(s_step_slide.anim); s_step_slide.anim = NULL; }
   s_step_slide.layer = NULL;
   layer_destroy(s_step_layer);
@@ -851,6 +888,7 @@ static void inbox(DictionaryIterator *it, void *ctx) {
       get_str(it, MESSAGE_KEY_Sub, d->sub, sizeof(d->sub));
       d->epoch = geti(it, MESSAGE_KEY_Epoch, 0);
       d->live = geti(it, MESSAGE_KEY_Live, 0) != 0;
+      d->delay = geti(it, MESSAGE_KEY_Delay, 0);
       d->kind = geti(it, MESSAGE_KEY_Kind, KIND_BUS);
       d->colour = get_colour(it);
       // The list grows as rows arrive and is cut to the new length on the first row.
@@ -880,6 +918,8 @@ static void inbox(DictionaryIterator *it, void *ctx) {
       s_steps[i].epoch = geti(it, MESSAGE_KEY_Epoch, 0);
       s_steps[i].kind = geti(it, MESSAGE_KEY_Kind, KIND_WALK);
       s_steps[i].colour = get_colour(it);
+      s_steps[i].live = geti(it, MESSAGE_KEY_Live, 0) != 0;
+      s_steps[i].delay = geti(it, MESSAGE_KEY_Delay, 0);
       s_step_count = i + 1;
       break;
   }
@@ -922,6 +962,7 @@ static void demo_fill(void) {
   demo_dep(1, "510", "Union Stn", 7, true, 0xFF0000, KIND_STREETCAR);
   demo_dep(2, "504", "Dundas West Stn", 11, true, 0xFF0000, KIND_STREETCAR);
   demo_dep(3, "510", "Spadina Stn", 16, false, 0xFF0000, KIND_STREETCAR);
+  snprintf(s_deps[0].sub, sizeof(s_deps[0].sub), "Eastbound");
   demo_dep(4, "504", "Broadview Stn", 23, true, 0xFF0000, KIND_STREETCAR);
   demo_dep(5, "504", "Dundas West Stn", 34, false, 0xFF0000, KIND_STREETCAR);
   demo_dep(6, "510", "Union Stn", 47, false, 0xFF0000, KIND_STREETCAR);
@@ -944,8 +985,11 @@ static void demo_fill(void) {
   s_trip_count = 3;
   demo_step(0, KIND_WALK, "", 0x555555, "Walk 2 min", "to Spadina Ave / King St W \xc2\xb7 120 m", 0);
   demo_step(1, KIND_STREETCAR, "510", 0xFF0000, "510 Spadina to Union Stn", "Board at Spadina Ave / King St W", 3);
+  s_steps[1].live = true;
   demo_step(2, KIND_STREETCAR, "510", 0xFF0000, "Get off at Union Stn", "4 stops \xc2\xb7 8 min ride", 11);
   demo_step(3, KIND_SUBWAY, "1", 0xFFCC00, "Line 1 to Finch", "Board at Union", 14);
+  s_steps[3].live = true;
+  s_steps[3].delay = 2;
   demo_step(4, KIND_SUBWAY, "1", 0xFFCC00, "Get off at King", "1 stop \xc2\xb7 2 min ride", 16);
   demo_step(5, KIND_ARRIVE, "", 0x00AA55, "Arrive", "at 9:24", 20);
   s_step_count = 6;

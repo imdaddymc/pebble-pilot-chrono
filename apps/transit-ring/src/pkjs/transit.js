@@ -27,6 +27,9 @@ function box(p, m) {
            max: (p.lat + dLat).toFixed(5) + ',' + (p.lon - dLon).toFixed(5) };
 }
 
+function isGO(id) { return /^ca-on-Metrolinx-gotransit_/.test(id || ''); }
+function goCode(id) { return (id || '').replace(/^ca-on-Metrolinx-gotransit_/, ''); }
+
 function isTTC(id) { return /^ca-on-TTC_/.test(id || ''); }
 function ttcCode(id) { return (id || '').replace(/^ca-on-TTC_/, ''); }
 
@@ -243,6 +246,33 @@ function parseSubway(text, platforms, nowS) {
   return out;
 }
 
+// "2026-12-13 21:47:00" in Toronto time (the phone's clock zone) -> epoch seconds.
+function goTime(t) {
+  var m = String(t || '').match(/(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d)(?::(\d\d))?/);
+  if (!m) { return 0; }
+  return Math.round(new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)).getTime() / 1000);
+}
+
+// Metrolinx Open Data API Stop/NextService/{code}: live GO train and bus times with platforms.
+function parseGoNext(json, nowS, stopId) {
+  var out = [];
+  arr(json && json.NextService && json.NextService.Lines).forEach(function (l) {
+    var sched = goTime(l.ScheduledDepartureTime), comp = goTime(l.ComputedDepartureTime);
+    var epoch = comp || sched;
+    if (!epoch || epoch < nowS - 30 || epoch > nowS + 3 * 3600) { return; }
+    var kind = l.ServiceType === 'B' ? KIND.BUS : KIND.RAIL;
+    var plat = l.ActualPlatform || l.ScheduledPlatform || '';
+    var to = String(l.DirectionName || l.LineName || '').replace(/^\w+\s*-\s*/, '');
+    out.push({
+      route: String(l.LineCode || ''), to: to, sub: plat ? 'Platform ' + plat : (l.LineName || ''),
+      name: l.LineName || '', epoch: epoch, live: !!comp, delay: comp && sched ? Math.round((comp - sched) / 60) : 0,
+      platform: plat, kind: kind, colour: colourFor(l.LineCode, kind, null, false),
+      key: 'go' + (l.TripNumber || '') + (stopId || ''), trip: String(l.TripNumber || '')
+    });
+  });
+  return out;
+}
+
 // Transitous stoptimes answer.
 function parseStoptimes(json, nowS) {
   var out = [];
@@ -261,20 +291,28 @@ function parseStoptimes(json, nowS) {
     if (route.length > 5) { route = route.split(/\s+/)[0].substring(0, 5); }
     var h = ttc ? splitTTCHeadsign(s.headsign) : null;
     var to = ttc ? h.to : cleanHeadsign(s.headsign || (s.tripTo && s.tripTo.name) || s.routeLongName);
+    var sched = Date.parse(p.scheduledDeparture || p.scheduledArrival || when) / 1000;
+    var track = p.track || p.scheduledTrack || '';
     out.push({
-      route: route, to: to, sub: ttc ? (h.dir ? h.dir + 'bound' : '') : (s.agencyName || ''),
-      name: s.routeLongName || '', epoch: epoch, live: !!s.realTime, kind: kind,
-      colour: colourFor(route, kind, s.routeColor, ttc), key: 'mt' + (s.tripId || '') + p.stopId
+      route: route, to: to,
+      sub: ttc ? (h.dir ? h.dir + 'bound' : '') : (track ? 'Platform ' + track : (s.agencyName || '')),
+      name: s.routeLongName || '', epoch: epoch, live: !!s.realTime,
+      delay: s.realTime ? Math.round((epoch - sched) / 60) : 0, platform: track, kind: kind,
+      colour: colourFor(route, kind, s.routeColor, ttc), key: 'mt' + (s.tripId || '') + p.stopId,
+      trip: s.tripShortName || ''
     });
   });
   return out;
 }
 
 function mergeDepartures(lists, max) {
-  var seen = {}, all = [];
+  var seen = {}, all = [], liveTrips = {};
+  lists.forEach(function (l) { arr(l).forEach(function (d) { if (d.live && d.trip) { liveTrips[d.route + d.trip] = true; } }); });
   lists.forEach(function (l) {
     arr(l).forEach(function (d) {
       if (seen[d.key]) { return; }
+      // The same GO trip from the timetable, when a live copy of it is already in the list.
+      if (!d.live && d.trip && liveTrips[d.route + d.trip]) { return; }
       seen[d.key] = true;
       all.push(d);
     });
@@ -373,11 +411,12 @@ function legsToSteps(legs, end) {
     var r = l.routeShortName || l.displayName || '';
     var head = ttc ? splitTTCHeadsign(l.headsign).to : cleanHeadsign(l.headsign);
     var n = arr(l.intermediateStops).length + 1;
-    steps.push({ kind: kind, route: r, colour: colourFor(r, kind, l.routeColor, ttc), epoch: t0,
+    steps.push({ kind: kind, route: r, colour: colourFor(r, kind, l.routeColor, ttc), epoch: t0, board: true,
+                 stopId: l.from && l.from.stopId, stopName: l.from && l.from.name, trip: l.tripShortName || '',
                  title: (kind === KIND.SUBWAY ? 'Line ' + r : r + (l.routeLongName ? ' ' + l.routeLongName : '')) +
                         (head ? ' to ' + head : ''),
                  sub: 'Board at ' + shortName(baseName(l.from && l.from.name)) },
-               { kind: kind, route: r, colour: colourFor(r, kind, l.routeColor, ttc), epoch: t1,
+               { kind: kind, route: r, colour: colourFor(r, kind, l.routeColor, ttc), epoch: t1, alight: true,
                  title: 'Get off at ' + shortName(baseName(toName)),
                  sub: n + (n === 1 ? ' stop' : ' stops') + ' · ' + Math.round((t1 - t0) / 60) + ' min ride' });
   });
@@ -385,7 +424,20 @@ function legsToSteps(legs, end) {
   return steps;
 }
 
+// The live departure that is the planned ride: same route, closest to the planned time.
+function matchRide(step, deps) {
+  var best = null, bestGap = 20 * 60;
+  arr(deps).forEach(function (d) {
+    var sameRoute = d.route === step.route || (step.trip && d.trip === step.trip);
+    if (!sameRoute) { return; }
+    var gap = Math.abs(d.epoch - step.planned);
+    if (gap < bestGap) { best = d; bestGap = gap; }
+  });
+  return best;
+}
+
 module.exports = {
+  isGO: isGO, goCode: goCode, parseGoNext: parseGoNext, goTime: goTime, matchRide: matchRide,
   KIND: KIND, distance: distance, box: box, isTTC: isTTC, ttcCode: ttcCode, baseName: baseName,
   shortName: shortName, groupStops: groupStops, stopSub: stopSub, parseUmo: parseUmo,
   parseSubway: parseSubway, platformHeading: platformHeading, parseStoptimes: parseStoptimes, mergeDepartures: mergeDepartures,

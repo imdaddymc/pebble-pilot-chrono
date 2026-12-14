@@ -7,11 +7,12 @@ var T = require('./transit');
 var SUBWAY_NAMES = require('./subway_stops');
 var clay = new Clay(clayConfig, null, { autoHandleEvents: false });
 
-var VERSION = '1.0.0';
+var VERSION = '1.1.0';
 var UA = 'TransitRing/' + VERSION + ' (+https://github.com/imdaddymc/pebble-pilot-chrono)';
 var MOTIS = 'https://api.transitous.org/api';
 var UMO = ['https://retro.umoiq.com/service/publicJSONFeed', 'https://webservices.umoiq.com/service/publicJSONFeed'];
 var SUBWAY_FEED = 'https://gtfsrt.ttc.ca/trips/subway?format=text';
+var GO_API = 'https://api.openmetrolinx.com/OpenDataAPI/api/V1/Stop/NextService/';
 var TORONTO = { lat: 43.6532, lon: -79.3832 };
 
 var CMD = { HELLO: 0, STOP: 1, REFRESH: 2, PLACES: 3, GO: 4, TRIP: 5, SPOKEN: 6 };
@@ -160,6 +161,17 @@ function fetchDepartures(g, done) {
   if (nPlatforms) {
     tasks.push(function (cb) { subwayText(function (t) { cb(T.parseSubway(t, platforms, nowS)); }); });
   }
+  // GO with the rider's own free Metrolinx key: live times, delays and platforms.
+  var goKey = (load('goKey') || '').trim();
+  if (goKey) {
+    other.filter(T.isGO).slice(0, 2).forEach(function (id) {
+      tasks.push(function (cb) {
+        get(GO_API + encodeURIComponent(T.goCode(id)) + '?key=' + encodeURIComponent(goKey), 10000, function (j) {
+          cb(T.parseGoNext(j, nowS, id));
+        });
+      });
+    });
+  }
   // GO, UP Express, YRT, MiWay, Brampton and the rest: Transitous, with realtime where the agency has it.
   other.slice(0, 3).forEach(function (id) {
     tasks.push(function (cb) {
@@ -182,7 +194,8 @@ function sendDepartures(i) {
     if (!list.length) { send({ Type: TYPE.DEP, Index: 0, Count: 0, Arg: i, Text: 'No departures in the next hour' }); return; }
     list.forEach(function (d, k) {
       send({ Type: TYPE.DEP, Index: k, Count: list.length, Arg: i, Route: cut(d.route, 6), Text: cut(d.to, 30),
-             Sub: cut(d.sub || d.name, 24), Epoch: d.epoch, Live: d.live ? 1 : 0, Color: d.colour, Kind: d.kind });
+             Sub: cut(d.sub || d.name, 24), Epoch: d.epoch, Live: d.live ? 1 : 0, Delay: d.delay || 0,
+             Color: d.colour, Kind: d.kind });
     });
   }
 }
@@ -227,13 +240,43 @@ function rememberRecent(p) {
   save('recent', r.slice(0, 3));
 }
 
+function pushSteps(t) {
+  t.steps.forEach(function (s, k) {
+    send({ Type: TYPE.STEP, Index: k, Count: t.steps.length, Kind: s.kind, Route: cut(s.route, 6),
+           Text: cut(s.title, 48), Sub: cut(s.sub, 48), Epoch: s.epoch, Color: s.colour,
+           Live: s.live ? 1 : 0, Delay: s.delay || 0 });
+  });
+}
+
+// Live tracking on a planned trip: look up the vehicle the rider will board at each boarding
+// stop and move that step (and the matching get-off step) to its live time.
 function sendSteps(i) {
   var t = trips[i];
   if (!t) { return; }
+  pushSteps(t);
+  var nowS = Math.floor(Date.now() / 1000);
+  var tasks = [];
   t.steps.forEach(function (s, k) {
-    send({ Type: TYPE.STEP, Index: k, Count: t.steps.length, Kind: s.kind, Route: cut(s.route, 6),
-           Text: cut(s.title, 48), Sub: cut(s.sub, 48), Epoch: s.epoch, Color: s.colour });
+    if (!s.board || !s.stopId) { return; }
+    if (s.planned === undefined) { s.planned = s.epoch; t.steps[k + 1].planned = t.steps[k + 1].epoch; }
+    // Already on board, or too far ahead for live times to exist yet.
+    if (s.epoch < nowS - 120 || s.planned > nowS + 90 * 60) { return; }
+    var names = {};
+    names[s.stopId] = s.stopName || '';
+    tasks.push(function (cb) {
+      fetchDepartures({ ids: [s.stopId], names: names, kinds: {} }, function (deps) {
+        var d = T.matchRide(s, deps);
+        if (d && d.live) {
+          var shift = d.epoch - s.planned;
+          s.epoch = d.epoch; s.live = true; s.delay = Math.round(shift / 60);
+          var off = t.steps[k + 1];
+          if (off && off.alight) { off.epoch = off.planned + shift; off.live = true; off.delay = s.delay; }
+        }
+        cb();
+      });
+    });
   });
+  all(tasks, function () { if (tasks.length) { pushSteps(t); } });
 }
 
 function geocode(text, near, done) {
@@ -245,6 +288,11 @@ function geocode(text, near, done) {
 }
 
 // ---------- settings ----------
+
+function saveGoKey(s) {
+  var k = (s.GoKey || '').trim();
+  save('goKey', k);
+}
 
 var SLOTS = [['Home', 'HomeAddr'], ['Work', 'WorkAddr'], ['Fav1Name', 'Fav1Addr'], ['Fav2Name', 'Fav2Addr'], ['Fav3Name', 'Fav3Addr']];
 
@@ -274,6 +322,7 @@ Pebble.addEventListener('webviewclosed', function (e) {
   var dict = clay.getSettings(e.response, false);
   var s = {};
   Object.keys(dict).forEach(function (k) { s[k] = dict[k] && dict[k].value !== undefined ? dict[k].value : dict[k]; });
+  saveGoKey(s);
   geocodeSettings(s);
 });
 
