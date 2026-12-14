@@ -29,7 +29,9 @@ jobs:
       - name: Live API probe (Transitous, Toronto)
         continue-on-error: true
         timeout-minutes: 5
-        run: node tools/probe_api.js 2>&1 | tee api-probe.txt
+        run: |
+          node tools/probe_api.js 2>&1 | tee api-probe.txt
+          node tools/probe_subway.js 2>&1 | tee subway-probe.txt
 
       - name: Phone-side tests
         if: hashFiles('apps/transit-ring/tools/test_phone.js') != ''
