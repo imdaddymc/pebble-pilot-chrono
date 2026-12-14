@@ -1,0 +1,219 @@
+
+### https://retro.umoiq.com/service/publicJSONFeed?a=ttc&command=routeList -> 200 application/json;charset=UTF-8 8651 bytes 62 ms
+{"copyright":"All data copyright Toronto Transit Commission 2026.","route":[{"tag":"7","title":"7-Bathurst"},{"tag":"8","title":"8-Broadview"},{"tag":"9","title":"9-Bellamy"},{"tag":"10","title":"10-V
+7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 57 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 125 126 127 129 130 131 132 133 134 135 145 149 151 156 158 154 160 161 162 164 165 166 167 168 169 171 184 185 189 191 300 301 304 305 306 307 310 312 315 316 320 322 324 325 329 334 335 336 337 339 340 341 343 345 352 353 354 363 365 373 384 385 386 395 396 501 503 504 505 506 507 509 510 511 512 830 900 902 903 904 905 906 924 925 927 929 935 937 938 939 941 943 944 945 952 953 954 960 968 984 985 986 989 995 996
+
+### https://retro.umoiq.com/service/publicJSONFeed?a=ttc&command=routeConfig&r=1&terse -> 200 application/json;charset=UTF-8 194 bytes 6 ms
+{"copyright":"All data copyright Toronto Transit Commission 2026.","Error":{"shouldRetry":"false","content":"Could not get route \"1\" for agency tag \"ttc\". \nOne of the tags could be bad."}}
+
+
+### https://retro.umoiq.com/service/publicJSONFeed?a=ttc&command=predictions&stopId=14420 -> 200 application/json;charset=UTF-8 153 bytes 3 ms
+{"copyright":"All data copyright Toronto Transit Commission 2026.","Error":{"shouldRetry":"false","content":"stopId=14420 is not valid for agency=ttc"}}
+
+
+### https://gtfsrt.ttc.ca/ -> 200 text/html; charset=utf-8 8300 bytes 309 ms
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TTC GTFS-RT</title>
+    <style type="text/css">
+            * {
+                padding: 0;
+                margin: 0;
+                -moz-osx-font-smoothing: grayscale;
+                -webkit-font-smoothing: antialiased;
+            }
+
+                *,
+                *:before,
+                *:after {
+                    box-sizing: inherit;
+                }
+
+            html {
+                height: 100%;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: "Swiss 721 W01 Medium", Arial, Helvetica, sans-serif;
+                font-size: 18px;
+                color: #1e1e1e;
+                margin: 0;
+                min-height: 100%;
+                position: relative;
+                overflow-x: hidden;
+                padding-bottom: 100px;
+                box-sizing: border-box;
+            }
+
+            .container {
+                max-width: 810px;
+                margin: auto;
+            }
+
+            .navbar .container {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .navbar {
+                background: #da251d;
+                border: none;
+                margin-bottom: 50px;
+            }
+
+            .body-content {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+
+            .footer-bottom {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+            }
+
+            footer {
+                padding: 20px 15px;
+            }
+
+            .col-md-4 {
+                width: 33.33333333%;
+            }
+
+            .row {
+                margin-right: -15px;
+                margin-left: -15px;
+            }
+
+            .nobr {
+                white-space: nowrap;
+            }
+
+            hr {
+                margin: 20px 0;
+            }
+
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container body-content">
+            <img alt="TTC Logo" width="122" height="80" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODUiIGhlaWdodD0iNzMiIHZpZXdCb3g9IjAgMCAxODUgNzMiPg0KICAgIDxnIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+DQogICAgICAgIDxwYXRoIGZpbGw9IiNGRkYiIGQ9Ik03MC41IDYzLjdIMjIuNkwuNCAzNC42aDUzLjNsLTEwLjEtMThoMTAuN0w0OC4yLjdoODguNmwtNi4xIDE1LjloMTAuN2wtMTAuMSAxOGg1My4zbC0yMi4xIDI5LjFoLTQ3LjljLTUuNiA2LTE0IDktMjIuMSA5LTgtLjEtMTYuNS0zLjEtMjItOXoiLz4NCiAgICAgICAgPHBhdGggZmlsbD0iI0RBMjUxRCIgZD0iTTgzLjMgMjcuNnYtM2gtLjlMNzkgMjkuMWwxIDFjLjItLjMuNi0uNi44LS45LjctLjcgMS42LTEuMiAyLjUtMS42em0yMy43LT
+
+### https://gtfsrt.ttc.ca/trips/update/subway?format=text -> 404  0 bytes 224 ms
+
+
+### https://gtfsrt.ttc.ca/subway/trips/update?format=text -> 404  0 bytes 80 ms
+
+
+### https://gtfsrt.ttc.ca/trips/update?format=text&route=1 -> 200 text/plain; charset=utf-8 5172826 bytes 808 ms
+{
+  "header": {
+    "gtfsRealtimeVersion": "2.0",
+    "incrementality": "FULL_DATASET",
+    "timestamp": "1797214384"
+  },
+  "entity": [
+    {
+      "id": "1",
+      "tripUpdate": {
+        "trip": {
+          "tripId": "38356010",
+          "scheduleRelationship": "SCHEDULED",
+          "routeId": "31"
+        },
+        "stopTimeUpdate": [
+          {
+            "stopSequence": 2,
+            "arrival": {
+              "time": "1797214388"
+            },
+            "stopId": "11181",
+            "scheduleRelationship": "SCHEDULED"
+          },
+          {
+         
+
+### https://gtfsrt.ttc.ca/trips/subway?format=text -> 200 text/plain; charset=utf-8 80632 bytes 260 ms
+header {
+  gtfs_realtime_version: "2.0"
+  incrementality: FULL_DATASET
+  timestamp: 1797214398
+}
+entity {
+  id: "subway-102017445|West"
+  trip_update {
+    trip {
+      trip_id: "102017445"
+      route_id: "6"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_id: "16302"
+      stop_sequence: 12
+      arrival {
+        time: 1796151469
+      }
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_id: "16300"
+      stop_sequence: 13
+      arrival {
+        time: 1796151588
+      }
+      schedule_relationship: SCHEDU
+
+### https://gtfsrt.ttc.ca/alerts/subway?format=text -> 200 text/plain; charset=utf-8 6082 bytes 102 ms
+header {
+  gtfs_realtime_version: "2.0"
+  incrementality: FULL_DATASET
+  timestamp: 1797214398
+}
+entity {
+  id: "82354"
+  alert {
+    active_period {
+      start: 1797566400
+      end: 1797582600
+    }
+    informed_entity {
+      route_id: "1"
+      stop_id: "15656"
+    }
+    informed_entity {
+      route_id: "1"
+      stop_id: "15657"
+    }
+    informed_entity {
+      route_id: "1"
+      stop_id: "15666"
+    }
+    informed_entity {
+      route_id: "1"
+      stop_id: "15667"
+    }
+    informed_entity {
+      route_id: "1"
+      stop_id: "15659"
+    }
+    informe
+
+### https://gtfsrt.ttc.ca/subway?format=text -> 404  0 bytes 77 ms
+
+
+### https://ntas.ttc.ca/api/ntas/get-next-train-time/1 -> 200 application/json; charset=utf-8 2 bytes 364 ms
+[]
+
+### https://www.ttc.ca/ttcapi/routedetail/GetNextTrains?StationId=1 -> 404 application/json; charset=utf-8 136 bytes 362 ms
+{"Message":"No HTTP resource was found that matches the request URI 'https://www.ttc.ca/ttcapi/routedetail/GetNextTrains?StationId=1'."}
