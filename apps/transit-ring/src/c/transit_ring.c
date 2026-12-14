@@ -729,7 +729,7 @@ static void step_update(Layer *layer, GContext *ctx) {
   int ww = text_width(when, s_g18b);
   centered(ctx, when, s_g18b, 196 + dy, 24, s->live || s->kind == KIND_WALK || s->kind == KIND_ARRIVE ? INK : MUTED);
   // A ride step tracked live gets the signal mark; one still on the timetable says so.
-  if (s->live) { live_mark(ctx, C - ww / 2 - 10, 212 + dy, ACCENT); }
+  if (s->live) { live_mark(ctx, C - ww / 2 - 16, 212 + dy, ACCENT); }
   else if (s->kind != KIND_WALK && s->kind != KIND_ARRIVE) { centered(ctx, "timetable", s_g14, 216 + dy, 18, MUTED); }
   hints(ctx, s_step > 0, s_step + 1 < s_step_count, false);
 }
