@@ -1,6 +1,6 @@
-now 2026-12-14T02:09:37.839Z
+now 2026-12-14T02:11:00.574Z
 
-### GET https://api.transitous.org/api/v6/stoptimes?center=43.6476,-79.3848&n=10&radius=250  -> 200 application/json in 1183 ms, 18853 bytes
+### GET https://api.transitous.org/api/v6/stoptimes?center=43.6476,-79.3848&n=10&radius=250  -> 200 application/json in 833 ms, 18853 bytes
 St Andrew
   501 | East - 501 Queen towards Neville Park | TRAM | 2026-12-20T09:28:00Z | 2026-12-20T09:28:00Z | false | NO_RT_DATA | TTC | York St at Adelaide St West | ca-on-TTC_16716
   501 | East - 501 Queen towards Neville Park | TRAM | 2026-12-20T09:38:00Z | 2026-12-20T09:38:00Z | false | NO_RT_DATA | TTC | York St at Adelaide St West | ca-on-TTC_16716
@@ -13,7 +13,7 @@ St Andrew
   501 | East - 501 Queen towards Neville Park | TRAM | 2026-12-20T10:08:00Z | 2026-12-20T10:08:00Z | false | NO_RT_DATA | TTC | York St at Adelaide St West | ca-on-TTC_16716
   304 | East - 304C King Replacement Bus towards Distillery (Front & Cherry) | TRAM | 2026-12-20T10:14:00Z | 2026-12-20T10:14:00Z | false | NO_RT_DATA | TTC | King St West at York St - St Andrew Station | ca-on-TTC_15642
 
-### GET https://api.transitous.org/api/v6/stoptimes?center=43.6709,-79.3857&n=10&radius=250  -> 200 application/json in 172 ms, 18877 bytes
+### GET https://api.transitous.org/api/v6/stoptimes?center=43.6709,-79.3857&n=10&radius=250  -> 200 application/json in 110 ms, 18877 bytes
 Bloor-Yonge
   320 | North - 320B Yonge towards York Mills/Wilson | BUS | 2026-12-20T09:06:00Z | 2026-12-20T09:06:00Z | false | NO_RT_DATA | TTC | Yonge St at Charles St East | ca-on-TTC_3216
   320 | South - 320 Yonge towards Queens Quay | BUS | 2026-12-20T09:06:00Z | 2026-12-20T09:06:00Z | false | NO_RT_DATA | TTC | Yonge St at Bloor St West - Bloor Station | ca-on-TTC_3214
@@ -26,7 +26,7 @@ Bloor-Yonge
   320 | North - 320B Yonge towards York Mills/Wilson | BUS | 2026-12-20T09:22:00Z | 2026-12-20T09:22:00Z | false | NO_RT_DATA | TTC | Yonge St at Bloor St East North Side - Bloor Station | ca-on-TTC_3213
   320 | South - 320 Yonge towards Queens Quay | BUS | 2026-12-20T09:22:00Z | 2026-12-20T09:22:00Z | false | NO_RT_DATA | TTC | Yonge St at Charles St West | ca-on-TTC_3217
 
-### GET https://api.transitous.org/api/v6/stoptimes?center=43.6455,-79.3953&n=10&radius=250  -> 200 application/json in 173 ms, 18786 bytes
+### GET https://api.transitous.org/api/v6/stoptimes?center=43.6455,-79.3953&n=10&radius=250  -> 200 application/json in 112 ms, 18786 bytes
 Spadina/King
   310 | North - 310 Spadina towards Spadina Station | TRAM | 2026-12-20T09:44:00Z | 2026-12-20T09:44:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West North Side | ca-on-TTC_7353
   304 | West - 304 King towards Dundas West Station | TRAM | 2026-12-20T09:45:00Z | 2026-12-20T09:45:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West North Side | ca-on-TTC_7353
@@ -39,7 +39,7 @@ Spadina/King
   310 | North - 310 Spadina towards Spadina Station | TRAM | 2026-12-20T10:01:00Z | 2026-12-20T10:01:00Z | false | NO_RT_DATA | TTC | Spadina Ave at Richmond St West | ca-on-TTC_11985
   304 | East - 304C King Replacement Bus towards Distillery (Front & Cherry) | TRAM | 2026-12-20T10:11:00Z | 2026-12-20T10:11:00Z | false | NO_RT_DATA | TTC | King St West at Spadina Ave East Side | ca-on-TTC_15648
 
-### GET https://api.transitous.org/api/v6/stoptimes?center=43.7650,-79.4910&n=10&radius=250  -> 200 application/json in 173 ms, 9771 bytes
+### GET https://api.transitous.org/api/v6/stoptimes?center=43.7650,-79.4910&n=10&radius=250  -> 200 application/json in 123 ms, 9771 bytes
 Finch W bus
   336 | West - 336 Finch West towards Woodbine Race Track | BUS | 2026-12-20T09:22:00Z | 2026-12-20T09:22:00Z | false | NO_RT_DATA | TTC | Finch Ave West at Keele St | ca-on-TTC_2611
   336 | West - 336 Finch West towards Woodbine Race Track | BUS | 2026-12-20T09:42:00Z | 2026-12-20T09:42:00Z | false | NO_RT_DATA | TTC | Finch Ave West at Keele St | ca-on-TTC_2611
@@ -47,7 +47,7 @@ Finch W bus
   336 | West - 336 Finch West towards Woodbine Race Track | BUS | 2026-12-20T10:02:00Z | 2026-12-20T10:02:00Z | false | NO_RT_DATA | TTC | Finch Ave West at Keele St | ca-on-TTC_2611
   341 | South - 341 Keele towards Keele Station | BUS | 2026-12-20T10:05:00Z | 2026-12-20T10:05:00Z | false | NO_RT_DATA | TTC | Keele St at Finch Ave West - Finch West Station | ca-on-TTC_11321
 
-### GET https://api.transitous.org/api/v6/stoptimes?stopId=ca-on-TTC_8126&n=6&time=2026-12-14T02:09:39.548Z  -> 200 application/json in 171 ms, 11747 bytes
+### GET https://api.transitous.org/api/v6/stoptimes?stopId=ca-on-TTC_8126&n=6&time=2026-12-14T02:11:01.757Z  -> 200 application/json in 115 ms, 11747 bytes
   310 | South - 310 Spadina towards Union Station | TRAM | 2026-12-20T10:12:00Z | 2026-12-20T10:12:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West | ca-on-TTC_8126
   310 | South - 310 Spadina towards Union Station | TRAM | 2026-12-20T10:28:00Z | 2026-12-20T10:28:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West | ca-on-TTC_8126
   310 | South - 310 Spadina towards Union Station | TRAM | 2026-12-20T10:43:00Z | 2026-12-20T10:43:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West | ca-on-TTC_8126
@@ -55,7 +55,7 @@ Finch W bus
   310 | South - 310 Spadina towards Union Station | TRAM | 2026-12-20T10:58:00Z | 2026-12-20T10:58:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West | ca-on-TTC_8126
   304 | East - 304 King towards Broadview Station | TRAM | 2026-12-20T11:00:00Z | 2026-12-20T11:00:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West | ca-on-TTC_8126
 
-### GET https://api.transitous.org/api/v6/map/stops?min=43.640,-79.389&max=43.651,-79.402&grouped=true  -> 200 application/json in 173 ms, 3311 bytes
+### GET https://api.transitous.org/api/v6/map/stops?min=43.640,-79.389&max=43.651,-79.402&grouped=true  -> 200 application/json in 118 ms, 3311 bytes
 14 grouped stops
   ca-on-TTC_15224 | Bathurst St at Niagara St |  | TRAM/BUS | 15224
   ca-on-TTC_15648 | King St West at Spadina Ave East Side |  | TRAM | 15648
@@ -72,14 +72,211 @@ Finch W bus
   ca-on-TTC_8126 | Spadina Ave at King St West |  | TRAM | 8126
   ca-on-TTC_11985 | Spadina Ave at Richmond St West |  | TRAM | 11985
 
-### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6455,-79.3953&toPlace=43.7254,-79.4520  -> 200 application/json in 195 ms, 972 bytes
+### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.6545,-79.3807&detailedTransfers=false  -> 200 application/json in 254 ms, 26672 bytes
+0 itineraries, direct 1
+
+### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6455,-79.3953&toPlace=43.7254,-79.4520  -> 200 application/json in 144 ms, 972 bytes
 0 itineraries, direct 0
-/home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/apps/transit-ring/tools/probe_api.js:45
-      if (k === 0) { var leg = p.itineraries[0].legs.filter(function (l) { return l.mode !== 'WALK'; })[0]; if (leg) { delete leg.legGeometry; delete leg.steps; show(leg, 2500); } }
-                                                ^
 
-TypeError: Cannot read properties of undefined (reading 'legs')
-    at /home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/apps/transit-ring/tools/probe_api.js:45:49
-    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+### GET https://api.transitous.org/api/v5/plan?fromPlace=43.6455,-79.3953&toPlace=43.7254,-79.4520  -> 200 application/json in 179 ms, 996 bytes
+0 itineraries, direct 0
 
-Node.js v20.20.2
+### GET https://api.transitous.org/api/v5/plan?fromPlace=43.6455,-79.3953&toPlace=43.7254,-79.4520&maxItineraries=3&detailedTransfers=false  -> 400 application/json in 112 ms, 47 bytes
+{
+ "error": "maxItineraries=3 < numItineraries=5"
+}
+
+### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.4637,-79.6871&detailedTransfers=false&timetableView=false  -> 200 application/json in 133 ms, 19635 bytes
+1 itineraries, direct 0
+-- 2026-12-14T02:16:00Z 2026-12-14T10:10:00Z 28440 transfers 1
+    WALK |  |  | START -> Union Station GO | 2026-12-14T02:16:00Z | 2026-12-14T02:17:00Z | 10m | false | 0 stops | 
+    REGIONAL_RAIL | LW | Union Station GO 21:17 - Aldershot GO 22:27 | Union Station GO -> Oakville GO | 2026-12-14T02:17:00Z | 2026-12-14T03:00:00Z | 0m | false | 5 stops | 98002e
+    WALK |  |  | Oakville GO -> Oakville GO Bus | 2026-12-14T03:00:00Z | 2026-12-14T03:02:00Z | 0m | false | 0 stops | 
+    BUS | 56 | 56 - DC Oshawa GO | Oakville GO Bus -> Trafalgar Rd. @ Iroquois Shore Rd. | 2026-12-14T10:05:00Z | 2026-12-14T10:07:00Z | 0m | false | 0 stops | 6f298d
+    WALK |  |  | Trafalgar Rd. @ Iroquois Shore Rd. -> END | 2026-12-14T10:07:00Z | 2026-12-14T10:10:00Z | 178m | false | 0 stops | 
+
+### GET https://retro.umoiq.com/service/publicJSONFeed?command=predictions&a=ttc&stopId=8126  -> 200 application/json;charset=UTF-8 in 612 ms, 3178 bytes
+{
+ "copyright": "All data copyright Toronto Transit Commission 2026.",
+ "predictions": [
+  {
+   "routeTag": "310",
+   "stopTag": "10138",
+   "routeTitle": "310-Spadina",
+   "agencyTitle": "Toronto Transit Commission",
+   "dirTitleBecauseNoPredictions": "South - 310 Spadina towards Union Station",
+   "stopTitle": "Spadina Ave At King St West"
+  },
+  {
+   "routeTag": "504",
+   "stopTag": "10138",
+   "routeTitle": "504-King",
+   "agencyTitle": "Toronto Transit Commission",
+   "stopTitle": "Spadina Ave At King St West",
+   "direction": [
+    {
+     "prediction": {
+      "seconds": "1298",
+      "tripTag": "51026157",
+      "minutes": "21",
+      "isDeparture": "false",
+      "block": "504_14_140",
+      "dirTag": "504_0_DWBR",
+      "branch": "504",
+      "epochTime": "1797215562207",
+      "vehicle": "4611"
+     },
+     "title": "East - 504 King Short Turn towards Broadview and Queen"
+    },
+    {
+     "prediction": [
+      {
+       "seconds": "874",
+       "tripTag": "51026095",
+       "minutes": "14",
+       "isDeparture": "false",
+       "block": "504_12_120",
+       "dirTag": "504_0_504Acon",
+       "branch": "504",
+       "epochTime": "1797215137707",
+       "vehicle": "4514"
+      },
+      {
+       "seconds": "1234",
+       "tripTag": "51026096",
+       "minutes": "20",
+       "isDeparture": "false",
+       "block": "504_13_130",
+       "dirTag": "504_0_504Acon",
+       "branch": "504",
+       "epochTime": "1797215498352",
+       "vehicle": "4425"
+      },
+      {
+       "affectedByLayover": "true",
+       "seconds": "1736",
+       "tripTag": "51026097",
+       "minutes": "28",
+       "isDeparture": "false",
+       "block": "504_15_150",
+       "dirTag": "504_0_504Acon",
+       "branch": "504",
+       "epochTime": "1797215999930",
+       "vehicle": "4656"
+      },
+      {
+       "affectedByLayover": "true",
+       "seconds": "2285",
+       "tripTag": "51026098",
+       "minutes": "38",
+       "isDeparture": "false",
+       "block": "504_16_160",
+       "dirTag": "504_0_504Acon",
+       "branch": "504",
+       "epochTime": "1797216548930",
+       "vehicle": "4520"
+      },
+      {
+       "affectedByLayover": "true",
+       "seconds": "3485",
+       "tripTag": "51026100",
+       "minutes": "58",
+       "isDeparture": "false",
+       "block": "504_1_10",
+       "dirTag": "504_0_504Acon",
+       "branch": "504",
+       "epochTime": "1797217748930",
+       "vehicle": "4482"
+      }
+     ],
+     "title": "East - 504 King towards Broadview Station"
+    }
+   ]
+
+
+### GET https://webservices.umoiq.com/service/publicJSONFeed?command=predictions&a=ttc&stopId=8126  -> 200 application/json;charset=UTF-8 in 472 ms, 3177 bytes
+
+### GET https://gtfsrt.ttc.ca/trips/update?format=text  -> 200 text/plain; charset=utf-8 in 386 ms, 5225587 bytes
+{
+  "header": {
+    "gtfsRealtimeVersion": "2.0",
+    "incrementality": "FULL_DATASET",
+    "timestamp": "1797214230"
+  },
+  "entity": [
+    {
+      "id": "1",
+      "tripUpdate": {
+        "trip": {
+          "tripId": "38356010",
+          "scheduleRelationship": "SCHEDULED",
+          "routeId": "31"
+        },
+        "stopTimeUpdate": [
+          {
+            "stopSequence": 2,
+            "arrival": {
+              "time": "1797214236"
+            },
+            "stopId": "11181",
+            "scheduleRelationship": "SCHEDULED"
+          },
+          {
+         
+
+### GET https://gtfsrt.ttc.ca/trips/update  -> 200 text/plain; charset=utf-8 in 389 ms, 5225587 bytes
+{
+  "header": {
+    "gtfsRealtimeVersion": "2.0",
+    "incrementality": "FULL_DATASET",
+    "timestamp": "1797214230"
+  },
+  "entity": [
+    {
+      "id": "1",
+      "tripUpdate": {
+        "trip": {
+          "tripId": "38356010",
+          "scheduleRelationship": "SCHEDULED",
+          "routeId": "31"
+        },
+        "stopTimeUpdate": [
+          {
+            "stopSequence": 2,
+            "arrival": {
+              "time": "1797214236"
+            },
+            "stopId": "11181",
+            "scheduleRelationship": "SCHEDULED"
+          },
+          {
+         
+
+### GET https://bustime.ttc.ca/gtfsrt/trips failed: TypeError: fetch failed ConnectTimeoutError: Connect Timeout Error (attempted address: bustime.ttc.ca:443, timeout: 10000ms)
+
+### GET https://gtfsrt.ttc.ca/  -> 200 text/html; charset=utf-8 in 118 ms, 8300 bytes
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TTC GTFS-RT</title>
+    <style type="text/css">
+            * {
+                padding: 0;
+                margin: 0;
+                -moz-osx-font-smoothing: grayscale;
+                -webkit-font-smoothing: antialiased;
+            }
+
+                *,
+                *:before,
+                *:after {
+                    box-sizing: inherit;
+                }
+
+   
