@@ -1,0 +1,99 @@
+name: Build Transit Ring
+
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths: ['apps/transit-ring/**', '.github/workflows/transit-ring.yml']
+  pull_request:
+    paths: ['apps/transit-ring/**', '.github/workflows/transit-ring.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  transit-ring:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: apps/transit-ring
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Live API probe (Transitous, Toronto)
+        continue-on-error: true
+        timeout-minutes: 5
+        run: node tools/probe_api.js 2>&1 | tee api-probe.txt
+
+      - name: Phone-side tests
+        if: hashFiles('apps/transit-ring/tools/test_phone.js') != ''
+        run: node tools/test_phone.js 2>&1 | tee phone-test.txt
+
+      - name: Install Pebble SDK
+        if: hashFiles('apps/transit-ring/package.json') != ''
+        run: |
+          uv tool install pebble-tool --python 3.13
+          yes | pebble sdk install latest
+          pebble --version
+
+      - name: Screenshot build with sample data
+        if: hashFiles('apps/transit-ring/package.json') != ''
+        continue-on-error: true
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsdl2-2.0-0 libglib2.0-0 libpixman-1-0 zlib1g
+          DEMO=1 pebble build
+          mkdir -p screenshots
+          pebble install --emulator gabbro --vnc
+          sleep 6
+          for shot in stop departures destinations trips steps steps2; do
+            pebble screenshot --emulator gabbro --vnc --no-open screenshots/gabbro-$shot.png
+            pebble emu-tap --emulator gabbro --vnc || true
+            sleep 3
+          done
+          pebble kill || true
+          pebble clean
+
+      - name: Build .pbw
+        if: hashFiles('apps/transit-ring/package.json') != ''
+        run: pebble build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transit-ring
+          path: |
+            apps/transit-ring/build/*.pbw
+            apps/transit-ring/screenshots/*.png
+            apps/transit-ring/*.txt
+          if-no-files-found: warn
+
+      - name: Publish build-output branch (latest .pbw, screenshots, probe)
+        if: always() && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/claude/'))
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP: transit-ring
+        run: |
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          SRC="$PWD"
+          cd "$RUNNER_TEMP"
+          for attempt in 1 2 3 4 5; do
+            rm -rf out
+            if git clone -q --depth 1 -b build-output "$REMOTE" out 2>/dev/null; then :; else
+              mkdir out && git -C out init -q -b build-output
+            fi
+            rm -rf "out/$APP" && mkdir -p "out/$APP"
+            cp "$SRC"/build/*.pbw "out/$APP/" 2>/dev/null || true
+            cp "$SRC"/screenshots/*.png "out/$APP/" 2>/dev/null || true
+            cp "$SRC"/*.txt "out/$APP/" 2>/dev/null || true
+            git -C out add -A
+            git -C out -c user.name="github-actions" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Build of ${GITHUB_SHA::7} ($APP)" || exit 0
+            if git -C out push -q "$REMOTE" build-output; then exit 0; fi
+            sleep $((attempt * 3))
+          done
+          exit 1
