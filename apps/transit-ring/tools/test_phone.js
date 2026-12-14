@@ -8,8 +8,9 @@ var UA = 'TransitRing/1.0.0 (+https://github.com/imdaddymc/pebble-pilot-chrono)'
 // ---- fake phone environment ----
 var store = {};
 global.localStorage = { getItem: function (k) { return k in store ? store[k] : null; }, setItem: function (k, v) { store[k] = String(v); } };
-var fix = null;
-global.navigator = { geolocation: { watchPosition: function (ok) { setTimeout(function () { if (fix) { ok({ coords: { latitude: fix.lat, longitude: fix.lon, accuracy: 10 } }); } }, 10); return 1; } } };
+var fix = null, gpsCb = null;
+function moveTo(lat, lon) { fix = { lat: lat, lon: lon }; if (gpsCb) { gpsCb({ coords: { latitude: lat, longitude: lon, accuracy: 10 } }); } }
+global.navigator = { geolocation: { watchPosition: function (ok) { gpsCb = ok; setTimeout(function () { if (fix) { moveTo(fix.lat, fix.lon); } }, 10); return 1; } } };
 global.XMLHttpRequest = function () {
   var self = this, url;
   this.open = function (m, u) { url = u; };
@@ -58,10 +59,9 @@ function showDeps(msgs) {
   handlers.ready();
   for (var s = 0; s < spots.length; s++) {
     console.log('\n== ' + spots[s][0]);
-    fix = { lat: spots[s][1], lon: spots[s][2] };
     store = {};
     take();
-    cmd(0);   // HELLO with a fresh fix
+    moveTo(spots[s][1], spots[s][2]);   // walking there finds new stops
     await wait(300);
     await until(function () { return inbox.some(function (m) { return m.Type === 3; }); }, 25000);
     await wait(1500);
@@ -94,7 +94,8 @@ function showDeps(msgs) {
   }
 
   console.log('\n== Spoken place search and trip planning from Union');
-  fix = { lat: 43.6453, lon: -79.3806 };
+  moveTo(43.6453, -79.3806);
+  await wait(4000);
   take();
   cmd(6, 0, 'Oakville GO');
   await until(function () { return inbox.some(function (m) { return m.Type === 4 || m.Type === 1; }); }, 15000);
@@ -107,7 +108,7 @@ function showDeps(msgs) {
   await wait(800);
   var tr = take();
   tr.forEach(function (m) { console.log('    ' + (m.Type === 5 ? 'trip ' + m.Index + ': ' + m.Text + ' | ' + m.Sub + ' | board in ' + mins(m.Epoch) + ' min' : 'status: ' + m.Text)); });
-  check(tr.some(function (m) { return m.Type === 5; }), 'trip options');
+  check(tr.some(function (m) { return m.Type === 5; }), 'trip options (GO train)');
   if (tr.some(function (m) { return m.Type === 5; })) {
     cmd(5, 0);
     await until(function () { return inbox.some(function (m) { return m.Type === 6 && m.Index === m.Count - 1; }); }, 5000);
@@ -115,7 +116,9 @@ function showDeps(msgs) {
   }
 
   console.log('\n== Trip inside Toronto (Spadina & King to Yorkdale), needs the TTC timetable');
-  fix = { lat: 43.6455, lon: -79.3953 };
+  moveTo(43.6455, -79.3953);
+  await wait(4000);
+  take();
   cmd(6, 0, 'Yorkdale');
   await until(function () { return inbox.some(function (m) { return m.Type === 4 || m.Type === 1; }); }, 15000);
   await wait(800);

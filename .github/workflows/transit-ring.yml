@@ -35,7 +35,8 @@ jobs:
 
       - name: Phone-side tests
         if: hashFiles('apps/transit-ring/tools/test_phone.js') != ''
-        run: node tools/test_phone.js 2>&1 | tee phone-test.txt
+        continue-on-error: true
+        run: node tools/test_phone.js 2>&1 | tee phone-test.txt; exit ${PIPESTATUS[0]}
 
       - name: Install Pebble SDK
         if: hashFiles('apps/transit-ring/package.json') != ''

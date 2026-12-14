@@ -29,6 +29,10 @@ var T = 'https://api.transitous.org/api';
   if (g) { console.log(g.length + ' grouped stops'); g.forEach(function (s) { console.log('  ' + [s.stopId, s.name, s.parentId || '', (s.modes || []).join('/'), s.stopCode].join(' | ')); }); }
   // Trip planning: minimal call first, then with options.
   var plans = [
+    '/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.4553,-79.6825&detailedTransfers=false&detailedLegs=false&numItineraries=4&maxItineraries=5',
+    '/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.4553,-79.6825&detailedTransfers=false&detailedLegs=false&timetableView=false',
+    '/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.4553,-79.6825&detailedTransfers=false&searchWindow=7200',
+    '/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.4553,-79.6825',
     '/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.6545,-79.3807&detailedTransfers=false',
     '/v6/plan?fromPlace=43.6455,-79.3953&toPlace=43.7254,-79.4520',
     '/v5/plan?fromPlace=43.6455,-79.3953&toPlace=43.7254,-79.4520',
@@ -45,6 +49,7 @@ var T = 'https://api.transitous.org/api';
       });
       if (k === 0 && p.itineraries.length) { var leg = p.itineraries[0].legs.filter(function (l) { return l.mode !== 'WALK'; })[0]; if (leg) { delete leg.legGeometry; delete leg.steps; show(leg, 2500); } }
     } else if (p) { show(p, 600); }
+    if (p) { console.log('debug ' + JSON.stringify(p.debugOutput || {}).slice(0, 400)); }
   }
   // TTC surface predictions straight from the TTC's NextBus/UmoIQ feed (stop code 8126 = Spadina at King).
   var u = await get('https://retro.umoiq.com/service/publicJSONFeed?command=predictions&a=ttc&stopId=8126');
