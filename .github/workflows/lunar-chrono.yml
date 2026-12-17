@@ -1,0 +1,87 @@
+name: Build Lunar Chrono
+
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths: ['faces/lunar-chrono/**', '.github/workflows/lunar-chrono.yml']
+  pull_request:
+    paths: ['faces/lunar-chrono/**', '.github/workflows/lunar-chrono.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  lunar-chrono:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: faces/lunar-chrono
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Install Pebble SDK
+        run: |
+          uv tool install pebble-tool --python 3.13
+          yes | pebble sdk install latest
+          pebble --version
+
+      - name: Build .pbw
+        run: pebble build 2>&1 | tee build-log.txt; exit ${PIPESTATUS[0]}
+
+      - name: Emulator screenshots
+        continue-on-error: true
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsdl2-2.0-0 libglib2.0-0 libpixman-1-0 zlib1g
+          mkdir -p screenshots
+          pebble install --emulator gabbro --vnc
+          pebble emu-set-time --emulator gabbro --vnc 10:08:00 || true
+          pebble emu-battery --emulator gabbro --vnc --percent 80 || true
+          sleep 5
+          pebble screenshot --emulator gabbro --vnc --no-open screenshots/gabbro-passive.png
+          pebble emu-tap --emulator gabbro --vnc || true
+          sleep 3
+          pebble screenshot --emulator gabbro --vnc --no-open screenshots/gabbro-active.png
+          pebble kill || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lunar-chrono
+          path: |
+            faces/lunar-chrono/build/*.pbw
+            faces/lunar-chrono/screenshots/*.png
+            faces/lunar-chrono/build-log.txt
+          if-no-files-found: warn
+
+      - name: Publish build-output branch (latest .pbw and screenshots)
+        if: always() && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/claude/'))
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP: lunar-chrono
+        run: |
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          SRC="$PWD"
+          cd "$RUNNER_TEMP"
+          for attempt in 1 2 3 4 5; do
+            rm -rf out
+            if git clone -q --depth 1 -b build-output "$REMOTE" out 2>/dev/null; then :; else
+              mkdir out && git -C out init -q -b build-output
+            fi
+            rm -rf "out/$APP" && mkdir -p "out/$APP"
+            cp "$SRC"/build/*.pbw "out/$APP/" 2>/dev/null || true
+            cp "$SRC"/screenshots/*.png "out/$APP/" 2>/dev/null || true
+            cp "$SRC"/build-log.txt "out/$APP/" 2>/dev/null || true
+            git -C out add -A
+            git -C out -c user.name="github-actions" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Build of ${GITHUB_SHA::7} ($APP)" || exit 0
+            if git -C out push -q "$REMOTE" build-output; then exit 0; fi
+            sleep $((attempt * 3))
+          done
+          exit 1
