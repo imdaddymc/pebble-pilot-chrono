@@ -280,7 +280,7 @@ static void prv_draw_subdial(GContext *ctx, GPoint c, int16_t sr, DialType type,
     static const char *nums[] = { "60", "20", "40" };
     graphics_context_set_text_color(ctx, GColorLightGray);
     for (int i = 0; i < 3; i++) {
-      GPoint p = prv_polar(c, TRIG_MAX_ANGLE * i / 3, sr - 10);
+      GPoint p = prv_polar(c, TRIG_MAX_ANGLE * i / 3, sr - 12);
       prv_draw_small_text(ctx, nums[i], s_font_label, p, 20, 9);
     }
   } else {
