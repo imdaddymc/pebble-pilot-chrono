@@ -292,7 +292,7 @@ static void prv_draw_bottom(GContext *ctx, GPoint c) {
   if (!connection_service_peek_pebble_app_connection()) {
     prv_text(ctx, "NO PHONE", s_font_small, GPoint(c.x, c.y + 66), 20, GColorDarkGray);
   } else {
-    char n[6];
+    char n[12];
     if (s_alerts > 9) {
       snprintf(n, sizeof(n), "9+");
     } else {
@@ -301,7 +301,7 @@ static void prv_draw_bottom(GContext *ctx, GPoint c) {
     prv_text(ctx, n, s_font_mid, GPoint(c.x, c.y + 66), 34,
              s_alerts ? prv_accent() : GColorLightGray);
   }
-  char batt[10];
+  char batt[16];
   if (s_battery.is_charging) {
     snprintf(batt, sizeof(batt), "CHG %d%%", s_battery.charge_percent);
   } else {
