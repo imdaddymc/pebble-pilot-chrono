@@ -7,12 +7,16 @@ var T = require('./transit');
 var SUBWAY_NAMES = require('./subway_stops');
 var clay = new Clay(clayConfig, null, { autoHandleEvents: false });
 
-var VERSION = '1.1.0';
+var VERSION = '1.2.0';
 var UA = 'TransitRing/' + VERSION + ' (+https://github.com/imdaddymc/pebble-pilot-chrono)';
 var MOTIS = 'https://api.transitous.org/api';
 var UMO = ['https://retro.umoiq.com/service/publicJSONFeed', 'https://webservices.umoiq.com/service/publicJSONFeed'];
 var SUBWAY_FEED = 'https://gtfsrt.ttc.ca/trips/subway?format=text';
 var GO_API = 'https://api.openmetrolinx.com/OpenDataAPI/api/V1/Stop/NextService/';
+// Metrolinx key filled in by the release build from a private GitHub secret (never in the source).
+// A key pasted in settings wins over it.
+var BUILT_GO_KEY = '__METROLINX_KEY__';
+var goCache = {};
 var TORONTO = { lat: 43.6532, lon: -79.3832 };
 
 var CMD = { HELLO: 0, STOP: 1, REFRESH: 2, PLACES: 3, GO: 4, TRIP: 5, SPOKEN: 6, TRIP_END: 7 };
@@ -173,11 +177,15 @@ function fetchDepartures(g, done) {
     tasks.push(function (cb) { subwayText(function (t) { cb(T.parseSubway(t, platforms, nowS)); }); });
   }
   // GO with the rider's own free Metrolinx key: live times, delays and platforms.
-  var goKey = (load('goKey') || '').trim();
+  var goKey = (load('goKey') || '').trim() || (BUILT_GO_KEY.indexOf('__') === 0 ? '' : BUILT_GO_KEY);
   if (goKey) {
     other.filter(T.isGO).slice(0, 2).forEach(function (id) {
       tasks.push(function (cb) {
+        // The shared key serves every rider, so ask Metrolinx at most once per stop every 30 s.
+        var c = goCache[id];
+        if (c && Date.now() - c.at < 30000) { cb(T.parseGoNext(c.j, nowS, id)); return; }
         get(GO_API + encodeURIComponent(T.goCode(id)) + '?key=' + encodeURIComponent(goKey), 10000, function (j) {
+          if (j && j.NextService) { goCache[id] = { at: Date.now(), j: j }; }
           cb(T.parseGoNext(j, nowS, id));
         });
       });

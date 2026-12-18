@@ -21,7 +21,7 @@ module.exports = [
     items: [
       { type: 'heading', defaultValue: 'Live GO times' },
       { type: 'text', defaultValue: 'GO trains and buses show the timetable unless you add a free Metrolinx Open Data access key. ' +
-        'With a key you get live departure times, delays and platforms. ' +
+        'Live GO times are built in. If they stop working, you can paste your own free key here. ' +
         'Register at <a href="https://api.openmetrolinx.com/OpenDataAPI/Help/Index/en">Metrolinx Open Data</a>; the key arrives by email.' },
       { type: 'input', messageKey: 'GoKey', label: 'Metrolinx access key', attributes: { placeholder: 'Paste your key' } }
     ]

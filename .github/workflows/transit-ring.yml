@@ -72,7 +72,17 @@ jobs:
 
       - name: Build .pbw
         if: hashFiles('apps/transit-ring/package.json') != ''
-        run: pebble build
+        env:
+          METROLINX_KEY: ${{ secrets.METROLINX_KEY }}
+        run: |
+          # Put the Metrolinx key from the private secret into the release build only.
+          if [ -n "$METROLINX_KEY" ]; then
+            sed -i "s/__METROLINX_KEY__/${METROLINX_KEY//[^A-Za-z0-9-]/}/" src/pkjs/index.js
+            grep -q "__METROLINX_KEY__" src/pkjs/index.js && { echo "key not filled in"; exit 1; } || echo "Metrolinx key built in"
+          else
+            echo "No METROLINX_KEY secret; building without a built-in GO key"
+          fi
+          pebble build
 
       - uses: actions/upload-artifact@v4
         with:
