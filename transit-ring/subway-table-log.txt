@@ -1,13 +1,13 @@
 GTFS: https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/b811ead4-6eaf-4adb-8408-d389fb5a069c/resource/c920e221-7a1c-488b-8c5b-6d8cd4e85eaf/download/completegtfs.zip
 calendar.txt:
 service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date
-1,1,1,1,1,1,0,0,20261101,20261221
-2,0,0,0,0,0,1,0,20261101,20261221
-3,0,0,0,0,0,0,1,20261101,20261221
-4401,1,0,1,1,0,0,0,20261101,20261221
-4501,0,1,0,0,1,0,0,20261101,20261221
+1,1,1,1,1,1,0,0,20261220,20270102
+2,0,0,0,0,0,1,0,20261220,20270102
+3,0,0,0,0,0,0,1,20261220,20270102
+4,0,0,0,0,0,0,0,20261220,20270102
+6,0,0,0,0,0,0,0,20261220,20270102
 feed_info.txt:
 feed_publisher_name,feed_publisher_url,feed_lang,feed_start_date,feed_end_date,feed_version
-TTC,https://www.ttc.ca,en,20261101,20261219,S1000544
+TTC,https://www.ttc.ca,en,20261220,20270102,S1000546
 
-342 platforms
+397 platforms
