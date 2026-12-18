@@ -28,10 +28,13 @@ jobs:
 
       - name: Live API probe (Transitous, Toronto)
         continue-on-error: true
+        env:
+          METROLINX_KEY: ${{ secrets.METROLINX_KEY }}
         timeout-minutes: 5
         run: |
           node tools/probe_api.js 2>&1 | tee api-probe.txt
           node tools/probe_go.js 2>&1 | tee go-probe.txt
+          TZ=America/Toronto node tools/probe_go_live.js 2>&1 | tee go-live.txt
           node tools/subway_table.js > subway-table.txt 2> subway-table-log.txt || true; cat subway-table-log.txt
 
       - name: Trip mode simulation
