@@ -15,7 +15,7 @@ LW | Union Station GO 18:47 - Confederation GO 20:24 | 2026-12-18T23:47:00Z | 20
 LW | Oakville GO 18:00 - Union Station GO 18:45 | 2026-12-18T23:00:00Z | 2026-12-18T23:00:00Z | false | NO_RT_DATA | 
 LW | Oakville GO 18:02 - Aldershot GO 18:30 | 2026-12-18T23:02:00Z | 2026-12-18T23:02:00Z | false | NO_RT_DATA | 
 VIA Rail | Windsor | 2026-12-18T23:16:00Z | 2026-12-18T23:02:00Z | true | PREDICTED | 
-VIA Rail | Toronto | 2026-12-18T23:16:00Z | 2026-12-18T22:26:00Z | true | PREDICTED | 
+VIA Rail | Toronto | 2026-12-18T23:17:00Z | 2026-12-18T22:26:00Z | true | PREDICTED | 
 LW | Oakville GO 18:18 - Appleby GO 18:29 | 2026-12-18T23:18:00Z | 2026-12-18T23:18:00Z | false | NO_RT_DATA | 
 LW | Oakville GO 18:22 - Hamilton GO Centre 19:06 | 2026-12-18T23:22:00Z | 2026-12-18T23:22:00Z | false | NO_RT_DATA | 
 LW | Oakville GO 18:30 - Union Station GO 19:15 | 2026-12-18T23:30:00Z | 2026-12-18T23:30:00Z | false | NO_RT_DATA | 
