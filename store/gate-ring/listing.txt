@@ -1,0 +1,20 @@
+Name: Gate Ring
+Category: Tools & Utilities
+Version: 1.0.0
+Platform: Pebble Round 2 (gabbro) only
+
+Description:
+Your Toronto Pearson (YYZ) flights on your wrist, made for the round screen of the Pebble Round 2.
+
+- Each of your flights gets a card: gate, the time on the board, status (on time, delayed, cancelled, departed, landed) and the security wait for its terminal.
+- A big countdown to boarding, then to the gate closing, then to departure. The ring round the bezel fills with the same countdown. Arrivals count down to landing and show the bag carousel.
+- Add flights by number in the settings (codeshare numbers work, and a flight you take often is picked up again each day), or pick one from the live Departures or Arrivals board on the watch.
+- Buzzes while the app is open when the gate changes, the flight is cancelled, the time moves 10 minutes or more, boarding starts, the bag carousel is posted, or the flight lands or leaves.
+- When you close the app, the watch opens it again about 15 minutes before boarding (or 20 minutes before your arrival lands).
+- Live security line waits for both terminals.
+
+Boarding times are estimated (30 minutes before departure for Canada, 35 for the USA, 45 for international, or your own lead in the settings). Your boarding pass has the real time.
+
+Needs the Pebble app on your phone with an internet connection. Flight information comes from the public flight board on torontopearson.com. Not affiliated with Toronto Pearson or the GTAA. Always check the airport screens and your airline.
+
+Free and open source: https://github.com/imdaddymc/pebble-pilot-chrono
