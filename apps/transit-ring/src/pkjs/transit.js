@@ -260,12 +260,15 @@ function parseGoNext(json, nowS, stopId) {
     var sched = goTime(l.ScheduledDepartureTime), comp = goTime(l.ComputedDepartureTime);
     var epoch = comp || sched;
     if (!epoch || epoch < nowS - 30 || epoch > nowS + 3 * 3600) { return; }
+    // Metrolinx fills ComputedDepartureTime even for trips it isn't tracking; Status 'M' means the
+    // train or bus is moving and tracked, so only that (or a changed time) counts as live.
+    var live = l.Status === 'M' || (!!comp && !!sched && comp !== sched);
     var kind = l.ServiceType === 'B' ? KIND.BUS : KIND.RAIL;
     var plat = l.ActualPlatform || l.ScheduledPlatform || '';
     var to = String(l.DirectionName || l.LineName || '').replace(/^\w+\s*-\s*/, '');
     out.push({
       route: String(l.LineCode || ''), to: to, sub: plat ? 'Platform ' + plat : (l.LineName || ''),
-      name: l.LineName || '', epoch: epoch, live: !!comp, delay: comp && sched ? Math.round((comp - sched) / 60) : 0,
+      name: l.LineName || '', epoch: epoch, live: live, delay: live && comp && sched ? Math.floor((comp - sched) / 60) : 0,
       platform: plat, kind: kind, colour: colourFor(l.LineCode, kind, null, false),
       key: 'go' + (l.TripNumber || '') + (stopId || ''), trip: String(l.TripNumber || '')
     });
