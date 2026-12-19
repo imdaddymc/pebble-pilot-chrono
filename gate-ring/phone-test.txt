@@ -46,6 +46,6 @@ Phone side with a fake watch
   ok   gate change buzzes the watch
   ok   stop following removes it
 
-Requests: 13 (12 flight lists)
+Requests: 6 (5 flight lists)
 
 All passed
