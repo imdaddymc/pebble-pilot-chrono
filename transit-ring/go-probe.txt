@@ -1,6 +1,5 @@
 
 ### https://api.transitous.org/api/v6/stoptimes?stopId=ca-on-Metrolinx-gotransit_UN&n=10 -> 200
-LW | Union Station GO 23:47 - West Harbour GO 01:10 | 2026-12-19T04:47:00Z | 2026-12-19T04:47:00Z | false | NO_RT_DATA | 
 LE | Union Station GO 23:50 - Durham College Oshawa GO 00:52 | 2026-12-19T04:50:00Z | 2026-12-19T04:50:00Z | false | NO_RT_DATA | 
 LW | Union Station GO 00:17 - Aldershot GO 01:27 | 2026-12-19T05:17:00Z | 2026-12-19T05:17:00Z | false | NO_RT_DATA | 
 LE | Union Station GO 00:20 - Durham College Oshawa GO 01:22 | 2026-12-19T05:20:00Z | 2026-12-19T05:20:00Z | false | NO_RT_DATA | 
@@ -10,6 +9,7 @@ LW | Union Station GO 08:47 - West Harbour GO 10:09 | 2026-12-19T13:47:00Z | 202
 KI | Union Station GO 08:49 - Stratford GO 11:25 | 2026-12-19T13:49:00Z | 2026-12-19T13:49:00Z | false | NO_RT_DATA | 
 LE | Union Station GO 08:50 - Durham College Oshawa GO 09:52 | 2026-12-19T13:50:00Z | 2026-12-19T13:50:00Z | false | NO_RT_DATA | 
 LW | Union Station GO 09:04 - Niagara Falls GO 11:35 | 2026-12-19T14:04:00Z | 2026-12-19T14:04:00Z | false | NO_RT_DATA | 
+LW | Union Station GO 09:47 - West Harbour GO 11:09 | 2026-12-19T14:47:00Z | 2026-12-19T14:47:00Z | false | NO_RT_DATA | 
 
 ### https://api.transitous.org/api/v6/stoptimes?stopId=ca-on-Metrolinx-gotransit_OA&n=10 -> 200
 LW | Oakville GO 00:01 - Aldershot GO 00:27 | 2026-12-19T05:01:00Z | 2026-12-19T05:01:00Z | false | NO_RT_DATA | 

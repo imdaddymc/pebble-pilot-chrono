@@ -1,6 +1,6 @@
-now 2026-12-19T04:38:48.464Z
+now 2026-12-19T04:48:13.144Z
 
-### GET https://api.transitous.org/api/v6/stoptimes?center=43.6476,-79.3848&n=10&radius=250  -> 200 application/json in 707 ms, 18853 bytes
+### GET https://api.transitous.org/api/v6/stoptimes?center=43.6476,-79.3848&n=10&radius=250  -> 200 application/json in 1223 ms, 18853 bytes
 St Andrew
   501 | East - 501 Queen towards Neville Park | TRAM | 2026-12-20T09:28:00Z | 2026-12-20T09:28:00Z | false | NO_RT_DATA | TTC | York St at Adelaide St West | ca-on-TTC_16716
   501 | East - 501 Queen towards Neville Park | TRAM | 2026-12-20T09:38:00Z | 2026-12-20T09:38:00Z | false | NO_RT_DATA | TTC | York St at Adelaide St West | ca-on-TTC_16716
@@ -13,7 +13,7 @@ St Andrew
   501 | East - 501 Queen towards Neville Park | TRAM | 2026-12-20T10:08:00Z | 2026-12-20T10:08:00Z | false | NO_RT_DATA | TTC | York St at Adelaide St West | ca-on-TTC_16716
   304 | East - 304C King Replacement Bus towards Distillery (Front & Cherry) | TRAM | 2026-12-20T10:14:00Z | 2026-12-20T10:14:00Z | false | NO_RT_DATA | TTC | King St West at York St - St Andrew Station | ca-on-TTC_15642
 
-### GET https://api.transitous.org/api/v6/stoptimes?center=43.6709,-79.3857&n=10&radius=250  -> 200 application/json in 110 ms, 18877 bytes
+### GET https://api.transitous.org/api/v6/stoptimes?center=43.6709,-79.3857&n=10&radius=250  -> 200 application/json in 155 ms, 18877 bytes
 Bloor-Yonge
   320 | North - 320B Yonge towards York Mills/Wilson | BUS | 2026-12-20T09:06:00Z | 2026-12-20T09:06:00Z | false | NO_RT_DATA | TTC | Yonge St at Charles St East | ca-on-TTC_3216
   320 | South - 320 Yonge towards Queens Quay | BUS | 2026-12-20T09:06:00Z | 2026-12-20T09:06:00Z | false | NO_RT_DATA | TTC | Yonge St at Bloor St West - Bloor Station | ca-on-TTC_3214
@@ -26,7 +26,7 @@ Bloor-Yonge
   320 | North - 320B Yonge towards York Mills/Wilson | BUS | 2026-12-20T09:22:00Z | 2026-12-20T09:22:00Z | false | NO_RT_DATA | TTC | Yonge St at Bloor St East North Side - Bloor Station | ca-on-TTC_3213
   320 | South - 320 Yonge towards Queens Quay | BUS | 2026-12-20T09:22:00Z | 2026-12-20T09:22:00Z | false | NO_RT_DATA | TTC | Yonge St at Charles St West | ca-on-TTC_3217
 
-### GET https://api.transitous.org/api/v6/stoptimes?center=43.6455,-79.3953&n=10&radius=250  -> 200 application/json in 111 ms, 18786 bytes
+### GET https://api.transitous.org/api/v6/stoptimes?center=43.6455,-79.3953&n=10&radius=250  -> 200 application/json in 154 ms, 18786 bytes
 Spadina/King
   310 | North - 310 Spadina towards Spadina Station | TRAM | 2026-12-20T09:44:00Z | 2026-12-20T09:44:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West North Side | ca-on-TTC_7353
   304 | West - 304 King towards Dundas West Station | TRAM | 2026-12-20T09:45:00Z | 2026-12-20T09:45:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West North Side | ca-on-TTC_7353
@@ -39,7 +39,7 @@ Spadina/King
   310 | North - 310 Spadina towards Spadina Station | TRAM | 2026-12-20T10:01:00Z | 2026-12-20T10:01:00Z | false | NO_RT_DATA | TTC | Spadina Ave at Richmond St West | ca-on-TTC_11985
   304 | East - 304C King Replacement Bus towards Distillery (Front & Cherry) | TRAM | 2026-12-20T10:11:00Z | 2026-12-20T10:11:00Z | false | NO_RT_DATA | TTC | King St West at Spadina Ave East Side | ca-on-TTC_15648
 
-### GET https://api.transitous.org/api/v6/stoptimes?center=43.7650,-79.4910&n=10&radius=250  -> 200 application/json in 111 ms, 9771 bytes
+### GET https://api.transitous.org/api/v6/stoptimes?center=43.7650,-79.4910&n=10&radius=250  -> 200 application/json in 155 ms, 9771 bytes
 Finch W bus
   336 | West - 336 Finch West towards Woodbine Race Track | BUS | 2026-12-20T09:22:00Z | 2026-12-20T09:22:00Z | false | NO_RT_DATA | TTC | Finch Ave West at Keele St | ca-on-TTC_2611
   336 | West - 336 Finch West towards Woodbine Race Track | BUS | 2026-12-20T09:42:00Z | 2026-12-20T09:42:00Z | false | NO_RT_DATA | TTC | Finch Ave West at Keele St | ca-on-TTC_2611
@@ -47,7 +47,7 @@ Finch W bus
   336 | West - 336 Finch West towards Woodbine Race Track | BUS | 2026-12-20T10:02:00Z | 2026-12-20T10:02:00Z | false | NO_RT_DATA | TTC | Finch Ave West at Keele St | ca-on-TTC_2611
   341 | South - 341 Keele towards Keele Station | BUS | 2026-12-20T10:05:00Z | 2026-12-20T10:05:00Z | false | NO_RT_DATA | TTC | Keele St at Finch Ave West - Finch West Station | ca-on-TTC_11321
 
-### GET https://api.transitous.org/api/v6/stoptimes?stopId=ca-on-TTC_8126&n=6&time=2026-12-19T04:38:49.511Z  -> 200 application/json in 108 ms, 11747 bytes
+### GET https://api.transitous.org/api/v6/stoptimes?stopId=ca-on-TTC_8126&n=6&time=2026-12-19T04:48:14.837Z  -> 200 application/json in 152 ms, 11747 bytes
   310 | South - 310 Spadina towards Union Station | TRAM | 2026-12-20T10:12:00Z | 2026-12-20T10:12:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West | ca-on-TTC_8126
   310 | South - 310 Spadina towards Union Station | TRAM | 2026-12-20T10:28:00Z | 2026-12-20T10:28:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West | ca-on-TTC_8126
   310 | South - 310 Spadina towards Union Station | TRAM | 2026-12-20T10:43:00Z | 2026-12-20T10:43:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West | ca-on-TTC_8126
@@ -55,7 +55,7 @@ Finch W bus
   310 | South - 310 Spadina towards Union Station | TRAM | 2026-12-20T10:58:00Z | 2026-12-20T10:58:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West | ca-on-TTC_8126
   304 | East - 304 King towards Broadview Station | TRAM | 2026-12-20T11:00:00Z | 2026-12-20T11:00:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West | ca-on-TTC_8126
 
-### GET https://api.transitous.org/api/v6/map/stops?min=43.640,-79.389&max=43.651,-79.402&grouped=true  -> 200 application/json in 108 ms, 3311 bytes
+### GET https://api.transitous.org/api/v6/map/stops?min=43.640,-79.389&max=43.651,-79.402&grouped=true  -> 200 application/json in 151 ms, 3311 bytes
 14 grouped stops
   ca-on-TTC_15646 | King St West at Blue Jays Way East Side |  | TRAM | 15646
   ca-on-TTC_15644 | King St West at John St East Side |  | TRAM | 15644
@@ -72,12 +72,8 @@ Finch W bus
   ca-on-TTC_8126 | Spadina Ave at King St West |  | TRAM | 8126
   ca-on-TTC_11985 | Spadina Ave at Richmond St West |  | TRAM | 11985
 
-### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.4553,-79.6825&detailedTransfers=false&detailedLegs=false&numItineraries=4&maxItineraries=5  -> 200 application/json in 148 ms, 27869 bytes
+### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.4553,-79.6825&detailedTransfers=false&detailedLegs=false&numItineraries=4&maxItineraries=5  -> 200 application/json in 1155 ms, 25308 bytes
 4 itineraries, direct 0
--- 2026-12-19T04:46:00Z 2026-12-19T05:31:00Z 2700 transfers 0
-    WALK |  |  | START -> Union Station GO | 2026-12-19T04:46:00Z | 2026-12-19T04:47:00Z | 10m | false | 0 stops | 
-    REGIONAL_RAIL | LW | Union Station GO 23:47 - West Harbour GO 01:10 | Union Station GO -> Oakville GO | 2026-12-19T04:47:00Z | 2026-12-19T05:30:00Z | 0m | false | 5 stops | 98002e
-    WALK |  |  | Oakville GO -> END | 2026-12-19T05:30:00Z | 2026-12-19T05:31:00Z | 47m | false | 0 stops | 
 -- 2026-12-19T05:16:00Z 2026-12-19T06:01:00Z 2700 transfers 0
     WALK |  |  | START -> Union Station GO | 2026-12-19T05:16:00Z | 2026-12-19T05:17:00Z | 10m | false | 0 stops | 
     REGIONAL_RAIL | LW | Union Station GO 00:17 - Aldershot GO 01:27 | Union Station GO -> Oakville GO | 2026-12-19T05:17:00Z | 2026-12-19T06:00:00Z | 0m | false | 5 stops | 98002e
@@ -90,6 +86,10 @@ Finch W bus
     WALK |  |  | START -> Union Station Bus Terminal | 2026-12-19T06:12:00Z | 2026-12-19T06:20:00Z | 515m | false | 0 stops | 
     BUS | 18 | 18H - Oakville GO | Union Station Bus Terminal -> Oakville GO Bus | 2026-12-19T06:20:00Z | 2026-12-19T07:05:00Z | 0m | false | 2 stops | 98002e
     WALK |  |  | Oakville GO Bus -> END | 2026-12-19T07:05:00Z | 2026-12-19T07:09:00Z | 221m | false | 0 stops | 
+-- 2026-12-19T06:32:00Z 2026-12-19T07:14:00Z 2520 transfers 0
+    WALK |  |  | START -> Union Station Bus Terminal | 2026-12-19T06:32:00Z | 2026-12-19T06:40:00Z | 515m | false | 0 stops | 
+    BUS | 18 | 18F - Hamilton GO | Union Station Bus Terminal -> Oakville GO Bus | 2026-12-19T06:40:00Z | 2026-12-19T07:10:00Z | 0m | false | 0 stops | 98002e
+    WALK |  |  | Oakville GO Bus -> END | 2026-12-19T07:10:00Z | 2026-12-19T07:14:00Z | 221m | false | 0 stops | 
 {
  "mode": "REGIONAL_RAIL",
  "from": {
@@ -100,8 +100,8 @@ Finch W bus
   "lon": -79.3806,
   "level": 0,
   "tz": "America/Toronto",
-  "departure": "2026-12-19T04:47:00Z",
-  "scheduledDeparture": "2026-12-19T04:47:00Z",
+  "departure": "2026-12-19T05:17:00Z",
+  "scheduledDeparture": "2026-12-19T05:17:00Z",
   "vertexType": "TRANSIT",
   "pickupType": "NORMAL",
   "dropoffType": "NORMAL",
@@ -122,8 +122,8 @@ Finch W bus
   "lat": 43.455593,
   "lon": -79.68224,
   "tz": "America/Toronto",
-  "arrival": "2026-12-19T05:30:00Z",
-  "scheduledArrival": "2026-12-19T05:30:00Z",
+  "arrival": "2026-12-19T06:00:00Z",
+  "scheduledArrival": "2026-12-19T06:00:00Z",
   "vertexType": "TRANSIT",
   "pickupType": "NORMAL",
   "dropoffType": "NORMAL",
@@ -136,14 +136,14 @@ Finch W bus
   ]
  },
  "duration": 2580,
- "startTime": "2026-12-19T04:47:00Z",
- "endTime": "2026-12-19T05:30:00Z",
- "scheduledStartTime": "2026-12-19T04:47:00Z",
- "scheduledEndTime": "2026-12-19T05:30:00Z",
+ "startTime": "2026-12-19T05:17:00Z",
+ "endTime": "2026-12-19T06:00:00Z",
+ "scheduledStartTime": "2026-12-19T05:17:00Z",
+ "scheduledEndTime": "2026-12-19T06:00:00Z",
  "realTime": false,
  "scheduled": true,
  "interlineWithPreviousLeg": false,
- "headsign": "Union Station GO 23:47 - West Harbour GO 01:10",
+ "headsign": "Union Station GO 00:17 - Aldershot GO 01:27",
  "tripFrom": {
   "name": "Union Station GO",
   "stopId": "ca-on-Metrolinx-gotransit_UN",
@@ -152,8 +152,8 @@ Finch W bus
   "lon": -79.3806,
   "level": 0,
   "tz": "America/Toronto",
-  "departure": "2026-12-19T04:47:00Z",
-  "scheduledDeparture": "2026-12-19T04:47:00Z",
+  "departure": "2026-12-19T05:17:00Z",
+  "scheduledDeparture": "2026-12-19T05:17:00Z",
   "vertexType": "TRANSIT",
   "pickupType": "NORMAL",
   "dropoffType": "NORMAL",
@@ -168,61 +168,37 @@ Finch W bus
   ]
  },
  "tripTo": {
-  "name": "West Harbour GO",
-  "stopId": "ca-on-Metrolinx-gotransit_WR",
-  "importance": 0.00003896983980666846,
-  "lat": 43.26677300000001,
-  "lon": -79.86622000000001,
+  "name": "Aldershot GO",
+  "stopId": "ca-on-Metrolinx-gotransit_AL",
+  "importance": 0.0008317016763612628,
+  "lat": 43.313385,
+  "lon": -79.85566,
   "tz": "America/Toronto",
-  "arrival": "2026-12-19T06:10:00Z",
-  "scheduledArrival": "2026-12-19T06:10:00Z",
+  "arrival": "2026-12-19T06:27:00Z",
+  "scheduledArrival": "2026-12-19T06:27:00Z",
   "vertexType": "TRANSIT",
   "pickupType": "NORMAL",
   "dropoffType": "NORMAL",
   "cancelled": false,
   "arrivalTimestampReason": "NO_RT_DATA",
   "modes": [
-   "REGIONAL_RAIL",
-   "BUS"
+   "LONG_DISTANCE",
+   "REGIONAL_RAIL"
   ]
  },
- "routeId": "ca-on-M
-debug {"algorithm":1,"direct":2,"execute_time":23,"fares":0,"fastest_direct":0,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":21,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":4,"n_execute_fwd":4,"n_footpaths_v
+ "routeId": "ca-on-Metrolinx-gotra
+debug {"algorithm":1,"direct":1,"execute_time":32,"fares":0,"fastest_direct":0,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":21,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":4,"n_execute_fwd":4,"n_footpaths_v
 
-### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.4553,-79.6825&detailedTransfers=false&detailedLegs=false&timetableView=false  -> 200 application/json in 127 ms, 8735 bytes
+### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.4553,-79.6825&detailedTransfers=false&detailedLegs=false&timetableView=false  -> 200 application/json in 229 ms, 8722 bytes
 1 itineraries, direct 0
--- 2026-12-19T04:46:00Z 2026-12-19T05:31:00Z 2700 transfers 0
-    WALK |  |  | START -> Union Station GO | 2026-12-19T04:46:00Z | 2026-12-19T04:47:00Z | 10m | false | 0 stops | 
-    REGIONAL_RAIL | LW | Union Station GO 23:47 - West Harbour GO 01:10 | Union Station GO -> Oakville GO | 2026-12-19T04:47:00Z | 2026-12-19T05:30:00Z | 0m | false | 5 stops | 98002e
-    WALK |  |  | Oakville GO -> END | 2026-12-19T05:30:00Z | 2026-12-19T05:31:00Z | 47m | false | 0 stops | 
-debug {"algorithm":1,"direct":1,"execute_time":1,"fares":0,"fastest_direct":32767,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":21,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":0,"n_execute_fwd":1,"n_footpath
-
-### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.4553,-79.6825&detailedTransfers=false&searchWindow=7200  -> 200 application/json in 166 ms, 103723 bytes
-6 itineraries, direct 0
--- 2026-12-19T04:46:00Z 2026-12-19T05:31:00Z 2700 transfers 0
-    WALK |  |  | START -> Union Station GO | 2026-12-19T04:46:00Z | 2026-12-19T04:47:00Z | 10m | false | 0 stops | 
-    REGIONAL_RAIL | LW | Union Station GO 23:47 - West Harbour GO 01:10 | Union Station GO -> Oakville GO | 2026-12-19T04:47:00Z | 2026-12-19T05:30:00Z | 0m | false | 5 stops | 98002e
-    WALK |  |  | Oakville GO -> END | 2026-12-19T05:30:00Z | 2026-12-19T05:31:00Z | 47m | false | 0 stops | 
 -- 2026-12-19T05:16:00Z 2026-12-19T06:01:00Z 2700 transfers 0
     WALK |  |  | START -> Union Station GO | 2026-12-19T05:16:00Z | 2026-12-19T05:17:00Z | 10m | false | 0 stops | 
     REGIONAL_RAIL | LW | Union Station GO 00:17 - Aldershot GO 01:27 | Union Station GO -> Oakville GO | 2026-12-19T05:17:00Z | 2026-12-19T06:00:00Z | 0m | false | 5 stops | 98002e
     WALK |  |  | Oakville GO -> END | 2026-12-19T06:00:00Z | 2026-12-19T06:01:00Z | 47m | false | 0 stops | 
--- 2026-12-19T05:42:00Z 2026-12-19T06:24:00Z 2520 transfers 0
-    WALK |  |  | START -> Union Station Bus Terminal | 2026-12-19T05:42:00Z | 2026-12-19T05:50:00Z | 515m | false | 0 stops | 
-    BUS | 18 | 18A - West Harbour GO | Union Station Bus Terminal -> Oakville GO Bus | 2026-12-19T05:50:00Z | 2026-12-19T06:20:00Z | 0m | false | 0 stops | 98002e
-    WALK |  |  | Oakville GO Bus -> END | 2026-12-19T06:20:00Z | 2026-12-19T06:24:00Z | 221m | false | 0 stops | 
--- 2026-12-19T06:12:00Z 2026-12-19T07:09:00Z 3420 transfers 0
-    WALK |  |  | START -> Union Station Bus Terminal | 2026-12-19T06:12:00Z | 2026-12-19T06:20:00Z | 515m | false | 0 stops | 
-    BUS | 18 | 18H - Oakville GO | Union Station Bus Terminal -> Oakville GO Bus | 2026-12-19T06:20:00Z | 2026-12-19T07:05:00Z | 0m | false | 2 stops | 98002e
-    WALK |  |  | Oakville GO Bus -> END | 2026-12-19T07:05:00Z | 2026-12-19T07:09:00Z | 221m | false | 0 stops | 
-debug {"algorithm":1,"direct":1,"execute_time":32,"fares":0,"fastest_direct":0,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":21,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":6,"n_execute_fwd":6,"n_footpaths_v
+debug {"algorithm":1,"direct":1,"execute_time":2,"fares":0,"fastest_direct":32767,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":21,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":0,"n_execute_fwd":1,"n_footpath
 
-### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.4553,-79.6825  -> 200 application/json in 151 ms, 81758 bytes
+### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.4553,-79.6825&detailedTransfers=false&searchWindow=7200  -> 200 application/json in 200 ms, 93622 bytes
 5 itineraries, direct 0
--- 2026-12-19T04:46:00Z 2026-12-19T05:31:00Z 2700 transfers 0
-    WALK |  |  | START -> Union Station GO | 2026-12-19T04:46:00Z | 2026-12-19T04:47:00Z | 10m | false | 0 stops | 
-    REGIONAL_RAIL | LW | Union Station GO 23:47 - West Harbour GO 01:10 | Union Station GO -> Oakville GO | 2026-12-19T04:47:00Z | 2026-12-19T05:30:00Z | 0m | false | 5 stops | 98002e
-    WALK |  |  | Oakville GO -> END | 2026-12-19T05:30:00Z | 2026-12-19T05:31:00Z | 47m | false | 0 stops | 
 -- 2026-12-19T05:16:00Z 2026-12-19T06:01:00Z 2700 transfers 0
     WALK |  |  | START -> Union Station GO | 2026-12-19T05:16:00Z | 2026-12-19T05:17:00Z | 10m | false | 0 stops | 
     REGIONAL_RAIL | LW | Union Station GO 00:17 - Aldershot GO 01:27 | Union Station GO -> Oakville GO | 2026-12-19T05:17:00Z | 2026-12-19T06:00:00Z | 0m | false | 5 stops | 98002e
@@ -235,9 +211,33 @@ debug {"algorithm":1,"direct":1,"execute_time":32,"fares":0,"fastest_direct":0,"
     WALK |  |  | START -> Union Station Bus Terminal | 2026-12-19T06:12:00Z | 2026-12-19T06:20:00Z | 515m | false | 0 stops | 
     BUS | 18 | 18H - Oakville GO | Union Station Bus Terminal -> Oakville GO Bus | 2026-12-19T06:20:00Z | 2026-12-19T07:05:00Z | 0m | false | 2 stops | 98002e
     WALK |  |  | Oakville GO Bus -> END | 2026-12-19T07:05:00Z | 2026-12-19T07:09:00Z | 221m | false | 0 stops | 
-debug {"algorithm":1,"direct":1,"execute_time":27,"fares":0,"fastest_direct":0,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":21,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":5,"n_execute_fwd":5,"n_footpaths_v
+-- 2026-12-19T06:32:00Z 2026-12-19T07:14:00Z 2520 transfers 0
+    WALK |  |  | START -> Union Station Bus Terminal | 2026-12-19T06:32:00Z | 2026-12-19T06:40:00Z | 515m | false | 0 stops | 
+    BUS | 18 | 18F - Hamilton GO | Union Station Bus Terminal -> Oakville GO Bus | 2026-12-19T06:40:00Z | 2026-12-19T07:10:00Z | 0m | false | 0 stops | 98002e
+    WALK |  |  | Oakville GO Bus -> END | 2026-12-19T07:10:00Z | 2026-12-19T07:14:00Z | 221m | false | 0 stops | 
+debug {"algorithm":1,"direct":0,"execute_time":27,"fares":0,"fastest_direct":0,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":21,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":5,"n_execute_fwd":5,"n_footpaths_v
 
-### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.6545,-79.3807&detailedTransfers=false  -> 200 application/json in 199 ms, 73389 bytes
+### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.4553,-79.6825  -> 200 application/json in 209 ms, 93622 bytes
+5 itineraries, direct 0
+-- 2026-12-19T05:16:00Z 2026-12-19T06:01:00Z 2700 transfers 0
+    WALK |  |  | START -> Union Station GO | 2026-12-19T05:16:00Z | 2026-12-19T05:17:00Z | 10m | false | 0 stops | 
+    REGIONAL_RAIL | LW | Union Station GO 00:17 - Aldershot GO 01:27 | Union Station GO -> Oakville GO | 2026-12-19T05:17:00Z | 2026-12-19T06:00:00Z | 0m | false | 5 stops | 98002e
+    WALK |  |  | Oakville GO -> END | 2026-12-19T06:00:00Z | 2026-12-19T06:01:00Z | 47m | false | 0 stops | 
+-- 2026-12-19T05:42:00Z 2026-12-19T06:24:00Z 2520 transfers 0
+    WALK |  |  | START -> Union Station Bus Terminal | 2026-12-19T05:42:00Z | 2026-12-19T05:50:00Z | 515m | false | 0 stops | 
+    BUS | 18 | 18A - West Harbour GO | Union Station Bus Terminal -> Oakville GO Bus | 2026-12-19T05:50:00Z | 2026-12-19T06:20:00Z | 0m | false | 0 stops | 98002e
+    WALK |  |  | Oakville GO Bus -> END | 2026-12-19T06:20:00Z | 2026-12-19T06:24:00Z | 221m | false | 0 stops | 
+-- 2026-12-19T06:12:00Z 2026-12-19T07:09:00Z 3420 transfers 0
+    WALK |  |  | START -> Union Station Bus Terminal | 2026-12-19T06:12:00Z | 2026-12-19T06:20:00Z | 515m | false | 0 stops | 
+    BUS | 18 | 18H - Oakville GO | Union Station Bus Terminal -> Oakville GO Bus | 2026-12-19T06:20:00Z | 2026-12-19T07:05:00Z | 0m | false | 2 stops | 98002e
+    WALK |  |  | Oakville GO Bus -> END | 2026-12-19T07:05:00Z | 2026-12-19T07:09:00Z | 221m | false | 0 stops | 
+-- 2026-12-19T06:32:00Z 2026-12-19T07:14:00Z 2520 transfers 0
+    WALK |  |  | START -> Union Station Bus Terminal | 2026-12-19T06:32:00Z | 2026-12-19T06:40:00Z | 515m | false | 0 stops | 
+    BUS | 18 | 18F - Hamilton GO | Union Station Bus Terminal -> Oakville GO Bus | 2026-12-19T06:40:00Z | 2026-12-19T07:10:00Z | 0m | false | 0 stops | 98002e
+    WALK |  |  | Oakville GO Bus -> END | 2026-12-19T07:10:00Z | 2026-12-19T07:14:00Z | 221m | false | 0 stops | 
+debug {"algorithm":1,"direct":1,"execute_time":33,"fares":0,"fastest_direct":0,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":21,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":5,"n_execute_fwd":5,"n_footpaths_v
+
+### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.6545,-79.3807&detailedTransfers=false  -> 200 application/json in 223 ms, 73389 bytes
 3 itineraries, direct 1
 -- 2026-12-20T08:49:00Z 2026-12-20T09:02:00Z 780 transfers 0
     WALK |  |  | START -> Yonge St at Front St East | 2026-12-20T08:49:00Z | 2026-12-20T08:55:00Z | 395m | false | 0 stops | 
@@ -251,9 +251,9 @@ debug {"algorithm":1,"direct":1,"execute_time":27,"fares":0,"fastest_direct":0,"
     WALK |  |  | START -> Yonge St at Front St East | 2026-12-20T09:19:00Z | 2026-12-20T09:25:00Z | 395m | false | 0 stops | 
     BUS | 320 | North - 320B Yonge towards York Mills/Wilson | Yonge St at Front St East -> Yonge St at Shuter St | 2026-12-20T09:25:00Z | 2026-12-20T09:29:00Z | 0m | false | 4 stops | 0054a6
     WALK |  |  | Yonge St at Shuter St -> END | 2026-12-20T09:29:00Z | 2026-12-20T09:32:00Z | 147m | false | 0 stops | 
-debug {"algorithm":1,"direct":3,"execute_time":48,"fares":0,"fastest_direct":0,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":98,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":5,"n_execute_fwd":5,"n_footpaths_v
+debug {"algorithm":1,"direct":2,"execute_time":46,"fares":0,"fastest_direct":0,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":98,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":5,"n_execute_fwd":5,"n_footpaths_v
 
-### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6455,-79.3953&toPlace=43.7254,-79.4520  -> 200 application/json in 268 ms, 242216 bytes
+### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6455,-79.3953&toPlace=43.7254,-79.4520  -> 200 application/json in 375 ms, 242216 bytes
 5 itineraries, direct 0
 -- 2026-12-20T09:13:00Z 2026-12-20T10:10:00Z 3420 transfers 1
     WALK |  |  | START -> Bathurst St at King St West | 2026-12-20T09:13:00Z | 2026-12-20T09:22:00Z | 641m | false | 0 stops | 
@@ -279,9 +279,9 @@ debug {"algorithm":1,"direct":3,"execute_time":48,"fares":0,"fastest_direct":0,"
     WALK |  |  | Manitoba Dr at Strachan Ave West Side -> Princes' Gates Loop at Canada Blvd - CNE East Entrance | 2026-12-20T10:14:00Z | 2026-12-20T10:16:00Z | 160m | false | 0 stops | 
     BUS | 329 | North - 329 Dufferin towards Steeles | Princes' Gates Loop at Canada Blvd - CNE East Entrance -> Dufferin St at Jane Osler Blvd - Yorkdale Shopping Centre | 2026-12-20T10:23:00Z | 2026-12-20T11:02:00Z | 0m | false | 42 stops | 0054a6
     WALK |  |  | Dufferin St at Jane Osler Blvd - Yorkdale Shopping Centre -> END | 2026-12-20T11:02:00Z | 2026-12-20T11:09:00Z | 495m | false | 0 stops | 
-debug {"algorithm":1,"direct":1,"execute_time":37,"fares":0,"fastest_direct":0,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":33,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":11,"n_execute_fwd":5,"n_footpaths_
+debug {"algorithm":1,"direct":0,"execute_time":37,"fares":0,"fastest_direct":0,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":33,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":11,"n_execute_fwd":5,"n_footpaths_
 
-### GET https://api.transitous.org/api/v5/plan?fromPlace=43.6455,-79.3953&toPlace=43.7254,-79.4520  -> 200 application/json in 198 ms, 245816 bytes
+### GET https://api.transitous.org/api/v5/plan?fromPlace=43.6455,-79.3953&toPlace=43.7254,-79.4520  -> 200 application/json in 216 ms, 245816 bytes
 5 itineraries, direct 0
 -- 2026-12-20T09:13:00Z 2026-12-20T10:10:00Z 3420 transfers 1
     WALK |  |  | START -> Bathurst St at King St West | 2026-12-20T09:13:00Z | 2026-12-20T09:22:00Z | 641m | false | 0 stops | 
@@ -307,25 +307,25 @@ debug {"algorithm":1,"direct":1,"execute_time":37,"fares":0,"fastest_direct":0,"
     WALK |  |  | Manitoba Dr at Strachan Ave West Side -> Princes' Gates Loop at Canada Blvd - CNE East Entrance | 2026-12-20T10:14:00Z | 2026-12-20T10:16:00Z | 160m | false | 0 stops | 
     BUS | 329 | North - 329 Dufferin towards Steeles | Princes' Gates Loop at Canada Blvd - CNE East Entrance -> Dufferin St at Jane Osler Blvd - Yorkdale Shopping Centre | 2026-12-20T10:23:00Z | 2026-12-20T11:02:00Z | 0m | false | 42 stops | 0054a6
     WALK |  |  | Dufferin St at Jane Osler Blvd - Yorkdale Shopping Centre -> END | 2026-12-20T11:02:00Z | 2026-12-20T11:09:00Z | 495m | false | 0 stops | 
-debug {"algorithm":1,"direct":0,"execute_time":59,"fares":0,"fastest_direct":0,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":33,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":11,"n_execute_fwd":5,"n_footpaths_
+debug {"algorithm":1,"direct":0,"execute_time":37,"fares":0,"fastest_direct":0,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":33,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":11,"n_execute_fwd":5,"n_footpaths_
 
-### GET https://api.transitous.org/api/v5/plan?fromPlace=43.6455,-79.3953&toPlace=43.7254,-79.4520&maxItineraries=3&detailedTransfers=false  -> 400 application/json in 108 ms, 47 bytes
+### GET https://api.transitous.org/api/v5/plan?fromPlace=43.6455,-79.3953&toPlace=43.7254,-79.4520&maxItineraries=3&detailedTransfers=false  -> 400 application/json in 154 ms, 47 bytes
 {
  "error": "maxItineraries=3 < numItineraries=5"
 }
 debug {}
 
-### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.4637,-79.6871&detailedTransfers=false&timetableView=false  -> 200 application/json in 134 ms, 36106 bytes
+### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.4637,-79.6871&detailedTransfers=false&timetableView=false  -> 200 application/json in 177 ms, 36282 bytes
 1 itineraries, direct 0
--- 2026-12-19T04:47:00Z 2026-12-19T06:37:00Z 6600 transfers 1
-    WALK |  |  | START -> Union Station Bus Terminal | 2026-12-19T04:47:00Z | 2026-12-19T04:55:00Z | 515m | false | 0 stops | 
-    BUS | 21 | 21C - Square One | Union Station Bus Terminal -> Square One | 2026-12-19T04:55:00Z | 2026-12-19T05:30:00Z | 0m | false | 3 stops | f57f25
-    WALK |  |  | Square One -> Square One | 2026-12-19T05:30:00Z | 2026-12-19T05:32:00Z | 0m | false | 0 stops | 
+-- 2026-12-19T05:12:00Z 2026-12-19T06:37:00Z 5100 transfers 1
+    WALK |  |  | START -> Union Station Bus Terminal | 2026-12-19T05:12:00Z | 2026-12-19T05:20:00Z | 515m | false | 0 stops | 
+    BUS | 21 | 21 - Milton GO | Union Station Bus Terminal -> Square One | 2026-12-19T05:20:00Z | 2026-12-19T05:57:00Z | 0m | false | 3 stops | f57f25
+    WALK |  |  | Square One -> Square One | 2026-12-19T05:57:00Z | 2026-12-19T05:59:00Z | 0m | false | 0 stops | 
     BUS | 56 | 56 - Oakville GO | Square One -> Trafalgar Rd. @ Leighland Ave. | 2026-12-19T06:07:00Z | 2026-12-19T06:34:00Z | 0m | false | 10 stops | 6f298d
     WALK |  |  | Trafalgar Rd. @ Leighland Ave. -> END | 2026-12-19T06:34:00Z | 2026-12-19T06:37:00Z | 154m | false | 0 stops | 
-debug {"algorithm":1,"direct":2,"execute_time":7,"fares":0,"fastest_direct":32767,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":44,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":0,"n_execute_fwd":1,"n_footpath
+debug {"algorithm":1,"direct":1,"execute_time":7,"fares":0,"fastest_direct":32767,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":44,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":0,"n_execute_fwd":1,"n_footpath
 
-### GET https://retro.umoiq.com/service/publicJSONFeed?command=predictions&a=ttc&stopId=8126  -> 200 application/json;charset=UTF-8 in 425 ms, 2137 bytes
+### GET https://retro.umoiq.com/service/publicJSONFeed?command=predictions&a=ttc&stopId=8126  -> 200 application/json;charset=UTF-8 in 273 ms, 2316 bytes
 {
  "copyright": "All data copyright Toronto Transit Commission 2026.",
  "predictions": [
@@ -344,17 +344,31 @@ debug {"algorithm":1,"direct":2,"execute_time":7,"fares":0,"fastest_direct":3276
    "agencyTitle": "Toronto Transit Commission",
    "stopTitle": "Spadina Ave At King St West",
    "direction": {
-    "prediction": {
-     "seconds": "818",
-     "tripTag": "50960254",
-     "minutes": "13",
-     "isDeparture": "false",
-     "block": "504_11_110",
-     "dirTag": "504_0_504Acon",
-     "branch": "504",
-     "epochTime": "1797655950210",
-     "vehicle": "4472"
-    },
+    "prediction": [
+     {
+      "seconds": "767",
+      "tripTag": "50960255",
+      "minutes": "12",
+      "isDeparture": "false",
+      "block": "504_14_140",
+      "dirTag": "504_0_504Acon",
+      "branch": "504",
+      "epochTime": "1797656465360",
+      "vehicle": "4611"
+     },
+     {
+      "affectedByLayover": "true",
+      "seconds": "3016",
+      "tripTag": "50960259",
+      "minutes": "50",
+      "isDeparture": "false",
+      "block": "504_1_10",
+      "dirTag": "504_0_504Acon",
+      "branch": "504",
+      "epochTime": "1797658714861",
+      "vehicle": "4463"
+     }
+    ],
     "title": "East - 504 King towards Broadview Station"
    }
   },
@@ -375,115 +389,114 @@ debug {"algorithm":1,"direct":2,"execute_time":7,"fares":0,"fastest_direct":3276
    "direction": {
     "prediction": [
      {
-      "seconds": "651",
+      "seconds": "184",
       "tripTag": "50962494",
-      "minutes": "10",
+      "minutes": "3",
       "isDeparture": "false",
       "block": "510_7_70",
       "dirTag": "510_0_510A",
       "branch": "510",
-      "epochTime": "1797655783361",
+      "epochTime": "1797655883092",
       "vehicle": "4595"
      },
      {
-      "seconds": "717",
+      "seconds": "235",
       "tripTag": "50962493",
-      "minutes": "11",
+      "minutes": "3",
       "isDeparture": "false",
       "block": "510_5_50",
       "dirTag": "510_0_510A",
       "branch": "510",
-      "epochTime": "1797655848746",
+      "epochTime": "1797655934037",
       "vehicle": "4527"
      },
      {
-      "affectedByLayover": "true",
-      "seconds": "1038",
+      "seconds": "497",
       "tripTag": "50962586",
-      "minutes": "17",
+      "minutes": "8",
       "isDeparture": "false",
       "block": "510_8_80",
       "dirTag": "510_0_510A",
       "branch": "510",
-      "epochTime": "1797656170162",
+      "epochTime": "1797656195509",
       "vehicle": "4580"
      },
      {
       "affectedByLayover": "true",
-      "seconds": "1603",
-      "tripTag": "50962587",
-      "minutes": "26",
-      "isDeparture": "false",
-      "block": "510_9_90",
-      "dirTag": "510_0_510A",
-      "branch": "510",
-      "epochTime": "1797656734990",
-      "vehicle": "4532"
-     },
-     {
-      "affectedByLayover": "tr
+      "s
 
-### GET https://webservices.umoiq.com/service/publicJSONFeed?command=predictions&a=ttc&stopId=8126  -> 200 application/json;charset=UTF-8 in 494 ms, 2137 bytes
+### GET https://webservices.umoiq.com/service/publicJSONFeed?command=predictions&a=ttc&stopId=8126  -> 200 application/json;charset=UTF-8 in 315 ms, 2316 bytes
 
-### GET https://gtfsrt.ttc.ca/trips/update?format=text  -> 200 text/plain; charset=utf-8 in 287 ms, 4974219 bytes
+### GET https://gtfsrt.ttc.ca/trips/update?format=text  -> 200 text/plain; charset=utf-8 in 876 ms, 5267203 bytes
 {
   "header": {
     "gtfsRealtimeVersion": "2.0",
     "incrementality": "FULL_DATASET",
-    "timestamp": "1797655125"
+    "timestamp": "1797655665"
   },
   "entity": [
     {
       "id": "1",
       "tripUpdate": {
         "trip": {
-          "tripId": "-1212906949",
-          "scheduleRelationship": "NEW",
-          "routeId": "509"
+          "tripId": "72074070",
+          "scheduleRelationship": "SCHEDULED",
+          "routeId": "31"
         },
         "stopTimeUpdate": [
           {
             "stopSequence": 1,
             "departure": {
-              "time": "1797653903"
+              "time": "1797729060"
             },
-            "stopId": "10935",
+            "stopId": "14694",
             "scheduleRelationship": "SCHEDULED"
           },
           {
-         
+       
 
-### GET https://gtfsrt.ttc.ca/trips/update  -> 200 text/plain; charset=utf-8 in 284 ms, 4974219 bytes
+### GET https://gtfsrt.ttc.ca/trips/update  -> 200 text/plain; charset=utf-8 in 834 ms, 5267203 bytes
 {
   "header": {
     "gtfsRealtimeVersion": "2.0",
     "incrementality": "FULL_DATASET",
-    "timestamp": "1797655125"
+    "timestamp": "1797655665"
   },
   "entity": [
     {
       "id": "1",
       "tripUpdate": {
         "trip": {
-          "tripId": "-1212906949",
-          "scheduleRelationship": "NEW",
-          "routeId": "509"
+          "tripId": "72074070",
+          "scheduleRelationship": "SCHEDULED",
+          "routeId": "31"
         },
         "stopTimeUpdate": [
           {
             "stopSequence": 1,
             "departure": {
-              "time": "1797653903"
+              "time": "1797729060"
             },
-            "stopId": "10935",
+            "stopId": "14694",
             "scheduleRelationship": "SCHEDULED"
           },
           {
-         
+       
 
-### GET https://bustime.ttc.ca/gtfsrt/trips failed: TypeError: fetch failed ConnectTimeoutError: Connect Timeout Error (attempted address: bustime.ttc.ca:443, timeout: 10000ms)
+### GET https://bustime.ttc.ca/gtfsrt/trips  -> 200 application/x-google-protobuf in 713 ms, 499632 bytes
 
-### GET https://gtfsrt.ttc.ca/  -> 200 text/html; charset=utf-8 in 132 ms, 8300 bytes
+
+2.0 ���
+1�
+
+72074070  *31�֜�"3787( �ל�"10595( �ל�"10250( �ל�"7253( �؜�"1252( �ٜ�"1964( �ٜ�"1418( �ڜ�"6623( 	�ڜ�"4770( 
+�ܜ�"4500( �ܜ�"7767( �ݜ�"2383( �ݜ�"6078( �ݜ�"42822( �ߜ�"38700( ����"4387(  ���
+2�
+
+2069070  *31�ۛ�"4386( �ܛ�"38709( �ݛ�"42823( �ݛ�"38652( �ޛ�"38658( �ޛ�"38651( ���"43267( 	���"203( 
+���"5210( ���"3954( ���"2135( 
+
+### GET https://gtfsrt.ttc.ca/  -> 200 text/html; charset=utf-8 in 72 ms, 8300 bytes
 
 
 
