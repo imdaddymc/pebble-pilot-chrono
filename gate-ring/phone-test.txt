@@ -1,0 +1,51 @@
+Matching and summaries
+  ok   normalize "ac 0472" -> AC472
+  ok   normalize "2T-601" -> 2T601
+  ok   finds AC 472 by its own number
+  ok   finds AC 472 by its Cathay codeshare CX 1606
+  ok   finds BermudAir 2T 601 (digit in airline code)
+  ok   unknown flight -> null
+  ok   AC 472 to Ottawa YOW
+  ok   delay label from estimate: Delayed 30 min
+  ok   Canada flight boards 30 min before the estimate
+  ok   check-in aisle: Check-in aisle 2
+  ok   boarding lead from settings
+  ok   international flight boards 45 min before
+  ok   ignores an estimate from another day
+  ok   board leaves out cargo
+  ok   terminal filter
+  ok   arrival origin and cancelled label
+  ok   arrival carousel
+  ok   gate change alert
+  ok   delay grows alert
+  ok   security wait T1 international = 7 min
+
+Phone side with a fake watch
+  ok   no flights yet -> empty home card
+    PD 319 | Vancouver | YVR | T3 | B4 | 24:05 | Delayed 2 h 35 | board 23:35 | wait 0 | Check-in 226-234 | 
+    BR 35 | Taipei | TPE | T1 | E74 | 24:15 | On time | board 23:30 | wait 7 | Check-in aisle 3 | 
+    WS 2108 | Punta Cana | PUJ | T3 | B25 | 24:40 | On time | board 23:55 | wait 0 | Check-in 205-225 | 
+    AC 472 | Ottawa | YOW | T1 | D51 | 01:00 | Delayed 30 min | board 24:30 | wait 0 | Check-in aisle 2 | 
+    AA 2589 | Miami | MIA | T3 | A11 | 07:05 | Cancelled | board - | wait -1 | Check-in 169-182 | 
+    AC 8520 | Philadelphia | PHL | T1 | F87 | 21:10 | Delayed 10 min | board 20:35 | wait 0 | Check-in aisle 11 | 
+  ok   departures board without cargo
+  My flights:
+    AC 744 | San Francisco | SFO | T1 | F55 | 24:25 | Early 14 min | board - | wait -1 | 5 | tracked2
+    AC 472 | Ottawa | YOW | T1 | D51 | 01:00 | Delayed 30 min | board 24:30 | wait 0 | Check-in aisle 2 | tracked1
+  ok   followed flight AC 472 is on the home card
+  ok   flight number from settings is found
+  ok   flight detail comes back for AC 472
+    security T1 Canada: Under 5 min
+    security T1 International: 7 min
+    security T1 USA: Under 5 min incl. US customs
+    security T3 Canada: Under 5 min
+    security T3 International: Under 5 min
+    security T3 USA: Under 5 min incl. US customs
+  ok   security lines for both terminals
+    alert: AC 472 gate changed: D51 to Z99
+  ok   gate change buzzes the watch
+  ok   stop following removes it
+
+Requests: 13 (12 flight lists)
+
+All passed
