@@ -8,8 +8,8 @@ var clay = new Clay(clayConfig, null, { autoHandleEvents: false });
 
 var BASE = 'https://www.torontopearson.com/api';
 var CACHE_MS = 45000;
-var POLL_NEAR_MS = 60000;      // a flight of yours is within 4 hours
-var POLL_FAR_MS = 5 * 60000;
+var POLL_NEAR_MS = 2 * 60000;  // a flight of yours is within 4 hours
+var POLL_FAR_MS = 10 * 60000;
 
 var CMD = { HELLO: 0, BOARD: 1, FLIGHT: 2, TRACK: 3, UNTRACK: 4, REFRESH: 5, SECURITY: 6 };
 var TYPE = { STATUS: 1, MINE: 2, BOARD: 3, DETAIL: 4, ALERT: 5, SECURITY: 6 };
@@ -130,6 +130,49 @@ function withWait(s, wait) {
 function trackedKeys() { return load('tracked', []); }
 function isTracked(key) { return trackedKeys().indexOf(key) >= 0; }
 
+// Keys look like A1219ACA472YYZYOW: month and day, flight, from, to.
+function keyType(k) { return /YYZ$/.test(k) ? 'ARR' : 'DEP'; }
+function keyDay(k) { return String(k).substring(1, 5); }
+function mmdd(today, offset) {
+  var d = new Date(Date.parse(today + 'T12:00:00Z') + offset * 86400000);
+  return ('0' + (d.getUTCMonth() + 1)).slice(-2) + ('0' + d.getUTCDate()).slice(-2);
+}
+
+function fetchDay(types, day, done) {
+  var tasks = types.map(function (t) { return function (cb) { feed(t, day, cb); }; });
+  all(tasks, function (r) { done(r); });
+}
+
+// Fetches only the boards your flights need (each is about 270 KB): today's departures and/or
+// arrivals, plus yesterday or tomorrow only for flights dated then or numbers not found today.
+function gather(keys, qs, done) {
+  var types = {};
+  keys.forEach(function (k) { types[keyType(k)] = true; });
+  if (qs.length) { types.DEP = types.ARR = true; }
+  var tlist = Object.keys(types);
+  all([function (cb) { fetchDay(tlist, 'today', cb); }, function (cb) { security(cb); }], function (r) {
+    var todays = r[0].filter(Boolean), wait = r[1];
+    if (!todays.length) { return done(null); }
+    var today = todays[0].today, t = now();
+    var near = todays.map(function (d) { return d.list; });
+    var tom = {}, yest = {};
+    keys.forEach(function (k) {
+      if (today && keyDay(k) === mmdd(today, 1)) { tom[keyType(k)] = true; }
+      if (today && keyDay(k) === mmdd(today, -1)) { yest[keyType(k)] = true; }
+    });
+    qs.forEach(function (q) {
+      var f = F.find(near, q, t);
+      if (!f || F.bestTime(f) < t - 3600) { tom.DEP = tom.ARR = true; }
+    });
+    all([function (cb) { fetchDay(Object.keys(tom), 'tomorrow', cb); },
+         function (cb) { fetchDay(Object.keys(yest), 'yesterday', cb); }], function (r2) {
+      r2[0].forEach(function (d) { if (d) { near.push(d.list); } });
+      var old = r2[1].filter(Boolean).map(function (d) { return d.list; });
+      done(near, old, wait);
+    });
+  });
+}
+
 // Finds every flight of yours, sends them to the watch and checks what changed.
 function refreshMine(quiet) {
   var keys = trackedKeys(), qs = queries();
@@ -139,10 +182,7 @@ function refreshMine(quiet) {
     return schedule();
   }
   if (!quiet) { status('Checking Pearson...', SCREEN.MINE); }
-  all([function (cb) { lists(['today', 'tomorrow'], function (l) { cb(l); }); },
-       function (cb) { lists(['yesterday'], function (l) { cb(l); }); },
-       function (cb) { security(cb); }], function (r) {
-    var near = r[0], old = r[1] || [], wait = r[2];
+  gather(keys, qs, function (near, old, wait) {
     if (!near) {
       if (!quiet || !lastMine.length) { status('Pearson flight info is not answering. Retrying soon.', SCREEN.MINE); }
       return schedule(true);
@@ -233,13 +273,19 @@ function sendBoard(kind, terminal) {
 }
 
 function sendDetail(key) {
-  all([function (cb) { lists(['today', 'tomorrow', 'yesterday'], function (l) { cb(l); }); }, function (cb) { security(cb); }], function (r) {
-    var f = null;
-    (r[0] || []).forEach(function (l) { l.forEach(function (x) { if (x.key === key) { f = x; } }); });
-    if (!f) { return status('That flight is no longer on the board.', SCREEN.DETAIL); }
-    var s = withWait(F.summarize(f, { boardLead: settings().BoardLead }), r[1]);
-    s.tracked = isTracked(key);
-    send(flightMsg(TYPE.DETAIL, s, 0, 1));
+  var type = keyType(key), days = ['today', 'tomorrow', 'yesterday'];
+  security(function (wait) {
+    (function next(i) {
+      if (i >= days.length) { return status('That flight is no longer on the board.', SCREEN.DETAIL); }
+      feed(type, days[i], function (d) {
+        var f = null;
+        ((d && d.list) || []).forEach(function (x) { if (x.key === key) { f = x; } });
+        if (!f) { return next(i + 1); }
+        var s = withWait(F.summarize(f, { boardLead: settings().BoardLead }), wait);
+        s.tracked = isTracked(key);
+        send(flightMsg(TYPE.DETAIL, s, 0, 1));
+      });
+    })(0);
   });
 }
 

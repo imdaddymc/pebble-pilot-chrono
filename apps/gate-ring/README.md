@@ -34,8 +34,8 @@ The flight card shows:
 
 ## Alerts
 
-While Gate Ring is open, the phone checks Pearson every minute when one of your flights is within
-four hours (every five minutes otherwise) and buzzes for: a gate change, a cancellation, the time
+While Gate Ring is open, the phone checks Pearson every 2 minutes when one of your flights is within
+four hours (every 10 minutes otherwise; each check downloads only the boards your flights need, about 270 KB each) and buzzes for: a gate change, a cancellation, the time
 moving 10 minutes or more, boarding time, the bag carousel being posted, and landing or departure.
 
 When you close the app, the watch sets a reminder that opens Gate Ring about 15 minutes before
