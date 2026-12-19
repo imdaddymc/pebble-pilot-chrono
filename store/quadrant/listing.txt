@@ -1,0 +1,14 @@
+Name: Quadrant
+
+Description:
+A clean white hybrid face for the Pebble Round 2. A fine X splits the dial into four quadrants under black stick hands and an orange seconds hand.
+
+- Top: current temperature and a weather icon from your phone's location, refreshed every 30 minutes (Celsius or Fahrenheit). Shows the month if you turn weather off.
+- Left: day of the month and weekday.
+- Right: digital hour, with the minutes in the accent colour.
+- Bottom: notification indicator, counting the messages, emails and calls that popped up since you last looked (flick your wrist to clear; choose which apps notify in the Pebble app), and battery.
+
+Battery friendly: the face redraws once a minute with no seconds. Flick your wrist to see a ticking seconds hand and seconds digits for 5 to 60 seconds, or set it to always or never. It stays in low-power mode when the battery is low. Accent colour is adjustable.
+
+Weather data: Open-Meteo (open-meteo.com).
+Source: https://github.com/imdaddymc/pebble-pilot-chrono
