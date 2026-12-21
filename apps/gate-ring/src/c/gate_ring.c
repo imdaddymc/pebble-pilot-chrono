@@ -224,7 +224,7 @@ static void draw_flight(GContext *ctx, const Flight *f, const char *eyebrow) {
       int w = text_width(buf, s_big);
       text(ctx, buf, s_big, GRect(C - w / 2 - 2, 158, w + 4, 50), GTextAlignmentCenter, INK);
       if (is_min) { text(ctx, "min", s_g18b, GRect(C + w / 2 + 4, 182, 40, 22), GTextAlignmentLeft, MUTED); }
-      centered(ctx, p.label, s_g18, 204, 22, INK);
+      centered(ctx, p.label, s_g18, 201, 22, INK);
     } else if (p.big) {
       // The pill already says "Landed" or "Departed", so say when instead of repeating it.
       const char *big = p.big;
@@ -242,10 +242,10 @@ static void draw_flight(GContext *ctx, const Flight *f, const char *eyebrow) {
     }
   }
   if (f->kind == 0 && f->extra[0]) {
-    fit_center(ctx, f->extra, s_g14, NULL, NULL, 222, 18, 0, 120, HINTS_NONE, MUTED);
+    fit_center(ctx, f->extra, s_g14, NULL, NULL, 224, 18, 0, 122, HINTS_NONE, MUTED);
   } else if (f->kind == 1 && f->extra[0] && (f->status == ST_LANDED || f->status == ST_ARRIVED)) {
     snprintf(buf, sizeof(buf), "Bags at carousel %s", f->extra);
-    fit_center(ctx, buf, s_g14, NULL, NULL, 222, 18, 0, 120, HINTS_NONE, MUTED);
+    fit_center(ctx, buf, s_g14, NULL, NULL, 224, 18, 0, 122, HINTS_NONE, MUTED);
   }
 }
 
@@ -363,7 +363,7 @@ static void detail_update(Layer *layer, GContext *ctx) {
   eyebrow_of(&s_detail, eb, sizeof(eb), 0, 1);
   draw_flight(ctx, &s_detail, eb);
   if (!s_banner[0] && s_detail_status[0] && !s_detail_loaded) {
-    fit_center(ctx, s_detail_status, s_g14, NULL, NULL, 222, 18, 0, 120, HINTS_NONE, MUTED);
+    fit_center(ctx, s_detail_status, s_g14, NULL, NULL, 224, 18, 0, 122, HINTS_NONE, MUTED);
   }
   graphics_context_set_fill_color(ctx, s_detail.tracked ? FAINT : INK);
   graphics_fill_circle(ctx, HINT_SEL, 4);
