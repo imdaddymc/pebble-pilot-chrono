@@ -1,38 +1,41 @@
 
 ### https://api.transitous.org/api/v6/stoptimes?stopId=ca-on-Metrolinx-gotransit_UN&n=10 -> 200
-LE | Union Station GO 23:50 - Durham College Oshawa GO 00:52 | 2026-12-19T04:50:00Z | 2026-12-19T04:50:00Z | false | NO_RT_DATA | 
-LW | Union Station GO 00:17 - Aldershot GO 01:27 | 2026-12-19T05:17:00Z | 2026-12-19T05:17:00Z | false | NO_RT_DATA | 
-LE | Union Station GO 00:20 - Durham College Oshawa GO 01:22 | 2026-12-19T05:20:00Z | 2026-12-19T05:20:00Z | false | NO_RT_DATA | 
-LE | Union Station GO 00:50 - Durham College Oshawa GO 01:52 | 2026-12-19T05:50:00Z | 2026-12-19T05:50:00Z | false | NO_RT_DATA | 
-KI | Union Station GO 08:34 - Mount Pleasant GO 09:23 | 2026-12-19T13:34:00Z | 2026-12-19T13:34:00Z | false | NO_RT_DATA | 
-LW | Union Station GO 08:47 - West Harbour GO 10:09 | 2026-12-19T13:47:00Z | 2026-12-19T13:47:00Z | false | NO_RT_DATA | 
-KI | Union Station GO 08:49 - Stratford GO 11:25 | 2026-12-19T13:49:00Z | 2026-12-19T13:49:00Z | false | NO_RT_DATA | 
-LE | Union Station GO 08:50 - Durham College Oshawa GO 09:52 | 2026-12-19T13:50:00Z | 2026-12-19T13:50:00Z | false | NO_RT_DATA | 
-LW | Union Station GO 09:04 - Niagara Falls GO 11:35 | 2026-12-19T14:04:00Z | 2026-12-19T14:04:00Z | false | NO_RT_DATA | 
-LW | Union Station GO 09:47 - West Harbour GO 11:09 | 2026-12-19T14:47:00Z | 2026-12-19T14:47:00Z | false | NO_RT_DATA | 
+1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | 2026-12-21T20:12:00Z | 2026-12-21T20:12:00Z | false | NO_RT_DATA | 
+1 | Line 1 (Yonge-University) towards Finch Station | 2026-12-21T20:13:00Z | 2026-12-21T20:13:00Z | false | NO_RT_DATA | 
+121 | East - 121 Esplanade-River Towards Hennick Bridgepoint Hospital | 2026-12-21T20:13:00Z | 2026-12-21T20:13:00Z | false | NO_RT_DATA | 
+1 | Line 1 (Yonge-University) towards Finch Station | 2026-12-21T20:16:00Z | 2026-12-21T20:16:00Z | false | NO_RT_DATA | 
+1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | 2026-12-21T20:16:00Z | 2026-12-21T20:16:00Z | false | NO_RT_DATA | 
+114 | East - 114 Queens Quay East towards Carlaw via Ookwemin Minising | 2026-12-21T20:16:00Z | 2026-12-21T20:16:00Z | false | NO_RT_DATA | 
+LW | Union Station GO 15:17 - Aldershot GO 16:26 | 2026-12-21T20:17:00Z | 2026-12-21T20:17:00Z | false | NO_RT_DATA | 
+509 | West - 509 Harbourfront towards Exhibition | 2026-12-21T20:18:00Z | 2026-12-21T20:18:00Z | false | NO_RT_DATA | 
+1 | Line 1 (Yonge-University) towards Finch Station | 2026-12-21T20:20:00Z | 2026-12-21T20:20:00Z | false | NO_RT_DATA | 
+1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | 2026-12-21T20:20:00Z | 2026-12-21T20:20:00Z | false | NO_RT_DATA | 
+114 | East - 114 Queens Quay East towards Carlaw via Ookwemin Minising | 2026-12-21T20:20:00Z | 2026-12-21T20:20:00Z | false | NO_RT_DATA | 
+510 | North - 510 Spadina towards Spadina Station | 2026-12-21T20:20:00Z | 2026-12-21T20:20:00Z | false | NO_RT_DATA | 
 
 ### https://api.transitous.org/api/v6/stoptimes?stopId=ca-on-Metrolinx-gotransit_OA&n=10 -> 200
-LW | Oakville GO 00:01 - Aldershot GO 00:27 | 2026-12-19T05:01:00Z | 2026-12-19T05:01:00Z | false | NO_RT_DATA | 
-LW | Oakville GO 00:01 - Union Station GO 00:45 | 2026-12-19T05:01:00Z | 2026-12-19T05:01:00Z | false | NO_RT_DATA | 
-LW | Oakville GO 00:30 - West Harbour GO 01:10 | 2026-12-19T05:30:00Z | 2026-12-19T05:30:00Z | false | NO_RT_DATA | 
-LW | Oakville GO 01:00 - Aldershot GO 01:27 | 2026-12-19T06:00:00Z | 2026-12-19T06:00:00Z | false | NO_RT_DATA | 
-VIA Rail | Windsor | 2026-12-19T12:15:00Z | 2026-12-19T12:15:00Z | false | NO_RT_DATA | 
-LW | Oakville GO 08:01 - Union Station GO 08:45 | 2026-12-19T13:01:00Z | 2026-12-19T13:01:00Z | false | NO_RT_DATA | 
-VIA Rail | Niagara Falls | 2026-12-19T13:45:00Z | 2026-12-19T13:45:00Z | false | NO_RT_DATA | 
-LW | Oakville GO 09:01 - Union Station GO 09:45 | 2026-12-19T14:01:00Z | 2026-12-19T14:01:00Z | false | NO_RT_DATA | 
-LW | Oakville GO 09:29 - West Harbour GO 10:09 | 2026-12-19T14:29:00Z | 2026-12-19T14:29:00Z | false | NO_RT_DATA | 
-LW | Oakville GO 09:39 - Niagara Falls GO 11:35 | 2026-12-19T14:39:00Z | 2026-12-19T14:39:00Z | false | NO_RT_DATA | 
+LW | Oakville GO 15:29 - West Harbour GO 16:09 | 2026-12-21T20:29:00Z | 2026-12-21T20:29:00Z | false | NO_RT_DATA | 
+LW | Oakville GO 15:59 - Aldershot GO 16:26 | 2026-12-21T20:59:00Z | 2026-12-21T20:59:00Z | false | NO_RT_DATA | 
+LW | Oakville GO 16:02 - Union Station GO 16:45 | 2026-12-21T21:02:00Z | 2026-12-21T21:02:00Z | false | NO_RT_DATA | 
+LW | Oakville GO 16:29 - West Harbour GO 17:09 | 2026-12-21T21:29:00Z | 2026-12-21T21:29:00Z | false | NO_RT_DATA | 
+LW | Oakville GO 16:32 - Union Station GO 17:15 | 2026-12-21T21:32:00Z | 2026-12-21T21:32:00Z | false | NO_RT_DATA | 
+LW | Oakville GO 16:54 - Confederation GO 17:49 | 2026-12-21T21:54:00Z | 2026-12-21T21:54:00Z | false | NO_RT_DATA | 
+LW | Oakville GO 17:00 - Union Station GO 17:45 | 2026-12-21T22:00:00Z | 2026-12-21T22:00:00Z | false | NO_RT_DATA | 
+LW | Oakville GO 17:09 - Aldershot GO 17:36 | 2026-12-21T22:09:00Z | 2026-12-21T22:09:00Z | false | NO_RT_DATA | 
+LW | Oakville GO 17:24 - Hamilton GO Centre 18:08 | 2026-12-21T22:24:00Z | 2026-12-21T22:24:00Z | false | NO_RT_DATA | 
+LW | Oakville GO 17:31 - Union Station GO 18:15 | 2026-12-21T22:31:00Z | 2026-12-21T22:31:00Z | false | NO_RT_DATA | 
 
 ### https://api.transitous.org/api/v6/stoptimes?stopId=ca-on-Metrolinx-gotransit_MI&n=10 -> 200
-LW | Mimico GO 23:57 - Union Station GO 00:15 | 2026-12-19T04:57:00Z | 2026-12-19T04:57:00Z | false | NO_RT_DATA | 
-LW | Mimico GO 00:03 - West Harbour GO 01:10 | 2026-12-19T05:03:00Z | 2026-12-19T05:03:00Z | false | NO_RT_DATA | 
-LW | Mimico GO 00:27 - Union Station GO 00:45 | 2026-12-19T05:27:00Z | 2026-12-19T05:27:00Z | false | NO_RT_DATA | 
-LW | Mimico GO 00:33 - Aldershot GO 01:27 | 2026-12-19T05:33:00Z | 2026-12-19T05:33:00Z | false | NO_RT_DATA | 
-LW | Mimico GO 08:27 - Union Station GO 08:45 | 2026-12-19T13:27:00Z | 2026-12-19T13:27:00Z | false | NO_RT_DATA | 
-LW | Mimico GO 09:03 - West Harbour GO 10:09 | 2026-12-19T14:03:00Z | 2026-12-19T14:03:00Z | false | NO_RT_DATA | 
-LW | Mimico GO 09:27 - Union Station GO 09:45 | 2026-12-19T14:27:00Z | 2026-12-19T14:27:00Z | false | NO_RT_DATA | 
-LW | Mimico GO 10:03 - West Harbour GO 11:09 | 2026-12-19T15:03:00Z | 2026-12-19T15:03:00Z | false | NO_RT_DATA | 
-LW | Mimico GO 10:27 - Union Station GO 10:45 | 2026-12-19T15:27:00Z | 2026-12-19T15:27:00Z | false | NO_RT_DATA | 
-LW | Mimico GO 11:03 - West Harbour GO 12:09 | 2026-12-19T16:03:00Z | 2026-12-19T16:03:00Z | false | NO_RT_DATA | 
+LW | Mimico GO 15:28 - Union Station GO 15:45 | 2026-12-21T20:28:00Z | 2026-12-21T20:28:00Z | false | NO_RT_DATA | 
+LW | Mimico GO 15:32 - Aldershot GO 16:26 | 2026-12-21T20:32:00Z | 2026-12-21T20:32:00Z | false | NO_RT_DATA | 
+LW | Mimico GO 16:02 - West Harbour GO 17:09 | 2026-12-21T21:02:00Z | 2026-12-21T21:02:00Z | false | NO_RT_DATA | 
+LW | Mimico GO 16:27 - Confederation GO 17:49 | 2026-12-21T21:27:00Z | 2026-12-21T21:27:00Z | false | NO_RT_DATA | 
+LW | Mimico GO 16:28 - Union Station GO 16:45 | 2026-12-21T21:28:00Z | 2026-12-21T21:28:00Z | false | NO_RT_DATA | 
+LW | Mimico GO 16:42 - Aldershot GO 17:36 | 2026-12-21T21:42:00Z | 2026-12-21T21:42:00Z | false | NO_RT_DATA | 
+LW | Mimico GO 16:57 - Hamilton GO Centre 18:08 | 2026-12-21T21:57:00Z | 2026-12-21T21:57:00Z | false | NO_RT_DATA | 
+LW | Mimico GO 16:58 - Union Station GO 17:15 | 2026-12-21T21:58:00Z | 2026-12-21T21:58:00Z | false | NO_RT_DATA | 
+LW | Mimico GO 17:12 - Niagara Falls GO 19:39 | 2026-12-21T22:12:00Z | 2026-12-21T22:12:00Z | false | NO_RT_DATA | 
+LW | Mimico GO 17:27 - Hamilton GO Centre 18:38 | 2026-12-21T22:27:00Z | 2026-12-21T22:27:00Z | false | NO_RT_DATA | 
+LW | Mimico GO 17:27 - Union Station GO 17:45 | 2026-12-21T22:27:00Z | 2026-12-21T22:27:00Z | false | NO_RT_DATA | 
 
-summary {"GO Transit false NO_RT_DATA":28,"VIA Rail false NO_RT_DATA":2}
+summary {"TTC false NO_RT_DATA":11,"GO Transit false NO_RT_DATA":22}

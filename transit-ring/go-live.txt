@@ -1,45 +1,57 @@
 
 ### UN -> HTTP 200
-Metadata: {"TimeStamp":"2026-12-18 23:48:22","ErrorCode":"200","ErrorMessage":"OK"}
-raw lines: 5; fields: StopCode,LineCode,LineName,ServiceType,DirectionCode,DirectionName,ScheduledDepartureTime,ComputedDepartureTime,DepartureStatus,ScheduledPlatform,ActualPlatform,TripOrder,TripNumber,UpdateTime,Status,Latitude,Longitude
-raw {"StopCode":"UN","LineCode":"LW","LineName":"Lakeshore West","ServiceType":"T","DirectionCode":"LW","DirectionName":"LW - Aldershot GO","ScheduledDepartureTime":"2026-12-19 00:17:00","ComputedDepartureTime":"2026-12-19 00:17:00","DepartureStatus":"E","ScheduledPlatform":"8","ActualPlatform":"","TripOrder":1,"TripNumber":"1041","UpdateTime":"2026-12-18 22:47:10","Status":"S","Latitude":-1,"Longitude":-1}
-raw {"StopCode":"UN","LineCode":"LW","LineName":"Lakeshore West","ServiceType":"T","DirectionCode":"LW   ","DirectionName":"LW - West Harbour GO","ScheduledDepartureTime":"2026-12-18 23:47:00","ComputedDepartureTime":"2026-12-18 23:47:18","DepartureStatus":"E","ScheduledPlatform":"8","ActualPlatform":"","TripOrder":1,"TripNumber":"1639","UpdateTime":"2026-12-18 23:47:54","Status":"M","Latitude":43.645015,"Longitude":-79.379912}
-raw {"StopCode":"UN","LineCode":"LE","LineName":"Lakeshore East","ServiceType":"T","DirectionCode":"LE","DirectionName":"LE - Durham College Oshawa GO","ScheduledDepartureTime":"2026-12-19 00:20:00","ComputedDepartureTime":"2026-12-19 00:20:00","DepartureStatus":"E","ScheduledPlatform":"9","ActualPlatform":"","TripOrder":2,"TripNumber":"9140","UpdateTime":"2026-12-18 22:50:12","Status":"S","Latitude":-1,"Longitude":-1}
-parsed 4 (live 0)
-  LW | Aldershot GO | 00:17 | sched |  | Platform 8
-  LE | Durham College Oshawa GO | 00:20 | sched |  | Platform 9
-  LE | Durham College Oshawa GO | 23:50 | sched |  | Platform 9
-  LE | Durham College Oshawa GO | 00:50 | sched |  | Platform 9
+Metadata: {"TimeStamp":"2026-12-21 15:11:18","ErrorCode":"200","ErrorMessage":"OK"}
+raw lines: 19; fields: StopCode,LineCode,LineName,ServiceType,DirectionCode,DirectionName,ScheduledDepartureTime,ComputedDepartureTime,DepartureStatus,ScheduledPlatform,ActualPlatform,TripOrder,TripNumber,UpdateTime,Status,Latitude,Longitude
+raw {"StopCode":"UN","LineCode":"LW","LineName":"Lakeshore West","ServiceType":"T","DirectionCode":"LW   ","DirectionName":"LW - Aldershot GO","ScheduledDepartureTime":"2026-12-21 15:17:00","ComputedDepartureTime":"2026-12-21 15:17:00","DepartureStatus":"E","ScheduledPlatform":"5","ActualPlatform":"","TripOrder":1,"TripNumber":"1023","UpdateTime":"2026-12-21 15:10:14","Status":"M","Latitude":43.64513,"Longitude":-79.378689}
+raw {"StopCode":"UN","LineCode":"LW","LineName":"Lakeshore West","ServiceType":"T","DirectionCode":"LW","DirectionName":"LW - Aldershot GO","ScheduledDepartureTime":"2026-12-21 16:27:00","ComputedDepartureTime":"2026-12-21 16:27:00","DepartureStatus":"E","ScheduledPlatform":"","ActualPlatform":"","TripOrder":2,"TripNumber":"1025","UpdateTime":"2026-12-21 14:57:58","Status":"S","Latitude":-1,"Longitude":-1}
+raw {"StopCode":"UN","LineCode":"LW","LineName":"Lakeshore West","ServiceType":"T","DirectionCode":"LW","DirectionName":"LW - West Harbour GO","ScheduledDepartureTime":"2026-12-21 15:47:00","ComputedDepartureTime":"2026-12-21 15:47:00","DepartureStatus":"E","ScheduledPlatform":"","ActualPlatform":"","TripOrder":1,"TripNumber":"1625","UpdateTime":"2026-12-21 14:17:42","Status":"S","Latitude":-1,"Longitude":-1}
+parsed 19 (live 1)
+  LW | Aldershot GO | 15:17 | LIVE |  | Platform 5
+  LW | Aldershot GO | 16:27 | sched |  | Lakeshore West
+  LW | West Harbour GO | 15:47 | sched |  | Lakeshore West
+  LW | Confederation GO | 16:12 | sched |  | Lakeshore West
+  MI | Milton GO | 15:40 | sched |  | Milton
+  MI | Milton GO | 16:10 | sched |  | Milton
 
 ### OA -> HTTP 200
-Metadata: {"TimeStamp":"2026-12-18 23:48:22","ErrorCode":"200","ErrorMessage":"OK"}
-raw lines: 4; fields: StopCode,LineCode,LineName,ServiceType,DirectionCode,DirectionName,ScheduledDepartureTime,ComputedDepartureTime,DepartureStatus,ScheduledPlatform,ActualPlatform,TripOrder,TripNumber,UpdateTime,Status,Latitude,Longitude
-raw {"StopCode":"OA","LineCode":"LW","LineName":"Lakeshore West","ServiceType":"T","DirectionCode":"LW   ","DirectionName":"LW - Aldershot GO","ScheduledDepartureTime":"2026-12-19 00:01:00","ComputedDepartureTime":"2026-12-19 00:02:49","DepartureStatus":"E","ScheduledPlatform":"1","ActualPlatform":"2","TripOrder":1,"TripNumber":"1039","UpdateTime":"2026-12-18 23:47:50","Status":"M","Latitude":43.556658,"Longitude":-79.586706}
-raw {"StopCode":"OA","LineCode":"LW","LineName":"Lakeshore West","ServiceType":"T","DirectionCode":"LW","DirectionName":"LW - Aldershot GO","ScheduledDepartureTime":"2026-12-19 01:00:00","ComputedDepartureTime":"2026-12-19 01:00:00","DepartureStatus":"E","ScheduledPlatform":"1","ActualPlatform":"2","TripOrder":2,"TripNumber":"1041","UpdateTime":"2026-12-18 22:47:10","Status":"S","Latitude":-1,"Longitude":-1}
-raw {"StopCode":"OA","LineCode":"LW","LineName":"Lakeshore West","ServiceType":"T","DirectionCode":"LW   ","DirectionName":"LW - West Harbour GO","ScheduledDepartureTime":"2026-12-19 00:30:00","ComputedDepartureTime":"2026-12-19 00:30:53","DepartureStatus":"E","ScheduledPlatform":"1","ActualPlatform":"2","TripOrder":1,"TripNumber":"1639","UpdateTime":"2026-12-18 23:47:54","Status":"M","Latitude":43.645015,"Longitude":-79.379912}
-parsed 4 (live 3)
-  LW | Aldershot GO | 00:02 | LIVE | 1 min late | Platform 2
-  LW | Aldershot GO | 01:00 | sched |  | Platform 2
-  LW | West Harbour GO | 00:30 | LIVE |  | Platform 2
-  LW | Union Station | 00:02 | LIVE | 1 min late | Platform 3
+Metadata: {"TimeStamp":"2026-12-21 15:11:18","ErrorCode":"200","ErrorMessage":"OK"}
+raw lines: 8; fields: StopCode,LineCode,LineName,ServiceType,DirectionCode,DirectionName,ScheduledDepartureTime,ComputedDepartureTime,DepartureStatus,ScheduledPlatform,ActualPlatform,TripOrder,TripNumber,UpdateTime,Status,Latitude,Longitude
+raw {"StopCode":"OA","LineCode":"LW","LineName":"Lakeshore West","ServiceType":"T","DirectionCode":"LW   ","DirectionName":"LW - Aldershot GO","ScheduledDepartureTime":"2026-12-21 15:59:00","ComputedDepartureTime":"2026-12-21 15:59:00","DepartureStatus":"E","ScheduledPlatform":"1","ActualPlatform":"","TripOrder":1,"TripNumber":"1023","UpdateTime":"2026-12-21 15:10:14","Status":"M","Latitude":43.64513,"Longitude":-79.378689}
+raw {"StopCode":"OA","LineCode":"LW","LineName":"Lakeshore West","ServiceType":"T","DirectionCode":"LW","DirectionName":"LW - Aldershot GO","ScheduledDepartureTime":"2026-12-21 17:09:00","ComputedDepartureTime":"2026-12-21 17:09:00","DepartureStatus":"E","ScheduledPlatform":"1","ActualPlatform":"","TripOrder":2,"TripNumber":"1025","UpdateTime":"2026-12-21 14:57:58","Status":"S","Latitude":-1,"Longitude":-1}
+raw {"StopCode":"OA","LineCode":"LW","LineName":"Lakeshore West","ServiceType":"T","DirectionCode":"LW","DirectionName":"LW - Union Station","ScheduledDepartureTime":"2026-12-21 16:32:00","ComputedDepartureTime":"2026-12-21 16:32:00","DepartureStatus":"E","ScheduledPlatform":"3","ActualPlatform":"","TripOrder":2,"TripNumber":"1026","UpdateTime":"2026-12-21 14:37:50","Status":"S","Latitude":-1,"Longitude":-1}
+parsed 8 (live 2)
+  LW | Aldershot GO | 15:59 | LIVE |  | Platform 1
+  LW | Aldershot GO | 17:09 | sched |  | Platform 1
+  LW | Union Station | 16:32 | sched |  | Platform 3
+  LW | West Harbour GO | 15:30 | LIVE | 1 min late | Platform 1
+  LW | Union Station | 16:02 | sched |  | Platform 3
+  LW | West Harbour GO | 16:29 | sched |  | Platform 1
 
 ### MI -> HTTP 200
-Metadata: {"TimeStamp":"2026-12-18 23:48:23","ErrorCode":"200","ErrorMessage":"OK"}
-raw lines: 4; fields: StopCode,LineCode,LineName,ServiceType,DirectionCode,DirectionName,ScheduledDepartureTime,ComputedDepartureTime,DepartureStatus,ScheduledPlatform,ActualPlatform,TripOrder,TripNumber,UpdateTime,Status,Latitude,Longitude
-raw {"StopCode":"MI","LineCode":"LW","LineName":"Lakeshore West","ServiceType":"T","DirectionCode":"LW   ","DirectionName":"LW - Union Station","ScheduledDepartureTime":"2026-12-18 23:57:00","ComputedDepartureTime":"2026-12-18 23:57:00","DepartureStatus":"E","ScheduledPlatform":"3","ActualPlatform":"","TripOrder":1,"TripNumber":"1040","UpdateTime":"2026-12-18 23:47:50","Status":"M","Latitude":43.58871,"Longitude":-79.551012}
-raw {"StopCode":"MI","LineCode":"LW","LineName":"Lakeshore West","ServiceType":"T","DirectionCode":"LW","DirectionName":"LW - Aldershot GO","ScheduledDepartureTime":"2026-12-19 00:33:00","ComputedDepartureTime":"2026-12-19 00:33:00","DepartureStatus":"E","ScheduledPlatform":"1","ActualPlatform":"","TripOrder":1,"TripNumber":"1041","UpdateTime":"2026-12-18 22:47:10","Status":"S","Latitude":-1,"Longitude":-1}
-raw {"StopCode":"MI","LineCode":"LW","LineName":"Lakeshore West","ServiceType":"T","DirectionCode":"LW   ","DirectionName":"LW - West Harbour GO","ScheduledDepartureTime":"2026-12-19 00:03:00","ComputedDepartureTime":"2026-12-19 00:03:53","DepartureStatus":"E","ScheduledPlatform":"1","ActualPlatform":"","TripOrder":1,"TripNumber":"1639","UpdateTime":"2026-12-18 23:47:54","Status":"M","Latitude":43.645015,"Longitude":-79.379912}
-parsed 4 (live 3)
-  LW | Union Station | 23:57 | LIVE |  | Platform 3
-  LW | Aldershot GO | 00:33 | sched |  | Platform 1
-  LW | West Harbour GO | 00:03 | LIVE |  | Platform 1
-  LW | Union Station | 00:28 | LIVE | 1 min late | Platform 3
+Metadata: {"TimeStamp":"2026-12-21 15:11:18","ErrorCode":"200","ErrorMessage":"OK"}
+raw lines: 7; fields: StopCode,LineCode,LineName,ServiceType,DirectionCode,DirectionName,ScheduledDepartureTime,ComputedDepartureTime,DepartureStatus,ScheduledPlatform,ActualPlatform,TripOrder,TripNumber,UpdateTime,Status,Latitude,Longitude
+raw {"StopCode":"MI","LineCode":"LW","LineName":"Lakeshore West","ServiceType":"T","DirectionCode":"LW   ","DirectionName":"LW - Aldershot GO","ScheduledDepartureTime":"2026-12-21 15:32:00","ComputedDepartureTime":"2026-12-21 15:32:00","DepartureStatus":"E","ScheduledPlatform":"1","ActualPlatform":"","TripOrder":1,"TripNumber":"1023","UpdateTime":"2026-12-21 15:10:14","Status":"M","Latitude":43.64513,"Longitude":-79.378689}
+raw {"StopCode":"MI","LineCode":"LW","LineName":"Lakeshore West","ServiceType":"T","DirectionCode":"LW","DirectionName":"LW - Aldershot GO","ScheduledDepartureTime":"2026-12-21 16:42:00","ComputedDepartureTime":"2026-12-21 16:42:00","DepartureStatus":"E","ScheduledPlatform":"1","ActualPlatform":"","TripOrder":2,"TripNumber":"1025","UpdateTime":"2026-12-21 14:57:58","Status":"S","Latitude":-1,"Longitude":-1}
+raw {"StopCode":"MI","LineCode":"LW","LineName":"Lakeshore West","ServiceType":"T","DirectionCode":"LW","DirectionName":"LW - Union Station","ScheduledDepartureTime":"2026-12-21 16:58:00","ComputedDepartureTime":"2026-12-21 16:58:00","DepartureStatus":"E","ScheduledPlatform":"3","ActualPlatform":"","TripOrder":3,"TripNumber":"1026","UpdateTime":"2026-12-21 14:37:50","Status":"S","Latitude":-1,"Longitude":-1}
+parsed 7 (live 2)
+  LW | Aldershot GO | 15:32 | LIVE |  | Platform 1
+  LW | Aldershot GO | 16:42 | sched |  | Platform 1
+  LW | Union Station | 16:58 | sched |  | Platform 3
+  LW | Union Station | 15:30 | LIVE | 2 min late | Platform 3
+  LW | Union Station | 16:28 | sched |  | Platform 3
+  LW | West Harbour GO | 16:02 | sched |  | Platform 1
 
 ### BR -> HTTP 200
-Metadata: {"TimeStamp":"2026-12-18 23:48:23","ErrorCode":"200","ErrorMessage":"OK"}
-raw lines: 1; fields: StopCode,LineCode,LineName,ServiceType,DirectionCode,DirectionName,ScheduledDepartureTime,ComputedDepartureTime,DepartureStatus,ScheduledPlatform,ActualPlatform,TripOrder,TripNumber,UpdateTime,Status,Latitude,Longitude
-raw {"StopCode":"BR","LineCode":"GT","LineName":"Kitchener","ServiceType":"T","DirectionCode":"GT   ","DirectionName":"GT - Mount Pleasant GO","ScheduledDepartureTime":"2026-12-19 00:19:00","ComputedDepartureTime":"2026-12-19 00:19:56","DepartureStatus":"E","ScheduledPlatform":"2","ActualPlatform":"","TripOrder":1,"TripNumber":"3539","UpdateTime":"2026-12-18 23:47:48","Status":"M","Latitude":43.680441,"Longitude":-79.474125}
-parsed 1 (live 1)
-  GT | Mount Pleasant GO | 00:19 | LIVE |  | Platform 2
+Metadata: {"TimeStamp":"2026-12-21 15:11:18","ErrorCode":"200","ErrorMessage":"OK"}
+raw lines: 5; fields: StopCode,LineCode,LineName,ServiceType,DirectionCode,DirectionName,ScheduledDepartureTime,ComputedDepartureTime,DepartureStatus,ScheduledPlatform,ActualPlatform,TripOrder,TripNumber,UpdateTime,Status,Latitude,Longitude
+raw {"StopCode":"BR","LineCode":"GT","LineName":"Kitchener","ServiceType":"T","DirectionCode":"GT   ","DirectionName":"GT - Mount Pleasant GO","ScheduledDepartureTime":"2026-12-21 15:19:00","ComputedDepartureTime":"2026-12-21 15:20:56","DepartureStatus":"E","ScheduledPlatform":"2","ActualPlatform":"","TripOrder":1,"TripNumber":"3521","UpdateTime":"2026-12-21 15:10:14","Status":"M","Latitude":43.704225,"Longitude":-79.671624}
+raw {"StopCode":"BR","LineCode":"GT","LineName":"Kitchener","ServiceType":"T","DirectionCode":"GT","DirectionName":"GT - Georgetown GO","ScheduledDepartureTime":"2026-12-21 17:19:00","ComputedDepartureTime":"2026-12-21 17:19:00","DepartureStatus":"E","ScheduledPlatform":"2","ActualPlatform":"","TripOrder":1,"TripNumber":"3625","UpdateTime":"2026-12-21 15:04:01","Status":"S","Latitude":-1,"Longitude":-1}
+raw {"StopCode":"BR","LineCode":"GT","LineName":"Kitchener","ServiceType":"T","DirectionCode":"GT","DirectionName":"GT - Kitchener GO","ScheduledDepartureTime":"2026-12-21 16:57:00","ComputedDepartureTime":"2026-12-21 16:57:00","DepartureStatus":"E","ScheduledPlatform":"2","ActualPlatform":"","TripOrder":2,"TripNumber":"3775","UpdateTime":"2026-12-21 14:52:56","Status":"S","Latitude":-1,"Longitude":-1}
+parsed 5 (live 2)
+  GT | Mount Pleasant GO | 15:20 | LIVE | 1 min late | Platform 2
+  GT | Georgetown GO | 17:19 | sched |  | Platform 2
+  GT | Kitchener GO | 16:57 | sched |  | Platform 2
+  GT | Kitchener GO | 16:19 | sched |  | Platform 2
+  GT | Union Station | 15:54 | LIVE | 2 min late | Platform 2
 
 GO live check OK
