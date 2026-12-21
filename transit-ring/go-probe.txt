@@ -1,8 +1,5 @@
 
 ### https://api.transitous.org/api/v6/stoptimes?stopId=ca-on-Metrolinx-gotransit_UN&n=10 -> 200
-1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | 2026-12-21T20:12:00Z | 2026-12-21T20:12:00Z | false | NO_RT_DATA | 
-1 | Line 1 (Yonge-University) towards Finch Station | 2026-12-21T20:13:00Z | 2026-12-21T20:13:00Z | false | NO_RT_DATA | 
-121 | East - 121 Esplanade-River Towards Hennick Bridgepoint Hospital | 2026-12-21T20:13:00Z | 2026-12-21T20:13:00Z | false | NO_RT_DATA | 
 1 | Line 1 (Yonge-University) towards Finch Station | 2026-12-21T20:16:00Z | 2026-12-21T20:16:00Z | false | NO_RT_DATA | 
 1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | 2026-12-21T20:16:00Z | 2026-12-21T20:16:00Z | false | NO_RT_DATA | 
 114 | East - 114 Queens Quay East towards Carlaw via Ookwemin Minising | 2026-12-21T20:16:00Z | 2026-12-21T20:16:00Z | false | NO_RT_DATA | 
@@ -12,6 +9,8 @@ LW | Union Station GO 15:17 - Aldershot GO 16:26 | 2026-12-21T20:17:00Z | 2026-1
 1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | 2026-12-21T20:20:00Z | 2026-12-21T20:20:00Z | false | NO_RT_DATA | 
 114 | East - 114 Queens Quay East towards Carlaw via Ookwemin Minising | 2026-12-21T20:20:00Z | 2026-12-21T20:20:00Z | false | NO_RT_DATA | 
 510 | North - 510 Spadina towards Spadina Station | 2026-12-21T20:20:00Z | 2026-12-21T20:20:00Z | false | NO_RT_DATA | 
+1 | Line 1 (Yonge-University) towards Finch Station | 2026-12-21T20:24:00Z | 2026-12-21T20:24:00Z | false | NO_RT_DATA | 
+1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | 2026-12-21T20:24:00Z | 2026-12-21T20:24:00Z | false | NO_RT_DATA | 
 
 ### https://api.transitous.org/api/v6/stoptimes?stopId=ca-on-Metrolinx-gotransit_OA&n=10 -> 200
 LW | Oakville GO 15:29 - West Harbour GO 16:09 | 2026-12-21T20:29:00Z | 2026-12-21T20:29:00Z | false | NO_RT_DATA | 
@@ -38,4 +37,4 @@ LW | Mimico GO 17:12 - Niagara Falls GO 19:39 | 2026-12-21T22:12:00Z | 2026-12-2
 LW | Mimico GO 17:27 - Hamilton GO Centre 18:38 | 2026-12-21T22:27:00Z | 2026-12-21T22:27:00Z | false | NO_RT_DATA | 
 LW | Mimico GO 17:27 - Union Station GO 17:45 | 2026-12-21T22:27:00Z | 2026-12-21T22:27:00Z | false | NO_RT_DATA | 
 
-summary {"TTC false NO_RT_DATA":11,"GO Transit false NO_RT_DATA":22}
+summary {"TTC false NO_RT_DATA":10,"GO Transit false NO_RT_DATA":22}
