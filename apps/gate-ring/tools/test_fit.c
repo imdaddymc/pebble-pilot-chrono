@@ -44,8 +44,10 @@ static void two(const char *msg, const char *a, const char *b) {
   // fit_two draws two lines; check where it splits.
   const char *cut = strstr(msg, ": ");
   if (!cut) { cut = strstr(msg, ". "); }
+  int skip = 2;
+  if (!cut) { cut = strstr(msg, " ("); skip = 1; }
   char x[64] = "", y[64] = "";
-  if (cut) { snprintf(x, sizeof(x), "%.*s", (int)(cut - msg), msg); snprintf(y, sizeof(y), "%s", cut + 2); }
+  if (cut) { snprintf(x, sizeof(x), "%.*s", (int)(cut - msg), msg); snprintf(y, sizeof(y), "%s", cut + skip); }
   bool ok = !strcmp(x, a) && !strcmp(y, b);
   if (!ok) { fails++; }
   printf("%s  split %-28s -> [%s] [%s]\n", ok ? "ok  " : "FAIL", msg, x, y);
@@ -57,6 +59,7 @@ int main(void) {
   expect("T1 International", 100, "T1 Intl");
   expect("Delayed 35 min", 80, "Dly 35 min");
   two("AC 856: Gate now E75 (was E73)", "AC 856", "Gate now E75 (was E73)");
+  two("Gate now E75 (was E73)", "Gate now E75", "(was E73)");
   char buf[64] = "06:15 Fort Lauderdale";
   fit_shorten(buf, sizeof(buf), 7, 0, "06:15 FLL", 100);
   if (strcmp(buf, "06:15 FLL")) { fails++; printf("FAIL code fallback: %s\n", buf); } else { puts("ok    code fallback -> 06:15 FLL"); }

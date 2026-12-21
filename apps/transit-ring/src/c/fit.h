@@ -41,7 +41,7 @@ static int fit_half(int y0, int y1, int r, int hints) {
   int h = dy >= r ? 0 : fit_isqrt(r * r - dy * dy);
   if (hints) {
     if ((y0 < 84 && y1 > 60) || (y0 < 200 && y1 > 176)) { if (h > 210 - C) { h = 210 - C; } }
-    if (hints == HINTS_ALL && y0 < 138 && y1 > 122) { if (h > 228 - C) { h = 228 - C; } }
+    if (hints == HINTS_ALL && y0 < 136 && y1 > 124) { if (h > 228 - C) { h = 228 - C; } }
   }
   return h;
 }
@@ -158,7 +158,7 @@ static void fit_draw(GContext *ctx, const char *t, GFont f, GRect r, GTextAlignm
 // One centred line at local y in a box h tall; oy is the layer's top on screen.
 static void fit_center(GContext *ctx, const char *t, GFont f, GFont small, const char *alt, int y, int h, int oy,
                        int r, int hints, GColor c) {
-  int half = fit_half(oy + y + 4, oy + y + h - 2, r, hints);
+  int half = fit_half(oy + y + h / 4, oy + y + h - h / 4, r, hints);   // the ink, not the whole box
   char buf[96];
   snprintf(buf, sizeof(buf), "%s", t);
   GFont use = fit_shorten(buf, sizeof(buf), f, small, alt, half * 2);
@@ -168,7 +168,7 @@ static void fit_center(GContext *ctx, const char *t, GFont f, GFont small, const
 // One left-aligned line starting at x, at most w wide and never past the circle or the hints.
 static void fit_left(GContext *ctx, const char *t, GFont f, GFont small, const char *alt, int x, int y, int w, int h,
                      int oy, int r, int hints, GColor c) {
-  int right = C + fit_half(oy + y + 4, oy + y + h - 2, r, hints);
+  int right = C + fit_half(oy + y + h / 4, oy + y + h - h / 4, r, hints);
   if (x + w > right) { w = right - x; }
   if (w < 0) { w = 0; }
   char buf[96];
@@ -177,16 +177,16 @@ static void fit_left(GContext *ctx, const char *t, GFont f, GFont small, const c
   fit_draw(ctx, buf, use, GRect(x, y + (use != f ? 3 : 0), w, h), GTextAlignmentLeft, c);
 }
 
-// An alert in a box: two lines, split after the first ": ", ". " or " · " rather than inside
+// An alert in a box: two lines, split at the first ": ", ". ", " · " or " (" rather than inside
 // a name, each line fitted to the box. Text with no such break wraps as usual.
 static void fit_two(GContext *ctx, const char *msg, GFont f, GFont small, GRect box, GColor c) {
   char a[64], b[64];
   const char *cut = NULL;
   int skip = 0;
-  const char *seps[] = { ": ", ". ", " \xc2\xb7 " };
-  for (int i = 0; i < 3 && !cut; i++) {
+  const char *seps[] = { ": ", ". ", " \xc2\xb7 ", " (" };
+  for (int i = 0; i < 4 && !cut; i++) {
     cut = strstr(msg, seps[i]);
-    skip = strlen(seps[i]);
+    skip = i == 3 ? 1 : strlen(seps[i]);   // " (was E73)" keeps its bracket
   }
   int lh = box.size.h / 2;
   int room = box.size.w - 8;

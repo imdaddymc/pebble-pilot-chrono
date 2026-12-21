@@ -44,8 +44,10 @@ static void two(const char *msg, const char *a, const char *b) {
   // fit_two draws two lines; check where it splits.
   const char *cut = strstr(msg, ": ");
   if (!cut) { cut = strstr(msg, ". "); }
+  int skip = 2;
+  if (!cut) { cut = strstr(msg, " ("); skip = 1; }
   char x[64] = "", y[64] = "";
-  if (cut) { snprintf(x, sizeof(x), "%.*s", (int)(cut - msg), msg); snprintf(y, sizeof(y), "%s", cut + 2); }
+  if (cut) { snprintf(x, sizeof(x), "%.*s", (int)(cut - msg), msg); snprintf(y, sizeof(y), "%s", cut + skip); }
   bool ok = !strcmp(x, a) && !strcmp(y, b);
   if (!ok) { fails++; }
   printf("%s  split %-28s -> [%s] [%s]\n", ok ? "ok  " : "FAIL", msg, x, y);

@@ -173,10 +173,10 @@ static void draw_ring(GContext *ctx, GRect b, const Flight *f) {
                        (int32_t)TRIG_MAX_ANGLE * secs / RING_SPAN);
 }
 
-static void column(GContext *ctx, int cx, const char *label, const char *value) {
-  text(ctx, label, s_g14, GRect(cx - 32, 114, 64, 18), GTextAlignmentCenter, MUTED);
-  // Values get 60 px each (the columns are 68 apart) so neighbours never touch.
-  text(ctx, value, fit_width(value, s_num30) <= 60 ? s_num30 : s_num20, GRect(cx - 30, 126, 60, 36),
+// The middle column (a time) gets 72 px, the side ones 56, so neighbours never touch.
+static void column(GContext *ctx, int cx, int w, const char *label, const char *value) {
+  text(ctx, label, s_g14, GRect(cx - w / 2, 114, w, 18), GTextAlignmentCenter, MUTED);
+  text(ctx, value, fit_width(value, s_num30) <= w ? s_num30 : s_num20, GRect(cx - w / 2, 126, w, 36),
        GTextAlignmentCenter, INK);
 }
 
@@ -198,14 +198,14 @@ static void draw_flight(GContext *ctx, const Flight *f, const char *eyebrow) {
   if (f->kind == 0) {
     if (f->wait >= 5) { snprintf(third, sizeof(third), "%dm", f->wait); }
     else if (f->wait >= 0) { snprintf(third, sizeof(third), "<5m"); } else { snprintf(third, sizeof(third), "--"); }
-    column(ctx, 62, "GATE", gate);
-    column(ctx, C, "DEP", when);
-    column(ctx, 198, "SEC", third);
+    column(ctx, 60, 56, "GATE", gate);
+    column(ctx, C, 72, "DEP", when);
+    column(ctx, 200, 56, "SEC", third);
   } else {
     snprintf(third, sizeof(third), "%s", f->extra[0] ? f->extra : "--");
-    column(ctx, 62, "GATE", gate);
-    column(ctx, C, "ARR", when);
-    column(ctx, 198, "BAGS", third);
+    column(ctx, 60, 56, "GATE", gate);
+    column(ctx, C, 72, "ARR", when);
+    column(ctx, 200, 56, "BAGS", third);
   }
 
   if (s_banner[0]) {
@@ -242,10 +242,10 @@ static void draw_flight(GContext *ctx, const Flight *f, const char *eyebrow) {
     }
   }
   if (f->kind == 0 && f->extra[0]) {
-    fit_center(ctx, f->extra, s_g14, NULL, NULL, 226, 18, 0, 116, HINTS_NONE, MUTED);
+    fit_center(ctx, f->extra, s_g14, NULL, NULL, 222, 18, 0, 120, HINTS_NONE, MUTED);
   } else if (f->kind == 1 && f->extra[0] && (f->status == ST_LANDED || f->status == ST_ARRIVED)) {
     snprintf(buf, sizeof(buf), "Bags at carousel %s", f->extra);
-    fit_center(ctx, buf, s_g14, NULL, NULL, 226, 18, 0, 116, HINTS_NONE, MUTED);
+    fit_center(ctx, buf, s_g14, NULL, NULL, 222, 18, 0, 120, HINTS_NONE, MUTED);
   }
 }
 
@@ -363,7 +363,7 @@ static void detail_update(Layer *layer, GContext *ctx) {
   eyebrow_of(&s_detail, eb, sizeof(eb), 0, 1);
   draw_flight(ctx, &s_detail, eb);
   if (!s_banner[0] && s_detail_status[0] && !s_detail_loaded) {
-    fit_center(ctx, s_detail_status, s_g14, NULL, NULL, 226, 18, 0, 116, HINTS_NONE, MUTED);
+    fit_center(ctx, s_detail_status, s_g14, NULL, NULL, 222, 18, 0, 120, HINTS_NONE, MUTED);
   }
   graphics_context_set_fill_color(ctx, s_detail.tracked ? FAINT : INK);
   graphics_fill_circle(ctx, HINT_SEL, 4);
