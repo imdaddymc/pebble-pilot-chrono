@@ -10,19 +10,13 @@ RESULT: course outline not found in OpenStreetMap, so it would not appear in the
 == Whistle Bear Golf Club (Cambridge, Ontario) 43.356,-80.255
 outlines near: none
 RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 43.3672,-80.3996 (Whistle Bear Golf)
-outlines near: Grand Valley Golf Course way/68104794 (1171 m) | Whistle Bear Golf way/152133739 (53 m) | ? way/382278772 (593 m)
-outline used: Whistle Bear Golf way/152133739
-18 hole lines (inside outline), 19 greens, 18 pins
-PICKER: no (one course)
-LOOP : 18 holes, par 72, 7302 yd (tee to green centre)
-  1:p4:421 2:p4:372 3:p5:609 4:p4:425 5:p3:244 6:p4:473 7:p4:390 8:p3:179 9:p5:467 10:p4:383 11:p4:419 12:p5:524 13:p4:398 14:p3:239 15:p4:406 16:p5:635 17:p3:214 18:p4:504
+geocoder found no golf course named "Whistle Bear Golf Club"
 
 == Cobble Beach Golf Links (Kemble, Ontario) 44.683,-80.999
 outlines near: none
 RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 44.6684,-80.9185 (Cobble Beach)
-outlines near: Cobble Beach Golf Resort relation/7007016 (727 m)
+retry at geocoded point 44.6689,-80.9341 (Cobble Beach)
+outlines near: Cobble Beach Golf Resort relation/7007016 (736 m)
 outline used: Cobble Beach Golf Resort relation/7007016
 18 hole lines (inside outline), 22 greens, 0 pins
 PICKER: no (one course)
