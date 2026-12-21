@@ -6,7 +6,7 @@ tachymeter ring, bold black numerals, black minute track, date window with arrow
 subdial with a navy centre at 9, plain with a blue/red arc at 6). No brand names or logos.
 
 Defaults: notifications at 12, running seconds on the yellow subdial at 9 (red hand),
-battery at 6. Every subdial can show notifications, seconds, steps, heart rate,
+battery at 6. Every subdial can show notifications, seconds, steps,
 battery or nothing. Battery modes, the notification indicator and install/publish
 steps work exactly as in [Pilot Chrono](../pilot-chrono/README.md).
 

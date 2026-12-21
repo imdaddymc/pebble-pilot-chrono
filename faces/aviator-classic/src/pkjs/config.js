@@ -2,7 +2,6 @@ var DIAL_OPTIONS = [
   { label: 'Running seconds (active mode only)', value: '0' },
   { label: 'Notification indicator (WhatsApp, email, calls)', value: '5' },
   { label: 'Steps today', value: '1' },
-  { label: 'Heart rate', value: '2' },
   { label: 'Battery', value: '3' },
   { label: 'Off', value: '4' }
 ];
@@ -35,7 +34,7 @@ module.exports = [
       },
       {
         type: 'text',
-        defaultValue: 'The notification indicator counts pop-ups (messages, email, calls) since you last looked, and clears when you flick your wrist. To count only WhatsApp, email and calls, turn off the other apps in the Pebble phone app\'s notification settings. Heart rate needs a watch with a heart rate sensor (Pebble 2, Pebble Time 2). On watches without one the dial shows "--".'
+        defaultValue: 'The notification indicator counts pop-ups (messages, email, calls) since you last looked, and clears when you flick your wrist. To count only WhatsApp, email and calls, turn off the other apps in the Pebble phone app\'s notification settings.'
       }
     ]
   },
