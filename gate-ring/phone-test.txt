@@ -42,7 +42,7 @@ Phone side with a fake watch
     security T3 International: Under 5 min
     security T3 USA: Under 5 min incl. US customs
   ok   security lines for both terminals
-    alert: AC 472 gate changed: D51 to Z99
+    alert: AC 472: Gate now Z99 (was D51)
   ok   gate change buzzes the watch
   ok   stop following removes it
 
