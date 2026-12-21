@@ -151,17 +151,19 @@ function board(list, now, terminal, limit) {
 // Priority: cancelled, gate, delay, bags, landed/departed. Boarding is timed by index.js.
 function change(prev, cur) {
   if (!prev || !cur || prev.key !== cur.key) { return ''; }
-  if (cur.raw === 'CAN' && prev.raw !== 'CAN') { return cur.num + ' is cancelled'; }
-  if (cur.gate && prev.gate && cur.gate !== prev.gate) { return cur.num + ' gate changed: ' + prev.gate + ' to ' + cur.gate; }
-  if (cur.gate && !prev.gate) { return cur.num + ' gate ' + cur.gate; }
+  // "AC 856: ..." so the watch can put the flight on one line and the news on the next.
+  var n = cur.num + ': ';
+  if (cur.raw === 'CAN' && prev.raw !== 'CAN') { return n + 'Cancelled'; }
+  if (cur.gate && prev.gate && cur.gate !== prev.gate) { return n + 'Gate now ' + cur.gate + ' (was ' + prev.gate + ')'; }
+  if (cur.gate && !prev.gate) { return n + 'Gate ' + cur.gate; }
   var moved = Math.round((cur.est - prev.est) / 60);
-  if (moved >= 10) { return cur.num + ' now ' + (cur.kind === 0 ? 'leaves ' : 'lands ') + (moved) + ' min later'; }
+  if (moved >= 10) { return n + (cur.kind === 0 ? 'Leaves ' : 'Lands ') + moved + ' min later'; }
   if (moved <= -10 && cur.raw !== 'ARR' && cur.raw !== 'LND' && cur.raw !== 'DEP') {
-    return cur.num + ' now ' + (cur.kind === 0 ? 'leaves ' : 'lands ') + (-moved) + ' min earlier';
+    return n + (cur.kind === 0 ? 'Leaves ' : 'Lands ') + (-moved) + ' min earlier';
   }
-  if (cur.carousel && cur.carousel !== prev.carousel) { return cur.num + ' bags: carousel ' + cur.carousel; }
-  if ((cur.raw === 'LND' || cur.raw === 'ARR') && prev.raw !== 'LND' && prev.raw !== 'ARR') { return cur.num + ' has landed'; }
-  if (cur.raw === 'DEP' && prev.raw !== 'DEP') { return cur.num + ' has departed'; }
+  if (cur.carousel && cur.carousel !== prev.carousel) { return n + 'Bags at carousel ' + cur.carousel; }
+  if ((cur.raw === 'LND' || cur.raw === 'ARR') && prev.raw !== 'LND' && prev.raw !== 'ARR') { return n + 'Landed'; }
+  if (cur.raw === 'DEP' && prev.raw !== 'DEP') { return n + 'Departed'; }
   return '';
 }
 

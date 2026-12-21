@@ -230,7 +230,7 @@ function alerts(mine) {
   mine.forEach(function (s) {
     var line = F.change(snap[s.key], s);
     if (!line && s.kind === 0 && s.board && t >= s.board && t < s.est && s.raw !== 'CAN' && !noticed[s.key]) {
-      line = s.num + ' should be boarding' + (s.gate ? ' at gate ' + s.gate : '');
+      line = s.num + ': Boarding now' + (s.gate ? ' at ' + s.gate : '');
       noticed[s.key] = t;
     }
     if (line) { send({ Type: TYPE.ALERT, Text: line.substring(0, 60), Key: s.key }); }

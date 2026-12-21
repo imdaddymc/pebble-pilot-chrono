@@ -97,7 +97,7 @@ async function unit() {
     check(ac91.city === 'Buenos Aires' && ac91.label === 'Cancelled', 'arrival origin and cancelled label');
     check(F.summarize(arr[1], {}).extra === '7', 'arrival carousel');
     var moved = JSON.parse(JSON.stringify(ac472)); moved.gate = 'D53';
-    check(F.change(s, F.summarize(moved, {})) === 'AC 472 gate changed: D51 to D53', 'gate change alert');
+    check(F.change(s, F.summarize(moved, {})) === 'AC 472: Gate now D53 (was D51)', 'gate change alert');
     var later = JSON.parse(JSON.stringify(ac472)); later.latestTm = '2026-12-19T01:20:00-05:00';
     check(/20 min later/.test(F.change(s, F.summarize(later, {}))), 'delay grows alert');
     check(F.securityWait(fixtures.wait, 'T1', 'INTL') === 7, 'security wait T1 international = 7 min');
@@ -168,7 +168,7 @@ async function phone() {
     await until(function () { return inbox.some(function (m) { return m.Type === 5; }); }, 5000);
     var al = take().filter(function (m) { return m.Type === 5; });
     al.forEach(function (m) { console.log('    alert: ' + m.Text); });
-    check(al.some(function (m) { return /gate changed/.test(m.Text) && m.Key === pick.key; }), 'gate change buzzes the watch');
+    check(al.some(function (m) { return /Gate now/.test(m.Text) && m.Key === pick.key; }), 'gate change buzzes the watch');
     fixed = t0;
     cmd(4, 0, pick.key);
     await until(function () { return inbox.some(function (m) { return m.Type === 2; }); }, 5000);

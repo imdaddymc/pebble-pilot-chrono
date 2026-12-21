@@ -30,6 +30,8 @@ enum { KIND_BUS, KIND_STREETCAR, KIND_SUBWAY, KIND_RAIL, KIND_OTHER, KIND_WALK, 
 #define ACCENT GColorPictonBlue
 #define BAND   GColorCobaltBlue
 
+#include "fit.h"
+
 typedef struct { char name[41]; char sub[32]; } Stop;
 typedef struct { char route[7]; char to[31]; char sub[25]; int32_t epoch; bool live; int8_t delay; GColor colour; int kind; } Dep;
 typedef struct { char title[31]; char sub[32]; } Place;
@@ -254,10 +256,16 @@ static void stop_update(Layer *layer, GContext *ctx) {
     return;
   }
   Stop *st = &s_stops[s_stop];
-  char eyebrow[48];
-  snprintf(eyebrow, sizeof(eyebrow), "%d of %d  \xc2\xb7  %s", s_stop + 1, s_stop_count, st->sub);
-  text(ctx, eyebrow, s_g14b, GRect(40, 24 + dy, W - 80, 18), GTextAlignmentCenter, ACCENT);
-  text(ctx, st->name, s_g18b, GRect(44, 40 + dy, W - 88, 44), GTextAlignmentCenter, INK);
+  // Departure dots ride the ring (out to radius 114), so text stays inside radius 112.
+  char eyebrow[48], short_eb[32], sub[32];
+  snprintf(eyebrow, sizeof(eyebrow), "%d/%d \xc2\xb7 %s", s_stop + 1, s_stop_count, st->sub);
+  snprintf(sub, sizeof(sub), "%s", st->sub);
+  char *dot = strstr(sub, " \xc2\xb7");
+  if (dot) { *dot = 0; }   // "60 m · Streetcar" -> "60 m" when the header is tight
+  snprintf(short_eb, sizeof(short_eb), "%d/%d \xc2\xb7 %s", s_stop + 1, s_stop_count, sub);
+  fit_center(ctx, eyebrow, s_g14b, NULL, short_eb, 28 + dy, 18, 0, 112, HINTS_NONE, ACCENT);
+  fit_center(ctx, st->name, s_g18b, s_g14b, NULL, 44 + dy, 24, 0, 112, HINTS_ARROWS, INK);
+  dy += 4;
 
   int first = -1;
   if (s_dep_stop == s_stop) {
@@ -275,7 +283,7 @@ static void stop_update(Layer *layer, GContext *ctx) {
   chip(ctx, d->route, d->colour, d->kind, s_route28, C, 102 + dy, 34);
   char to[40];
   snprintf(to, sizeof(to), "to %s", d->to);
-  text(ctx, to, s_g18b, GRect(40, 119 + dy, W - 80, 22), GTextAlignmentCenter, INK);
+  fit_center(ctx, to, s_g18b, s_g14b, NULL, 119 + dy, 22, 0, 112, HINTS_ALL, INK);
 
   int m = mins_until(d->epoch);
   if (m == 0) {
@@ -301,16 +309,16 @@ static void stop_update(Layer *layer, GContext *ctx) {
   for (int i = first + 1; i < s_dep_count && shown < 2; i++) {
     char one[24];
     int mm = mins_until(s_deps[i].epoch);
-    snprintf(one, sizeof(one), "%s%s %d'", shown ? "   " : "", s_deps[i].route, mm);
+    snprintf(one, sizeof(one), "%s%s %dm", shown ? " \xc2\xb7 " : "", s_deps[i].route, mm);
     strncat(next, one, sizeof(next) - strlen(next) - 1);
     shown++;
   }
   if (d->live && d->delay >= 2) {
     char late[32];
     snprintf(late, sizeof(late), "%d min late", d->delay);
-    text(ctx, late, s_g18b, GRect(50, 198 + dy, W - 100, 22), GTextAlignmentCenter, GColorChromeYellow);
+    fit_center(ctx, late, s_g18b, s_g14b, NULL, 198 + dy, 22, 0, 112, HINTS_NONE, GColorChromeYellow);
   } else if (shown) {
-    text(ctx, next, s_g18b, GRect(50, 198 + dy, W - 100, 22), GTextAlignmentCenter, MUTED);
+    fit_center(ctx, next, s_g18b, s_g14b, NULL, 198 + dy, 22, 0, 112, HINTS_NONE, MUTED);
   }
   hints(ctx, s_stop > 0, s_stop + 1 < s_stop_count, true);
 }
@@ -369,13 +377,13 @@ static void list_base_draw(Layer *layer, GContext *ctx) {
   graphics_fill_rect(ctx, b, 0, GCornerNone);
   char eyebrow[48], title[48];
   l->head(eyebrow, sizeof(eyebrow), title, sizeof(title));
-  centered(ctx, eyebrow, s_g14b, 20, 18, ACCENT);
-  text(ctx, title, s_g18b, GRect(46, 35, W - 92, 24), GTextAlignmentCenter, INK);
+  fit_center(ctx, eyebrow, s_g14b, NULL, NULL, 20, 18, 0, 122, HINTS_NONE, ACCENT);
+  fit_center(ctx, title, s_g18b, s_g14b, NULL, 35, 24, 0, 122, HINTS_NONE, INK);
   if (l->count() == 0) {
     centered(ctx, l->empty(), s_g24b, 96, 80, MUTED);
     return;
   }
-  if (l->footer) { text(ctx, l->footer, s_g14, GRect(64, 202, W - 128, 34), GTextAlignmentCenter, MUTED); }
+  if (l->footer) { fit_center(ctx, l->footer, s_g14, NULL, NULL, 206, 18, 0, 116, HINTS_ARROWS, MUTED); }
 }
 
 static int row_center(List *l, int i) {
@@ -398,7 +406,7 @@ static void list_rows_draw(Layer *layer, GContext *ctx) {
     l->row(i, &r);
     row_line(&r, line, sizeof(line));
     int y = row_center(l, i) - ROWS_Y - 13;
-    centered(ctx, line, s_g18b, y, 24, MUTED);
+    fit_center(ctx, line, s_g18b, NULL, NULL, y, 24, ROWS_Y, 118, HINTS_ARROWS, MUTED);
   }
 }
 
@@ -417,7 +425,7 @@ static void list_band_draw(Layer *layer, GContext *ctx) {
     int cy = row_center(l, i) - BAND_Y;
     if (i != l->sel) {
       row_line(&r, line, sizeof(line));
-      centered(ctx, line, s_g18b, cy - 13, 24, GColorWhite);
+      fit_center(ctx, line, s_g18b, NULL, NULL, cy - 13, 24, BAND_Y, 118, HINTS_ARROWS, GColorWhite);
       continue;
     }
     int x = 30, w = W - 60;
@@ -427,12 +435,19 @@ static void list_band_draw(Layer *layer, GContext *ctx) {
       x = 34 + cw + 8;
       w = W - 26 - x;
     }
-    GTextAlignment a = x > 30 ? GTextAlignmentLeft : GTextAlignmentCenter;
-    if (r.sub[0]) {
-      text(ctx, r.title, s_g18b, GRect(x, cy - 26, w, 24), a, GColorWhite);
-      text(ctx, r.sub, s_g18, GRect(x, cy - 4, w, 24), a, GColorWhite);
+    int hints = l->select ? HINTS_ALL : HINTS_ARROWS;
+    if (x > 30) {
+      if (r.sub[0]) {
+        fit_left(ctx, r.title, s_g18b, s_g14b, NULL, x, cy - 26, w, 24, BAND_Y, 118, hints, GColorWhite);
+        fit_left(ctx, r.sub, s_g18, s_g14, NULL, x, cy - 4, w, 24, BAND_Y, 118, hints, GColorWhite);
+      } else {
+        fit_left(ctx, r.title, s_g24b, s_g18b, NULL, x, cy - 17, w, 30, BAND_Y, 118, hints, GColorWhite);
+      }
+    } else if (r.sub[0]) {
+      fit_center(ctx, r.title, s_g18b, s_g14b, NULL, cy - 26, 24, BAND_Y, 118, hints, GColorWhite);
+      fit_center(ctx, r.sub, s_g18, s_g14, NULL, cy - 4, 24, BAND_Y, 118, hints, GColorWhite);
     } else {
-      text(ctx, r.title, s_g24b, GRect(x, cy - 17, w, 30), a, GColorWhite);
+      fit_center(ctx, r.title, s_g24b, s_g18b, NULL, cy - 17, 30, BAND_Y, 118, hints, GColorWhite);
     }
   }
 }
@@ -707,7 +722,7 @@ static void step_update(Layer *layer, GContext *ctx) {
   Step *s = &s_steps[s_step];
   int dy = s_step_slide.value;
   char eyebrow[32];
-  snprintf(eyebrow, sizeof(eyebrow), s_following ? "%d OF %d \xc2\xb7 FOLLOWING" : "STEP %d OF %d",
+  snprintf(eyebrow, sizeof(eyebrow), s_following ? "%d/%d \xc2\xb7 FOLLOWING" : "STEP %d/%d",
            s_step + 1, s_step_count);
   centered(ctx, eyebrow, s_g14b, 26 + dy, 18, ACCENT);
 
@@ -724,10 +739,11 @@ static void step_update(Layer *layer, GContext *ctx) {
     // What the phone just noticed (at the stop, get off next...), in a band over the details.
     GColor bg = s_banner_alert == ALERT_GET_OFF_NEXT ? GColorChromeYellow : ACCENT;
     graphics_context_set_fill_color(ctx, bg);
-    graphics_fill_rect(ctx, GRect(46, 146, W - 92, 48), 8, GCornersAll);
-    text(ctx, s_banner, s_g18b, GRect(50, 147, W - 100, 46), GTextAlignmentCenter, GColorBlack);
+    // Left of the down arrow, two lines split between the place and the news.
+    graphics_fill_rect(ctx, GRect(46, 146, 162, 48), 8, GCornersAll);
+    fit_two(ctx, s_banner, s_g18b, s_g14b, GRect(46, 146, 162, 48), GColorBlack);
   } else {
-    text(ctx, s->sub, s_g18, GRect(40, 148 + dy, W - 80, 44), GTextAlignmentCenter, MUTED);
+    text(ctx, s->sub, s_g18, GRect(46, 148 + dy, 164, 44), GTextAlignmentCenter, MUTED);
   }
 
   char clk[8], when[32];
@@ -740,11 +756,20 @@ static void step_update(Layer *layer, GContext *ctx) {
     snprintf(late, sizeof(late), " \xc2\xb7 +%d", s->delay);
     strncat(when, late, sizeof(when) - strlen(when) - 1);
   }
-  int ww = text_width(when, s_g18b);
-  centered(ctx, when, s_g18b, 196 + dy, 24, s->live || s->kind == KIND_WALK || s->kind == KIND_ARRIVE ? INK : MUTED);
+  // The line and its live mark (22 px) share the width the circle has down here.
+  int mark = s->live ? 22 : 0;
+  int room = 2 * fit_half(200 + dy, 218 + dy, 114, HINTS_NONE) - mark;
+  if (text_width(when, s_g18b) > room) { fit_replace(when, " in ", " ", false); }      // "05:03 · 14 min · +2"
+  if (text_width(when, s_g18b) > room) { fit_replace(when, " min", "m", false); }      // "05:03 · 14m · +2"
+  GFont wf = text_width(when, s_g18b) <= room ? s_g18b : s_g14b;
+  int ww = text_width(when, wf);
+  if (ww > room) { ww = room; }
+  int x0 = C - (ww + mark) / 2;
+  GColor wc = s->live || s->kind == KIND_WALK || s->kind == KIND_ARRIVE ? INK : MUTED;
+  text(ctx, when, wf, GRect(x0 + mark, 196 + dy + (wf == s_g18b ? 0 : 3), ww + 2, 24), GTextAlignmentLeft, wc);
   // A ride step tracked live gets the signal mark; one still on the timetable says so.
-  if (s->live) { live_mark(ctx, C - ww / 2 - 16, 212 + dy, ACCENT); }
-  else if (s->kind != KIND_WALK && s->kind != KIND_ARRIVE) { centered(ctx, "timetable", s_g14, 216 + dy, 18, MUTED); }
+  if (s->live) { live_mark(ctx, x0 + 10, 212 + dy, ACCENT); }
+  else if (s->kind != KIND_WALK && s->kind != KIND_ARRIVE) { centered(ctx, "sched", s_g14, 216 + dy, 18, MUTED); }
   hints(ctx, s_step > 0, s_step + 1 < s_step_count, false);
 }
 

@@ -26,6 +26,9 @@ jobs:
 
       - uses: astral-sh/setup-uv@v6
 
+      - name: Text-fit tests (abbreviations, round-screen widths)
+        run: gcc -Wall -Wno-unused-function -I src/c tools/test_fit.c -o /tmp/test_fit && /tmp/test_fit
+
       - name: Phone-side tests (saved Pearson samples)
         run: node tools/test_phone.js 2>&1 | tee phone-test.txt; exit ${PIPESTATUS[0]}
 

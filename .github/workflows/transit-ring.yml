@@ -40,6 +40,9 @@ jobs:
       - name: Trip mode simulation
         run: node tools/test_trip.js
 
+      - name: Text-fit tests (abbreviations, round-screen widths)
+        run: gcc -Wall -Wno-unused-function -I src/c tools/test_fit.c -o /tmp/test_fit && /tmp/test_fit
+
       - name: Phone-side tests
         if: hashFiles('apps/transit-ring/tools/test_phone.js') != ''
         continue-on-error: true

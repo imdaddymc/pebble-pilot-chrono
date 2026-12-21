@@ -30,6 +30,8 @@ enum { ST_UNKNOWN, ST_ONTIME, ST_EARLY, ST_DELAYED, ST_CANCELLED, ST_DEPARTED, S
 #define ACCENT GColorPictonBlue
 #define BAND   GColorCobaltBlue
 
+#include "fit.h"
+
 typedef struct {
   char key[24], num[10], city[31], code[5], label[24], term[4], gate[8], extra[28];
   int32_t sched, est, board, closes;
@@ -172,17 +174,22 @@ static void draw_ring(GContext *ctx, GRect b, const Flight *f) {
 }
 
 static void column(GContext *ctx, int cx, const char *label, const char *value) {
-  text(ctx, label, s_g14, GRect(cx - 40, 114, 80, 18), GTextAlignmentCenter, MUTED);
-  text(ctx, value, s_num30, GRect(cx - 42, 126, 84, 36), GTextAlignmentCenter, INK);
+  text(ctx, label, s_g14, GRect(cx - 32, 114, 64, 18), GTextAlignmentCenter, MUTED);
+  // Values get 60 px each (the columns are 68 apart) so neighbours never touch.
+  text(ctx, value, fit_width(value, s_num30) <= 60 ? s_num30 : s_num20, GRect(cx - 30, 126, 60, 36),
+       GTextAlignmentCenter, INK);
 }
 
 static void draw_flight(GContext *ctx, const Flight *f, const char *eyebrow) {
   char buf[48];
-  centered(ctx, eyebrow, s_g14b, 18, 18, ACCENT);
+  fit_center(ctx, eyebrow, s_g14b, NULL, NULL, 18, 18, 0, 118, HINTS_NONE, ACCENT);
   text(ctx, f->num, s_num30, GRect(40, 30, W - 80, 36), GTextAlignmentCenter, INK);
-  if (f->code[0]) { snprintf(buf, sizeof(buf), "%s %s %s", f->kind == 0 ? "to" : "from", f->city, f->code); }
-  else { snprintf(buf, sizeof(buf), "%s %s", f->kind == 0 ? "to" : "from", f->city); }
-  text(ctx, buf, s_g18, GRect(36, 64, W - 72, 22), GTextAlignmentCenter, MUTED);
+  char alt[16] = "";
+  if (f->code[0]) {
+    snprintf(buf, sizeof(buf), "%s %s %s", f->kind == 0 ? "to" : "from", f->city, f->code);
+    snprintf(alt, sizeof(alt), "%s %s", f->kind == 0 ? "to" : "from", f->code);   // long city: the airport code
+  } else { snprintf(buf, sizeof(buf), "%s %s", f->kind == 0 ? "to" : "from", f->city); }
+  fit_center(ctx, buf, s_g18, NULL, alt, 64, 22, 0, 116, HINTS_ALL, MUTED);
   if (f->label[0]) { pill(ctx, f->label, f->colour, 98); }
 
   char gate[8], when[8], third[8];
@@ -190,21 +197,25 @@ static void draw_flight(GContext *ctx, const Flight *f, const char *eyebrow) {
   fmt_clock(when, sizeof(when), f->est);
   if (f->kind == 0) {
     if (f->wait >= 5) { snprintf(third, sizeof(third), "%dm", f->wait); }
-    else if (f->wait >= 0) { snprintf(third, sizeof(third), "0-5m"); } else { snprintf(third, sizeof(third), "--"); }
-    column(ctx, 66, "GATE", gate);
-    column(ctx, C, "DEPARTS", when);
-    column(ctx, 194, "SECURITY", third);
+    else if (f->wait >= 0) { snprintf(third, sizeof(third), "<5m"); } else { snprintf(third, sizeof(third), "--"); }
+    column(ctx, 62, "GATE", gate);
+    column(ctx, C, "DEP", when);
+    column(ctx, 198, "SEC", third);
   } else {
     snprintf(third, sizeof(third), "%s", f->extra[0] ? f->extra : "--");
-    column(ctx, 66, "GATE", gate);
-    column(ctx, C, "ARRIVES", when);
-    column(ctx, 194, "BAGS", third);
+    column(ctx, 62, "GATE", gate);
+    column(ctx, C, "ARR", when);
+    column(ctx, 198, "BAGS", third);
   }
 
   if (s_banner[0]) {
+    // The alert takes the countdown's place, in a box left of the down arrow.
+    const char *msg = s_banner;
+    size_t nl = strlen(f->num);
+    if (nl && strncmp(msg, f->num, nl) == 0 && msg[nl] == ':') { msg += nl + 1; while (*msg == ' ') { msg++; } }
     graphics_context_set_fill_color(ctx, BAND);
-    graphics_fill_rect(ctx, GRect(0, 164, W, 54), 0, GCornerNone);
-    text(ctx, s_banner, s_g18b, GRect(36, 166, W - 72, 50), GTextAlignmentCenter, GColorWhite);
+    graphics_fill_rect(ctx, GRect(44, 166, 164, 48), 8, GCornersAll);
+    fit_two(ctx, msg, s_g18b, s_g14b, GRect(44, 166, 164, 48), GColorWhite);
   } else {
     Phase p = phase_of(f);
     if (p.countdown) {
@@ -215,20 +226,31 @@ static void draw_flight(GContext *ctx, const Flight *f, const char *eyebrow) {
       if (is_min) { text(ctx, "min", s_g18b, GRect(C + w / 2 + 4, 182, 40, 22), GTextAlignmentLeft, MUTED); }
       centered(ctx, p.label, s_g18, 204, 22, INK);
     } else if (p.big) {
-      centered(ctx, p.big, s_g24b, 170, 30, f->status == ST_CANCELLED || f->status == ST_DIVERTED ? f->colour : INK);
-      if (p.label[0]) { centered(ctx, p.label, s_g18, 200, 22, MUTED); }
+      // The pill already says "Landed" or "Departed", so say when instead of repeating it.
+      const char *big = p.big;
+      char ago[32];
+      bool done = f->status == ST_LANDED || f->status == ST_ARRIVED || f->status == ST_DEPARTED;
+      int secs = now_s() - f->est;
+      if (done && f->est && secs >= 0) {
+        if (secs < 3600) { snprintf(ago, sizeof(ago), "%s %d min ago", p.big, (secs + 30) / 60); }
+        else { char clk[8]; fmt_clock(clk, sizeof(clk), f->est); snprintf(ago, sizeof(ago), "%s at %s", p.big, clk); }
+        big = ago;
+      }
+      fit_center(ctx, big, s_g24b, s_g18b, NULL, 170, 30, 0, 116, HINTS_ARROWS,
+                 f->status == ST_CANCELLED || f->status == ST_DIVERTED ? f->colour : INK);
+      if (p.label[0]) { fit_center(ctx, p.label, s_g18, s_g14, NULL, 200, 22, 0, 116, HINTS_ARROWS, MUTED); }
     }
   }
   if (f->kind == 0 && f->extra[0]) {
-    text(ctx, f->extra, s_g14, GRect(58, 226, W - 116, 18), GTextAlignmentCenter, MUTED);
+    fit_center(ctx, f->extra, s_g14, NULL, NULL, 226, 18, 0, 116, HINTS_NONE, MUTED);
   } else if (f->kind == 1 && f->extra[0] && (f->status == ST_LANDED || f->status == ST_ARRIVED)) {
     snprintf(buf, sizeof(buf), "Bags at carousel %s", f->extra);
-    text(ctx, buf, s_g14, GRect(58, 226, W - 116, 18), GTextAlignmentCenter, MUTED);
+    fit_center(ctx, buf, s_g14, NULL, NULL, 226, 18, 0, 116, HINTS_NONE, MUTED);
   }
 }
 
 static void eyebrow_of(const Flight *f, char *buf, size_t n, int i, int count) {
-  const char *k = f->kind == 0 ? "DEPARTURE" : "ARRIVAL";
+  const char *k = f->kind == 0 ? "DEP" : "ARR";
   if (count > 1) { snprintf(buf, n, "%s \xc2\xb7 %s \xc2\xb7 %d/%d", k, f->term, i + 1, count); }
   else { snprintf(buf, n, "%s \xc2\xb7 %s", k, f->term); }
 }
@@ -267,7 +289,7 @@ static void card_update(Layer *layer, GContext *ctx) {
     centered(ctx, s_mine_loaded ? "No flights yet" : "Your flights", s_g24b, 74, 30, INK);
     text(ctx, s_mine_loaded ? s_mine_status : "Checking Pearson...", s_g18, GRect(44, 108, W - 88, 70), GTextAlignmentCenter, MUTED);
     text(ctx, "Select: departures, arrivals and security lines", s_g14, GRect(56, 184, W - 112, 40), GTextAlignmentCenter, MUTED);
-    if (s_banner[0]) { centered(ctx, s_banner, s_g18b, 150, 30, ACCENT); }
+    if (s_banner[0]) { fit_center(ctx, s_banner, s_g18b, s_g14b, NULL, 150, 30, 0, 116, HINTS_ALL, ACCENT); }
     graphics_context_set_fill_color(ctx, INK);
     graphics_fill_circle(ctx, HINT_SEL, 4);
     return;
@@ -341,7 +363,7 @@ static void detail_update(Layer *layer, GContext *ctx) {
   eyebrow_of(&s_detail, eb, sizeof(eb), 0, 1);
   draw_flight(ctx, &s_detail, eb);
   if (!s_banner[0] && s_detail_status[0] && !s_detail_loaded) {
-    text(ctx, s_detail_status, s_g14, GRect(58, 226, W - 116, 18), GTextAlignmentCenter, MUTED);
+    fit_center(ctx, s_detail_status, s_g14, NULL, NULL, 226, 18, 0, 116, HINTS_NONE, MUTED);
   }
   graphics_context_set_fill_color(ctx, s_detail.tracked ? FAINT : INK);
   graphics_fill_circle(ctx, HINT_SEL, 4);
@@ -395,7 +417,7 @@ static void show_detail(const Flight *from_board) {
 #define ROWS_Y 62
 #define ROWS_H 136
 
-typedef struct { char title[49]; char sub[49]; char chip[10]; GColor colour; } Row;
+typedef struct { char title[49]; char sub[49]; char chip[10]; char alt[24]; GColor colour; } Row;   // alt: title if too long
 
 typedef struct {
   Window *win;
@@ -421,33 +443,38 @@ static void list_base_draw(Layer *layer, GContext *ctx) {
   graphics_fill_rect(ctx, b, 0, GCornerNone);
   char eyebrow[48], title[48];
   l->head(eyebrow, sizeof(eyebrow), title, sizeof(title));
-  centered(ctx, eyebrow, s_g14b, 20, 18, ACCENT);
-  text(ctx, title, s_g18b, GRect(46, 35, W - 92, 24), GTextAlignmentCenter, INK);
+  fit_center(ctx, eyebrow, s_g14b, NULL, NULL, 20, 18, 0, 122, HINTS_NONE, ACCENT);
+  fit_center(ctx, title, s_g18b, NULL, NULL, 35, 24, 0, 122, HINTS_NONE, INK);
   if (l->count() == 0) {
     text(ctx, l->empty(), s_g24b, GRect(40, 96, W - 80, 80), GTextAlignmentCenter, MUTED);
     return;
   }
-  if (l->footer) { text(ctx, l->footer, s_g14, GRect(64, 202, W - 128, 34), GTextAlignmentCenter, MUTED); }
+  if (l->footer) { fit_center(ctx, l->footer, s_g14, NULL, NULL, 206, 18, 0, 116, HINTS_ARROWS, MUTED); }
 }
 
 static int row_center(List *l, int i) { return BAND_Y + BAND_H / 2 + (i - l->sel) * ROW_PITCH; }
 
-static void row_line(Row *r, char *buf, size_t n) {
-  if (r->chip[0]) { snprintf(buf, n, "%s  %s", r->chip, r->title); }
-  else { snprintf(buf, n, "%s", r->title); }
+static void row_line(Row *r, char *buf, size_t n, char *alt, size_t an) {
+  if (r->chip[0]) {
+    snprintf(buf, n, "%s  %s", r->chip, r->title);
+    if (r->alt[0]) { snprintf(alt, an, "%s  %s", r->chip, r->alt); } else { alt[0] = 0; }
+  } else {
+    snprintf(buf, n, "%s", r->title);
+    snprintf(alt, an, "%s", r->alt);
+  }
 }
 
 static void list_rows_draw(Layer *layer, GContext *ctx) {
   List *l = list_of(layer);
   int n = l->count();
   Row r;
-  char line[64];
+  char line[64], alt[40];
   for (int i = l->sel - 2; i <= l->sel + 2; i++) {
     if (i < 0 || i >= n || i == l->sel) { continue; }
     memset(&r, 0, sizeof(r));
     l->row(i, &r);
-    row_line(&r, line, sizeof(line));
-    centered(ctx, line, s_g18b, row_center(l, i) - ROWS_Y - 13, 24, MUTED);
+    row_line(&r, line, sizeof(line), alt, sizeof(alt));
+    fit_center(ctx, line, s_g18b, NULL, alt, row_center(l, i) - ROWS_Y - 13, 24, ROWS_Y, 118, HINTS_ARROWS, MUTED);
   }
 }
 
@@ -469,12 +496,19 @@ static void list_band_draw(Layer *layer, GContext *ctx) {
     x = 30 + cw + 8;
     w = W - 26 - x;
   }
-  GTextAlignment a = x > 30 ? GTextAlignmentLeft : GTextAlignmentCenter;
-  if (r.sub[0]) {
-    text(ctx, r.title, s_g18b, GRect(x, cy - 26, w, 24), a, GColorWhite);
-    text(ctx, r.sub, s_g18, GRect(x, cy - 4, w, 24), a, GColorWhite);
+  int hints = l->select ? HINTS_ALL : HINTS_ARROWS;
+  if (x > 30) {
+    if (r.sub[0]) {
+      fit_left(ctx, r.title, s_g18b, NULL, r.alt, x, cy - 26, w, 24, BAND_Y, 118, hints, GColorWhite);
+      fit_left(ctx, r.sub, s_g18, s_g14, NULL, x, cy - 4, w, 24, BAND_Y, 118, hints, GColorWhite);
+    } else {
+      fit_left(ctx, r.title, s_g24b, s_g18b, r.alt, x, cy - 17, w, 30, BAND_Y, 118, hints, GColorWhite);
+    }
+  } else if (r.sub[0]) {
+    fit_center(ctx, r.title, s_g18b, NULL, r.alt, cy - 26, 24, BAND_Y, 118, hints, GColorWhite);
+    fit_center(ctx, r.sub, s_g18, s_g14, NULL, cy - 4, 24, BAND_Y, 118, hints, GColorWhite);
   } else {
-    text(ctx, r.title, s_g24b, GRect(x, cy - 17, w, 30), a, GColorWhite);
+    fit_center(ctx, r.title, s_g24b, s_g18b, r.alt, cy - 17, 30, BAND_Y, 118, hints, GColorWhite);
   }
 }
 
@@ -620,6 +654,7 @@ static void board_row(int i, Row *r) {
   snprintf(r->chip, sizeof(r->chip), "%s", f->num);
   r->colour = f->colour;
   snprintf(r->title, sizeof(r->title), "%s %s", when, f->city);
+  if (f->code[0]) { snprintf(r->alt, sizeof(r->alt), "%s %s", when, f->code); }
   if (f->gate[0]) { snprintf(r->sub, sizeof(r->sub), "%s %s \xc2\xb7 %s", f->term, f->gate, f->label); }
   else { snprintf(r->sub, sizeof(r->sub), "%s \xc2\xb7 %s", f->term, f->label); }
 }
@@ -825,14 +860,15 @@ static void demo_fill(void) {
   s_mine_count = 3;
   s_mine_loaded = true;
   const char *nums[] = { "AC 472", "PD 225", "WS 627", "AA 2589", "AC 8448", "UA 1062" };
-  const char *cities[] = { "Ottawa", "Thunder Bay", "Calgary", "Miami", "Ottawa", "Houston" };
+  const char *cities[] = { "Ottawa", "Thunder Bay", "Fort Lauderdale", "Miami", "Ottawa", "Houston" };
+  const char *codes[] = { "YOW", "YQT", "FLL", "MIA", "YOW", "IAH" };
   const char *labels[] = { "Delayed 30 min", "On time", "On time", "Cancelled", "Delayed 25 min", "On time" };
   const int cols[] = { 0xFFAA00, 0x00AA55, 0x00AA55, 0xFF0055, 0xFFAA00, 0x00AA55 };
   const int sts[] = { ST_DELAYED, ST_ONTIME, ST_ONTIME, ST_CANCELLED, ST_DELAYED, ST_ONTIME };
   const char *terms[] = { "T1", "T3", "T3", "T3", "T1", "T1" };
   const char *gates[] = { "D51", "C41", "B20", "A11", "D7", "F98" };
   for (int i = 0; i < 6; i++) {
-    demo_flight(&s_board[i], nums[i], cities[i], "", 0, sts[i], labels[i], cols[i], terms[i], gates[i], 20 + i * 9, 30, "", 4);
+    demo_flight(&s_board[i], nums[i], cities[i], codes[i], 0, sts[i], labels[i], cols[i], terms[i], gates[i], 20 + i * 9, 30, "", 4);
   }
   s_board_count = 6;
   const char *st[] = { "T1 Canada", "T1 USA", "T1 International", "T3 Canada", "T3 USA", "T3 International" };
@@ -849,7 +885,7 @@ static void demo_tap(AccelAxisType axis, int32_t dir) {
   s_demo_screen++;
   switch (s_demo_screen) {
     case 1: s_mine_sel = 1; layer_mark_dirty(s_card_layer); break;
-    case 2: s_mine_sel = 0; banner("AC 856 gate changed: E73 to E75", 60); break;
+    case 2: s_mine_sel = 0; banner("AC 856: Gate now E75 (was E73)", 60); break;
     case 3: banner_clear(NULL); s_mine_sel = 2; layer_mark_dirty(s_card_layer); break;
     case 4: show_menu(); break;
     case 5: s_board_kind = 0; list_open(&s_board_list); s_board_list.sel = 1; list_dirty(&s_board_list); break;
@@ -872,7 +908,7 @@ static void init(void) {
 
   s_menu = (List){ .count = menu_count, .row = menu_row, .head = menu_head, .empty = menu_empty, .select = menu_select };
   s_board_list = (List){ .count = board_count, .row = board_row, .head = board_head, .empty = board_empty,
-                         .footer = "Hold Select: change terminal", .select = board_select, .long_select = board_long };
+                         .footer = "Hold Select for terminal", .select = board_select, .long_select = board_long };
   s_sec_list = (List){ .count = sec_count, .row = sec_row, .head = sec_head, .empty = sec_empty };
   list_init(&s_menu);
   list_init(&s_board_list);
