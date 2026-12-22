@@ -39,5 +39,16 @@ var fix0 = { lat: A.lat, lon: A.lon, speed: 0 };
 });
 var want2 = [T.ALERT.ON_BOARD, T.ALERT.GET_OFF_NEXT, T.ALERT.OFF];
 var ok2 = JSON.stringify(got2) === JSON.stringify(want2);
+// Platforms on boarding steps (GO): shown when known, kept when the line is cut, absent otherwise.
+var subs = [
+  [T.stepSub({ sub: 'Board at Union Stn', platform: '5' }, 48), 'Board at Union Stn · Platform 5'],
+  [T.stepSub({ sub: 'Board at Union Stn' }, 48), 'Board at Union Stn'],
+  [T.stepSub({ sub: 'Board at Exhibition GO Station Bus Loop East Side', platform: '12' }, 40).slice(-14), ' · Platform 12']
+];
+var ok3 = subs.every(function (p) { return p[0] === p[1]; });
+if (!ok3) { console.log('stepSub FAILED ' + JSON.stringify(subs)); }
+var picked = T.matchRide({ route: 'LW', planned: 1000 }, [{ route: 'LW', epoch: 1060, live: false, platform: '7' }]);
+ok3 = ok3 && picked && picked.platform === '7';
+ok = ok && ok3;
 console.log(ok && ok2 ? 'Trip mode checks passed' : 'Trip mode checks FAILED ' + JSON.stringify(got) + ' ' + JSON.stringify(got2));
 process.exit(ok && ok2 ? 0 : 1);

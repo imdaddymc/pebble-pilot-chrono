@@ -418,6 +418,7 @@ function legsToSteps(legs, end) {
                  stopId: l.from && l.from.stopId, stopName: l.from && l.from.name, trip: l.tripShortName || '', at: pt(l.from),
                  title: (kind === KIND.SUBWAY ? 'Line ' + r : r + (l.routeLongName ? ' ' + l.routeLongName : '')) +
                         (head ? ' to ' + head : ''),
+                 platform: (l.from && (l.from.track || l.from.scheduledTrack)) || '',
                  sub: 'Board at ' + shortName(baseName(l.from && l.from.name)) },
                { kind: kind, route: r, colour: colourFor(r, kind, l.routeColor, ttc), epoch: t1, alight: true,
                  at: pt(l.to), from: pt(l.from), stopName: toName,
@@ -519,6 +520,16 @@ function update(t, fix, nowS) {
 }
 
 // The live departure that is the planned ride: same route, closest to the planned time.
+// A step's second line for the watch, with the platform when one is known:
+// "Board at Union Stn · Platform 5". The platform is kept even when the line is cut.
+function stepSub(step, max) {
+  var sub = String(step.sub || '');
+  if (!step.platform) { return sub.length > max ? sub.substring(0, max - 1) + '…' : sub; }
+  var tail = ' · Platform ' + step.platform;
+  var room = max - tail.length;
+  return (sub.length > room ? sub.substring(0, room - 1) + '…' : sub) + tail;
+}
+
 function matchRide(step, deps) {
   var best = null, bestGap = 20 * 60;
   arr(deps).forEach(function (d) {
@@ -532,7 +543,7 @@ function matchRide(step, deps) {
 
 module.exports = {
   ALERT: ALERT, newTracker: newTracker, update: update,
-  isGO: isGO, goCode: goCode, parseGoNext: parseGoNext, goTime: goTime, matchRide: matchRide,
+  isGO: isGO, goCode: goCode, parseGoNext: parseGoNext, goTime: goTime, matchRide: matchRide, stepSub: stepSub,
   KIND: KIND, distance: distance, box: box, isTTC: isTTC, ttcCode: ttcCode, baseName: baseName,
   shortName: shortName, groupStops: groupStops, stopSub: stopSub, parseUmo: parseUmo,
   parseSubway: parseSubway, platformHeading: platformHeading, parseStoptimes: parseStoptimes, mergeDepartures: mergeDepartures,

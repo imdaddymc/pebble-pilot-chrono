@@ -262,7 +262,7 @@ function rememberRecent(p) {
 function pushSteps(t) {
   t.steps.forEach(function (s, k) {
     send({ Type: TYPE.STEP, Index: k, Count: t.steps.length, Kind: s.kind, Route: cut(s.route, 6),
-           Text: cut(s.title, 48), Sub: cut(s.sub, 48), Epoch: s.epoch, Color: s.colour,
+           Text: cut(s.title, 48), Sub: T.stepSub(s, 48), Epoch: s.epoch, Color: s.colour,
            Live: s.live ? 1 : 0, Delay: s.delay || 0 });
   });
 }
@@ -285,6 +285,8 @@ function sendSteps(i) {
     tasks.push(function (cb) {
       fetchDepartures({ ids: [s.stopId], names: names, kinds: {} }, function (deps) {
         var d = T.matchRide(s, deps);
+        // GO (and other rail) departures carry their platform, tracked or not; a newer one wins.
+        if (d && d.platform) { s.platform = String(d.platform); }
         if (d && d.live) {
           var shift = d.epoch - s.planned;
           s.epoch = d.epoch; s.live = true; s.delay = Math.round(shift / 60);
@@ -295,7 +297,7 @@ function sendSteps(i) {
       });
     });
   });
-  all(tasks, function () { if (tasks.length) { pushSteps(t); } });
+  all(tasks, function () { if (tasks.length) { pushSteps(t); } });   // live times and platforms
 }
 
 function geocode(text, near, done) {
