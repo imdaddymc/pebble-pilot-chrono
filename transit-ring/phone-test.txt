@@ -8,25 +8,24 @@
     stop 5: King St W / Blue Jays Way | 301 m · Streetcar
     stop 6: Spadina Ave / Queen St W | 311 m · Streetcar
     stop 7: King St W / Portland St | 358 m · Streetcar
-    dep 510 | Queens Quay | Southbound | 0 min | live | #ff0000 | kind 1
-    dep 510 | Spadina Stn | Northbound | 1 min | live | #ff0000 | kind 1
+    dep 510 | Spadina Stn | Northbound | 0 min | live | #ff0000 | kind 1
     dep 510 | Queens Quay | Southbound | 1 min | live | #ff0000 | kind 1
-    dep 510 | Spadina Stn | Northbound | 4 min | live | #ff0000 | kind 1
     dep 510 | Queens Quay | Southbound | 4 min | live | #ff0000 | kind 1
-    dep 510 | Union Stn | Southbound | 7 min | live | #ff0000 | kind 1
+    dep 510 | Spadina Stn | Northbound | 4 min | live | #ff0000 | kind 1
+    dep 510 | Union Stn | Southbound | 6 min | live | #ff0000 | kind 1
     dep 510 | Spadina Stn | Northbound | 13 min | sched | #ff0000 | kind 1
     dep 504 | Dundas West Stn | Westbound | 15 min | live | #ff0000 | kind 1
     dep 510 | Spadina Stn | Northbound | 17 min | sched | #ff0000 | kind 1
     dep 510 | Spadina Stn | Northbound | 17 min | sched | #ff0000 | kind 1
     dep 510 | Union Stn | Southbound | 17 min | sched | #ff0000 | kind 1
     dep 504 | Broadview Stn | Eastbound | 18 min | live | #ff0000 | kind 1
+    dep 510 | Union Stn | Southbound | 19 min | sched | #ff0000 | kind 1
   ok   nearby stops found
   ok   departures for the nearest stop
   -- stop 1
-    dep 503 | Dufferin Gate | Westbound | 0 min | live | #ff0000 | kind 1
     dep 504C | Roncesvalles | Westbound | 7 min | live | #ff0000 | kind 1
     dep 504C | Roncesvalles | Westbound | 10 min | live | #ff0000 | kind 1
-    dep 504C | Distillery (Front & Cherry) | Eastbound | 11 min | live | #ff0000 | kind 1
+    dep 504C | Distillery (Front & Cherry) | Eastbound | 10 min | live | #ff0000 | kind 1
     dep 503 | Victoria Park | Eastbound | 11 min | live | #ff0000 | kind 1
     dep 503 | Dufferin Gate | Westbound | 11 min | live | #ff0000 | kind 1
     dep 504C | Roncesvalles | Westbound | 12 min | live | #ff0000 | kind 1
@@ -35,6 +34,7 @@
     dep 504C | Distillery (Front & Cherry) | Eastbound | 15 min | live | #ff0000 | kind 1
     dep 503 | Dufferin Gate | Westbound | 16 min | live | #ff0000 | kind 1
     dep 504C | Roncesvalles | Westbound | 17 min | live | #ff0000 | kind 1
+    dep 504 | Broadview Stn | Eastbound | 19 min | live | #ff0000 | kind 1
 
 == St George (subway)
     stop 0: St George Stn | 5 m · Subway
@@ -45,20 +45,9 @@
     stop 5: Spadina Stn | 337 m · Bus + Streetcar
     stop 6: Bloor St W / Spadina Rd | 356 m · Bus
     stop 7: Bloor St W / Spadina Ave | 391 m · Bus
-    dep 2 | Kipling | Westbound | 0 min | live | #a651 | kind 2
-    dep 2 | Kennedy | Eastbound | 0 min | live | #a651 | kind 2
-    dep 1 | Finch | Southbound | 0 min | live | #ffcc00 | kind 2
-    dep 1 | Vaughan | Northbound | 1 min | live | #ffcc00 | kind 2
-    dep 1 | Finch | Southbound | 2 min | live | #ffcc00 | kind 2
-    dep 2 | Kipling | Westbound | 3 min | live | #a651 | kind 2
-    dep 2 | Kennedy | Eastbound | 3 min | live | #a651 | kind 2
-    dep 2 | Kennedy | Eastbound | 4 min | live | #a651 | kind 2
-    dep 1 | Finch | Southbound | 4 min | live | #ffcc00 | kind 2
-    dep 1 | Vaughan | Northbound | 4 min | live | #ffcc00 | kind 2
-    dep 2 | Kipling | Westbound | 5 min | live | #a651 | kind 2
-    dep 1 | Vaughan | Northbound | 10 min | live | #ffcc00 | kind 2
+    dep No departures in the next hour
   ok   nearby stops found
-  ok   departures for the nearest stop
+  FAIL departures for the nearest stop
   -- stop 1
     dep 26 | Jane Stn | Westbound | 12 min | sched | #ff0000 | kind 0
     dep 26 | Jane Stn | Westbound | 35 min | sched | #ff0000 | kind 0
@@ -93,13 +82,8 @@
     dep VIA | Montréal | VIA Rail | 121 min | sched | #ffcb06 | kind 3
     dep VIA | Ottawa | VIA Rail | 166 min | sched | #ffcb06 | kind 3
   -- subway stop 2
-    dep 1 | Finch | Northbound | 0 min | live | #ffcc00 | kind 2
-    dep 1 | Finch | Northbound | 1 min | live | #ffcc00 | kind 2
-    dep 1 | Finch | Northbound | 2 min | live | #ffcc00 | kind 2
-    dep 1 | Vaughan | Northbound | 4 min | live | #ffcc00 | kind 2
-    dep 1 | Vaughan | Northbound | 5 min | live | #ffcc00 | kind 2
-    dep 1 | Vaughan | Northbound | 7 min | live | #ffcc00 | kind 2
-  ok   live subway trains
+    dep No departures in the next hour
+  FAIL live subway trains
 
 == Finch West (bus + LRT)
     stop 0: Finch West Stn | 19 m · Subway
@@ -110,14 +94,9 @@
     stop 5: Finch Ave W / Tangiers Rd | 249 m · Bus
     stop 6: Keele St / Murray Ross Pkwy | 295 m · Bus
     stop 7: Murray Ross Pkwy / Evelyn Wiggins Dr | 300 m · Bus
-    dep 1 | Vaughan | Northbound | 0 min | live | #ffcc00 | kind 2
-    dep 1 | Finch | Southbound | 1 min | live | #ffcc00 | kind 2
-    dep 1 | Vaughan | Northbound | 3 min | live | #ffcc00 | kind 2
-    dep 1 | Finch | Southbound | 4 min | live | #ffcc00 | kind 2
-    dep 1 | Finch | Southbound | 6 min | live | #ffcc00 | kind 2
-    dep 1 | Vaughan | Northbound | 6 min | live | #ffcc00 | kind 2
+    dep No departures in the next hour
   ok   nearby stops found
-  ok   departures for the nearest stop
+  FAIL departures for the nearest stop
   -- stop 1
     dep 939B | Scarborough Centre Stn via Fi… | Eastbound | 1 min | sched | #aa55 | kind 0
     dep 36 | Finch Stn | Eastbound | 3 min | sched | #ff0000 | kind 0
@@ -175,4 +154,4 @@
     step 3: [-] Walk 5 min | to your destination · 340 m | in 43 min
     step 4: [-] Arrive | at 22:25 | in 48 min
 
-All checks passed
+3 check(s) failed

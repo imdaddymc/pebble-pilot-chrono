@@ -1,6 +1,6 @@
 
 ### UN -> HTTP 200
-Metadata: {"TimeStamp":"2026-12-22 16:36:45","ErrorCode":"200","ErrorMessage":"OK"}
+Metadata: {"TimeStamp":"2026-12-22 16:36:56","ErrorCode":"200","ErrorMessage":"OK"}
 raw lines: 23; fields: StopCode,LineCode,LineName,ServiceType,DirectionCode,DirectionName,ScheduledDepartureTime,ComputedDepartureTime,DepartureStatus,ScheduledPlatform,ActualPlatform,TripOrder,TripNumber,UpdateTime,Status,Latitude,Longitude
 raw {"StopCode":"UN","LineCode":"LW","LineName":"Lakeshore West","ServiceType":"T","DirectionCode":"LW","DirectionName":"LW - West Harbour GO","ScheduledDepartureTime":"2026-12-22 17:27:00","ComputedDepartureTime":"2026-12-22 17:27:00","DepartureStatus":"E","ScheduledPlatform":"","ActualPlatform":"","TripOrder":1,"TripNumber":"1627","UpdateTime":"2026-12-22 15:57:29","Status":"S","Latitude":-1,"Longitude":-1}
 raw {"StopCode":"UN","LineCode":"LW","LineName":"Lakeshore West","ServiceType":"T","DirectionCode":"LW   ","DirectionName":"LW - Hamilton GO Centre","ScheduledDepartureTime":"2026-12-22 16:42:00","ComputedDepartureTime":"2026-12-22 16:42:00","DepartureStatus":"E","ScheduledPlatform":"5","ActualPlatform":"","TripOrder":1,"TripNumber":"1825","UpdateTime":"2026-12-22 16:36:14","Status":"S","Latitude":43.644886,"Longitude":-79.378227}
@@ -14,21 +14,21 @@ parsed 21 (live 1)
   MI | Milton GO | 16:40 | LIVE |  | Platform 4
 
 ### OA -> HTTP 200
-Metadata: {"TimeStamp":"2026-12-22 16:36:45","ErrorCode":"200","ErrorMessage":"OK"}
+Metadata: {"TimeStamp":"2026-12-22 16:36:56","ErrorCode":"200","ErrorMessage":"OK"}
 raw lines: 10; fields: StopCode,LineCode,LineName,ServiceType,DirectionCode,DirectionName,ScheduledDepartureTime,ComputedDepartureTime,DepartureStatus,ScheduledPlatform,ActualPlatform,TripOrder,TripNumber,UpdateTime,Status,Latitude,Longitude
 raw {"StopCode":"OA","LineCode":"LW","LineName":"Lakeshore West","ServiceType":"T","DirectionCode":"LW   ","DirectionName":"LW - Aldershot GO","ScheduledDepartureTime":"2026-12-22 17:09:00","ComputedDepartureTime":"2026-12-22 17:10:24","DepartureStatus":"E","ScheduledPlatform":"1","ActualPlatform":"","TripOrder":1,"TripNumber":"1025","UpdateTime":"2026-12-22 16:36:13","Status":"M","Latitude":43.633879,"Longitude":-79.426962}
 raw {"StopCode":"OA","LineCode":"LW","LineName":"Lakeshore West","ServiceType":"T","DirectionCode":"LW   ","DirectionName":"LW - Union Station","ScheduledDepartureTime":"2026-12-22 16:32:00","ComputedDepartureTime":"2026-12-22 16:36:15","DepartureStatus":"E","ScheduledPlatform":"3","ActualPlatform":"","TripOrder":1,"TripNumber":"1026","UpdateTime":"2026-12-22 16:36:16","Status":"S","Latitude":43.456089,"Longitude":-79.68121}
 raw {"StopCode":"OA","LineCode":"LW","LineName":"Lakeshore West","ServiceType":"T","DirectionCode":"LW   ","DirectionName":"LW - Union Station","ScheduledDepartureTime":"2026-12-22 17:31:00","ComputedDepartureTime":"2026-12-22 17:31:00","DepartureStatus":"E","ScheduledPlatform":"3","ActualPlatform":"","TripOrder":3,"TripNumber":"1028","UpdateTime":"2026-12-22 16:36:16","Status":"S","Latitude":43.313934,"Longitude":-79.853131}
-parsed 10 (live 4)
+parsed 9 (live 3)
   LW | Aldershot GO | 17:10 | LIVE | 1 min late | Platform 1
-  LW | Union Station | 16:36 | LIVE | 4 min late | Platform 3
   LW | Union Station | 17:31 | sched |  | Platform 3
   LW | Union Station | 17:01 | LIVE | 1 min late | Platform 3
   LW | West Harbour GO | 18:09 | sched |  | Platform 1
   LW | Confederation GO | 16:55 | LIVE | 1 min late | Platform 1
+  LW | Hamilton GO Centre | 17:24 | sched |  | Platform 1
 
 ### MI -> HTTP 200
-Metadata: {"TimeStamp":"2026-12-22 16:36:45","ErrorCode":"200","ErrorMessage":"OK"}
+Metadata: {"TimeStamp":"2026-12-22 16:36:56","ErrorCode":"200","ErrorMessage":"OK"}
 raw lines: 9; fields: StopCode,LineCode,LineName,ServiceType,DirectionCode,DirectionName,ScheduledDepartureTime,ComputedDepartureTime,DepartureStatus,ScheduledPlatform,ActualPlatform,TripOrder,TripNumber,UpdateTime,Status,Latitude,Longitude
 raw {"StopCode":"MI","LineCode":"LW","LineName":"Lakeshore West","ServiceType":"T","DirectionCode":"LW   ","DirectionName":"LW - Aldershot GO","ScheduledDepartureTime":"2026-12-22 16:42:00","ComputedDepartureTime":"2026-12-22 16:43:24","DepartureStatus":"E","ScheduledPlatform":"1","ActualPlatform":"","TripOrder":1,"TripNumber":"1025","UpdateTime":"2026-12-22 16:36:13","Status":"M","Latitude":43.633879,"Longitude":-79.426962}
 raw {"StopCode":"MI","LineCode":"LW","LineName":"Lakeshore West","ServiceType":"T","DirectionCode":"LW   ","DirectionName":"LW - Union Station","ScheduledDepartureTime":"2026-12-22 16:58:00","ComputedDepartureTime":"2026-12-22 17:02:15","DepartureStatus":"E","ScheduledPlatform":"3","ActualPlatform":"","TripOrder":2,"TripNumber":"1026","UpdateTime":"2026-12-22 16:36:16","Status":"S","Latitude":43.456089,"Longitude":-79.68121}
@@ -42,7 +42,7 @@ parsed 8 (live 3)
   LW | Hamilton GO Centre | 17:27 | sched |  | Platform 1
 
 ### BR -> HTTP 200
-Metadata: {"TimeStamp":"2026-12-22 16:36:46","ErrorCode":"200","ErrorMessage":"OK"}
+Metadata: {"TimeStamp":"2026-12-22 16:36:56","ErrorCode":"200","ErrorMessage":"OK"}
 raw lines: 6; fields: StopCode,LineCode,LineName,ServiceType,DirectionCode,DirectionName,ScheduledDepartureTime,ComputedDepartureTime,DepartureStatus,ScheduledPlatform,ActualPlatform,TripOrder,TripNumber,UpdateTime,Status,Latitude,Longitude
 raw {"StopCode":"BR","LineCode":"GT","LineName":"Kitchener","ServiceType":"T","DirectionCode":"GT   ","DirectionName":"GT - Georgetown GO","ScheduledDepartureTime":"2026-12-22 17:19:00","ComputedDepartureTime":"2026-12-22 17:20:36","DepartureStatus":"E","ScheduledPlatform":"2","ActualPlatform":"","TripOrder":1,"TripNumber":"3625","UpdateTime":"2026-12-22 16:36:16","Status":"M","Latitude":43.644099,"Longitude":-79.382611}
 raw {"StopCode":"BR","LineCode":"GT","LineName":"Kitchener","ServiceType":"T","DirectionCode":"GT","DirectionName":"GT - Georgetown GO","ScheduledDepartureTime":"2026-12-22 17:49:00","ComputedDepartureTime":"2026-12-22 17:49:00","DepartureStatus":"E","ScheduledPlatform":"2","ActualPlatform":"","TripOrder":2,"TripNumber":"3627","UpdateTime":"2026-12-22 15:34:19","Status":"S","Latitude":-1,"Longitude":-1}
