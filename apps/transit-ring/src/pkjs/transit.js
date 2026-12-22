@@ -457,7 +457,8 @@ function advance(t, to, alert, text) {
 
 function boardText(s, nowS) {
   var m = Math.max(0, Math.round((s.epoch - nowS) / 60));
-  return (s.route || 'Ride') + (m <= 0 ? ' due now' : ' in ' + m + ' min') + (s.live ? '' : ' (sched)');
+  return (s.route || 'Ride') + (m <= 0 ? ' due now' : ' in ' + m + ' min') + (s.live ? '' : ' (sched)') +
+         (s.platform ? ' \u00b7 Platform ' + s.platform : '');
 }
 
 function update(t, fix, nowS) {
