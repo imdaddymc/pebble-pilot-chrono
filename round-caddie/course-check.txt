@@ -21,8 +21,8 @@ LOOP : 18 holes, par 72, 7302 yd (tee to green centre)
 == Cobble Beach Golf Links (Kemble, Ontario) 44.683,-80.999
 outlines near: none
 RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 44.6684,-80.9185 (Cobble Beach)
-outlines near: Cobble Beach Golf Resort relation/7007016 (727 m)
+retry at geocoded point 44.6689,-80.9341 (Cobble Beach)
+outlines near: Cobble Beach Golf Resort relation/7007016 (736 m)
 outline used: Cobble Beach Golf Resort relation/7007016
 18 hole lines (inside outline), 22 greens, 0 pins
 PICKER: no (one course)
