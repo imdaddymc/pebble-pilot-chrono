@@ -8,33 +8,33 @@
     stop 5: King St W / Blue Jays Way | 301 m · Streetcar
     stop 6: Spadina Ave / Queen St W | 311 m · Streetcar
     stop 7: King St W / Portland St | 358 m · Streetcar
-    dep 510 | Spadina Stn | Northbound | 0 min | live | #ff0000 | kind 1
-    dep 510 | Queens Quay | Southbound | 1 min | live | #ff0000 | kind 1
-    dep 510 | Queens Quay | Southbound | 4 min | live | #ff0000 | kind 1
+    dep 510 | Union Stn | Southbound | 0 min | live | #ff0000 | kind 1
+    dep 504 | Dundas West Stn | Westbound | 0 min | live | #ff0000 | kind 1
+    dep 504 | Dundas West Stn | Westbound | 1 min | live | #ff0000 | kind 1
+    dep 510 | Spadina Stn | Northbound | 2 min | live | #ff0000 | kind 1
     dep 510 | Spadina Stn | Northbound | 4 min | live | #ff0000 | kind 1
-    dep 510 | Union Stn | Southbound | 6 min | live | #ff0000 | kind 1
-    dep 510 | Spadina Stn | Northbound | 13 min | sched | #ff0000 | kind 1
-    dep 504 | Dundas West Stn | Westbound | 15 min | live | #ff0000 | kind 1
-    dep 510 | Spadina Stn | Northbound | 17 min | sched | #ff0000 | kind 1
-    dep 510 | Spadina Stn | Northbound | 17 min | sched | #ff0000 | kind 1
-    dep 510 | Union Stn | Southbound | 17 min | sched | #ff0000 | kind 1
-    dep 504 | Broadview Stn | Eastbound | 18 min | live | #ff0000 | kind 1
-    dep 510 | Union Stn | Southbound | 19 min | sched | #ff0000 | kind 1
+    dep 510 | Queens Quay | Southbound | 4 min | live | #ff0000 | kind 1
+    dep 510 | Spadina Stn | Northbound | 6 min | live | #ff0000 | kind 1
+    dep 510 | Spadina Stn | Northbound | 8 min | sched | #ff0000 | kind 1
+    dep 504 | Dundas West Stn | Westbound | 11 min | live | #ff0000 | kind 1
+    dep 510 | Union Stn | Southbound | 12 min | live | #ff0000 | kind 1
+    dep 504 | Broadview Stn | Eastbound | 16 min | live | #ff0000 | kind 1
+    dep 510 | Queens Quay | Southbound | 17 min | live | #ff0000 | kind 1
   ok   nearby stops found
   ok   departures for the nearest stop
   -- stop 1
-    dep 504C | Roncesvalles | Westbound | 7 min | live | #ff0000 | kind 1
-    dep 504C | Roncesvalles | Westbound | 10 min | live | #ff0000 | kind 1
-    dep 504C | Distillery (Front & Cherry) | Eastbound | 10 min | live | #ff0000 | kind 1
-    dep 503 | Victoria Park | Eastbound | 11 min | live | #ff0000 | kind 1
-    dep 503 | Dufferin Gate | Westbound | 11 min | live | #ff0000 | kind 1
-    dep 504C | Roncesvalles | Westbound | 12 min | live | #ff0000 | kind 1
-    dep 503 | Victoria Park | Eastbound | 13 min | live | #ff0000 | kind 1
-    dep 504C | Roncesvalles | Westbound | 13 min | live | #ff0000 | kind 1
-    dep 504C | Distillery (Front & Cherry) | Eastbound | 15 min | live | #ff0000 | kind 1
-    dep 503 | Dufferin Gate | Westbound | 16 min | live | #ff0000 | kind 1
-    dep 504C | Roncesvalles | Westbound | 17 min | live | #ff0000 | kind 1
-    dep 504 | Broadview Stn | Eastbound | 19 min | live | #ff0000 | kind 1
+    dep 503 | Dufferin Gate | Westbound | 1 min | live | #ff0000 | kind 1
+    dep 503 | Dufferin Gate | Westbound | 2 min | live | #ff0000 | kind 1
+    dep 503 | Victoria Park | Eastbound | 2 min | live | #ff0000 | kind 1
+    dep 504C | Distillery (Front & Cherry) | Eastbound | 3 min | live | #ff0000 | kind 1
+    dep 504C | Distillery (Front & Cherry) | Eastbound | 4 min | live | #ff0000 | kind 1
+    dep 504C | Distillery (Front & Cherry) | Eastbound | 8 min | live | #ff0000 | kind 1
+    dep 503 | Dufferin Gate | Westbound | 9 min | live | #ff0000 | kind 1
+    dep 503 | Victoria Park | Eastbound | 9 min | live | #ff0000 | kind 1
+    dep 504C | Roncesvalles | Westbound | 11 min | live | #ff0000 | kind 1
+    dep 504C | Roncesvalles | Westbound | 11 min | live | #ff0000 | kind 1
+    dep 504C | Roncesvalles | Westbound | 11 min | live | #ff0000 | kind 1
+    dep 503 | Dufferin Gate | Westbound | 13 min | live | #ff0000 | kind 1
 
 == St George (subway)
     stop 0: St George Stn | 5 m · Subway
@@ -45,13 +45,24 @@
     stop 5: Spadina Stn | 337 m · Bus + Streetcar
     stop 6: Bloor St W / Spadina Rd | 356 m · Bus
     stop 7: Bloor St W / Spadina Ave | 391 m · Bus
-    dep No departures in the next hour
+    dep 1 | Vaughan | Northbound | 0 min | live | #ffcc00 | kind 2
+    dep 1 | Vaughan | Northbound | 0 min | live | #ffcc00 | kind 2
+    dep 1 | Finch | Southbound | 0 min | live | #ffcc00 | kind 2
+    dep 2 | Kennedy | Eastbound | 0 min | live | #a651 | kind 2
+    dep 2 | Kennedy | Eastbound | 1 min | live | #a651 | kind 2
+    dep 1 | Finch | Southbound | 2 min | live | #ffcc00 | kind 2
+    dep 1 | Vaughan | Northbound | 3 min | live | #ffcc00 | kind 2
+    dep 2 | Kennedy | Eastbound | 3 min | live | #a651 | kind 2
+    dep 2 | Kipling | Westbound | 3 min | live | #a651 | kind 2
+    dep 1 | Finch | Southbound | 4 min | live | #ffcc00 | kind 2
+    dep 2 | Kipling | Westbound | 4 min | live | #a651 | kind 2
+    dep 2 | Kipling | Westbound | 6 min | live | #a651 | kind 2
   ok   nearby stops found
-  FAIL departures for the nearest stop
+  ok   departures for the nearest stop
   -- stop 1
-    dep 26 | Jane Stn | Westbound | 12 min | sched | #ff0000 | kind 0
-    dep 26 | Jane Stn | Westbound | 35 min | sched | #ff0000 | kind 0
-    dep 26 | Jane Stn | Westbound | 58 min | sched | #ff0000 | kind 0
+    dep 26 | Jane Stn | Westbound | 10 min | sched | #ff0000 | kind 0
+    dep 26 | Jane Stn | Westbound | 33 min | sched | #ff0000 | kind 0
+    dep 26 | Jane Stn | Westbound | 56 min | sched | #ff0000 | kind 0
 
 == Union (GO + subway)
     stop 0: Union Stn GO | 12 m · Train
@@ -62,28 +73,34 @@
     stop 5: Union Stn | 119 m · Streetcar
     stop 6: Bay St / Front St W | 130 m · Bus
     stop 7: Front St W / Bay St | 172 m · Bus
-    dep MI | Milton GO | GO Transit | 3 min | sched | #f57f25 | kind 3
-    dep LW | Hamilton GO Centre | GO Transit | 5 min | sched | #98002e | kind 3
-    dep RH | Bloomington GO | GO Transit | 8 min | sched | #aa55 | kind 3
-    dep LE | Durham College Oshawa GO | GO Transit | 13 min | sched | #ff0d00 | kind 3
-    dep KI | Stratford GO | GO Transit | 15 min | sched | #aa55 | kind 3
-    dep LW | Niagara Falls GO | GO Transit | 20 min | sched | #98002e | kind 3
-    dep ST | Old Elm GO | GO Transit | 23 min | sched | #794500 | kind 3
-    dep KI | Georgetown GO | GO Transit | 27 min | sched | #aa55 | kind 3
-    dep LE | Durham College Oshawa GO | GO Transit | 28 min | sched | #ff0d00 | kind 3
-    dep MI | Milton GO | GO Transit | 33 min | sched | #f57f25 | kind 3
+    dep LW | West Harbour GO | GO Transit | 2 min | sched | #98002e | kind 3
+    dep KI | Bramalea GO | GO Transit | 9 min | sched | #aa55 | kind 3
+    dep LE | Durham College Oshawa GO | GO Transit | 10 min | sched | #ff0d00 | kind 3
+    dep RH | Bloomington GO | GO Transit | 20 min | sched | #aa55 | kind 3
+    dep LE | Durham College Oshawa GO | GO Transit | 25 min | sched | #ff0d00 | kind 3
+    dep KI | Kitchener GO | GO Transit | 26 min | sched | #aa55 | kind 3
+    dep LW | Hamilton GO Centre | GO Transit | 26 min | sched | #98002e | kind 3
+    dep BR | Allandale Waterfront GO | GO Transit | 28 min | sched | #aa55 | kind 3
+    dep MI | Milton GO | GO Transit | 30 min | sched | #f57f25 | kind 3
+    dep KI | Kitchener GO | GO Transit | 39 min | sched | #aa55 | kind 3
   ok   nearby stops found
   ok   departures for the nearest stop
   -- stop 1
-    dep VIA | Montréal | VIA Rail | 31 min | live | #ffcb06 | kind 3
-    dep VIA | Windsor | VIA Rail | 59 min | sched | #ffcb06 | kind 3
-    dep VIA | Ottawa | VIA Rail | 61 min | sched | #ffcb06 | kind 3
-    dep VIA | Sarnia | VIA Rail | 63 min | sched | #ffcb06 | kind 3
-    dep VIA | Montréal | VIA Rail | 121 min | sched | #ffcb06 | kind 3
-    dep VIA | Ottawa | VIA Rail | 166 min | sched | #ffcb06 | kind 3
+    dep VIA | Windsor | VIA Rail | 11 min | sched | #ffcb06 | kind 3
+    dep VIA | Ottawa | VIA Rail | 13 min | sched | #ffcb06 | kind 3
+    dep VIA | Sarnia | VIA Rail | 15 min | sched | #ffcb06 | kind 3
+    dep VIA | Montréal | VIA Rail | 73 min | sched | #ffcb06 | kind 3
+    dep VIA | Ottawa | VIA Rail | 118 min | sched | #ffcb06 | kind 3
+    dep VIA | Windsor | VIA Rail | 140 min | sched | #ffcb06 | kind 3
+    dep ADT | New York (P.A.B.T.) | Adirondack Trailways | 155 min | sched | #ff0000 | kind 0
   -- subway stop 2
-    dep No departures in the next hour
-  FAIL live subway trains
+    dep 1 | Finch | Northbound | 0 min | live | #ffcc00 | kind 2
+    dep 1 | Finch | Northbound | 0 min | live | #ffcc00 | kind 2
+    dep 1 | Vaughan | Northbound | 0 min | live | #ffcc00 | kind 2
+    dep 1 | Finch | Northbound | 1 min | live | #ffcc00 | kind 2
+    dep 1 | Vaughan | Northbound | 1 min | live | #ffcc00 | kind 2
+    dep 1 | Vaughan | Northbound | 2 min | live | #ffcc00 | kind 2
+  ok   live subway trains
 
 == Finch West (bus + LRT)
     stop 0: Finch West Stn | 19 m · Subway
@@ -94,22 +111,27 @@
     stop 5: Finch Ave W / Tangiers Rd | 249 m · Bus
     stop 6: Keele St / Murray Ross Pkwy | 295 m · Bus
     stop 7: Murray Ross Pkwy / Evelyn Wiggins Dr | 300 m · Bus
-    dep No departures in the next hour
+    dep 1 | Finch | Southbound | 0 min | live | #ffcc00 | kind 2
+    dep 1 | Vaughan | Northbound | 1 min | live | #ffcc00 | kind 2
+    dep 1 | Finch | Southbound | 3 min | live | #ffcc00 | kind 2
+    dep 1 | Finch | Southbound | 6 min | live | #ffcc00 | kind 2
+    dep 1 | Vaughan | Northbound | 10 min | live | #ffcc00 | kind 2
+    dep 1 | Vaughan | Northbound | 11 min | live | #ffcc00 | kind 2
   ok   nearby stops found
-  FAIL departures for the nearest stop
+  ok   departures for the nearest stop
   -- stop 1
-    dep 939B | Scarborough Centre Stn via Fi… | Eastbound | 1 min | sched | #aa55 | kind 0
-    dep 36 | Finch Stn | Eastbound | 3 min | sched | #ff0000 | kind 0
-    dep 36 | Finch Stn | Eastbound | 8 min | sched | #ff0000 | kind 0
-    dep 36 | Finch Stn | Eastbound | 13 min | sched | #ff0000 | kind 0
-    dep 107 | Sheppard West Stn | Southbound | 15 min | sched | #ff0000 | kind 0
-    dep 939B | Scarborough Centre Stn via Fi… | Eastbound | 16 min | sched | #aa55 | kind 0
-    dep 36 | Finch Stn | Eastbound | 18 min | sched | #ff0000 | kind 0
-    dep 36 | Finch Stn | Eastbound | 23 min | sched | #ff0000 | kind 0
-    dep 101B | Wilson Station via Stanley Gr… | Southbound | 27 min | sched | #ff0000 | kind 0
-    dep 939B | Scarborough Centre Stn via Fi… | Eastbound | 31 min | sched | #aa55 | kind 0
-    dep 107 | Sheppard West Stn | Southbound | 45 min | sched | #ff0000 | kind 0
-    dep 939B | Scarborough Centre Stn via Fi… | Eastbound | 46 min | sched | #aa55 | kind 0
+    dep 36 | Finch Stn | Eastbound | 1 min | sched | #ff0000 | kind 0
+    dep 36 | Finch Stn | Eastbound | 5 min | sched | #ff0000 | kind 0
+    dep 101B | Wilson Station via Stanley Gr… | Southbound | 9 min | sched | #ff0000 | kind 0
+    dep 36 | Finch Stn | Eastbound | 10 min | sched | #ff0000 | kind 0
+    dep 939B | Scarborough Centre Stn via Fi… | Eastbound | 13 min | sched | #aa55 | kind 0
+    dep 36 | Finch Stn | Eastbound | 15 min | sched | #ff0000 | kind 0
+    dep 36 | Finch Stn | Eastbound | 19 min | sched | #ff0000 | kind 0
+    dep 107 | Sheppard West Stn | Southbound | 27 min | sched | #ff0000 | kind 0
+    dep 939B | Scarborough Centre Stn via Fi… | Eastbound | 28 min | sched | #aa55 | kind 0
+    dep 101B | Wilson Station via Stanley Gr… | Southbound | 39 min | sched | #ff0000 | kind 0
+    dep 939B | Scarborough Centre Stn via Fi… | Eastbound | 43 min | sched | #aa55 | kind 0
+    dep 107 | Sheppard West Stn | Southbound | 57 min | sched | #ff0000 | kind 0
 
 == Spoken place search and trip planning from Union
     status: Searching...
@@ -121,18 +143,18 @@
     place 5: Oakville Place | Stop
   ok   place search results
     status: Planning...
-    trip 0: LW | 21:41–22:32 · 51 min | board in 5 min
-    trip 1: LW | 21:56–22:47 · 51 min | board in 20 min
-    trip 2: VIA Rail | 22:29–23:00 · 31 min | board in 59 min
-    trip 3: LW | 22:50–23:41 · 51 min | board in 74 min
+    trip 0: VIA Rail | 22:29–23:00 · 31 min | board in 11 min
+    trip 1: LW | 22:50–23:41 · 51 min | board in 26 min
+    trip 2: LW | 23:16–0:08 · 52 min | board in 52 min
+    trip 3: LW | 23:46–0:38 · 52 min | board in 82 min
   ok   trip options (GO train)
-    step 0: [-] Walk 1 min | to Union Stn GO · 10 m | in 4 min
-    step 1: [LW] LW Lakeshore West to Hamilton GO Centre | Board at Union Stn GO | in 5 min
-    step 2: [LW] Get off at Oakville GO | 6 stops · 42 min ride | in 47 min
-    step 3: [-] Walk 8 min | to your destination · 560 m | in 47 min
-    step 4: [-] Arrive | at 22:32 | in 55 min
+    step 0: [-] Walk 7 min | to Toronto · 440 m | in 4 min
+    step 1: [VIA R…] VIA Rail Toronto - Windsor to Windsor | Board at Toronto | in 11 min
+    step 2: [VIA R…] Get off at Oakville | 1 stop · 23 min ride | in 34 min
+    step 3: [-] Walk 1 min | to your destination | in 34 min
+    step 4: [-] Arrive | at 23:00 | in 35 min
     step 0: [-]  | undefined | in NaN min
-    step 1: [-] At Union Stn GO. LW in 5 min (sched) | undefined | in NaN min
+    step 1: [-] At Toronto. VIA Rail in 11 min (sched) | undefined | in NaN min
 
 == Trip inside Toronto (Spadina & King to Yorkdale), needs the TTC timetable
     status: Searching...
@@ -143,15 +165,15 @@
     place 4: Yorkdale Toyota | North York
     place 5: Yorkdale Florist | North York
     status: Planning...
-    trip 0: L1 | 21:38–22:25 · 47 min
-    trip 1: L1 | 21:41–22:27 · 46 min
-    trip 2: L1 | 21:43–22:30 · 47 min
-    trip 3: L1 | 21:46–22:33 · 47 min
-    trip 4: L1 | 21:49–22:35 · 46 min
+    trip 0: L1 | 22:26–23:13 · 47 min
+    trip 1: L1 | 22:29–23:15 · 46 min
+    trip 2: L1 | 22:31–23:18 · 47 min
+    trip 3: L1 | 22:34–23:21 · 47 min
+    trip 4: L1 | 22:37–23:23 · 46 min
     step 0: [-] Walk 14 min | to St Andrew Stn · 1.0 km | in 1 min
     step 1: [1] Line 1 to Vaughan Metropolitan Centre Stn | Board at St Andrew Stn | in 15 min
     step 2: [1] Get off at Yorkdale Stn | 12 stops · 28 min ride | in 43 min
     step 3: [-] Walk 5 min | to your destination · 340 m | in 43 min
-    step 4: [-] Arrive | at 22:25 | in 48 min
+    step 4: [-] Arrive | at 23:13 | in 48 min
 
-3 check(s) failed
+All checks passed
