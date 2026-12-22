@@ -1,0 +1,12 @@
+{"date": "2026-12-13", "courses": [
+ {"name": "Redtail Golf Course", "place": "St. Thomas, Ontario", "lat": 42.7600, "lon": -81.1700, "alt": ["Redtail"]},
+ {"name": "Whistle Bear Golf Club", "place": "Cambridge, Ontario", "lat": 43.3560, "lon": -80.2550, "alt": ["Whistle Bear"]},
+ {"name": "Cobble Beach Golf Links", "place": "Kemble, Ontario", "lat": 44.6830, "lon": -80.9990, "alt": ["Cobble Beach"]},
+ {"name": "Glencoe Golf & Country Club", "place": "Calgary, Alberta", "lat": 50.9560, "lon": -114.3880, "alt": ["Glencoe Golf"]},
+ {"name": "Fairmont Le Chateau Montebello Golf Club", "place": "Montebello, Quebec", "lat": 45.6560, "lon": -74.9420, "alt": ["Montebello Golf"]},
+ {"name": "Crystal Downs Country Club", "place": "Frankfort, Michigan", "lat": 44.6580, "lon": -86.2140, "alt": ["Crystal Downs"]},
+ {"name": "Arcadia Bluffs Golf Club", "place": "Arcadia, Michigan", "lat": 44.4800, "lon": -86.2370, "alt": ["Arcadia Bluffs"]},
+ {"name": "Forest Dunes Golf Club", "place": "Roscommon, Michigan", "lat": 44.5810, "lon": -84.4370, "alt": ["Forest Dunes"]},
+ {"name": "We-Ko-Pa Golf Club", "place": "Fort McDowell, Arizona", "lat": 33.6290, "lon": -111.6890, "alt": ["We-Ko-Pa"]},
+ {"name": "Ballyneal Golf Club", "place": "Holyoke, Colorado", "lat": 40.6060, "lon": -102.2910, "alt": ["Ballyneal"]}
+]}

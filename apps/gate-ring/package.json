@@ -1,0 +1,62 @@
+{
+  "name": "gate-ring",
+  "author": "Hussain",
+  "version": "1.0.1",
+  "keywords": [
+    "pebble-app"
+  ],
+  "private": true,
+  "dependencies": {
+    "@rebble/clay": "^1.1.0"
+  },
+  "pebble": {
+    "displayName": "Gate Ring",
+    "uuid": "20bc3f72-f626-49b2-9f62-a3a593769f1b",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "targetPlatforms": [
+      "gabbro"
+    ],
+    "watchapp": {
+      "watchface": false
+    },
+    "capabilities": [
+      "configurable"
+    ],
+    "messageKeys": [
+      "Cmd", "Arg", "Type", "Text", "Sub", "Index", "Count", "Key", "Num", "Kind", "Status", "Label",
+      "Color", "Term", "Gate", "Sched", "Est", "Board", "Closes", "Extra", "Wait", "Tracked",
+      "Flights", "BoardLead", "Alerts"
+    ],
+    "resources": {
+      "media": [
+        {
+          "type": "font",
+          "name": "FONT_BIG_44",
+          "file": "fonts/BarlowSemiCondensed-Bold.ttf",
+          "characterRegex": "[0-9:h -]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_NUM_30",
+          "file": "fonts/BarlowSemiCondensed-Bold.ttf",
+          "characterRegex": "[0-9A-Za-z :-]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_NUM_20",
+          "file": "fonts/BarlowSemiCondensed-Bold.ttf",
+          "characterRegex": "[0-9A-Za-z :-]"
+        }
+      ]
+    },
+    "usesPermissions": [
+      {
+        "name": "Internet",
+        "reason": "Gets live flight times, gates and security waits from Toronto Pearson's public flight board.",
+        "required": true,
+        "parameters": { "domains": ["www.torontopearson.com", "torontopearson.com"] }
+      }
+    ]
+  }
+}
