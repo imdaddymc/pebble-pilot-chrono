@@ -446,7 +446,12 @@ static void list_base_draw(Layer *layer, GContext *ctx) {
   fit_center(ctx, eyebrow, s_g14b, NULL, NULL, 20, 18, 0, 122, HINTS_NONE, ACCENT);
   fit_center(ctx, title, s_g18b, NULL, NULL, 35, 24, 0, 122, HINTS_NONE, INK);
   if (l->count() == 0) {
-    text(ctx, l->empty(), s_g24b, GRect(40, 96, W - 80, 80), GTextAlignmentCenter, MUTED);
+    // Short news in big type; a longer reason (what went wrong and what to do) in smaller type.
+    const char *e = l->empty();
+    int h = graphics_text_layout_get_content_size(e, s_g24b, GRect(0, 0, W - 80, 200), GTextOverflowModeWordWrap,
+                                                  GTextAlignmentCenter).h;
+    if (h <= 60) { text(ctx, e, s_g24b, GRect(40, 96, W - 80, 80), GTextAlignmentCenter, MUTED); }
+    else { text(ctx, e, s_g18b, GRect(40, 96, W - 80, 90), GTextAlignmentCenter, MUTED); }
     return;
   }
   if (l->footer) { fit_center(ctx, l->footer, s_g14, NULL, NULL, 206, 18, 0, 116, HINTS_ARROWS, MUTED); }
@@ -890,6 +895,13 @@ static void demo_tap(AccelAxisType axis, int32_t dir) {
     case 4: show_menu(); break;
     case 5: s_board_kind = 0; list_open(&s_board_list); s_board_list.sel = 1; list_dirty(&s_board_list); break;
     case 6: list_open(&s_sec_list); break;
+    case 7:
+      window_stack_remove(s_sec_list.win, false);
+      s_board_kind = 1;
+      s_board_count = 0;
+      snprintf(s_board_status, sizeof(s_board_status), "Allow Gate Ring to use the internet in the Pebble app");
+      list_dirty(&s_board_list);
+      break;
   }
 }
 #endif

@@ -50,18 +50,49 @@ function status(text, screen) { send({ Type: TYPE.STATUS, Text: String(text).sub
 
 // ---------- networking ----------
 
-function get(url, done) {
+// Why the last request failed, so the watch can say what to do about it.
+var lastError = '';
+
+function get(url, done, retried) {
   var xhr = new XMLHttpRequest(), finished = false;
-  var timer = setTimeout(function () { finish(null); try { xhr.abort(); } catch (e) {} }, 20000);
+  var timer = setTimeout(function () { fail('timeout'); try { xhr.abort(); } catch (e) {} }, 20000);
   function finish(v) { if (finished) { return; } finished = true; clearTimeout(timer); done(v); }
+  function fail(why) {
+    if (finished) { return; }
+    console.log('GET ' + url + ' failed: ' + why);
+    lastError = why;
+    // One more try for a blip (no answer, a timeout or a server error), not for a refusal.
+    if (!retried && (why === 'offline' || why === 'timeout' || /^HTTP 5/.test(why))) {
+      finished = true;
+      clearTimeout(timer);
+      return setTimeout(function () { get(url, done, true); }, 3000);
+    }
+    finish(null);
+  }
   xhr.open('GET', url, true);
   xhr.setRequestHeader('Accept', 'application/json');
   xhr.onload = function () {
-    if (xhr.status !== 200) { console.log('GET ' + url + ' -> ' + xhr.status); return finish(null); }
-    try { finish(JSON.parse(xhr.responseText)); } catch (e) { finish(null); }
+    if (xhr.status !== 200) { return fail('HTTP ' + xhr.status); }
+    var v;
+    try { v = JSON.parse(xhr.responseText); } catch (e) { return fail('bad data'); }
+    lastError = '';
+    finish(v);
   };
-  xhr.onerror = function () { console.log('GET ' + url + ' failed'); finish(null); };
-  xhr.send();
+  xhr.onerror = function () { fail(xhr._notAllowed ? 'blocked' : 'offline'); };
+  xhr.ontimeout = function () { fail('timeout'); };
+  try { xhr.send(); } catch (e) { fail(xhr._notAllowed ? 'blocked' : 'offline'); }
+}
+
+// A line for the watch (at most 60 characters) saying why Pearson's board didn't load.
+function failText() {
+  switch (lastError) {
+    case 'blocked': return 'Allow Gate Ring to use the internet in the Pebble app';
+    case 'timeout': return 'Pearson took too long to answer. Retrying soon.';
+    case 'offline': return 'Can\'t reach Pearson. Check your phone\'s internet.';
+    case 'bad data': return 'Pearson sent an unexpected answer. Retrying soon.';
+    case '': return 'Pearson flight info is not answering.';
+    default: return 'Pearson refused the request (' + lastError + ')';
+  }
 }
 
 // One day's departures or arrivals. day: yesterday | today | tomorrow.
@@ -184,7 +215,7 @@ function refreshMine(quiet) {
   if (!quiet) { status('Checking Pearson...', SCREEN.MINE); }
   gather(keys, qs, function (near, old, wait) {
     if (!near) {
-      if (!quiet || !lastMine.length) { status('Pearson flight info is not answering. Retrying soon.', SCREEN.MINE); }
+      if (!quiet || !lastMine.length) { status(failText(), SCREEN.MINE); }
       return schedule(true);
     }
     var everything = old.concat(near), byKey = {};
@@ -254,7 +285,7 @@ function sendBoard(kind, terminal) {
   status('Loading ' + (kind === 1 ? 'arrivals' : 'departures') + '...', SCREEN.BOARD);
   all([function (cb) { feed(type, 'today', cb); }, function (cb) { security(cb); }], function (r) {
     var d = r[0], wait = r[1];
-    if (!d) { return status('Pearson flight info is not answering.', SCREEN.BOARD); }
+    if (!d) { return status(failText(), SCREEN.BOARD); }
     var t = now(), rows = F.board(d.list, t, terminal, 24);
     var finish = function (rows) {
       if (!rows.length) { return status('No more flights today', SCREEN.BOARD); }
@@ -336,4 +367,4 @@ Pebble.addEventListener('appmessage', function (e) {
   }
 });
 
-module.exports = { _refreshMine: refreshMine, _sendBoard: sendBoard };
+module.exports = { _refreshMine: refreshMine, _sendBoard: sendBoard, _forget: function () { feeds = {}; } };

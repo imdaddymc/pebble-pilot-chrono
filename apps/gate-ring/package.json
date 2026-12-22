@@ -55,7 +55,7 @@
         "name": "Internet",
         "reason": "Gets live flight times, gates and security waits from Toronto Pearson's public flight board.",
         "required": true,
-        "parameters": { "domains": ["www.torontopearson.com"] }
+        "parameters": { "domains": ["www.torontopearson.com", "torontopearson.com"] }
       }
     ]
   }

@@ -23,7 +23,7 @@ if (!LIVE) {
 // ---- fake phone ----
 var store = {};
 global.localStorage = { getItem: function (k) { return k in store ? store[k] : null; }, setItem: function (k, v) { store[k] = String(v); } };
-var requests = [];
+var requests = [], failMode = null;
 global.XMLHttpRequest = function () {
   var self = this, url;
   this.open = function (m, u) { url = u; };
@@ -31,6 +31,16 @@ global.XMLHttpRequest = function () {
   this.abort = function () {};
   this.send = function () {
     requests.push(url);
+    if (failMode) {
+      var mode = failMode;
+      if (mode === 'offline-once') { failMode = null; }
+      setTimeout(function () {
+        if (mode === 'blocked') { self._notAllowed = true; return self.onerror(); }
+        if (mode === '403') { self.status = 403; self.responseText = 'Access Denied'; return self.onload(); }
+        self.onerror();
+      }, 5);
+      return;
+    }
     if (!LIVE) {
       var body = null, m = /type=(DEP|ARR)&day=(\w+)/.exec(url);
       if (m) { body = m[2] === 'today' ? fixtures[m[1]] : { list: [], today: '' }; }
@@ -57,7 +67,7 @@ Module._load = function (req) {
   return realLoad.apply(this, arguments);
 };
 var F = require(path.join(__dirname, '../src/pkjs/flights.js'));
-require(path.join(__dirname, '../src/pkjs/index.js'));
+var App = require(path.join(__dirname, '../src/pkjs/index.js'));
 
 function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 async function until(pred, ms) { var t = Date.now(), start = new Date().getTime(); while (new Date().getTime() - start < ms) { if (pred()) { return true; } await wait(50); } return false; }
@@ -174,6 +184,27 @@ async function phone() {
     await until(function () { return inbox.some(function (m) { return m.Type === 2; }); }, 5000);
     var after = take().filter(function (m) { return m.Type === 2; });
     check(!after.some(function (m) { return m.Key === pick.key; }), 'stop following removes it');
+  }
+  if (!LIVE) {
+    console.log('\nWhen Pearson fails');
+    async function boardStatus(mode, kind) {
+      failMode = mode;
+      App._forget();   // no saved copy to fall back on, like a first open
+      cmd(1, kind, 'T1');
+      await until(function () { return inbox.some(function (m) { return m.Type === 1 && m.Arg === 1 && !/^Loading/.test(m.Text); }) || inbox.some(function (m) { return m.Type === 3; }); }, 8000);
+      failMode = null;
+      var m = take().filter(function (x) { return (x.Type === 1 && !/^Loading/.test(x.Text)) || x.Type === 3; });
+      return m.length ? (m[0].Type === 3 ? 'rows' : m[0].Text) : '(nothing)';
+    }
+    var t;
+    t = await boardStatus('blocked', 1); console.log('    blocked: ' + t);
+    check(/Allow Gate Ring/.test(t) && t.length <= 60, 'a refused permission says to allow it in the Pebble app');
+    t = await boardStatus('403', 0); console.log('    403: ' + t);
+    check(/HTTP 403/.test(t), 'an HTTP refusal names the code');
+    t = await boardStatus('offline', 1); console.log('    offline: ' + t);
+    check(/reach Pearson/.test(t), 'no connection says to check the internet');
+    t = await boardStatus('offline-once', 1); console.log('    offline once: ' + t);
+    check(t === 'rows', 'one dropped request is retried and the board loads');
   }
   console.log('\nRequests: ' + requests.length + ' (' + requests.filter(function (u) { return /getflightlist/.test(u); }).length + ' flight lists)');
 }

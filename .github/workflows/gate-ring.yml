@@ -54,7 +54,7 @@ jobs:
           mkdir -p screenshots
           pebble install --emulator gabbro --vnc
           sleep 6
-          for shot in card delayed alert landed menu departures security; do
+          for shot in card delayed alert landed menu departures security error; do
             pebble screenshot --emulator gabbro --vnc --no-open screenshots/gabbro-$shot.png
             pebble emu-tap --emulator gabbro --vnc || true
             sleep 3

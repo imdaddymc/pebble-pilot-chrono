@@ -59,3 +59,10 @@ LIVE=1 node tools/test_phone.js    # the live feed
 CI (`.github/workflows/gate-ring.yml`) runs both, takes emulator screenshots from a demo build
 (`DEMO=1 pebble build`, tap cycles the screens) and puts the .pbw, screenshots and test output on
 the `build-output` branch under `gate-ring/`.
+
+## When the board doesn't load
+
+The watch says why: "Allow Gate Ring to use the internet in the Pebble app" means the phone app is
+holding back the request until you allow Gate Ring's internet access (to torontopearson.com) in the
+Pebble app. Other messages name a timeout, no connection, or the HTTP code Pearson answered with.
+A dropped request is tried once more after 3 seconds.
