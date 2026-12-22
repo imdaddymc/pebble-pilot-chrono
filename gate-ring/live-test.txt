@@ -12,8 +12,8 @@ Phone side with a fake watch (live Pearson feed)
 GET https://www.torontopearson.com/api/flightsapidata/getflightlist?type=DEP&day=today&useScheduleTimeOnly=false failed: offline
   (network) https://www.torontopearson.com/api/waittimeapidata/getcheckpoints?scenario=departure TypeError: fetch failed
 GET https://www.torontopearson.com/api/waittimeapidata/getcheckpoints?scenario=departure failed: offline
-GET https://www.torontopearson.com/api/waittimeapidata/getcheckpoints?scenario=departure failed: bad data
 GET https://www.torontopearson.com/api/flightsapidata/getflightlist?type=DEP&day=today&useScheduleTimeOnly=false failed: bad data
+GET https://www.torontopearson.com/api/waittimeapidata/getcheckpoints?scenario=departure failed: bad data
   Departures board (0 rows):
   FAIL departures board has flights
   ok   every row has a number, key and time
