@@ -46,6 +46,25 @@ Phone side with a fake watch
   ok   gate change buzzes the watch
   ok   stop following removes it
 
-Requests: 6 (5 flight lists)
+When Pearson fails
+GET https://www.torontopearson.com/api/flightsapidata/getflightlist?type=ARR&day=today&useScheduleTimeOnly=false failed: blocked
+GET https://www.torontopearson.com/api/waittimeapidata/getcheckpoints?scenario=departure failed: blocked
+    blocked: Allow Gate Ring to use the internet in the Pebble app
+  ok   a refused permission says to allow it in the Pebble app
+GET https://www.torontopearson.com/api/flightsapidata/getflightlist?type=DEP&day=today&useScheduleTimeOnly=false failed: HTTP 403
+GET https://www.torontopearson.com/api/waittimeapidata/getcheckpoints?scenario=departure failed: HTTP 403
+    403: Pearson refused the request (HTTP 403)
+  ok   an HTTP refusal names the code
+GET https://www.torontopearson.com/api/flightsapidata/getflightlist?type=ARR&day=today&useScheduleTimeOnly=false failed: offline
+GET https://www.torontopearson.com/api/waittimeapidata/getcheckpoints?scenario=departure failed: offline
+GET https://www.torontopearson.com/api/flightsapidata/getflightlist?type=ARR&day=today&useScheduleTimeOnly=false failed: offline
+GET https://www.torontopearson.com/api/waittimeapidata/getcheckpoints?scenario=departure failed: offline
+    offline: Can't reach Pearson. Check your phone's internet.
+  ok   no connection says to check the internet
+GET https://www.torontopearson.com/api/flightsapidata/getflightlist?type=ARR&day=today&useScheduleTimeOnly=false failed: offline
+    offline once: rows
+  ok   one dropped request is retried and the board loads
+
+Requests: 18 (12 flight lists)
 
 All passed

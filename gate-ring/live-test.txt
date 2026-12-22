@@ -8,21 +8,25 @@ Matching and summaries
 
 Phone side with a fake watch (live Pearson feed)
   ok   no flights yet -> empty home card
-  (network) https://www.torontopearson.com/api/waittimeapidata/getcheckpoints?scenario=departure TypeError: fetch failed
-GET https://www.torontopearson.com/api/waittimeapidata/getcheckpoints?scenario=departure failed
   (network) https://www.torontopearson.com/api/flightsapidata/getflightlist?type=DEP&day=today&useScheduleTimeOnly=false TypeError: fetch failed
-GET https://www.torontopearson.com/api/flightsapidata/getflightlist?type=DEP&day=today&useScheduleTimeOnly=false failed
+GET https://www.torontopearson.com/api/flightsapidata/getflightlist?type=DEP&day=today&useScheduleTimeOnly=false failed: offline
+  (network) https://www.torontopearson.com/api/waittimeapidata/getcheckpoints?scenario=departure TypeError: fetch failed
+GET https://www.torontopearson.com/api/waittimeapidata/getcheckpoints?scenario=departure failed: offline
+GET https://www.torontopearson.com/api/waittimeapidata/getcheckpoints?scenario=departure failed: bad data
+GET https://www.torontopearson.com/api/flightsapidata/getflightlist?type=DEP&day=today&useScheduleTimeOnly=false failed: bad data
   Departures board (0 rows):
   FAIL departures board has flights
   ok   every row has a number, key and time
+GET https://www.torontopearson.com/api/waittimeapidata/getcheckpoints?scenario=departure failed: bad data
+GET https://www.torontopearson.com/api/flightsapidata/getflightlist?type=ARR&day=today&useScheduleTimeOnly=false failed: bad data
   Arrivals board, T3 (0 rows):
   FAIL arrivals board filtered to T3
-/home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/apps/gate-ring/tools/test_phone.js:142
+/home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/apps/gate-ring/tools/test_phone.js:152
   store.settings = JSON.stringify({ Flights: LIVE ? depList[0].num : 'AC 744', Alerts: true });
                                                                ^
 
 TypeError: Cannot read properties of undefined (reading 'num')
-    at phone (/home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/apps/gate-ring/tools/test_phone.js:142:64)
-    at async /home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/apps/gate-ring/tools/test_phone.js:183:3
+    at phone (/home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/apps/gate-ring/tools/test_phone.js:152:64)
+    at async /home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/apps/gate-ring/tools/test_phone.js:214:3
 
 Node.js v20.20.2
