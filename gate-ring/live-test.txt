@@ -8,10 +8,10 @@ Matching and summaries
 
 Phone side with a fake watch (live Pearson feed)
   ok   no flights yet -> empty home card
-  (network) https://www.torontopearson.com/api/flightsapidata/getflightlist?type=DEP&day=today&useScheduleTimeOnly=false TypeError: fetch failed
-GET https://www.torontopearson.com/api/flightsapidata/getflightlist?type=DEP&day=today&useScheduleTimeOnly=false failed: offline
   (network) https://www.torontopearson.com/api/waittimeapidata/getcheckpoints?scenario=departure TypeError: fetch failed
 GET https://www.torontopearson.com/api/waittimeapidata/getcheckpoints?scenario=departure failed: offline
+  (network) https://www.torontopearson.com/api/flightsapidata/getflightlist?type=DEP&day=today&useScheduleTimeOnly=false TypeError: fetch failed
+GET https://www.torontopearson.com/api/flightsapidata/getflightlist?type=DEP&day=today&useScheduleTimeOnly=false failed: offline
 GET https://www.torontopearson.com/api/flightsapidata/getflightlist?type=DEP&day=today&useScheduleTimeOnly=false failed: bad data
 GET https://www.torontopearson.com/api/waittimeapidata/getcheckpoints?scenario=departure failed: bad data
   Departures board (0 rows):
