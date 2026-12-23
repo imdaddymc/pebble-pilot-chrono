@@ -19,7 +19,7 @@ var BUILT_GO_KEY = '__METROLINX_KEY__';
 var goCache = {};
 var TORONTO = { lat: 43.6532, lon: -79.3832 };
 
-var CMD = { HELLO: 0, STOP: 1, REFRESH: 2, PLACES: 3, GO: 4, TRIP: 5, SPOKEN: 6, TRIP_END: 7 };
+var CMD = { HELLO: 0, STOP: 1, REFRESH: 2, PLACES: 3, GO: 4, TRIP: 5, SPOKEN: 6, TRIP_END: 7, AT_STEP: 8 };
 var TYPE = { STATUS: 1, STOP: 2, DEP: 3, PLACE: 4, TRIP: 5, STEP: 6, PROGRESS: 7 };
 var SCREEN = { STOPS: 0, PLACES: 1, TRIPS: 2 };
 
@@ -96,7 +96,8 @@ function startGps(precise) {
 }
 
 function onFix(pos) {
-  here = { lat: pos.coords.latitude, lon: pos.coords.longitude, speed: pos.coords.speed || 0 };
+  here = { lat: pos.coords.latitude, lon: pos.coords.longitude, speed: pos.coords.speed > 0 ? pos.coords.speed : 0,
+           acc: pos.coords.accuracy || 0 };
   lastFixAt = Date.now();
   save('lastFix', { lat: here.lat, lon: here.lon });
   if (active) { follow(); }
@@ -261,7 +262,9 @@ function rememberRecent(p) {
 
 function pushSteps(t) {
   t.steps.forEach(function (s, k) {
+    // Arg: what the step is for, so the watch can follow by the clock on its own.
     send({ Type: TYPE.STEP, Index: k, Count: t.steps.length, Kind: s.kind, Route: cut(s.route, 6),
+           Arg: s.board ? 1 : s.alight ? 2 : s.kind === T.KIND.ARRIVE ? 3 : 0,
            Text: cut(s.title, 48), Sub: T.stepSub(s, 48), Epoch: s.epoch, Color: s.colour,
            Live: s.live ? 1 : 0, Delay: s.delay || 0 });
   });
@@ -313,11 +316,23 @@ function geocode(text, near, done) {
 function follow() {
   if (!active) { return; }
   var nowS = Math.floor(Date.now() / 1000);
-  var fix = here ? { lat: here.lat, lon: here.lon, speed: here.speed, stale: Date.now() - lastFixAt > 60000 } : null;
-  var ev = T.update(active.tracker, fix, nowS);
-  if (!ev) { return; }
-  send({ Type: TYPE.PROGRESS, Index: ev.step, Arg: ev.alert, Text: cut(ev.text, 60) });
-  if (ev.alert === T.ALERT.ARRIVED) { stopFollowing(); }
+  var age = here ? Math.round((Date.now() - lastFixAt) / 1000) : -1;
+  var fix = here ? { lat: here.lat, lon: here.lon, speed: here.speed, acc: here.acc, stale: age > 60 } : null;
+  var tr = active.tracker;
+  var ev = T.update(tr, fix, nowS);
+  var left = T.stopsLeft(tr, fix, nowS);
+  // How well the phone can see you, shown small on the watch so a dead GPS is obvious.
+  var gps = !here ? 'No GPS yet' : age > 60 ? 'GPS ' + Math.round(age / 60) + ' min old' :
+            'GPS ' + Math.round(here.acc || 0) + ' m';
+  var a = active;
+  // The watch hears from us at least every minute, so it knows the phone is still following
+  // (if it doesn't, it moves the steps along by the clock on its own).
+  if (ev || left !== a.sentLeft || gps !== a.sentGps || Date.now() - (a.sentAt || 0) > 55000) {
+    send({ Type: TYPE.PROGRESS, Index: ev ? ev.step : tr.cur, Arg: ev ? ev.alert : 0, Text: ev ? cut(ev.text, 60) : '',
+           Count: left, Sub: gps });
+    a.sentLeft = left; a.sentGps = gps; a.sentAt = Date.now();
+  }
+  if (ev && ev.alert === T.ALERT.ARRIVED) { stopFollowing(); }
 }
 
 function startFollowing(i) {
@@ -330,7 +345,6 @@ function startFollowing(i) {
   // The clock moves things along where GPS can't (subway tunnels).
   active.timer = setInterval(follow, 20000);
   startGps(true);
-  send({ Type: TYPE.PROGRESS, Index: tracker.cur, Arg: 0, Text: '' });
   follow();
 }
 
@@ -398,6 +412,10 @@ Pebble.addEventListener('appmessage', function (e) {
   else if (cmd === CMD.GO) { if (places[arg]) { plan(places[arg]); } }
   else if (cmd === CMD.TRIP) { sendSteps(arg); startFollowing(arg); }
   else if (cmd === CMD.TRIP_END) { stopFollowing(); }
+  else if (cmd === CMD.AT_STEP) {
+    // The watch moved the steps along by the clock while we weren't heard from: catch up.
+    if (active && arg > active.tracker.cur) { active.tracker.cur = arg; follow(); }
+  }
   else if (cmd === CMD.SPOKEN) {
     status('Searching...', SCREEN.PLACES);
     geocode(p.Text || '', here, function (r) { sendPlaces(r || [], true); });

@@ -423,6 +423,13 @@ function legsToSteps(legs, end) {
                { kind: kind, route: r, colour: colourFor(r, kind, l.routeColor, ttc), epoch: t1, alight: true,
                  at: pt(l.to), from: pt(l.from), stopName: toName,
                  before: pt(arr(l.intermediateStops).length ? arr(l.intermediateStops)[arr(l.intermediateStops).length - 1] : null),
+                 // Every stop the ride makes after boarding, the last being where to get off, for
+                 // the live "stops left" count.
+                 stops: arr(l.intermediateStops).concat([l.to]).map(function (p) {
+                   var q = pt(p);
+                   if (q) { q.t = Math.round(Date.parse(p.arrival || p.departure || l.endTime) / 1000) || t1; }
+                   return q;
+                 }).filter(Boolean),
                  title: 'Get off at ' + shortName(baseName(toName)),
                  sub: n + (n === 1 ? ' stop' : ' stops') + ' · ' + Math.round((t1 - t0) / 60) + ' min ride' });
   });
@@ -441,9 +448,12 @@ function pt(p) { return p && typeof p.lat === 'number' ? { lat: p.lat, lon: p.lo
 
 var ALERT = { NONE: 0, AT_STOP: 1, ON_BOARD: 2, GET_OFF_NEXT: 3, OFF: 4, ARRIVED: 5 };
 var NEAR_STOP_M = 60, LEFT_STOP_M = 150, NEXT_STOP_M = 150, ALIGHT_EARLY_S = 120;
+// A fix counts as "at" a stop within this many metres. Phone GPS downtown is often 30-60 m off,
+// and a station's stop point can sit well inside it, so a poor fix widens the circle.
+function nearM(fix) { return Math.max(NEAR_STOP_M, Math.min(150, ((fix && fix.acc) || 0) + 30)); }
 
 function newTracker(steps) {
-  var t = { steps: steps, cur: 0, warned: {}, done: false };
+  var t = { steps: steps, cur: 0, warned: {}, done: false, passed: {} };
   // A trip that starts with a ride means the rider is already at the stop.
   return t;
 }
@@ -469,10 +479,21 @@ function update(t, fix, nowS) {
 
   if (s.kind === KIND.WALK) {
     // Walking to a stop: arriving there makes the boarding step current.
-    if (next && next.board && d(next.at) < NEAR_STOP_M) {
+    var near = nearM(fix);
+    if (next && next.board && d(next.at) < near) {
       return advance(t, t.cur + 1, ALERT.AT_STOP, 'At ' + shortName(baseName(next.stopName)) + '. ' + boardText(next, nowS));
     }
-    if (next && next.kind === KIND.ARRIVE && d(next.at) < NEAR_STOP_M * 1.5) {
+    // GPS never put us at the stop (big station, poor fix, phone asleep): go by the clock.
+    // Two minutes before the ride leaves, the boarding step comes up; once it has left, we
+    // assume the rider is on it.
+    if (next && next.board && t.steps[t.cur + 2] && nowS > next.epoch + 90 &&
+        (!fix || fix.stale || d(next.at) > LEFT_STOP_M)) {
+      return advance(t, t.cur + 2, ALERT.ON_BOARD, 'On board? Get off at ' + shortName(baseName(t.steps[t.cur + 2].stopName)));
+    }
+    if (next && next.board && nowS >= next.epoch - 120 && (!fix || fix.stale || d(next.at) < 400)) {
+      return advance(t, t.cur + 1, ALERT.AT_STOP, boardText(next, nowS) + ' from ' + shortName(baseName(next.stopName)));
+    }
+    if (next && next.kind === KIND.ARRIVE && d(next.at) < near * 1.5) {
       t.done = true;
       return advance(t, t.cur + 1, ALERT.ARRIVED, 'You have arrived');
     }
@@ -486,7 +507,7 @@ function update(t, fix, nowS) {
     var ride = t.steps[t.cur + 1];
     // Moving away from the stop after the departure time: on board.
     var away = d(s.at);
-    var left = away !== Infinity && (away > LEFT_STOP_M || (away > NEAR_STOP_M && fix.speed > 4));
+    var left = away !== Infinity && (away > Math.max(LEFT_STOP_M, nearM(fix) + 60) || (away > nearM(fix) && fix.speed > 4));
     var timeGone = nowS > s.epoch + 90;
     if ((left && nowS > s.epoch - 120) || (timeGone && (!fix || d(s.at) > LEFT_STOP_M || fix.stale))) {
       return advance(t, t.cur + 1, ALERT.ON_BOARD, 'On board. Get off at ' + shortName(baseName(ride.stopName)));
@@ -495,7 +516,7 @@ function update(t, fix, nowS) {
   }
   if (s.alight) {
     var stopName = shortName(baseName(s.stopName));
-    if (d(s.at) < NEAR_STOP_M) {
+    if (d(s.at) < nearM(fix) && nowS > s.epoch - 600) {
       var after = t.steps[t.cur + 1];
       if (after && after.kind === KIND.ARRIVE) { t.done = true; return advance(t, t.cur + 1, ALERT.ARRIVED, 'You have arrived'); }
       return advance(t, t.cur + 1, ALERT.OFF, after ? after.title + (after.sub ? ', ' + after.sub : '') : 'Off');
@@ -509,8 +530,9 @@ function update(t, fix, nowS) {
         return { step: t.cur, alert: ALERT.GET_OFF_NEXT, text: 'Get off next: ' + stopName };
       }
     }
-    // No fix for a while (subway): move on a minute after the planned arrival.
-    if (nowS > s.epoch + 60 && (!fix || fix.stale)) {
+    // No fix for a while (subway), or the fix never came close to the stop: move on a minute
+    // after the planned arrival if we're anywhere near it, and ten minutes after it regardless.
+    if ((nowS > s.epoch + 60 && (!fix || fix.stale || d(s.at) < 400)) || nowS > s.epoch + 600) {
       var nx = t.steps[t.cur + 1];
       if (nx && nx.kind === KIND.ARRIVE) { t.done = true; return advance(t, t.cur + 1, ALERT.ARRIVED, 'You have arrived'); }
       return advance(t, t.cur + 1, ALERT.OFF, nx ? nx.title : 'Off');
@@ -518,6 +540,33 @@ function update(t, fix, nowS) {
     return null;
   }
   return null;
+}
+
+// Stops left on the ride being followed, counting the one to get off at: by GPS, the stop the
+// rider is nearest to (never going back), and by the clock, the stops already due. -1 when the
+// current step isn't a ride.
+function stopsLeft(t, fix, nowS) {
+  var s = t.steps[t.cur];
+  if (s && s.board) { s = t.steps[t.cur + 1]; }
+  if (!s || !s.alight || !s.stops || !s.stops.length) { return -1; }
+  var k = t.cur + (t.steps[t.cur].board ? 1 : 0);
+  var passed = t.passed[k] || 0;
+  var onRide = !t.steps[t.cur].board;
+  if (onRide && fix && !fix.stale) {
+    var best = -1, bestD = Math.max(250, nearM(fix) * 2);
+    s.stops.forEach(function (p, i) { var dd = distance(fix, p); if (dd < bestD) { bestD = dd; best = i; } });
+    // At (or just past) stop i: that stop is no longer ahead.
+    if (best >= 0 && best + 1 > passed) { passed = best + 1 - (bestD > nearM(fix) ? 1 : 0); }
+  }
+  if (onRide) {
+    var due = 0;
+    s.stops.forEach(function (p) { if (p.t && p.t < nowS - 30) { due++; } });
+    // The clock only fills in where GPS can't see (fix missing or stale).
+    if ((!fix || fix.stale) && due > passed) { passed = due; }
+  }
+  passed = Math.min(Math.max(passed, t.passed[k] || 0), s.stops.length);
+  t.passed[k] = passed;
+  return s.stops.length - passed;
 }
 
 // The live departure that is the planned ride: same route, closest to the planned time.
@@ -543,7 +592,7 @@ function matchRide(step, deps) {
 }
 
 module.exports = {
-  ALERT: ALERT, newTracker: newTracker, update: update,
+  ALERT: ALERT, newTracker: newTracker, update: update, stopsLeft: stopsLeft,
   isGO: isGO, goCode: goCode, parseGoNext: parseGoNext, goTime: goTime, matchRide: matchRide, stepSub: stepSub,
   KIND: KIND, distance: distance, box: box, isTTC: isTTC, ttcCode: ttcCode, baseName: baseName,
   shortName: shortName, groupStops: groupStops, stopSub: stopSub, parseUmo: parseUmo,

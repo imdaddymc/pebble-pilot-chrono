@@ -50,5 +50,34 @@ if (!ok3) { console.log('stepSub FAILED ' + JSON.stringify(subs)); }
 var picked = T.matchRide({ route: 'LW', planned: 1000 }, [{ route: 'LW', epoch: 1060, live: false, platform: '7' }]);
 ok3 = ok3 && picked && picked.platform === '7';
 ok = ok && ok3;
+
+// Big station: GPS never gets within the stop circle, so the clock moves the walk step on.
+var far = { lat: A.lat + 0.0013, lon: A.lon };    // ~145 m from the stop point
+var tr4 = T.newTracker(steps), got4 = [];
+[[now + 60, far], [now + 190, far], [now + 400, lerp(A, C, 0.5)]].forEach(function (p) {
+  var ev = T.update(tr4, { lat: p[1].lat, lon: p[1].lon, speed: 0, acc: 20 }, p[0]);
+  if (ev) { got4.push(ev.alert); console.log('big station t+' + (p[0] - now) + 's step ' + ev.step + ' alert ' + ev.alert + ': ' + ev.text); }
+});
+var ok4 = JSON.stringify(got4) === JSON.stringify([T.ALERT.AT_STOP, T.ALERT.ON_BOARD]);
+if (!ok4) { console.log('big station FAILED ' + JSON.stringify(got4)); }
+
+// Stops left: three stops on the ride (two on the way, then Queen).
+var S1 = lerp(A, C, 0.33), S2 = B;
+var rideSteps = steps.map(function (x) { return Object.assign({}, x); });
+rideSteps[2].stops = [{ lat: S1.lat, lon: S1.lon, t: now + 400 }, { lat: S2.lat, lon: S2.lon, t: now + 500 }, { lat: C.lat, lon: C.lon, t: now + 600 }];
+var tr5 = T.newTracker(rideSteps); tr5.cur = 2;
+var lefts = [];
+[[now + 320, A, false], [now + 400, S1, false], [now + 450, lerp(S1, S2, 0.5), false], [now + 500, S2, false],
+ [now + 560, null, true], [now + 380, A, false]].forEach(function (p) {
+  var fx = p[1] ? { lat: p[1].lat, lon: p[1].lon, speed: 7, acc: 10, stale: p[2] } : null;
+  lefts.push(T.stopsLeft(tr5, fx, p[0]));
+});
+console.log('stops left ' + JSON.stringify(lefts));
+// at boarding stop 3, at S1 2, between 2, at S2 1, underground after S2 1, never goes back up: 1
+var ok5 = JSON.stringify(lefts) === JSON.stringify([3, 2, 2, 1, 1, 1]);
+var tr6 = T.newTracker(rideSteps); tr6.cur = 2;
+var ok6 = T.stopsLeft(tr6, null, now + 540) === 1;   // no GPS at all: by the clock
+if (!ok5 || !ok6) { console.log('stops left FAILED'); }
+ok = ok && ok4 && ok5 && ok6;
 console.log(ok && ok2 ? 'Trip mode checks passed' : 'Trip mode checks FAILED ' + JSON.stringify(got) + ' ' + JSON.stringify(got2));
 process.exit(ok && ok2 ? 0 : 1);

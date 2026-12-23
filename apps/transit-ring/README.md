@@ -35,6 +35,15 @@ to save phone battery) and moves through the steps by itself:
 - **Get off next:** a long buzz and a yellow banner as you near the stop before yours. Underground,
   where GPS can't see, it goes by the (live) arrival time and warns 2 minutes before.
 - **Off and arrived:** it moves to the walking step, and buzzes when you reach the destination.
+- **Stops left:** on the ride, the step shows "3 stops left", counted from GPS (or from the
+  timetable underground), and "Next stop is yours" in yellow before your stop.
+
+The top line shows how well the phone sees you ("2/5 · GPS 12 m"). If GPS never puts you right at
+the stop (big stations, poor fix), the clock moves things along: the boarding step comes up 2
+minutes before the ride leaves, and you're assumed on board once it has left. If the watch hears
+nothing from the phone for 100 seconds (phone asleep or the Pebble app paused), the top line says
+"BY CLOCK" and the watch follows the timetable itself, with the same buzzes. On an iPhone, set
+Location to "Always" for the Pebble app so GPS keeps going with the phone in your pocket.
 
 You can still step through by hand with Up and Down. Going back from the steps stops following;
 opening the same trip again carries on where it was. The app has to stay open on the watch.

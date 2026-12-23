@@ -7,7 +7,8 @@
 
 #include <pebble.h>
 
-enum { CMD_HELLO, CMD_STOP, CMD_REFRESH, CMD_PLACES, CMD_GO, CMD_TRIP, CMD_SPOKEN, CMD_TRIP_END };
+enum { CMD_HELLO, CMD_STOP, CMD_REFRESH, CMD_PLACES, CMD_GO, CMD_TRIP, CMD_SPOKEN, CMD_TRIP_END, CMD_AT_STEP };
+enum { ROLE_WALK, ROLE_BOARD, ROLE_ALIGHT, ROLE_ARRIVE };
 enum { TYPE_STATUS = 1, TYPE_STOP, TYPE_DEP, TYPE_PLACE, TYPE_TRIP, TYPE_STEP, TYPE_PROGRESS };
 enum { ALERT_NONE, ALERT_AT_STOP, ALERT_ON_BOARD, ALERT_GET_OFF_NEXT, ALERT_OFF, ALERT_ARRIVED };
 enum { SCREEN_STOPS, SCREEN_PLACES, SCREEN_TRIPS };
@@ -21,6 +22,7 @@ enum { KIND_BUS, KIND_STREETCAR, KIND_SUBWAY, KIND_RAIL, KIND_OTHER, KIND_WALK, 
 #define MAX_TRIPS 5
 #define MAX_STEPS 14
 #define REFRESH_MS 30000
+#define STEP_TICK_MS 15000
 #define REMIND_BEFORE_S 120
 
 #define BG     GColorBlack
@@ -36,7 +38,7 @@ typedef struct { char name[41]; char sub[32]; } Stop;
 typedef struct { char route[7]; char to[31]; char sub[25]; int32_t epoch; bool live; int8_t delay; GColor colour; int kind; } Dep;
 typedef struct { char title[31]; char sub[32]; } Place;
 typedef struct { char title[31]; char sub[32]; int32_t board, end; } Trip;
-typedef struct { char route[7]; char title[49]; char sub[49]; int32_t epoch; bool live; int8_t delay; GColor colour; int kind; } Step;
+typedef struct { char route[7]; char title[49]; char sub[49]; int32_t epoch; bool live; int8_t delay; GColor colour; int kind; int8_t role; } Step;
 
 static Stop s_stops[MAX_STOPS];
 static int s_stop_count, s_stop;
@@ -54,6 +56,12 @@ static char s_place_status[64] = "Loading places...";
 static char s_trip_status[64] = "Planning...";
 static char s_place_name[31];
 static bool s_following;            // the phone is following this trip by GPS
+static int s_auto_step;             // furthest step trip mode has reached (phone or watch clock)
+static int s_stops_left = -1;       // stops left on the current ride, from the phone
+static char s_gps[20];              // how well the phone sees you ("GPS 12 m")
+static int32_t s_last_phone;        // when the phone last said it is following
+static int s_warned_step = -1;      // the get-off step already buzzed for
+#define PHONE_QUIET_S 100           // after this long without the phone, the watch follows by the clock
 static char s_banner[61];
 static int s_banner_alert;
 static AppTimer *s_banner_timer;
@@ -692,6 +700,11 @@ static void trips_select(int i) {
   s_trip = i;
   s_step_count = 0;
   s_step = 0;
+  s_auto_step = 0;
+  s_warned_step = -1;
+  s_stops_left = -1;
+  s_gps[0] = 0;
+  s_last_phone = now_s();
   send_cmd(CMD_TRIP, i);
   show_steps();
 }
@@ -722,8 +735,15 @@ static void step_update(Layer *layer, GContext *ctx) {
   Step *s = &s_steps[s_step];
   int dy = s_step_slide.value;
   char eyebrow[32];
-  snprintf(eyebrow, sizeof(eyebrow), s_following ? "%d/%d \xc2\xb7 FOLLOWING" : "STEP %d/%d",
-           s_step + 1, s_step_count);
+  bool phone_quiet = now_s() - s_last_phone > PHONE_QUIET_S;
+  if (s_following && !phone_quiet) {
+    snprintf(eyebrow, sizeof(eyebrow), "%d/%d \xc2\xb7 %s", s_step + 1, s_step_count, s_gps[0] ? s_gps : "FOLLOWING");
+  } else if (phone_quiet && s_step_count > 1) {
+    // Nothing from the phone: the watch is going by the timetable alone.
+    snprintf(eyebrow, sizeof(eyebrow), "%d/%d \xc2\xb7 BY CLOCK", s_step + 1, s_step_count);
+  } else {
+    snprintf(eyebrow, sizeof(eyebrow), "STEP %d/%d", s_step + 1, s_step_count);
+  }
   centered(ctx, eyebrow, s_g14b, 26 + dy, 18, ACCENT);
 
   if (s->kind == KIND_ARRIVE) {
@@ -742,6 +762,12 @@ static void step_update(Layer *layer, GContext *ctx) {
     // Left of the down arrow, two lines split between the place and the news.
     graphics_fill_rect(ctx, GRect(46, 146, 162, 48), 8, GCornersAll);
     fit_two(ctx, s_banner, s_g18b, s_g14b, GRect(46, 146, 162, 48), GColorBlack);
+  } else if (s->role == ROLE_ALIGHT && s_step == s_auto_step && s_stops_left > 0 && !phone_quiet) {
+    // On the ride: the live count of stops until yours.
+    char left[32];
+    if (s_stops_left == 1) { snprintf(left, sizeof(left), "Next stop is yours"); }
+    else { snprintf(left, sizeof(left), "%d stops left", s_stops_left); }
+    text(ctx, left, s_g24b, GRect(46, 150 + dy, 164, 44), GTextAlignmentCenter, s_stops_left == 1 ? GColorChromeYellow : ACCENT);
   } else {
     text(ctx, s->sub, s_g18, GRect(46, 148 + dy, 164, 44), GTextAlignmentCenter, MUTED);
   }
@@ -786,9 +812,13 @@ static void step_clicks(void *ctx) {
 }
 
 static AppTimer *s_step_timer;
+static void clock_follow(void);
 static void step_tick(void *data) {
-  s_step_timer = app_timer_register(REFRESH_MS, step_tick, NULL);
-  send_cmd(CMD_TRIP, s_trip);
+  s_step_timer = app_timer_register(STEP_TICK_MS, step_tick, NULL);
+  // Live times every 30 s; the timetable check every 15 s in case the phone has gone quiet.
+  static int n;
+  if (++n % 2 == 0) { send_cmd(CMD_TRIP, s_trip); }
+  clock_follow();
 }
 
 static void step_load(Window *w) {
@@ -798,7 +828,7 @@ static void step_load(Window *w) {
   layer_add_child(root, s_step_layer);
   s_step_slide.layer = s_step_layer;
 #ifndef DEMO
-  s_step_timer = app_timer_register(REFRESH_MS, step_tick, NULL);
+  s_step_timer = app_timer_register(STEP_TICK_MS, step_tick, NULL);
 #endif
 }
 static void step_unload(Window *w) {
@@ -898,10 +928,7 @@ static void banner_clear(void *data) {
   if (s_step_layer) { layer_mark_dirty(s_step_layer); }
 }
 
-static void on_progress(int step, int alert, const char *msg) {
-  s_following = alert != ALERT_ARRIVED;
-  if (step >= 0 && step < s_step_count) { s_step = step; }
-  if (alert == ALERT_NONE) { return; }
+static void show_alert(int alert, const char *msg) {
   snprintf(s_banner, sizeof(s_banner), "%s", msg);
   s_banner_alert = alert;
   if (s_banner_timer) { app_timer_cancel(s_banner_timer); }
@@ -916,6 +943,57 @@ static void on_progress(int step, int alert, const char *msg) {
     vibes_short_pulse();
   }
   if (window_stack_get_top_window() != s_step_win) { window_stack_push(s_step_win, true); }
+}
+
+static void on_progress(int step, int alert, const char *msg, int left, const char *gps) {
+  s_last_phone = now_s();
+  s_following = alert != ALERT_ARRIVED;
+  s_stops_left = left;
+  snprintf(s_gps, sizeof(s_gps), "%s", gps);
+  // Never step back behind what the watch's own clock already moved to.
+  if (step >= 0 && step < s_step_count && step >= s_auto_step) { s_auto_step = step; s_step = step; }
+  if (alert == ALERT_NONE) { return; }
+  if (alert == ALERT_GET_OFF_NEXT) { s_warned_step = step; }
+  show_alert(alert, msg);
+}
+
+// The phone has gone quiet (asleep, out of range, app closed): move along by the timetable,
+// with the same buzzes, and tell the phone where we got to when it's back.
+static void clock_advance(int to, int alert, const char *msg) {
+  s_auto_step = to;
+  s_step = to;
+  send_cmd(CMD_AT_STEP, to);
+  show_alert(alert, msg);
+}
+
+static void clock_follow(void) {
+  if (s_step_count < 2 || s_auto_step >= s_step_count - 1) { return; }
+  if (now_s() - s_last_phone <= PHONE_QUIET_S) { return; }
+  int32_t now = now_s();
+  Step *s = &s_steps[s_auto_step], *nx = &s_steps[s_auto_step + 1];
+  char msg[61];
+  if (s->role == ROLE_WALK && nx->role == ROLE_BOARD && now >= nx->epoch - 120) {
+    int m = (nx->epoch - now) / 60;
+    const char *r = nx->route[0] ? nx->route : "Ride";
+    if (m > 0) { snprintf(msg, sizeof(msg), "%s leaves in %d min", r, m); }
+    else { snprintf(msg, sizeof(msg), "%s leaves now", r); }
+    clock_advance(s_auto_step + 1, ALERT_AT_STOP, msg);
+  } else if (s->role == ROLE_WALK && nx->role == ROLE_ARRIVE && now >= nx->epoch) {
+    clock_advance(s_auto_step + 1, ALERT_ARRIVED, "You should be there");
+  } else if (s->role == ROLE_BOARD && now > s->epoch + 90) {
+    snprintf(msg, sizeof(msg), "On board? %s", nx->title);
+    clock_advance(s_auto_step + 1, ALERT_ON_BOARD, msg);
+  } else if (s->role == ROLE_ALIGHT && now > s->epoch + 60) {
+    clock_advance(s_auto_step + 1, nx->role == ROLE_ARRIVE ? ALERT_ARRIVED : ALERT_OFF, nx->title);
+  } else if (s->role == ROLE_ALIGHT && s_warned_step != s_auto_step && now >= s->epoch - 120) {
+    s_warned_step = s_auto_step;
+    s_step = s_auto_step;
+    // "Get off at Queen" -> "Get off next: Queen"
+    const char *at = strncmp(s->title, "Get off at ", 11) == 0 ? s->title + 11 : s->title;
+    snprintf(msg, sizeof(msg), "Get off next: %s", at);
+    show_alert(ALERT_GET_OFF_NEXT, msg);
+  }
+  if (s_step_layer) { layer_mark_dirty(s_step_layer); }
 }
 
 static void dirty_all(void) {
@@ -981,7 +1059,9 @@ static void inbox(DictionaryIterator *it, void *ctx) {
     case TYPE_PROGRESS: {
       char msg[61];
       get_str(it, MESSAGE_KEY_Text, msg, sizeof(msg));
-      on_progress(i, geti(it, MESSAGE_KEY_Arg, 0), msg);
+      char gps[20];
+      get_str(it, MESSAGE_KEY_Sub, gps, sizeof(gps));
+      on_progress(i, geti(it, MESSAGE_KEY_Arg, 0), msg, geti(it, MESSAGE_KEY_Count, -1), gps);
       break;
     }
     case TYPE_STEP:
@@ -994,6 +1074,7 @@ static void inbox(DictionaryIterator *it, void *ctx) {
       s_steps[i].colour = get_colour(it);
       s_steps[i].live = geti(it, MESSAGE_KEY_Live, 0) != 0;
       s_steps[i].delay = geti(it, MESSAGE_KEY_Delay, 0);
+      s_steps[i].role = geti(it, MESSAGE_KEY_Arg, ROLE_WALK);
       s_step_count = i + 1;
       break;
   }
@@ -1021,6 +1102,8 @@ static void demo_step(int i, int kind, const char *route, int colour, const char
   snprintf(s->sub, sizeof(s->sub), "%s", sub);
   s->colour = GColorFromHEX(colour);
   s->epoch = now_s() + mins * 60 + 10;
+  s->role = kind == KIND_WALK ? ROLE_WALK : kind == KIND_ARRIVE ? ROLE_ARRIVE :
+            strncmp(title, "Get off", 7) == 0 ? ROLE_ALIGHT : ROLE_BOARD;
 }
 static void demo_fill(void) {
   const char *names[] = { "Spadina Ave / King St W", "St Andrew", "King St W / Peter St", "Union Station GO" };
@@ -1072,6 +1155,7 @@ static void demo_fill(void) {
 static int s_demo_screen;
 static void demo_tap(AccelAxisType axis, int32_t dir) {
   s_demo_screen++;
+  s_last_phone = now_s();
   switch (s_demo_screen) {
     case 1: list_open(&s_dep_list); break;
     case 2: s_place_results = false; list_open(&s_place_list); s_place_list.sel = 1; list_dirty(&s_place_list); break;
@@ -1083,9 +1167,17 @@ static void demo_tap(AccelAxisType axis, int32_t dir) {
       s_banner_alert = ALERT_AT_STOP;
       show_steps();
       break;
-    case 5: s_banner[0] = 0; s_step = 3; if (s_step_layer) { layer_mark_dirty(s_step_layer); } break;
-    case 6:
+    case 5:
+      // On the 510: the live stops-left count.
+      s_banner[0] = 0; s_step = 2; s_auto_step = 2; s_stops_left = 3; s_following = true;
+      snprintf(s_gps, sizeof(s_gps), "GPS 12 m");
+      if (s_step_layer) { layer_mark_dirty(s_step_layer); }
+      break;
+    case 6: s_step = 3; s_auto_step = 3; s_stops_left = -1; if (s_step_layer) { layer_mark_dirty(s_step_layer); } break;
+    case 7:
       s_step = 4;
+      s_auto_step = 4;
+      s_stops_left = 1;
       s_following = true;
       snprintf(s_banner, sizeof(s_banner), "Get off next: King");
       s_banner_alert = ALERT_GET_OFF_NEXT;
