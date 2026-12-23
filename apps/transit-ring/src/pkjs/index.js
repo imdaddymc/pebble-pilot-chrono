@@ -7,7 +7,7 @@ var T = require('./transit');
 var SUBWAY_NAMES = require('./subway_stops');
 var clay = new Clay(clayConfig, null, { autoHandleEvents: false });
 
-var VERSION = '1.2.0';
+var VERSION = '1.2.2';
 var UA = 'TransitRing/' + VERSION + ' (+https://github.com/imdaddymc/pebble-pilot-chrono)';
 var MOTIS = 'https://api.transitous.org/api';
 var UMO = ['https://retro.umoiq.com/service/publicJSONFeed', 'https://webservices.umoiq.com/service/publicJSONFeed'];
