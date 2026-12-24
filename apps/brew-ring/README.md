@@ -4,6 +4,8 @@ A coffee timer for Pebble Round 2. Pick how you're brewing and the roast. The wa
 coffee, water, ratio, temperature and grind, then times every pour and wait with a buzz at each step.
 It works without the phone.
 
+On the Pebble store: https://apps.repebble.com/872fbbb33f694985aa72c7e5
+
 ## Screens and buttons
 
 | Screen | Up / Down | Select | Hold Select | Back |
