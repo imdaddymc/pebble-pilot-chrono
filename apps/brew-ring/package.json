@@ -1,0 +1,25 @@
+{
+  "name": "brew-ring",
+  "author": "Hussain",
+  "version": "1.0.0",
+  "keywords": ["pebble-app"],
+  "private": true,
+  "dependencies": { "@rebble/clay": "^1.1.0" },
+  "pebble": {
+    "displayName": "Brew Ring",
+    "uuid": "5c964526-c958-4059-a412-5005344ad461",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "targetPlatforms": ["gabbro"],
+    "watchapp": { "watchface": false },
+    "capabilities": ["configurable"],
+    "messageKeys": ["TempF", "HeadsUp", "ThemeMode", "DarkFrom", "LightFrom"],
+    "resources": {
+      "media": [
+        { "type": "bitmap", "name": "MENU_ICON", "file": "images/menu_icon.png", "menuIcon": true },
+        { "type": "font", "name": "FONT_BIG_56", "file": "fonts/BarlowSemiCondensed-Bold.ttf", "characterRegex": "[0-9:]" },
+        { "type": "font", "name": "FONT_NUM_36", "file": "fonts/BarlowSemiCondensed-Bold.ttf", "characterRegex": "[0-9g]" }
+      ]
+    }
+  }
+}

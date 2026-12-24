@@ -1,0 +1,22 @@
+Name: Brew Ring
+Category: Tools & Utilities
+Version: 1.0.0
+Platform: Pebble Round 2 (gabbro) only
+
+Description:
+A coffee timer for the round screen of the Pebble Round 2. Pick how you're brewing and your roast, and it gives you the recipe and times every step.
+
+- Eight methods: V60, Chemex, AeroPress, French press, Clever Dripper, espresso, moka pot and cold brew.
+- Light, medium and dark roasts each get their own recipe: coffee, water, ratio, water temperature and grind.
+- Change the amount of coffee and the water follows. Hold Select for a stronger or milder cup. Your choices are remembered for each method.
+- The timer shows what to do now, the weight to pour to, and what comes next. The ring shows the whole brew: blue to pour, amber for everything else.
+- Different buzzes for pour, stir or press, and wait, so you can keep your eyes on the kettle.
+- The espresso timer counts up and marks the good window for your roast.
+- Cold brew can steep overnight while you make another coffee.
+- Close the app during a brew and the watch opens it again for the next step.
+
+Works without your phone. Settings on the phone: Celsius or Fahrenheit, a short tick before each step, and light, dark or automatic colours.
+
+The recipes are starting points based on published guides. Adjust them to your beans and taste. Method and product names belong to their owners. Not affiliated with or endorsed by them.
+
+Free and open source: https://github.com/imdaddymc/pebble-pilot-chrono

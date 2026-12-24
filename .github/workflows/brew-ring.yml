@@ -1,0 +1,99 @@
+name: Build Brew Ring
+
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths: ['apps/brew-ring/**', '.github/workflows/brew-ring.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  brew-ring:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: apps/brew-ring
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Recipe tests
+        run: gcc -Wall -I src/c tools/test_recipes.c -o /tmp/test_recipes && /tmp/test_recipes | tee recipes.txt; exit ${PIPESTATUS[0]}
+
+      - name: Install Pebble SDK
+        run: |
+          uv tool install pebble-tool --python 3.13
+          yes | pebble sdk install latest
+          pebble --version
+          sudo apt-get update
+          sudo apt-get install -y libsdl2-2.0-0 libglib2.0-0 libpixman-1-0 zlib1g
+
+      - name: Build .pbw
+        run: |
+          pebble build
+          mkdir -p dist && cp build/*.pbw dist/
+
+      - name: Real run with the buttons
+        continue-on-error: true
+        timeout-minutes: 6
+        run: |
+          pebble install --emulator gabbro --vnc
+          sleep 6
+          tools/real_run.sh
+          pebble kill || true
+
+      - name: Pictures of every screen, dark
+        continue-on-error: true
+        timeout-minutes: 14
+        run: |
+          pebble clean
+          DEMO=1 pebble build
+          pebble install --emulator gabbro --vnc
+          sleep 6
+          tools/demo_shots.sh dark
+          pebble kill || true
+
+      - name: Pictures of the main screens, light
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          pebble clean
+          DEMO=1 THEME_PREVIEW=1 pebble build
+          pebble install --emulator gabbro --vnc
+          # Auto is dark from 7 PM to 7 AM. The second install starts the app at the new time.
+          pebble emu-set-time --emulator gabbro --vnc 10:08:00
+          pebble install --emulator gabbro --vnc
+          sleep 6
+          tools/demo_shots.sh light home roast recipe-v60-light v60-2 v60-5 v60-done espresso-1 espresso-done cold-2 paused home-brewing
+          pebble kill || true
+
+      - name: Publish to the build-output branch
+        if: always() && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/claude/'))
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP: brew-ring
+        run: |
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          SRC="$PWD"
+          cd "$RUNNER_TEMP"
+          for attempt in 1 2 3 4 5; do
+            rm -rf out
+            if git clone -q --depth 1 -b build-output "$REMOTE" out 2>/dev/null; then :; else
+              mkdir out && git -C out init -q -b build-output
+            fi
+            rm -rf "out/$APP" && mkdir -p "out/$APP"
+            cp "$SRC"/dist/*.pbw "$SRC"/screenshots/*.png "$SRC"/*.txt "out/$APP/" 2>/dev/null || true
+            git -C out add -A
+            git -C out -c user.name="github-actions" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Build of ${GITHUB_SHA::7} ($APP)" || exit 0
+            if git -C out push -q "$REMOTE" build-output; then exit 0; fi
+            sleep $((attempt * 3))
+          done
+          exit 1
