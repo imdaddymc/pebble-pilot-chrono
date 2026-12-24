@@ -28,6 +28,12 @@ The face also builds for chalk (Time Round), emery (Time 2), basalt, diorite and
 * Settings: flick (default), always active, or never. Optional "stay passive at 20%
   battery or lower".
 
+## Light and dark
+
+**Light, Dark or Auto** (settings, under Look; Dark by default). Auto is dark between two
+hours you choose, 7 PM to 7 AM to start with. Light is a white dial with black numerals
+and hands and the same accent colour.
+
 ## Subdials
 
 Each of the three subdials can show the notification indicator, running seconds, steps

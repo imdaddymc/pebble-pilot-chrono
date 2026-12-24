@@ -36,7 +36,6 @@ jobs:
           pebble --version
 
       - name: Light and dark screenshots (Auto preview build)
-        if: matrix.face == 'aviator-classic'
         continue-on-error: true
         env:
           THEME_PREVIEW: '1'
@@ -62,7 +61,6 @@ jobs:
           pebble kill || true
 
       - name: Remove the preview build
-        if: matrix.face == 'aviator-classic'
         run: rm -rf build
 
       - name: Build .pbw
