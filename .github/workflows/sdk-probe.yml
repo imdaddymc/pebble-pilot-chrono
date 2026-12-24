@@ -7,21 +7,11 @@ jobs:
   probe:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
       - uses: astral-sh/setup-uv@v6
       - run: |
-          uv tool install pebble-tool --python 3.13
-          pebble --version
-          pebble sdk list || true
-          yes | pebble sdk install latest
-          pebble sdk list || true
-          cd ~/.local/share/pebble-sdk/SDKs
-          ls -la; ls */sdk-core/pebble
-          echo "== dark mode in headers"
-          grep -rniE 'dark_mode|darkmode' --include=*.h . | head -40 || true
-          grep -rliE 'dark_mode_service' . | head -40 || true
-          grep -rnE 'SDK_VERSION|sdk_version|_SDK_REVISION|0x5, *0x|PROCESS_INFO_CURRENT' --include=*.h --include=*.json . | head -30 || true
-          pebble --help | head -60
-          pebble emu-set-timeline-quick-view --help | head -5 || true
+          uv tool install pebble-tool --python 3.13 2>&1 | tail -2
+          pebble sdk --help; pebble sdk list --help; pebble sdk install --help; pebble sdk list
+          D=$(find ~/.local/share/uv/tools/pebble-tool -name manager.py -path '*sdk*' | head -1); echo "$D"
+          grep -nE 'channel|track|https?://' "$D" | head -60
+          for c in beta nightly prerelease development; do echo "== $c"; pebble sdk list --channel $c 2>&1 | tail -4; pebble sdk list --track $c 2>&1 | tail -4; done
+          true
