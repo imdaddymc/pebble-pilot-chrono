@@ -1,0 +1,25 @@
+V60             Light   30g +  510g  1:17.0   96C  Medium-fine         | 0:00 Bloom 60g | 0:45 Pour 305g | 1:15 Pour 510g | 1:45 Stir, then swirl | 2:00 Drain | 3:30 end
+V60             Medium  30g +  480g  1:16.0   94C  Medium-fine         | 0:00 Bloom 60g | 0:45 Pour 290g | 1:15 Pour 480g | 1:45 Stir, then swirl | 2:00 Drain | 3:20 end
+V60             Dark    30g +  450g  1:15.0   90C  Medium              | 0:00 Bloom 60g | 0:35 Pour 270g | 1:05 Pour 450g | 1:35 Stir, then swirl | 1:50 Drain | 2:55 end
+Chemex          Light   40g +  640g  1:16.0   96C  Medium              | 0:00 Bloom 80g | 0:45 Pour 320g | 1:00 Wait | 1:20 Pour 430g | 1:30 Wait | 1:50 Pour 530g | 2:00 Wait | 2:20 Pour 640g | 2:30 Drain | 5:00 end
+Chemex          Medium  40g +  600g  1:15.0   94C  Medium-coarse       | 0:00 Bloom 80g | 0:45 Pour 300g | 1:00 Wait | 1:20 Pour 400g | 1:30 Wait | 1:50 Pour 500g | 2:00 Wait | 2:20 Pour 600g | 2:30 Drain | 4:45 end
+Chemex          Dark    40g +  580g  1:14.5   92C  Medium-coarse       | 0:00 Bloom 80g | 0:45 Pour 290g | 1:00 Wait | 1:20 Pour 390g | 1:30 Wait | 1:50 Pour 480g | 2:00 Wait | 2:20 Pour 580g | 2:30 Drain | 4:30 end
+AeroPress       Light   12g +  215g  1:18.0   99C  Medium-fine         | 0:00 Pour 215g | 0:10 Steep | 2:10 Swirl | 2:20 Settle | 2:50 Press | 3:20 end
+AeroPress       Medium  12g +  200g  1:16.5   92C  Medium-fine         | 0:00 Pour 200g | 0:10 Steep | 2:10 Swirl | 2:20 Settle | 2:50 Press | 3:20 end
+AeroPress       Dark    12g +  180g  1:15.0   87C  Medium              | 0:00 Pour 180g | 0:10 Steep | 1:40 Swirl | 1:50 Settle | 2:20 Press | 2:50 end
+French Press    Light   30g +  450g  1:15.0   96C  Medium-coarse       | 0:00 Pour 450g | 0:30 Steep | 4:45 Break the crust | 5:05 Settle | 8:05 Press | 8:25 end
+French Press    Medium  30g +  480g  1:16.0   94C  Coarse              | 0:00 Pour 480g | 0:30 Steep | 4:15 Break the crust | 4:35 Settle | 7:35 Press | 7:55 end
+French Press    Dark    30g +  510g  1:17.0   92C  Coarse              | 0:00 Pour 510g | 0:30 Steep | 4:00 Break the crust | 4:20 Settle | 7:20 Press | 7:40 end
+Clever Dripper  Light   18g +  305g  1:17.0   96C  Medium-fine         | 0:00 Pour water first 305g | 0:20 Add the coffee | 0:35 Steep | 2:35 Break the crust | 2:45 Settle | 3:05 Drain | 4:05 end
+Clever Dripper  Medium  18g +  295g  1:16.5   94C  Medium-fine         | 0:00 Pour water first 295g | 0:20 Add the coffee | 0:35 Steep | 2:35 Break the crust | 2:45 Settle | 3:05 Drain | 4:05 end
+Clever Dripper  Dark    18g +  290g  1:16.0   90C  Medium              | 0:00 Pour water first 290g | 0:20 Add the coffee | 0:35 Steep | 2:15 Break the crust | 2:25 Settle | 2:45 Drain | 3:45 end
+Espresso        Light   18g +   43g  1:2.4   95C  Extra fine          | 0:00 Pull the shot | 0:35 end
+Espresso        Medium  18g +   36g  1:2.0   93C  Fine                | 0:00 Pull the shot | 0:30 end
+Espresso        Dark    18g +   32g  1:1.8   92C  Fine, a bit coarser | 0:00 Pull the shot | 0:28 end
+Moka Pot        Light   16g +  130g  1:8.0    0C  Medium-fine         | 0:00 On the heat | 4:45 Cool the base | 5:00 end
+Moka Pot        Medium  16g +  135g  1:8.5    0C  Medium-fine         | 0:00 On the heat | 4:30 Cool the base | 4:45 end
+Moka Pot        Dark    16g +  145g  1:9.0    0C  Medium-fine         | 0:00 On the heat | 4:00 Cool the base | 4:15 end
+Cold Brew       Light   60g +  480g  1:8.0   -1C  Coarse              | 0:00 Pour 480g | 1:00 Steep | 1081:00 end
+Cold Brew       Medium  60g +  480g  1:8.0   -1C  Coarse              | 0:00 Pour 480g | 1:00 Steep | 961:00 end
+Cold Brew       Dark    60g +  480g  1:8.0   -1C  Extra coarse        | 0:00 Pour 480g | 1:00 Steep | 721:00 end
+54225 checks, 0 failed
