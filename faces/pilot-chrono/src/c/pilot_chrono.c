@@ -20,7 +20,7 @@
 typedef enum {
   DIAL_SECONDS = 0,
   DIAL_STEPS = 1,
-  DIAL_HEART = 2,
+  // 2 was heart rate, which the Round 2 can't measure.
   DIAL_BATTERY = 3,
   DIAL_OFF = 4,
   DIAL_ALERTS = 5,
@@ -84,7 +84,6 @@ static GFont s_font_value;
 static GFont s_font_label;
 
 static int32_t s_steps;
-static int32_t s_heart_bpm;
 static BatteryChargeState s_battery;
 
 // Notification indicator. The SDK has no notification-count API yet, so the
@@ -100,7 +99,7 @@ static void prv_default_settings(void) {
   s_settings = (Settings) {
     .version = SETTINGS_VERSION,
     .top_dial = DIAL_ALERTS,
-    .left_dial = DIAL_HEART,
+    .left_dial = DIAL_STEPS,
     .bottom_dial = DIAL_SECONDS,
     .active_mode = ACTIVE_ON_FLICK,
     .active_seconds = 15,
@@ -111,6 +110,11 @@ static void prv_default_settings(void) {
   };
 }
 
+static uint8_t prv_clamp_dial(int32_t v) {
+  if (v == 2) { return DIAL_STEPS; }  // the old heart rate choice
+  return (v >= DIAL_SECONDS && v <= DIAL_ALERTS) ? (uint8_t)v : DIAL_OFF;
+}
+
 static void prv_load_settings(void) {
   prv_default_settings();
   if (persist_exists(SETTINGS_KEY)) {
@@ -118,6 +122,9 @@ static void prv_load_settings(void) {
     int read = persist_read_data(SETTINGS_KEY, &stored, sizeof(stored));
     if (read == (int)sizeof(stored) && stored.version == SETTINGS_VERSION) {
       s_settings = stored;
+      s_settings.top_dial = prv_clamp_dial(s_settings.top_dial);
+      s_settings.left_dial = prv_clamp_dial(s_settings.left_dial);
+      s_settings.bottom_dial = prv_clamp_dial(s_settings.bottom_dial);
     }
   }
 }
@@ -153,10 +160,6 @@ static int32_t prv_tuple_int(const Tuple *t) {
   }
 }
 
-static uint8_t prv_clamp_dial(int32_t v) {
-  return (v >= DIAL_SECONDS && v <= DIAL_ALERTS) ? (uint8_t)v : DIAL_OFF;
-}
-
 // ---------------------------------------------------------------- data
 
 static void prv_update_health(void) {
@@ -169,11 +172,8 @@ static void prv_update_health(void) {
   } else {
     s_steps = -1;
   }
-  HealthValue bpm = health_service_peek_current_value(HealthMetricHeartRateBPM);
-  s_heart_bpm = bpm > 0 ? (int32_t)bpm : -1;
 #else
   s_steps = -1;
-  s_heart_bpm = -1;
 #endif
 }
 
@@ -181,8 +181,7 @@ static void prv_update_health(void) {
 static void prv_health_handler(HealthEventType event, void *context) {
   // Only refresh the cached numbers. The next minute (or second) tick
   // picks them up, so health events never cost an extra redraw.
-  if (event == HealthEventMovementUpdate || event == HealthEventHeartRateUpdate ||
-      event == HealthEventSignificantUpdate) {
+  if (event == HealthEventMovementUpdate || event == HealthEventSignificantUpdate) {
     prv_update_health();
   }
 }
@@ -191,7 +190,7 @@ static void prv_health_handler(HealthEventType event, void *context) {
 static bool prv_needs_health(void) {
   const uint8_t d[] = { s_settings.top_dial, s_settings.left_dial, s_settings.bottom_dial };
   for (unsigned i = 0; i < ARRAY_LENGTH(d); i++) {
-    if (d[i] == DIAL_STEPS || d[i] == DIAL_HEART) { return true; }
+    if (d[i] == DIAL_STEPS) { return true; }
   }
   return false;
 }
@@ -379,13 +378,6 @@ static void prv_draw_subdial(GContext *ctx, GPoint c, int16_t sr, DialType type,
         } else {
           snprintf(value, sizeof(value), "%d", (int)s_steps);
         }
-      }
-      break;
-    case DIAL_HEART:
-      label = "BPM";
-      if (s_heart_bpm > 0) {
-        frac = (s_heart_bpm - 40) * 1000 / (200 - 40);
-        snprintf(value, sizeof(value), "%d", (int)s_heart_bpm);
       }
       break;
     case DIAL_ALERTS:

@@ -37,8 +37,8 @@ and hands and the same accent colour.
 ## Subdials
 
 Each of the three subdials can show the notification indicator, running seconds, steps
-today (with a progress arc to your step goal), heart rate, battery, or nothing.
-Defaults: notifications at 12, heart rate at 9, seconds at 6.
+today (with a progress arc to your step goal), battery, or nothing.
+Defaults: notifications at 12, steps at 9, seconds at 6.
 
 **Notification indicator.** PebbleOS has no notification-count API for watch faces yet
 (it is proposed in coredevices/PebbleOS PR #2444, still in review). Until then the face
@@ -48,8 +48,7 @@ seconds after a pop-up closes. It shows "NO PHONE" when the phone is disconnecte
 can't tell which app a pop-up came from. To count only WhatsApp, email and calls, turn
 off the other apps in the Pebble phone app's notification settings.
 
-On the Round 2 the heart-rate dial shows `--` because the watch has no heart rate
-sensor. It works on Pebble 2 and Pebble Time 2.
+There is no heart rate option because the Round 2 has no heart rate sensor.
 
 ## Download
 
