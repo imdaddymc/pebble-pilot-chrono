@@ -81,3 +81,9 @@ GitHub Actions (`.github/workflows/transit-ring.yml`) runs `tools/test_phone.js`
 feeds from four Toronto spots, builds the `.pbw`, takes emulator screenshots with sample data
 (`DEMO=1 pebble build`, tap to move between screens) and pushes them to the `build-output`
 branch under `transit-ring/`.
+
+## Light and dark
+
+Settings, under Look: Light, Dark or Auto (Dark by default). Auto is dark between two
+hours you choose, 7 PM to 7 AM to start with. The colours are at the top of `src/c/transit_ring.c`
+and the switching is in `src/c/theme.h`.

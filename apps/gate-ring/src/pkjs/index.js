@@ -344,12 +344,18 @@ function track(key, on) {
 
 // ---------- events ----------
 
+function sendTheme(s) {
+  if (s.ThemeMode === undefined) { return; }
+  send({ ThemeMode: Number(s.ThemeMode), DarkFrom: Number(s.DarkFrom), LightFrom: Number(s.LightFrom) });
+}
+
 Pebble.addEventListener('showConfiguration', function () { Pebble.openURL(clay.generateUrl()); });
 Pebble.addEventListener('webviewclosed', function (e) {
   if (!e || !e.response) { return; }
   var dict = clay.getSettings(e.response, false), s = {};
   Object.keys(dict).forEach(function (k) { s[k] = dict[k] && dict[k].value !== undefined ? dict[k].value : dict[k]; });
   save('settings', s);
+  sendTheme(s);
   refreshMine();
 });
 

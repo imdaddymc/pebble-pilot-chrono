@@ -25,12 +25,19 @@ enum { KIND_BUS, KIND_STREETCAR, KIND_SUBWAY, KIND_RAIL, KIND_OTHER, KIND_WALK, 
 #define STEP_TICK_MS 15000
 #define REMIND_BEFORE_S 120
 
-#define BG     GColorBlack
-#define INK    GColorWhite
-#define MUTED  GColorLightGray
-#define FAINT  GColorDarkGray
-#define ACCENT GColorPictonBlue
-#define BAND   GColorCobaltBlue
+// CI builds a preview with Auto as the default to photograph both modes.
+#ifndef DEFAULT_THEME_MODE
+#define DEFAULT_THEME_MODE THEME_DARK
+#endif
+#include "theme.h"
+
+#define BG     (s_dark ? GColorBlack : GColorWhite)
+#define INK    (s_dark ? GColorWhite : GColorBlack)
+#define MUTED  (s_dark ? GColorLightGray : GColorDarkGray)
+#define FAINT  (s_dark ? GColorDarkGray : GColorLightGray)
+#define ACCENT (s_dark ? GColorPictonBlue : GColorCobaltBlue)
+#define BAND   GColorCobaltBlue   // white text goes on this in both modes
+#define WARN   (s_dark ? GColorChromeYellow : GColorWindsorTan)   // yellow text is lost on white
 
 #include "fit.h"
 
@@ -324,7 +331,7 @@ static void stop_update(Layer *layer, GContext *ctx) {
   if (d->live && d->delay >= 2) {
     char late[32];
     snprintf(late, sizeof(late), "%d min late", d->delay);
-    fit_center(ctx, late, s_g18b, s_g14b, NULL, 198 + dy, 22, 0, 112, HINTS_NONE, GColorChromeYellow);
+    fit_center(ctx, late, s_g18b, s_g14b, NULL, 198 + dy, 22, 0, 112, HINTS_NONE, WARN);
   } else if (shown) {
     fit_center(ctx, next, s_g18b, s_g14b, NULL, 198 + dy, 22, 0, 112, HINTS_NONE, MUTED);
   }
@@ -345,6 +352,7 @@ static void refresh_tick(void *data) {
 }
 
 static void tick(struct tm *t, TimeUnits u) {
+  theme_tick();
   if (s_stop_layer) { layer_mark_dirty(s_stop_layer); }
 }
 
@@ -761,13 +769,13 @@ static void step_update(Layer *layer, GContext *ctx) {
     graphics_context_set_fill_color(ctx, bg);
     // Left of the down arrow, two lines split between the place and the news.
     graphics_fill_rect(ctx, GRect(46, 146, 162, 48), 8, GCornersAll);
-    fit_two(ctx, s_banner, s_g18b, s_g14b, GRect(46, 146, 162, 48), GColorBlack);
+    fit_two(ctx, s_banner, s_g18b, s_g14b, GRect(46, 146, 162, 48), is_light(bg) ? GColorBlack : GColorWhite);
   } else if (s->role == ROLE_ALIGHT && s_step == s_auto_step && s_stops_left > 0 && !phone_quiet) {
     // On the ride: the live count of stops until yours.
     char left[32];
     if (s_stops_left == 1) { snprintf(left, sizeof(left), "Next stop is yours"); }
     else { snprintf(left, sizeof(left), "%d stops left", s_stops_left); }
-    text(ctx, left, s_g24b, GRect(46, 150 + dy, 164, 44), GTextAlignmentCenter, s_stops_left == 1 ? GColorChromeYellow : ACCENT);
+    text(ctx, left, s_g24b, GRect(46, 150 + dy, 164, 44), GTextAlignmentCenter, s_stops_left == 1 ? WARN : ACCENT);
   } else {
     text(ctx, s->sub, s_g18, GRect(46, 148 + dy, 164, 44), GTextAlignmentCenter, MUTED);
   }
@@ -1005,6 +1013,7 @@ static void dirty_all(void) {
 }
 
 static void inbox(DictionaryIterator *it, void *ctx) {
+  theme_received(it);
   int type = geti(it, MESSAGE_KEY_Type, 0);
   int i = geti(it, MESSAGE_KEY_Index, 0), n = geti(it, MESSAGE_KEY_Count, 0);
   switch (type) {
@@ -1190,6 +1199,7 @@ static void demo_tap(AccelAxisType axis, int32_t dir) {
 // ---------------------------------------------------------------- app
 
 static void init(void) {
+  theme_load();
   s_big = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_FONT_BIG_64));
   s_route28 = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_FONT_ROUTE_28));
   s_route20 = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_FONT_ROUTE_20));

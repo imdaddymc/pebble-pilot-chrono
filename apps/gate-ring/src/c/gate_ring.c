@@ -23,12 +23,18 @@ enum { ST_UNKNOWN, ST_ONTIME, ST_EARLY, ST_DELAYED, ST_CANCELLED, ST_DEPARTED, S
 #define WAKE_LAND_S (20 * 60)
 #define PERSIST_WAKE_MSG 1
 
-#define BG     GColorBlack
-#define INK    GColorWhite
-#define MUTED  GColorLightGray
-#define FAINT  GColorDarkGray
-#define ACCENT GColorPictonBlue
-#define BAND   GColorCobaltBlue
+// CI builds a preview with Auto as the default to photograph both modes.
+#ifndef DEFAULT_THEME_MODE
+#define DEFAULT_THEME_MODE THEME_DARK
+#endif
+#include "theme.h"
+
+#define BG     (s_dark ? GColorBlack : GColorWhite)
+#define INK    (s_dark ? GColorWhite : GColorBlack)
+#define MUTED  (s_dark ? GColorLightGray : GColorDarkGray)
+#define FAINT  (s_dark ? GColorDarkGray : GColorLightGray)
+#define ACCENT (s_dark ? GColorPictonBlue : GColorCobaltBlue)
+#define BAND   GColorCobaltBlue   // white text goes on this in both modes
 
 #include "fit.h"
 
@@ -738,6 +744,7 @@ static void dirty_all(void) {
 }
 
 static void inbox(DictionaryIterator *it, void *ctx) {
+  theme_received(it);
   int type = geti(it, MESSAGE_KEY_Type, 0);
   int i = geti(it, MESSAGE_KEY_Index, 0), n = geti(it, MESSAGE_KEY_Count, 0);
   switch (type) {
@@ -828,7 +835,7 @@ static void schedule_wakeup(void) {
   wakeup_schedule(best, 0, true);
 }
 
-static void tick(struct tm *t, TimeUnits u) { dirty_all(); }
+static void tick(struct tm *t, TimeUnits u) { theme_tick(); dirty_all(); }
 
 // ---------------------------------------------------------------- demo data (screenshots)
 
@@ -909,6 +916,7 @@ static void demo_tap(AccelAxisType axis, int32_t dir) {
 // ---------------------------------------------------------------- app
 
 static void init(void) {
+  theme_load();
   s_big = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_FONT_BIG_44));
   s_num30 = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_FONT_NUM_30));
   s_num20 = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_FONT_NUM_20));

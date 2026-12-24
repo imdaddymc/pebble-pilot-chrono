@@ -66,3 +66,9 @@ The watch says why: "Allow Gate Ring to use the internet in the Pebble app" mean
 holding back the request until you allow Gate Ring's internet access (to torontopearson.com) in the
 Pebble app. Other messages name a timeout, no connection, or the HTTP code Pearson answered with.
 A dropped request is tried once more after 3 seconds.
+
+## Light and dark
+
+Settings, under Look: Light, Dark or Auto (Dark by default). Auto is dark between two
+hours you choose, 7 PM to 7 AM to start with. The colours are at the top of `src/c/gate_ring.c`
+and the switching is in `src/c/theme.h`.

@@ -15,11 +15,18 @@ enum { TYPE_STATUS = 1, TYPE_ITEM, TYPE_HOLE, TYPE_CARD, TYPE_LOOP };
 #define W 260
 #define C 130
 
-#define ACCENT      GColorIslamicGreen
-#define ACCENT_DARK GColorDarkGreen
-#define INK         GColorBlack
-#define MUTED       GColorDarkGray
-#define FAINT       GColorLightGray
+// CI builds a preview with Auto as the default to photograph both modes.
+#ifndef DEFAULT_THEME_MODE
+#define DEFAULT_THEME_MODE THEME_LIGHT
+#endif
+#include "theme.h"
+
+#define ACCENT      GColorIslamicGreen   // white text goes on this in both modes
+#define ACCENT_DARK (s_dark ? GColorScreaminGreen : GColorDarkGreen)   // green text and arrows
+#define BG          (s_dark ? GColorBlack : GColorWhite)
+#define INK         (s_dark ? GColorWhite : GColorBlack)
+#define MUTED       (s_dark ? GColorLightGray : GColorDarkGray)
+#define FAINT       (s_dark ? GColorDarkGray : GColorLightGray)
 
 typedef struct { char title[41]; char sub[32]; } Item;
 typedef struct { int ref, par, strokes; } CardRow;
@@ -79,7 +86,7 @@ static void back_hint(GContext *ctx, GColor c) {
 #define HINT_DOWN GPoint(226, 184)
 
 static void frame(GContext *ctx, GRect b) {
-  graphics_context_set_fill_color(ctx, GColorWhite);
+  graphics_context_set_fill_color(ctx, BG);
   graphics_fill_rect(ctx, b, 0, GCornerNone);
 }
 
@@ -306,7 +313,7 @@ static void fmt_dist(char *buf, size_t n, int v) {
 
 // Help card for the hold actions, each line level with its button.
 static void draw_help(GContext *ctx, GRect b) {
-  graphics_context_set_fill_color(ctx, ACCENT_DARK);
+  graphics_context_set_fill_color(ctx, GColorDarkGreen);
   graphics_fill_rect(ctx, b, 0, GCornerNone);
   centered(ctx, "HOLD A BUTTON TO", s_g14b, 24, 18, GColorWhite);
   text(ctx, "Undo stroke", s_g24b, GRect(40, 60, 170, 30), GTextAlignmentRight, GColorWhite);
@@ -651,6 +658,7 @@ static void inbox_received(DictionaryIterator *it, void *ctx) {
 #ifdef DEMO
   return;  // sample data only; the emulator's phone side would overwrite it
 #endif
+  theme_received(it);
   int type = get_int(it, MESSAGE_KEY_Type, 0);
   if (type == TYPE_STATUS) {
     // Only shown while nothing else is: a status during a round must not blank the distances.
@@ -759,7 +767,10 @@ static void demo_fill(void) {
 
 // ---------------------------------------------------------------- app
 
+static void tick(struct tm *t, TimeUnits u) { theme_tick(); }
+
 static void init(void) {
+  theme_load();
   s_font_big = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_FONT_BIG_72));
   s_font_med = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_FONT_MED_24));
   s_g14 = fonts_get_system_font(FONT_KEY_GOTHIC_14);
@@ -785,6 +796,7 @@ static void init(void) {
   app_message_register_inbox_received(inbox_received);
   app_message_open(1024, 64);
 
+  tick_timer_service_subscribe(MINUTE_UNIT, tick);
   window_stack_push(s_courses.win, true);
 #ifdef DEMO
   demo_fill();

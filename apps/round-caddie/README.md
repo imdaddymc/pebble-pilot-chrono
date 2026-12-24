@@ -46,3 +46,9 @@ CI builds it with `pebble build`. `DEMO=1 pebble build` makes a screenshot build
 data where a tap cycles hole, scorecard and course list.
 `node tools/test_geometry.js` checks the distance maths offline, and
 `node tools/test_overpass.js <lat> <lon>` checks live course data.
+
+## Light and dark
+
+Settings, under Look: Light, Dark or Auto (Light by default). Auto is dark between two
+hours you choose, 7 PM to 7 AM to start with. The colours are at the top of `src/c/round_caddie.c`
+and the switching is in `src/c/theme.h`.

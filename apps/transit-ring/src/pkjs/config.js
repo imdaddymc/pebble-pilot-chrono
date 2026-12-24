@@ -5,6 +5,12 @@ function place(n) {
   ];
 }
 
+// 12 AM to 11 PM, for the Auto light/dark times.
+var HOURS = [];
+for (var h = 0; h < 24; h++) {
+  HOURS.push({ label: (h % 12 || 12) + (h < 12 ? ' AM' : ' PM'), value: String(h) });
+}
+
 module.exports = [
   { type: 'heading', defaultValue: 'Transit Ring' },
   {
@@ -33,6 +39,23 @@ module.exports = [
       '<a href="https://transitous.org/sources/">Transitous</a> (map data © OpenStreetMap contributors). ' +
       'GO data is used with the permission of Metrolinx, which makes no warranties about it. ' +
       'Not affiliated with any transit agency.'
+  },
+  {
+    type: 'section',
+    items: [
+      { type: 'heading', defaultValue: 'Look' },
+      {
+        type: 'select', messageKey: 'ThemeMode', label: 'Light or dark',
+        defaultValue: '1',
+        options: [
+          { label: 'Light', value: '0' },
+          { label: 'Dark', value: '1' },
+          { label: 'Auto (dark at night)', value: '2' }
+        ]
+      },
+      { type: 'select', messageKey: 'DarkFrom', label: 'Auto: dark from', defaultValue: '19', options: HOURS },
+      { type: 'select', messageKey: 'LightFrom', label: 'Auto: light from', defaultValue: '7', options: HOURS }
+    ]
   },
   { type: 'submit', defaultValue: 'Save' }
 ];

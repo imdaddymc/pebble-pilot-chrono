@@ -200,6 +200,23 @@ jobs:
           done
           pebble clean
 
+      - name: Screenshots in dark mode (Auto preview build)
+        continue-on-error: true
+        run: |
+          DEMO=1 THEME_PREVIEW=1 pebble build
+          pebble install --emulator gabbro --vnc
+          # Auto is dark from 7 PM to 7 AM. The second install starts the app at the new time.
+          pebble emu-set-time --emulator gabbro --vnc 22:08:00
+          pebble install --emulator gabbro --vnc
+          sleep 6
+          for shot in hole help scorecard courses pick-course; do
+            pebble screenshot --emulator gabbro --vnc --no-open screenshots/dark-$shot.png
+            pebble emu-tap --emulator gabbro --vnc || true
+            sleep 3
+          done
+          pebble kill || true
+          pebble clean
+
       - name: Build .pbw
         run: pebble build
 

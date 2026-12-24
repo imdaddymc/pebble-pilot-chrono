@@ -7,7 +7,7 @@ var T = require('./transit');
 var SUBWAY_NAMES = require('./subway_stops');
 var clay = new Clay(clayConfig, null, { autoHandleEvents: false });
 
-var VERSION = '1.2.2';
+var VERSION = '1.3.0';
 var UA = 'TransitRing/' + VERSION + ' (+https://github.com/imdaddymc/pebble-pilot-chrono)';
 var MOTIS = 'https://api.transitous.org/api';
 var UMO = ['https://retro.umoiq.com/service/publicJSONFeed', 'https://webservices.umoiq.com/service/publicJSONFeed'];
@@ -385,12 +385,18 @@ function geocodeSettings(s) {
   all(tasks, function () { save('places', list.filter(Boolean)); });
 }
 
+function sendTheme(s) {
+  if (s.ThemeMode === undefined) { return; }
+  send({ ThemeMode: Number(s.ThemeMode), DarkFrom: Number(s.DarkFrom), LightFrom: Number(s.LightFrom) });
+}
+
 Pebble.addEventListener('showConfiguration', function () { Pebble.openURL(clay.generateUrl()); });
 Pebble.addEventListener('webviewclosed', function (e) {
   if (!e || !e.response) { return; }
   var dict = clay.getSettings(e.response, false);
   var s = {};
   Object.keys(dict).forEach(function (k) { s[k] = dict[k] && dict[k].value !== undefined ? dict[k].value : dict[k]; });
+  sendTheme(s);
   saveGoKey(s);
   geocodeSettings(s);
 });

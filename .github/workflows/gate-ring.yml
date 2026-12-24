@@ -62,6 +62,23 @@ jobs:
           pebble kill || true
           pebble clean
 
+      - name: Screenshots in light mode (Auto preview build)
+        continue-on-error: true
+        run: |
+          DEMO=1 THEME_PREVIEW=1 pebble build
+          pebble install --emulator gabbro --vnc
+          # Auto is dark from 7 PM to 7 AM. The second install starts the app at the new time.
+          pebble emu-set-time --emulator gabbro --vnc 10:08:00
+          pebble install --emulator gabbro --vnc
+          sleep 6
+          for shot in card delayed alert landed menu departures security error; do
+            pebble screenshot --emulator gabbro --vnc --no-open screenshots/light-$shot.png
+            pebble emu-tap --emulator gabbro --vnc || true
+            sleep 3
+          done
+          pebble kill || true
+          pebble clean
+
       - name: Build .pbw
         if: hashFiles('apps/gate-ring/package.json') != ''
         run: pebble build
