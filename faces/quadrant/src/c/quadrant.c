@@ -485,10 +485,8 @@ static void prv_connection_handler(bool connected) {
 // ---------------------------------------------------------------- modes
 
 static void prv_tick_handler(struct tm *tick_time, TimeUnits changed) {
-  if (changed & MINUTE_UNIT) {
-    prv_apply_theme();
-    prv_maybe_refresh_weather();
-  }
+  prv_apply_theme();  // every tick, so a clock or time zone change is noticed too
+  if (changed & MINUTE_UNIT) { prv_maybe_refresh_weather(); }
   layer_mark_dirty(s_canvas);
 }
 

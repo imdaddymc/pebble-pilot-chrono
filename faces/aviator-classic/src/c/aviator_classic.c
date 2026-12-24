@@ -497,7 +497,7 @@ static void prv_connection_handler(bool connected) {
 // ---------------------------------------------------------------- modes
 
 static void prv_tick_handler(struct tm *tick_time, TimeUnits changed) {
-  if (changed & MINUTE_UNIT) { prv_apply_theme(); }
+  prv_apply_theme();  // every tick, so a clock or time zone change is noticed too
   if (!s_active && (changed & HOUR_UNIT)) {
     prv_update_health();  // cheap safety refresh in case events were missed
   }
