@@ -1,9 +1,9 @@
 
-added 1 package, and audited 2 packages in 607ms
+added 1 package, and audited 2 packages in 414ms
 
 found 0 vulnerabilities
 
-up to date, audited 2 packages in 281ms
+up to date, audited 2 packages in 257ms
 
 found 0 vulnerabilities
 Setting top to                           : /home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/faces/quadrant 
@@ -42,10 +42,9 @@ Total size of resources:        28391 bytes / 256.0KB
 Total footprint in RAM:         5917 bytes / 128.0KB
 Free RAM available (heap):      125155 bytes
 ------------------------------------------------------- 
-package.json declares no usesPermissions: on the phone, this app's JavaScript can't make network requests and has to ask for anything else it uses, such as location. Declare them, or set '"manifestVersion": 1' to keep the old behaviour.
 [21/24] Compiling gabbro | /home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/faces/quadrant/build/gabbro/pebble-app.raw.bin: build/gabbro/pebble-app.elf -> build/gabbro/pebble-app.raw.bin
-[22/24] Processing merge_js: src/pkjs/config.js src/pkjs/index.js -> build/pebble-js-app.js build/pebble-js-app.js.map
+[22/24] Processing merge_js: src/pkjs/config.js src/pkjs/index.js src/pkjs/weather.js -> build/pebble-js-app.js build/pebble-js-app.js.map
 [23/24] Processing gabbro | inject-metadata: build/gabbro/pebble-app.raw.bin build/gabbro/pebble-app.elf build/gabbro/app_resources.pbpack -> build/gabbro/pebble-app.bin
 [24/24] Compiling app_bundle: build/appinfo.json -> build/quadrant.pbw
 Waf: Leaving directory `/home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/faces/quadrant/build'
-'build' finished successfully (0.764s)
+'build' finished successfully (0.806s)
