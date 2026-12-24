@@ -1,9 +1,9 @@
 
-added 1 package, and audited 2 packages in 855ms
+up to date, audited 2 packages in 242ms
 
 found 0 vulnerabilities
 
-up to date, audited 2 packages in 353ms
+up to date, audited 2 packages in 236ms
 
 found 0 vulnerabilities
 Setting top to                           : /home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/faces/lunar-chrono 
@@ -12,38 +12,39 @@ Checking for program 'webpack'           : /home/runner/.local/share/pebble-sdk/
 Found Pebble SDK for gabbro in:          : /home/runner/.local/share/pebble-sdk/SDKs/current/sdk-core/pebble/gabbro 
 Checking for program 'gcc, cc'           : /home/runner/.local/share/pebble-sdk/SDKs/4.44/toolchain/arm-none-eabi/bin/arm-none-eabi-gcc 
 Checking for program 'ar'                : /home/runner/.local/share/pebble-sdk/SDKs/4.44/toolchain/arm-none-eabi/bin/arm-none-eabi-ar 
-'configure' finished successfully (0.029s)
+'configure' finished successfully (0.024s)
 Waf: Entering directory `/home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/faces/lunar-chrono/build'
 [1/3] Creating message_key_json:  -> build/js/message_keys.json
 [2/3] Creating message_key_definitions:  -> build/src/message_keys.auto.c
 [3/3] Creating message_key_header:  -> build/include/message_keys.auto.h
-[ 4/19] Compiling gabbro | reso: resources/fonts/Barlow-Bold.ttf -> build/gabbro/resources/fonts/Barlow-Bold.ttf.FONT_BARLOW_LABEL_10.reso
-[ 5/19] Compiling gabbro | reso: resources/fonts/Barlow-SemiBold.ttf -> build/gabbro/resources/fonts/Barlow-SemiBold.ttf.FONT_BARLOW_16.reso
-[ 6/19] Compiling gabbro | reso: resources/images/dial.png -> build/gabbro/resources/images/dial.png.DIAL.reso
-[ 7/19] Creating gabbro | /home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/faces/lunar-chrono/build/gabbro/appinfo.auto.c:  -> build/gabbro/appinfo.auto.c
-[ 8/19] Compiling gabbro | subst: ../../../../../.local/share/pebble-sdk/SDKs/current/sdk-core/pebble/common/pebble_app.ld.template -> build/gabbro/pebble_app.ld.auto
-[ 9/19] Compiling gabbro | c: build/src/message_keys.auto.c -> build/src/message_keys.auto.c.9.o
-[10/19] Creating gabbro | /home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/faces/lunar-chrono/build/appinfo.json:  -> build/appinfo.json
-[11/19] Processing gabbro | resource_ball: build/gabbro/resources/images/dial.png.DIAL.reso build/gabbro/resources/fonts/Barlow-SemiBold.ttf.FONT_BARLOW_16.reso build/gabbro/resources/fonts/Barlow-Bold.ttf.FONT_BARLOW_LABEL_10.reso -> build/gabbro/system_resources.resball
-[12/19] Compiling gabbro | generate_resource_id_definitions: build/gabbro/system_resources.resball -> build/gabbro/src/resource_ids.auto.c
-[13/19] Compiling gabbro | generate_pbpack: build/gabbro/system_resources.resball -> build/gabbro/app_resources.pbpack
-[14/19] Compiling gabbro | generate_resource_id_header: build/gabbro/system_resources.resball -> build/gabbro/src/resource_ids.auto.h
-[15/19] Compiling gabbro | c: build/gabbro/src/resource_ids.auto.c -> build/gabbro/src/resource_ids.auto.c.9.o
-[16/19] Compiling gabbro | c: src/c/lunar_chrono.c -> build/src/c/lunar_chrono.c.9.o
-[17/19] Compiling gabbro | c: build/gabbro/appinfo.auto.c -> build/gabbro/appinfo.auto.c.9.o
-[18/19] Linking gabbro | cprogram: build/src/c/lunar_chrono.c.9.o build/gabbro/appinfo.auto.c.9.o build/gabbro/src/resource_ids.auto.c.9.o build/src/message_keys.auto.c.9.o -> build/gabbro/pebble-app.elf
+[ 4/20] Compiling gabbro | reso: resources/fonts/Barlow-Bold.ttf -> build/gabbro/resources/fonts/Barlow-Bold.ttf.FONT_BARLOW_LABEL_10.reso
+[ 5/20] Compiling gabbro | reso: resources/fonts/Barlow-SemiBold.ttf -> build/gabbro/resources/fonts/Barlow-SemiBold.ttf.FONT_BARLOW_16.reso
+[ 6/20] Compiling gabbro | reso: resources/images/dial-light.png -> build/gabbro/resources/images/dial-light.png.DIAL_LIGHT.reso
+[ 7/20] Compiling gabbro | reso: resources/images/dial.png -> build/gabbro/resources/images/dial.png.DIAL.reso
+[ 8/20] Creating gabbro | /home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/faces/lunar-chrono/build/gabbro/appinfo.auto.c:  -> build/gabbro/appinfo.auto.c
+[ 9/20] Compiling gabbro | subst: ../../../../../.local/share/pebble-sdk/SDKs/current/sdk-core/pebble/common/pebble_app.ld.template -> build/gabbro/pebble_app.ld.auto
+[10/20] Compiling gabbro | c: build/src/message_keys.auto.c -> build/src/message_keys.auto.c.9.o
+[11/20] Creating gabbro | /home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/faces/lunar-chrono/build/appinfo.json:  -> build/appinfo.json
+[12/20] Processing gabbro | resource_ball: build/gabbro/resources/images/dial.png.DIAL.reso build/gabbro/resources/images/dial-light.png.DIAL_LIGHT.reso build/gabbro/resources/fonts/Barlow-SemiBold.ttf.FONT_BARLOW_16.reso build/gabbro/resources/fonts/Barlow-Bold.ttf.FONT_BARLOW_LABEL_10.reso -> build/gabbro/system_resources.resball
+[13/20] Compiling gabbro | generate_resource_id_definitions: build/gabbro/system_resources.resball -> build/gabbro/src/resource_ids.auto.c
+[14/20] Compiling gabbro | generate_pbpack: build/gabbro/system_resources.resball -> build/gabbro/app_resources.pbpack
+[15/20] Compiling gabbro | generate_resource_id_header: build/gabbro/system_resources.resball -> build/gabbro/src/resource_ids.auto.h
+[16/20] Compiling gabbro | c: build/gabbro/src/resource_ids.auto.c -> build/gabbro/src/resource_ids.auto.c.9.o
+[17/20] Compiling gabbro | c: src/c/lunar_chrono.c -> build/src/c/lunar_chrono.c.9.o
+[18/20] Compiling gabbro | c: build/gabbro/appinfo.auto.c -> build/gabbro/appinfo.auto.c.9.o
+[19/20] Linking gabbro | cprogram: build/src/c/lunar_chrono.c.9.o build/gabbro/appinfo.auto.c.9.o build/gabbro/src/resource_ids.auto.c.9.o build/src/message_keys.auto.c.9.o -> build/gabbro/pebble-app.elf
 /home/runner/.local/share/pebble-sdk/SDKs/4.44/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: warning: /home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/faces/lunar-chrono/build/gabbro/pebble-app.elf has a LOAD segment with RWX permissions
 
-[19/19] Processing gabbro | memory_usage_report: build/gabbro/pebble-app.elf build/gabbro/app_resources.pbpack
+[20/20] Processing gabbro | memory_usage_report: build/gabbro/pebble-app.elf build/gabbro/app_resources.pbpack
 -------------------------------------------------------
 GABBRO APP MEMORY USAGE
-Total size of resources:        24577 bytes / 256.0KB
-Total footprint in RAM:         5619 bytes / 128.0KB
-Free RAM available (heap):      125453 bytes
+Total size of resources:        41493 bytes / 256.0KB
+Total footprint in RAM:         6215 bytes / 128.0KB
+Free RAM available (heap):      124857 bytes
 ------------------------------------------------------- 
-[20/23] Compiling gabbro | /home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/faces/lunar-chrono/build/gabbro/pebble-app.raw.bin: build/gabbro/pebble-app.elf -> build/gabbro/pebble-app.raw.bin
-[21/23] Processing merge_js: src/pkjs/config.js src/pkjs/index.js -> build/pebble-js-app.js build/pebble-js-app.js.map
-[22/23] Processing gabbro | inject-metadata: build/gabbro/pebble-app.raw.bin build/gabbro/pebble-app.elf build/gabbro/app_resources.pbpack -> build/gabbro/pebble-app.bin
-[23/23] Compiling app_bundle: build/appinfo.json -> build/lunar-chrono.pbw
+[21/24] Compiling gabbro | /home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/faces/lunar-chrono/build/gabbro/pebble-app.raw.bin: build/gabbro/pebble-app.elf -> build/gabbro/pebble-app.raw.bin
+[22/24] Processing merge_js: src/pkjs/config.js src/pkjs/index.js -> build/pebble-js-app.js build/pebble-js-app.js.map
+[23/24] Processing gabbro | inject-metadata: build/gabbro/pebble-app.raw.bin build/gabbro/pebble-app.elf build/gabbro/app_resources.pbpack -> build/gabbro/pebble-app.bin
+[24/24] Compiling app_bundle: build/appinfo.json -> build/lunar-chrono.pbw
 Waf: Leaving directory `/home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/faces/lunar-chrono/build'
-'build' finished successfully (0.937s)
+'build' finished successfully (0.766s)
