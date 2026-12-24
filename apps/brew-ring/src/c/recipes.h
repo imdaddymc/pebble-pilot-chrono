@@ -51,7 +51,7 @@ static const Method METHOD[METHODS] = {
       { "Pour", "Steady spiral", ALL(30), 60, K_POUR },
       { "Pour", "Slower, in the centre", ALL(30), 100, K_POUR },
       { "Stir, then swirl", "Once each way, then one gentle swirl", ALL(15), 0, K_DO },
-      { "Drain", "Press Down when it runs dry", { 90, 80, 65 }, 0, K_WAIT },
+      { "Drain", "Press Down when dry", { 90, 80, 65 }, 0, K_WAIT },
     },
   },
   [M_CHEMEX] = {
@@ -69,7 +69,7 @@ static const Method METHOD[METHODS] = {
       { "Pour", "Spiral outward", ALL(10), 83, K_POUR },
       { "Wait", "Let the level drop", ALL(20), 0, K_WAIT },
       { "Pour", "Last one", ALL(10), 100, K_POUR },
-      { "Drain", "Press Down when it runs dry", { 150, 135, 120 }, 0, K_WAIT },
+      { "Drain", "Press Down when dry", { 150, 135, 120 }, 0, K_WAIT },
     },
   },
   [M_AEROPRESS] = {

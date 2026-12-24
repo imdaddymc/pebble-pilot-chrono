@@ -550,7 +550,7 @@ static void recipe_update(Layer *layer, GContext *ctx) {
   graphics_fill_radial(ctx, b, GOvalScaleModeFitCircle, 6, 0, TRIG_MAX_ANGLE);
   char buf[64], temp[16], ratio[12];
   snprintf(buf, sizeof(buf), "%s \xc2\xb7 %s", m->name, ROAST_NAME[s_brew.roast]);
-  fit_center(ctx, buf, s_g18b, s_g14b, NULL, 18, 24, 0, 118, HINTS_NONE, ACCENT);
+  fit_center(ctx, buf, s_g18b, s_g14b, NULL, 24, 24, 0, 118, HINTS_NONE, ACCENT);
   number_g(ctx, 80, 50, "COFFEE", s_brew.dose);
   number_g(ctx, 166, 50, is_shot(&s_brew) ? "IN THE CUP" : "WATER", brew_water(&s_brew));
 
@@ -649,7 +649,7 @@ static void draw_shot_ring(GContext *ctx, GRect b, const Run *r, int32_t pos) {
   int32_t at = pos >= SHOT_RING * 1000 ? TRIG_MAX_ANGLE : (int32_t)((int64_t)TRIG_MAX_ANGLE * pos / (SHOT_RING * 1000));
   arc(ctx, b, RING_W, 0, at, ACCENT);
   arc(ctx, b, RING_W, TRIG_MAX_ANGLE * from / SHOT_RING, TRIG_MAX_ANGLE * to / SHOT_RING, GOOD);
-  if (pos < SHOT_RING * 1000) { arc(ctx, b, RING_W + 8, at > 500 ? at - 500 : 0, at + 500, INK); }
+  if (pos < SHOT_RING * 1000) { arc(ctx, b, RING_W, at > 500 ? at - 500 : 0, at + 500, INK); }
 }
 
 // The whole brew round the bezel, one arc per step: blue to pour, amber for the rest.
@@ -750,7 +750,7 @@ static void timer_update(Layer *layer, GContext *ctx) {
   if (is_shot(&r->b)) {
     int from = m->shot_from[r->b.roast], to = brew_total(&r->b), s = pos / 1000;
     snprintf(buf, sizeof(buf), "%s \xc2\xb7 %s", m->name, ROAST_NAME[r->b.roast]);
-    fit_center(ctx, buf, s_g14b, NULL, NULL, 24, 18, 0, 112, HINTS_NONE, ACCENT);
+    fit_center(ctx, buf, s_g14b, NULL, m->name, 24, 18, 0, 112, HINTS_NONE, ACCENT);
     fit_center(ctx, s < from ? "Pulling" : s < to ? "In the window" : "Stop now", s_g24b, NULL, NULL, 46, 30, 0, 110,
                HINTS_NONE, s < from ? INK : s < to ? GOOD : ACCENT);
     snprintf(t, sizeof(t), "%d", s);
@@ -767,7 +767,9 @@ static void timer_update(Layer *layer, GContext *ctx) {
   int show = step < 0 ? 0 : step;
   const Step *s = &m->steps[show];
   snprintf(buf, sizeof(buf), "%s \xc2\xb7 %d of %d", m->name, show + 1, n);
-  fit_center(ctx, buf, s_g14b, NULL, NULL, 22, 18, 0, 112, HINTS_NONE, r->paused ? MUTED : ACCENT);
+  char alt[16];
+  snprintf(alt, sizeof(alt), "Step %d of %d", show + 1, n);   // when a long method name doesn't fit
+  fit_center(ctx, buf, s_g14b, NULL, alt, 22, 18, 0, 112, HINTS_NONE, r->paused ? MUTED : ACCENT);
   fit_center(ctx, step < 0 ? "Get ready" : s->name, s_g24b, s_g18b, NULL, 40, 30, 0, 110, HINTS_ARROWS,
              s->kind == K_POUR ? WATER : INK);
 
