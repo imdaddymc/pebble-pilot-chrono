@@ -4,7 +4,9 @@ on:
   push:
     branches: [main, 'claude/**']
     tags: ['v*']
+    paths-ignore: ['apps/transit-ring/**', '.github/workflows/transit-ring.yml']
   pull_request:
+    paths-ignore: ['apps/transit-ring/**', '.github/workflows/transit-ring.yml']
   workflow_dispatch:
 
 permissions:
@@ -34,6 +36,34 @@ jobs:
           uv tool install pebble-tool --python 3.13
           yes | pebble sdk install latest
           pebble --version
+
+      - name: Light and dark screenshots (Auto preview build)
+        continue-on-error: true
+        env:
+          THEME_PREVIEW: '1'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsdl2-2.0-0 libglib2.0-0 libpixman-1-0 zlib1g
+          mkdir -p screenshots
+          pebble build -v > preview-log.txt 2>&1 || { tail -40 preview-log.txt; exit 1; }
+          grep -o 'DEFAULT_THEME_MODE=[A-Z_]*' preview-log.txt | sort | uniq -c
+          pebble install --emulator gabbro --vnc
+          # Auto turns dark at 7 PM, so 10:08 AM and 10:08 PM cover both modes.
+          # Starting at :07:50 lets a real minute tick make the switch.
+          for shot in light:10 dark:22; do
+            pebble emu-set-time --emulator gabbro --vnc "${shot#*:}:07:50"
+            pebble emu-battery --emulator gabbro --vnc --percent 80 || true
+            sleep 20
+            pebble screenshot --emulator gabbro --vnc --no-open "screenshots/auto-${shot%:*}-passive.png"
+            pebble emu-tap --emulator gabbro --vnc || true
+            sleep 3
+            pebble screenshot --emulator gabbro --vnc --no-open "screenshots/auto-${shot%:*}-active.png"
+            sleep 20
+          done
+          pebble kill || true
+
+      - name: Remove the preview build
+        run: rm -rf build
 
       - name: Build .pbw
         run: pebble build
@@ -95,3 +125,133 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME}" --notes "Watch faces ${GITHUB_REF_NAME}" 2>/dev/null || true
           gh release upload "${GITHUB_REF_NAME}" build/*.pbw --clobber
+
+  app:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [round-caddie]
+    defaults:
+      run:
+        working-directory: apps/${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Unit tests
+        run: node tools/test_geometry.js
+
+      - name: Phone-side flow tests (scripted round)
+        run: node tools/test_flows.js
+
+      - name: Daily course check (queue from course-checks/queue.json, main OSM API)
+        continue-on-error: true
+        timeout-minutes: 10
+        run: node tools/check_queue.js 2>&1 | tee course-check.txt
+
+      - name: Live course data check (OpenStreetMap, Greater Toronto Area)
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          node tools/check_courses.js \
+            "Don Valley|way/24158446|43.7475|-79.4167" \
+            "Tam O'Shanter|way/24885329|43.7892|-79.2960" \
+            "Scarlett Woods|way/31812131|43.6818|-79.5042" \
+            "Angus Glen|relation/16662983|43.8984|-79.3327" \
+            "Royal Woodbine|relation/21436619|43.6869|-79.5888" 2>&1 | tee osm-check.txt
+          node tools/inspect_clubs.js "Oakville|Cardinal|Angus" 2>&1 | tee -a osm-check.txt
+
+      - name: Install Pebble SDK
+        run: |
+          uv tool install pebble-tool --python 3.13
+          yes | pebble sdk install latest
+          pebble --version
+
+      - name: Screenshot build with sample data
+        continue-on-error: true
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsdl2-2.0-0 libglib2.0-0 libpixman-1-0 zlib1g
+          DEMO=1 pebble build
+          mkdir -p screenshots
+          for plat in $(node -p "require('./package.json').pebble.targetPlatforms.join(' ')"); do
+            pebble install --emulator $plat --vnc
+            sleep 5
+            pebble screenshot --emulator $plat --vnc --no-open screenshots/$plat-hole.png
+            pebble emu-tap --emulator $plat --vnc || true
+            sleep 3
+            pebble screenshot --emulator $plat --vnc --no-open screenshots/$plat-help.png
+            pebble emu-tap --emulator $plat --vnc || true
+            sleep 3
+            pebble screenshot --emulator $plat --vnc --no-open screenshots/$plat-scorecard.png
+            pebble emu-tap --emulator $plat --vnc || true
+            sleep 3
+            pebble screenshot --emulator $plat --vnc --no-open screenshots/$plat-courses.png
+            pebble emu-tap --emulator $plat --vnc || true
+            sleep 3
+            pebble screenshot --emulator $plat --vnc --no-open screenshots/$plat-pick-course.png
+            pebble kill || true
+          done
+          pebble clean
+
+      - name: Screenshots in dark mode (Auto preview build)
+        continue-on-error: true
+        run: |
+          DEMO=1 THEME_PREVIEW=1 pebble build
+          pebble install --emulator gabbro --vnc
+          # Auto is dark from 7 PM to 7 AM. The second install starts the app at the new time.
+          pebble emu-set-time --emulator gabbro --vnc 22:08:00
+          pebble install --emulator gabbro --vnc
+          sleep 6
+          for shot in hole help scorecard courses pick-course; do
+            pebble screenshot --emulator gabbro --vnc --no-open screenshots/dark-$shot.png
+            pebble emu-tap --emulator gabbro --vnc || true
+            sleep 3
+          done
+          pebble kill || true
+          pebble clean
+
+      - name: Build .pbw
+        run: pebble build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app }}
+          path: |
+            apps/${{ matrix.app }}/build/*.pbw
+            apps/${{ matrix.app }}/screenshots/*.png
+            apps/${{ matrix.app }}/osm-check.txt
+            apps/${{ matrix.app }}/course-check.txt
+          if-no-files-found: warn
+
+      - name: Publish build-output branch (latest .pbw and screenshots)
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/claude/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP: ${{ matrix.app }}
+        run: |
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          SRC="$PWD"
+          cd "$RUNNER_TEMP"
+          for attempt in 1 2 3 4 5; do
+            rm -rf out
+            if git clone -q --depth 1 -b build-output "$REMOTE" out 2>/dev/null; then :; else
+              mkdir out && git -C out init -q -b build-output
+            fi
+            rm -rf "out/$APP" && mkdir -p "out/$APP"
+            cp "$SRC"/build/*.pbw "out/$APP/"
+            cp "$SRC"/screenshots/*.png "out/$APP/" 2>/dev/null || true
+            cp "$SRC"/osm-check.txt "out/$APP/" 2>/dev/null || true
+          cp "$SRC"/course-check.txt "out/$APP/" 2>/dev/null || true
+            git -C out add -A
+            git -C out -c user.name="github-actions" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Build of ${GITHUB_SHA::7} ($APP)" || exit 0
+            if git -C out push -q "$REMOTE" build-output; then exit 0; fi
+            sleep $((attempt * 3))
+          done
+          exit 1

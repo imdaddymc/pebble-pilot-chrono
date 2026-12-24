@@ -11,7 +11,8 @@ sharper and cheaper than drawing ~150 primitives.
 Geometry must match prv_screen_radius / prv_dial_radius and the offsets in
 src/c/pilot_chrono.c.
 
-Usage: python3 tools/render_dials.py   (writes resources/images/dial~<platform>.png)
+Usage: python3 tools/render_dials.py   (writes resources/images/dial~<platform>.png
+                                        and dial-light~gabbro.png for light mode)
 """
 import math
 import os
@@ -53,7 +54,7 @@ def geometry(w, h, is_round):
     return R, r
 
 
-def render(name, w, h, is_round, color):
+def render(name, w, h, is_round, color, light=False):
     R, r = geometry(w, h, is_round)
     big = r >= 100
     teal = TEAL if color else WHITE
@@ -158,7 +159,9 @@ def render(name, w, h, is_round, color):
     out = Image.new('P', (w, h))
     flat = []
     for c in pal:
-        flat += list(c)
+        # Light mode is the same dial with the greys swapped. The teals stay, since
+        # the face finds them by colour and swaps in the accent.
+        flat += [255 - v for v in c] if light and c not in (TEAL, TEAL_DIM) else list(c)
     out.putpalette(flat + [0] * (768 - len(flat)))
     idx = {c: i for i, c in enumerate(pal)}
     op = out.load()
@@ -170,7 +173,7 @@ def render(name, w, h, is_round, color):
         m = Image.new('L', (w, h), 0)
         ImageDraw.Draw(m).ellipse([0, 0, w - 1, h - 1], fill=255)
         out.paste(0, mask=Image.eval(m, lambda v: 255 - v))
-    path = os.path.join(OUT, f'dial~{name}.png')
+    path = os.path.join(OUT, f'dial{"-light" if light else ""}~{name}.png')
     out.save(path, optimize=True, bits=4 if color else 1)
     return path
 
@@ -179,3 +182,4 @@ if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     for n, spec in PLATFORMS.items():
         print(render(n, *spec))
+    print(render('gabbro', *PLATFORMS['gabbro'], light=True))

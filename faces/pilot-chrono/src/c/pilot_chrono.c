@@ -14,12 +14,13 @@
 
 #define SETTINGS_KEY 1
 #define ALERTS_KEY 2
+#define THEME_KEY 3
 #define SETTINGS_VERSION 2
 
 typedef enum {
   DIAL_SECONDS = 0,
   DIAL_STEPS = 1,
-  DIAL_HEART = 2,
+  // 2 was heart rate, which the Round 2 can't measure.
   DIAL_BATTERY = 3,
   DIAL_OFF = 4,
   DIAL_ALERTS = 5,
@@ -44,7 +45,26 @@ typedef struct {
   uint32_t step_goal;
 } Settings;
 
+typedef enum {
+  THEME_LIGHT = 0,
+  THEME_DARK = 1,
+  THEME_AUTO = 2,  // dark between two hours of the day
+} ThemeMode;
+
+// CI builds a preview with Auto as the default to photograph both modes.
+#ifndef DEFAULT_THEME_MODE
+#define DEFAULT_THEME_MODE THEME_DARK
+#endif
+
+typedef struct {
+  uint8_t mode;
+  uint8_t dark_from;
+  uint8_t light_from;
+} Theme;
+
 static Settings s_settings;
+static Theme s_theme;
+static bool s_dark = true;
 
 static Window *s_window;
 static Layer *s_canvas;
@@ -64,7 +84,6 @@ static GFont s_font_value;
 static GFont s_font_label;
 
 static int32_t s_steps;
-static int32_t s_heart_bpm;
 static BatteryChargeState s_battery;
 
 // Notification indicator. The SDK has no notification-count API yet, so the
@@ -80,7 +99,7 @@ static void prv_default_settings(void) {
   s_settings = (Settings) {
     .version = SETTINGS_VERSION,
     .top_dial = DIAL_ALERTS,
-    .left_dial = DIAL_HEART,
+    .left_dial = DIAL_STEPS,
     .bottom_dial = DIAL_SECONDS,
     .active_mode = ACTIVE_ON_FLICK,
     .active_seconds = 15,
@@ -91,6 +110,11 @@ static void prv_default_settings(void) {
   };
 }
 
+static uint8_t prv_clamp_dial(int32_t v) {
+  if (v == 2) { return DIAL_STEPS; }  // the old heart rate choice
+  return (v >= DIAL_SECONDS && v <= DIAL_ALERTS) ? (uint8_t)v : DIAL_OFF;
+}
+
 static void prv_load_settings(void) {
   prv_default_settings();
   if (persist_exists(SETTINGS_KEY)) {
@@ -98,6 +122,9 @@ static void prv_load_settings(void) {
     int read = persist_read_data(SETTINGS_KEY, &stored, sizeof(stored));
     if (read == (int)sizeof(stored) && stored.version == SETTINGS_VERSION) {
       s_settings = stored;
+      s_settings.top_dial = prv_clamp_dial(s_settings.top_dial);
+      s_settings.left_dial = prv_clamp_dial(s_settings.left_dial);
+      s_settings.bottom_dial = prv_clamp_dial(s_settings.bottom_dial);
     }
   }
 }
@@ -106,9 +133,16 @@ static void prv_save_settings(void) {
   persist_write_data(SETTINGS_KEY, &s_settings, sizeof(s_settings));
 }
 
+// The drawing colours for the current mode. Greys swap so they keep their weight.
+static GColor prv_bg(void) { return s_dark ? GColorBlack : GColorWhite; }
+static GColor prv_ink(void) { return s_dark ? GColorWhite : GColorBlack; }
+static GColor prv_ink_faint(void) { return s_dark ? GColorDarkGray : GColorLightGray; }
+
 static GColor prv_accent(void) {
 #if defined(PBL_COLOR)
-  return (GColor) { .argb = s_settings.accent_argb };
+  // An accent the same as the background would vanish, so draw it in ink.
+  GColor accent = (GColor) { .argb = s_settings.accent_argb };
+  return gcolor_equal(accent, prv_bg()) ? prv_ink() : accent;
 #else
   return GColorWhite;
 #endif
@@ -126,10 +160,6 @@ static int32_t prv_tuple_int(const Tuple *t) {
   }
 }
 
-static uint8_t prv_clamp_dial(int32_t v) {
-  return (v >= DIAL_SECONDS && v <= DIAL_ALERTS) ? (uint8_t)v : DIAL_OFF;
-}
-
 // ---------------------------------------------------------------- data
 
 static void prv_update_health(void) {
@@ -142,11 +172,8 @@ static void prv_update_health(void) {
   } else {
     s_steps = -1;
   }
-  HealthValue bpm = health_service_peek_current_value(HealthMetricHeartRateBPM);
-  s_heart_bpm = bpm > 0 ? (int32_t)bpm : -1;
 #else
   s_steps = -1;
-  s_heart_bpm = -1;
 #endif
 }
 
@@ -154,8 +181,7 @@ static void prv_update_health(void) {
 static void prv_health_handler(HealthEventType event, void *context) {
   // Only refresh the cached numbers. The next minute (or second) tick
   // picks them up, so health events never cost an extra redraw.
-  if (event == HealthEventMovementUpdate || event == HealthEventHeartRateUpdate ||
-      event == HealthEventSignificantUpdate) {
+  if (event == HealthEventMovementUpdate || event == HealthEventSignificantUpdate) {
     prv_update_health();
   }
 }
@@ -164,7 +190,7 @@ static void prv_health_handler(HealthEventType event, void *context) {
 static bool prv_needs_health(void) {
   const uint8_t d[] = { s_settings.top_dial, s_settings.left_dial, s_settings.bottom_dial };
   for (unsigned i = 0; i < ARRAY_LENGTH(d); i++) {
-    if (d[i] == DIAL_STEPS || d[i] == DIAL_HEART) { return true; }
+    if (d[i] == DIAL_STEPS) { return true; }
   }
   return false;
 }
@@ -174,8 +200,6 @@ static void prv_battery_handler(BatteryChargeState state) {
 }
 
 // ---------------------------------------------------------------- geometry
-
-#define GREY_LINE PBL_IF_COLOR_ELSE(GColorDarkGray, GColorWhite)
 
 // Must match tools/render_dials.py, which pre-renders the static dial.
 static int16_t prv_screen_radius(GRect b) {
@@ -231,7 +255,9 @@ static void prv_recolor_dial(void) {
   if (!pal || n == 0) { return; }
   GColor accent = prv_accent();
   uint8_t ar = (accent.argb >> 4) & 3, ag = (accent.argb >> 2) & 3, ab = accent.argb & 3;
-  GColor dim = (GColor) { .argb = (uint8_t)(0xC0 | ((ar / 2) << 4) | ((ag / 2) << 2) | (ab / 2)) };
+  // Half-way between the accent and the background.
+  int up = s_dark ? 0 : 3;
+  GColor dim = (GColor) { .argb = (uint8_t)(0xC0 | (((ar + up) / 2) << 4) | (((ag + up) / 2) << 2) | ((ab + up) / 2)) };
   for (int i = 0; i < n; i++) {
     if (s_dial_teal_idx[i] == 1) { pal[i] = accent; }
     else if (s_dial_teal_idx[i] == 2) { pal[i] = dim; }
@@ -240,7 +266,7 @@ static void prv_recolor_dial(void) {
 }
 
 static void prv_load_dial(void) {
-  s_dial = gbitmap_create_with_resource(RESOURCE_ID_DIAL);
+  s_dial = gbitmap_create_with_resource(s_dark ? RESOURCE_ID_DIAL : RESOURCE_ID_DIAL_LIGHT);
 #if defined(PBL_COLOR)
   memset(s_dial_teal_idx, 0, sizeof(s_dial_teal_idx));
   GColor *pal = s_dial ? gbitmap_get_palette(s_dial) : NULL;
@@ -257,6 +283,64 @@ static void prv_load_dial(void) {
 #endif
 }
 
+// ---------------------------------------------------------------- theme
+
+// Kept apart from Settings so that updating from an older version does not
+// reset the user's other choices.
+static void prv_load_theme(void) {
+  s_theme = (Theme) { .mode = DEFAULT_THEME_MODE, .dark_from = 19, .light_from = 7 };
+  Theme stored;
+  if (persist_read_data(THEME_KEY, &stored, sizeof(stored)) == (int)sizeof(stored) &&
+      stored.mode <= THEME_AUTO && stored.dark_from < 24 && stored.light_from < 24) {
+    s_theme = stored;
+  }
+}
+
+static bool prv_want_dark(void) {
+  if (s_theme.mode != THEME_AUTO) { return s_theme.mode == THEME_DARK; }
+  time_t now = time(NULL);
+  int h = localtime(&now)->tm_hour;
+  int from = s_theme.dark_from, to = s_theme.light_from;
+  // The dark hours usually run past midnight. Equal hours mean never dark.
+  return from <= to ? (h >= from && h < to) : (h >= from || h < to);
+}
+
+// Swaps the dial picture when the mode changes. Only one is held in memory.
+static void prv_apply_theme(void) {
+  bool dark = prv_want_dark();
+  if (s_dial && dark == s_dark) { return; }
+  s_dark = dark;
+  if (s_dial) { gbitmap_destroy(s_dial); }
+  prv_load_dial();
+  window_set_background_color(s_window, prv_bg());
+  layer_mark_dirty(s_canvas);
+}
+
+static bool prv_theme_received(DictionaryIterator *iter) {
+  bool changed = false;
+  Tuple *t;
+  if ((t = dict_find(iter, MESSAGE_KEY_ThemeMode))) {
+    int32_t v = prv_tuple_int(t);
+    s_theme.mode = (v >= 0 && v <= THEME_AUTO) ? (uint8_t)v : THEME_DARK;
+    changed = true;
+  }
+  if ((t = dict_find(iter, MESSAGE_KEY_DarkFrom))) {
+    int32_t v = prv_tuple_int(t);
+    s_theme.dark_from = (v >= 0 && v < 24) ? (uint8_t)v : 19;
+    changed = true;
+  }
+  if ((t = dict_find(iter, MESSAGE_KEY_LightFrom))) {
+    int32_t v = prv_tuple_int(t);
+    s_theme.light_from = (v >= 0 && v < 24) ? (uint8_t)v : 7;
+    changed = true;
+  }
+  if (changed) {
+    persist_write_data(THEME_KEY, &s_theme, sizeof(s_theme));
+    prv_apply_theme();
+  }
+  return changed;
+}
+
 // ---------------------------------------------------------------- drawing
 
 static void prv_draw_small_text(GContext *ctx, const char *txt, GFont f, GPoint p, int16_t w,
@@ -270,7 +354,7 @@ static void prv_draw_subdial(GContext *ctx, GPoint c, int16_t sr, DialType type,
                              struct tm *t, bool big) {
   if (type == DIAL_OFF) {
     // Hide the pre-rendered ring.
-    graphics_context_set_fill_color(ctx, GColorBlack);
+    graphics_context_set_fill_color(ctx, prv_bg());
     graphics_fill_circle(ctx, c, sr + 2);
     return;
   }
@@ -294,13 +378,6 @@ static void prv_draw_subdial(GContext *ctx, GPoint c, int16_t sr, DialType type,
         } else {
           snprintf(value, sizeof(value), "%d", (int)s_steps);
         }
-      }
-      break;
-    case DIAL_HEART:
-      label = "BPM";
-      if (s_heart_bpm > 0) {
-        frac = (s_heart_bpm - 40) * 1000 / (200 - 40);
-        snprintf(value, sizeof(value), "%d", (int)s_heart_bpm);
       }
       break;
     case DIAL_ALERTS:
@@ -327,7 +404,7 @@ static void prv_draw_subdial(GContext *ctx, GPoint c, int16_t sr, DialType type,
   int16_t vs = big ? 18 : 14, ls = big ? 12 : 10;
   if (type == DIAL_SECONDS) {
     // Running-seconds scale like a chronograph's small seconds.
-    graphics_context_set_text_color(ctx, GColorWhite);
+    graphics_context_set_text_color(ctx, prv_ink());
     static const char *nums[] = { "60", "20", "40" };
     for (int i = 0; i < 3; i++) {
       // Small screens use the label font so "40" and "20" don't touch.
@@ -348,7 +425,7 @@ static void prv_draw_subdial(GContext *ctx, GPoint c, int16_t sr, DialType type,
   // before the numbers so they stay readable.
   if (frac >= 0) {
     int32_t a = TRIG_MAX_ANGLE * frac / 1000;
-    GColor hc = type == DIAL_SECONDS ? accent : GColorWhite;
+    GColor hc = type == DIAL_SECONDS ? accent : prv_ink();
     graphics_context_set_stroke_color(ctx, hc);
     graphics_context_set_stroke_width(ctx, big ? 3 : 2);
     graphics_draw_line(ctx, c, prv_polar(c, a, sr - (big ? 8 : 5)));
@@ -359,7 +436,7 @@ static void prv_draw_subdial(GContext *ctx, GPoint c, int16_t sr, DialType type,
   if (type != DIAL_SECONDS) {
     graphics_context_set_text_color(ctx, accent);
     prv_draw_small_text(ctx, label, s_font_label, GPoint(c.x, c.y - sr * 42 / 100), sr * 2, ls);
-    graphics_context_set_text_color(ctx, GColorWhite);
+    graphics_context_set_text_color(ctx, prv_ink());
     prv_draw_small_text(ctx, value, s_font_value, GPoint(c.x, c.y + sr * 42 / 100), sr * 2, vs);
   }
 }
@@ -377,7 +454,7 @@ static void prv_draw_date(GContext *ctx, GPoint c, int16_t r, struct tm *t) {
   GRect boxes[2];
   prv_date_boxes(c, r, &boxes[0], &boxes[1]);
   if (!s_settings.show_date) {
-    graphics_context_set_fill_color(ctx, GColorBlack);
+    graphics_context_set_fill_color(ctx, prv_bg());
     graphics_fill_rect(ctx, GRect(boxes[0].origin.x - 1, boxes[0].origin.y - 1,
                                   boxes[1].origin.x + boxes[1].size.w - boxes[0].origin.x + 2,
                                   boxes[0].size.h + 2), 0, GCornerNone);
@@ -401,11 +478,11 @@ static void prv_draw_date(GContext *ctx, GPoint c, int16_t r, struct tm *t) {
 static void prv_draw_hand(GContext *ctx, GPath *path, GPoint c, int32_t angle) {
   gpath_move_to(path, c);
   gpath_rotate_to(path, angle);
-  graphics_context_set_fill_color(ctx, GColorWhite);
+  graphics_context_set_fill_color(ctx, prv_ink());
   gpath_draw_filled(ctx, path);
   // Filled paths are not anti-aliased; an anti-aliased outline in the same
   // colour smooths the edges.
-  graphics_context_set_stroke_color(ctx, GColorWhite);
+  graphics_context_set_stroke_color(ctx, prv_ink());
   graphics_context_set_stroke_width(ctx, 1);
   gpath_draw_outline(ctx, path);
 }
@@ -424,7 +501,7 @@ static void prv_canvas_update(Layer *layer, GContext *ctx) {
     graphics_context_set_compositing_mode(ctx, GCompOpAssign);
     graphics_draw_bitmap_in_rect(ctx, s_dial, b);
   } else {
-    graphics_context_set_fill_color(ctx, GColorBlack);
+    graphics_context_set_fill_color(ctx, prv_bg());
     graphics_fill_rect(ctx, b, 0, GCornerNone);
   }
 
@@ -447,16 +524,16 @@ static void prv_canvas_update(Layer *layer, GContext *ctx) {
     GPoint tip = prv_polar(c, sa, r - 4);
     GPoint mid = prv_polar(c, sa, (r - 4) * 72 / 100);
     graphics_context_set_stroke_width(ctx, 2);
-    graphics_context_set_stroke_color(ctx, GColorWhite);
+    graphics_context_set_stroke_color(ctx, prv_ink());
     graphics_draw_line(ctx, tail, mid);
     graphics_context_set_stroke_color(ctx, prv_accent());
     graphics_context_set_stroke_width(ctx, big ? 3 : 2);
     graphics_draw_line(ctx, mid, tip);
   }
 
-  graphics_context_set_fill_color(ctx, GREY_LINE);
+  graphics_context_set_fill_color(ctx, prv_ink_faint());
   graphics_fill_circle(ctx, c, big ? 6 : 4);
-  graphics_context_set_fill_color(ctx, GColorBlack);
+  graphics_context_set_fill_color(ctx, prv_bg());
   graphics_fill_circle(ctx, c, big ? 2 : 1);
 }
 
@@ -484,6 +561,7 @@ static void prv_connection_handler(bool connected) {
 // ---------------------------------------------------------------- modes
 
 static void prv_tick_handler(struct tm *tick_time, TimeUnits changed) {
+  prv_apply_theme();  // every tick, so a clock or time zone change is noticed too
   if (!s_active && (changed & HOUR_UNIT)) {
     prv_update_health();  // cheap safety refresh in case events were missed
   }
@@ -553,6 +631,7 @@ static void prv_subscribe_health(void) {
 // ---------------------------------------------------------------- settings inbox
 
 static void prv_inbox_received(DictionaryIterator *iter, void *context) {
+  prv_theme_received(iter);
   Tuple *t;
   if ((t = dict_find(iter, MESSAGE_KEY_TopDial))) { s_settings.top_dial = prv_clamp_dial(prv_tuple_int(t)); }
   if ((t = dict_find(iter, MESSAGE_KEY_LeftDial))) { s_settings.left_dial = prv_clamp_dial(prv_tuple_int(t)); }
@@ -589,7 +668,6 @@ static void prv_window_load(Window *window) {
   int16_t r = prv_dial_radius(b);
   bool big = r >= 100;
   prv_build_paths(r);
-  prv_load_dial();
   s_font_value = fonts_load_custom_font(resource_get_handle(
       big ? RESOURCE_ID_FONT_BARLOW_18 : RESOURCE_ID_FONT_BARLOW_14));
   s_font_label = fonts_load_custom_font(resource_get_handle(
@@ -597,6 +675,7 @@ static void prv_window_load(Window *window) {
   s_canvas = layer_create(b);
   layer_set_update_proc(s_canvas, prv_canvas_update);
   layer_add_child(root, s_canvas);
+  prv_apply_theme();
 }
 
 static void prv_window_unload(Window *window) {
@@ -611,10 +690,10 @@ static void prv_window_unload(Window *window) {
 
 static void prv_init(void) {
   prv_load_settings();
+  prv_load_theme();
   s_battery = battery_state_service_peek();
 
   s_window = window_create();
-  window_set_background_color(s_window, GColorBlack);
   window_set_window_handlers(s_window, (WindowHandlers) {
     .load = prv_window_load,
     .unload = prv_window_unload,
