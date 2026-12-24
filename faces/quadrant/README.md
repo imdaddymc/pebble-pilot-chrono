@@ -4,8 +4,9 @@ An original hybrid face: a clean white dial split into four quadrants by a fine 
 black stick hands with a white halo, and an accent (orange by default) centre cap
 and seconds hand.
 
-- **Top:** current temperature and a weather icon (Open-Meteo, phone location,
-  every 30 minutes; Celsius or Fahrenheit). Shows the month when weather is off.
+- **Top:** current temperature and a weather icon (from the
+  Pebble app's weather plugin, for its first weather location; needs Pebble app 2.0.0
+  or later; Celsius or Fahrenheit). Shows the month when weather is off.
 - **Left:** day of the month and weekday.
 - **Right:** digital hour, with the minutes in the accent colour; seconds appear in
   active mode.
@@ -19,6 +20,9 @@ No brand names or logos.
 
 Round 2 (`gabbro`) only. `.github/workflows/quadrant.yml` builds it and puts the
 `.pbw` and emulator screenshots in `quadrant/` on the `build-output` branch.
+
+`node tools/test_weather.js` checks how weather readings are turned into the number
+and icon.
 
 Edit `tools/render_dials.py` and rerun it to change the static dial art
 (`--preview DIR` also writes rough mock-ups with readings and hands).

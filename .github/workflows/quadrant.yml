@@ -32,6 +32,9 @@ jobs:
           yes | pebble sdk install latest
           pebble --version
 
+      - name: Weather tests
+        run: node tools/test_weather.js
+
       - name: Build .pbw
         run: pebble build 2>&1 | tee build-log.txt; exit ${PIPESTATUS[0]}
 

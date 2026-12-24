@@ -19,7 +19,7 @@ module.exports = [
       },
       {
         type: 'text',
-        defaultValue: 'Weather comes from Open-Meteo using your phone\'s location, refreshed every 30 minutes.'
+        defaultValue: 'Weather comes from the Pebble app (2.0.0 or later), for the first location in its weather settings. If you see --, add a location there.'
       }
     ]
   },

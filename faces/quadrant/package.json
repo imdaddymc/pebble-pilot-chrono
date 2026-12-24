@@ -1,7 +1,7 @@
 {
   "name": "quadrant",
   "author": "Hussain",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "keywords": [
     "pebble-app"
   ],
@@ -21,8 +21,14 @@
       "watchface": true
     },
     "capabilities": [
-      "configurable",
-      "location"
+      "configurable"
+    ],
+    "usesPermissions": [
+      {
+        "name": "Location",
+        "reason": "Shows the weather for the first weather location in your Pebble app.",
+        "required": false
+      }
     ],
     "messageKeys": [
       "ActiveMode",
