@@ -1,0 +1,23 @@
+name: SDK probe (temporary)
+on:
+  push:
+    branches: ['claude/project-thread-s6jjpo']
+    paths: ['.github/workflows/sdk-probe.yml']
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: astral-sh/setup-uv@v6
+      - run: |
+          B=https://sdk.repebble.com
+          for c in release beta nightly preview prerelease alpha dev testing ''; do
+            echo "== channel=$c"; curl -sS -m 20 "$B/v1/files/sdk-core?channel=$c" | head -c 1500; echo
+          done
+          for v in latest 4.45 4.45.0 4.46 4.47 4.48 4.48.0 4.48.3 4.49; do
+            echo "== $v $(curl -s -m 20 -o /dev/null -w '%{http_code}' "$B/v1/files/sdk-core/$v?channel=")"
+          done
+          uv tool install pebble-tool --python 3.13
+          pebble sdk list || true
+          uv pip list --python ~/.local/share/uv/tools/pebble-tool/bin/python 2>/dev/null | grep -i pebble
+          curl -s https://pypi.org/pypi/pebble-tool/json | python3 -c "import json,sys;d=json.load(sys.stdin);print(sorted(d['releases'])[-12:])"
