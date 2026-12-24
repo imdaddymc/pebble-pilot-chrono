@@ -14,6 +14,7 @@
 #define SETTINGS_KEY 1
 #define ALERTS_KEY 2
 #define WEATHER_KEY 3
+#define THEME_KEY 4
 #define SETTINGS_VERSION 1
 #define WEATHER_STALE_S (3 * 60 * 60)
 #define WEATHER_REFRESH_S (30 * 60)
@@ -52,7 +53,26 @@ typedef struct {
   time_t at;
 } Weather;
 
+typedef enum {
+  THEME_LIGHT = 0,
+  THEME_DARK = 1,
+  THEME_AUTO = 2,  // dark between two hours of the day
+} ThemeMode;
+
+// CI builds a preview with Auto as the default to photograph both modes.
+#ifndef DEFAULT_THEME_MODE
+#define DEFAULT_THEME_MODE THEME_LIGHT
+#endif
+
+typedef struct {
+  uint8_t mode;
+  uint8_t dark_from;
+  uint8_t light_from;
+} Theme;
+
 static Settings s_settings;
+static Theme s_theme;
+static bool s_dark;
 static Weather s_weather;
 static time_t s_weather_asked_at;
 
@@ -105,8 +125,16 @@ static void prv_save_settings(void) {
   persist_write_data(SETTINGS_KEY, &s_settings, sizeof(s_settings));
 }
 
+// The drawing colours for the current mode. Greys swap so they keep their weight.
+static GColor prv_bg(void) { return s_dark ? GColorBlack : GColorWhite; }
+static GColor prv_ink(void) { return s_dark ? GColorWhite : GColorBlack; }
+static GColor prv_ink_soft(void) { return s_dark ? GColorLightGray : GColorDarkGray; }
+static GColor prv_ink_faint(void) { return s_dark ? GColorDarkGray : GColorLightGray; }
+
 static GColor prv_accent(void) {
-  return (GColor) { .argb = s_settings.accent_argb };
+  // An accent the same as the background would vanish, so draw it in ink.
+  GColor accent = (GColor) { .argb = s_settings.accent_argb };
+  return gcolor_equal(accent, prv_bg()) ? prv_ink() : accent;
 }
 
 // Clay sends selects and inputs as strings, toggles/sliders/colors as ints.
@@ -119,6 +147,64 @@ static int32_t prv_tuple_int(const Tuple *t) {
     case 2: return t->type == TUPLE_INT ? t->value->int16 : t->value->uint16;
     default: return t->type == TUPLE_INT ? t->value->int32 : (int32_t)t->value->uint32;
   }
+}
+
+// ---------------------------------------------------------------- theme
+
+// Kept apart from Settings so that updating from an older version does not
+// reset the user's other choices.
+static void prv_load_theme(void) {
+  s_theme = (Theme) { .mode = DEFAULT_THEME_MODE, .dark_from = 19, .light_from = 7 };
+  Theme stored;
+  if (persist_read_data(THEME_KEY, &stored, sizeof(stored)) == (int)sizeof(stored) &&
+      stored.mode <= THEME_AUTO && stored.dark_from < 24 && stored.light_from < 24) {
+    s_theme = stored;
+  }
+}
+
+static bool prv_want_dark(void) {
+  if (s_theme.mode != THEME_AUTO) { return s_theme.mode == THEME_DARK; }
+  time_t now = time(NULL);
+  int h = localtime(&now)->tm_hour;
+  int from = s_theme.dark_from, to = s_theme.light_from;
+  // The dark hours usually run past midnight. Equal hours mean never dark.
+  return from <= to ? (h >= from && h < to) : (h >= from || h < to);
+}
+
+// Swaps the dial picture when the mode changes. Only one is held in memory.
+static void prv_apply_theme(void) {
+  bool dark = prv_want_dark();
+  if (s_dial && dark == s_dark) { return; }
+  s_dark = dark;
+  if (s_dial) { gbitmap_destroy(s_dial); }
+  s_dial = gbitmap_create_with_resource(dark ? RESOURCE_ID_DIAL_DARK : RESOURCE_ID_DIAL);
+  window_set_background_color(s_window, prv_bg());
+  layer_mark_dirty(s_canvas);
+}
+
+static bool prv_theme_received(DictionaryIterator *iter) {
+  bool changed = false;
+  Tuple *t;
+  if ((t = dict_find(iter, MESSAGE_KEY_ThemeMode))) {
+    int32_t v = prv_tuple_int(t);
+    s_theme.mode = (v >= 0 && v <= THEME_AUTO) ? (uint8_t)v : THEME_LIGHT;
+    changed = true;
+  }
+  if ((t = dict_find(iter, MESSAGE_KEY_DarkFrom))) {
+    int32_t v = prv_tuple_int(t);
+    s_theme.dark_from = (v >= 0 && v < 24) ? (uint8_t)v : 19;
+    changed = true;
+  }
+  if ((t = dict_find(iter, MESSAGE_KEY_LightFrom))) {
+    int32_t v = prv_tuple_int(t);
+    s_theme.light_from = (v >= 0 && v < 24) ? (uint8_t)v : 7;
+    changed = true;
+  }
+  if (changed) {
+    persist_write_data(THEME_KEY, &s_theme, sizeof(s_theme));
+    prv_apply_theme();
+  }
+  return changed;
 }
 
 // ---------------------------------------------------------------- weather
@@ -183,7 +269,7 @@ static void prv_sun(GContext *ctx, GPoint c, int16_t r, GColor col) {
 }
 
 static void prv_draw_weather_icon(GContext *ctx, GPoint c, uint8_t icon) {
-  GColor ink = GColorDarkGray;
+  GColor ink = prv_ink_soft();
   graphics_context_set_stroke_width(ctx, 2);
   switch (icon) {
     case ICON_CLEAR_DAY:
@@ -192,7 +278,7 @@ static void prv_draw_weather_icon(GContext *ctx, GPoint c, uint8_t icon) {
     case ICON_CLEAR_NIGHT:
       graphics_context_set_fill_color(ctx, ink);
       graphics_fill_circle(ctx, c, 8);
-      graphics_context_set_fill_color(ctx, GColorWhite);
+      graphics_context_set_fill_color(ctx, prv_bg());
       graphics_fill_circle(ctx, GPoint(c.x + 5, c.y - 4), 7);
       break;
     case ICON_PARTLY:
@@ -242,7 +328,7 @@ static void prv_draw_top(GContext *ctx, GPoint c, struct tm *t) {
     char month[8];
     strftime(month, sizeof(month), "%b", t);
     for (char *p = month; *p; p++) { if (*p >= 'a' && *p <= 'z') { *p -= 32; } }
-    prv_text(ctx, month, s_font_mid, tp, 34, GColorBlack);
+    prv_text(ctx, month, s_font_mid, tp, 34, prv_ink());
     return;
   }
   char temp[8] = "--";
@@ -250,9 +336,9 @@ static void prv_draw_top(GContext *ctx, GPoint c, struct tm *t) {
     snprintf(temp, sizeof(temp), "%d", s_weather.temp);
   }
   // Shift the number left a touch so number + degree ring read as centred.
-  prv_text(ctx, temp, s_font_mid, GPoint(tp.x - 3, tp.y), 34, GColorBlack);
+  prv_text(ctx, temp, s_font_mid, GPoint(tp.x - 3, tp.y), 34, prv_ink());
   int16_t w = prv_text_width(temp, s_font_mid);
-  graphics_context_set_stroke_color(ctx, GColorBlack);
+  graphics_context_set_stroke_color(ctx, prv_ink());
   graphics_context_set_stroke_width(ctx, 2);
   graphics_draw_circle(ctx, GPoint(tp.x - 3 + w / 2 + 6, tp.y - 9), 3);
   if (prv_weather_fresh()) {
@@ -265,8 +351,8 @@ static void prv_draw_left(GContext *ctx, GPoint c, struct tm *t) {
   strftime(day, sizeof(day), "%d", t);
   strftime(wday, sizeof(wday), "%a", t);
   for (char *p = wday; *p; p++) { if (*p >= 'a' && *p <= 'z') { *p -= 32; } }
-  prv_text(ctx, day, s_font_big, GPoint(c.x - 66, c.y - 14), 40, GColorBlack);
-  prv_text(ctx, wday, s_font_small, GPoint(c.x - 66, c.y + 20), 20, GColorDarkGray);
+  prv_text(ctx, day, s_font_big, GPoint(c.x - 66, c.y - 14), 40, prv_ink());
+  prv_text(ctx, wday, s_font_small, GPoint(c.x - 66, c.y + 20), 20, prv_ink_soft());
 }
 
 static void prv_draw_right(GContext *ctx, GPoint c, struct tm *t) {
@@ -279,18 +365,18 @@ static void prv_draw_right(GContext *ctx, GPoint c, struct tm *t) {
     snprintf(hh, sizeof(hh), "%d", h ? h : 12);
   }
   strftime(mm, sizeof(mm), "%M", t);
-  prv_text(ctx, hh, s_font_big, GPoint(c.x + 66, c.y - 14), 40, GColorBlack);
+  prv_text(ctx, hh, s_font_big, GPoint(c.x + 66, c.y - 14), 40, prv_ink());
   prv_text(ctx, mm, s_font_big, GPoint(c.x + 66, c.y + 20), 40, prv_accent());
   if (s_active) {
     char ss[4];
     snprintf(ss, sizeof(ss), "%02d", t->tm_sec);
-    prv_text(ctx, ss, s_font_small, GPoint(c.x + 104, c.y - 18), 20, GColorDarkGray);
+    prv_text(ctx, ss, s_font_small, GPoint(c.x + 104, c.y - 18), 20, prv_ink_soft());
   }
 }
 
 static void prv_draw_bottom(GContext *ctx, GPoint c) {
   if (!connection_service_peek_pebble_app_connection()) {
-    prv_text(ctx, "NO PHONE", s_font_small, GPoint(c.x, c.y + 66), 20, GColorDarkGray);
+    prv_text(ctx, "NO PHONE", s_font_small, GPoint(c.x, c.y + 66), 20, prv_ink_soft());
   } else {
     char n[12];
     if (s_alerts > 9) {
@@ -299,7 +385,7 @@ static void prv_draw_bottom(GContext *ctx, GPoint c) {
       snprintf(n, sizeof(n), "%d", (int)s_alerts);
     }
     prv_text(ctx, n, s_font_mid, GPoint(c.x, c.y + 66), 34,
-             s_alerts ? prv_accent() : GColorLightGray);
+             s_alerts ? prv_accent() : prv_ink_faint());
   }
   char batt[16];
   if (s_battery.is_charging) {
@@ -309,7 +395,7 @@ static void prv_draw_bottom(GContext *ctx, GPoint c) {
   }
   prv_text(ctx, batt, s_font_small, GPoint(c.x, c.y + 98), 20,
            (!s_battery.is_charging && s_battery.charge_percent <= 20) ? prv_accent()
-                                                                       : GColorDarkGray);
+                                                                       : prv_ink_soft());
 }
 
 static GPoint prv_polar(GPoint c, int32_t angle, int32_t r) {
@@ -320,11 +406,11 @@ static GPoint prv_polar(GPoint c, int32_t angle, int32_t r) {
 static void prv_stick(GContext *ctx, GPoint c, int32_t a, int16_t len, int16_t tail, int16_t w) {
   GPoint p = prv_polar(c, a + TRIG_MAX_ANGLE / 2, tail);
   GPoint q = prv_polar(c, a, len);
-  // A white halo keeps the black hands readable over the black numbers.
-  graphics_context_set_stroke_color(ctx, GColorWhite);
+  // A background-coloured halo keeps the hands readable over the numbers.
+  graphics_context_set_stroke_color(ctx, prv_bg());
   graphics_context_set_stroke_width(ctx, w + 3);
   graphics_draw_line(ctx, p, q);
-  graphics_context_set_stroke_color(ctx, GColorBlack);
+  graphics_context_set_stroke_color(ctx, prv_ink());
   graphics_context_set_stroke_width(ctx, w);
   graphics_draw_line(ctx, p, q);
 }
@@ -340,7 +426,7 @@ static void prv_canvas_update(Layer *layer, GContext *ctx) {
     graphics_context_set_compositing_mode(ctx, GCompOpAssign);
     graphics_draw_bitmap_in_rect(ctx, s_dial, b);
   } else {
-    graphics_context_set_fill_color(ctx, GColorWhite);
+    graphics_context_set_fill_color(ctx, prv_bg());
     graphics_fill_rect(ctx, b, 0, GCornerNone);
   }
 
@@ -370,7 +456,7 @@ static void prv_canvas_update(Layer *layer, GContext *ctx) {
   }
   graphics_context_set_fill_color(ctx, prv_accent());
   graphics_fill_circle(ctx, c, 7);
-  graphics_context_set_fill_color(ctx, GColorWhite);
+  graphics_context_set_fill_color(ctx, prv_bg());
   graphics_fill_circle(ctx, c, 2);
 }
 
@@ -399,7 +485,10 @@ static void prv_connection_handler(bool connected) {
 // ---------------------------------------------------------------- modes
 
 static void prv_tick_handler(struct tm *tick_time, TimeUnits changed) {
-  if (changed & MINUTE_UNIT) { prv_maybe_refresh_weather(); }
+  if (changed & MINUTE_UNIT) {
+    prv_apply_theme();
+    prv_maybe_refresh_weather();
+  }
   layer_mark_dirty(s_canvas);
 }
 
@@ -483,7 +572,7 @@ static void prv_inbox_received(DictionaryIterator *iter, void *context) {
     return;
   }
 
-  bool settings = false;
+  bool settings = prv_theme_received(iter);
   if ((t = dict_find(iter, MESSAGE_KEY_ActiveMode))) {
     int32_t v = prv_tuple_int(t);
     s_settings.active_mode = (v >= 0 && v <= ACTIVE_NEVER) ? (uint8_t)v : ACTIVE_ON_FLICK;
@@ -522,13 +611,13 @@ static void prv_inbox_received(DictionaryIterator *iter, void *context) {
 static void prv_window_load(Window *window) {
   Layer *root = window_get_root_layer(window);
   GRect b = layer_get_bounds(root);
-  s_dial = gbitmap_create_with_resource(RESOURCE_ID_DIAL);
   s_font_big = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_FONT_BARLOW_40));
   s_font_mid = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_FONT_BARLOW_34));
   s_font_small = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_FONT_BARLOW_20));
   s_canvas = layer_create(b);
   layer_set_update_proc(s_canvas, prv_canvas_update);
   layer_add_child(root, s_canvas);
+  prv_apply_theme();
 }
 
 static void prv_window_unload(Window *window) {
@@ -541,6 +630,7 @@ static void prv_window_unload(Window *window) {
 
 static void prv_init(void) {
   prv_load_settings();
+  prv_load_theme();
   s_battery = battery_state_service_peek();
   if (persist_exists(WEATHER_KEY) &&
       persist_read_data(WEATHER_KEY, &s_weather, sizeof(s_weather)) != (int)sizeof(s_weather)) {
@@ -548,7 +638,6 @@ static void prv_init(void) {
   }
 
   s_window = window_create();
-  window_set_background_color(s_window, GColorWhite);
   window_set_window_handlers(s_window, (WindowHandlers) {
     .load = prv_window_load,
     .unload = prv_window_unload,

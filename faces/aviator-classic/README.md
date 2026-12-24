@@ -10,4 +10,8 @@ battery at 6. Every subdial can show notifications, seconds, steps,
 battery or nothing. Battery modes, the notification indicator and install/publish
 steps work exactly as in [Pilot Chrono](../pilot-chrono/README.md).
 
+**Light, Dark or Auto** (settings, under Look; Light by default). Auto is dark between two
+hours you choose, 7 PM to 7 AM to start with. Dark is a black dial with white numerals and
+hands; the yellow subdial stays yellow.
+
 Edit `tools/render_dials.py` and rerun it to change the static dial art.
