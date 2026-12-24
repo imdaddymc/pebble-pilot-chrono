@@ -1,7 +1,7 @@
 {
   "name": "pilot-chrono",
   "author": "Hussain",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "keywords": [
     "pebble-app"
   ],
@@ -23,6 +23,13 @@
     "capabilities": [
       "configurable",
       "health"
+    ],
+    "usesPermissions": [
+      {
+        "name": "Health",
+        "reason": "Shows your step count on a subdial.",
+        "required": false
+      }
     ],
     "messageKeys": [
       "TopDial",

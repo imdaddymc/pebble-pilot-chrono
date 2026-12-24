@@ -1,0 +1,75 @@
+{
+  "name": "quadrant",
+  "author": "Hussain",
+  "version": "1.1.0",
+  "keywords": [
+    "pebble-app"
+  ],
+  "private": true,
+  "dependencies": {
+    "@rebble/clay": "^1.1.0"
+  },
+  "pebble": {
+    "displayName": "Quadrant",
+    "uuid": "1d7f5c66-7350-4270-8b7b-02a8033078b1",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "targetPlatforms": [
+      "gabbro"
+    ],
+    "watchapp": {
+      "watchface": true
+    },
+    "capabilities": [
+      "configurable"
+    ],
+    "usesPermissions": [
+      {
+        "name": "Location",
+        "reason": "Shows the weather for the first weather location in your Pebble app.",
+        "required": false
+      }
+    ],
+    "messageKeys": [
+      "ActiveMode",
+      "ActiveSeconds",
+      "LowBatteryPassive",
+      "ShowWeather",
+      "ShowDigital",
+      "AccentColor",
+      "TempUnit",
+      "Temperature",
+      "WeatherIcon",
+      "WeatherReq"
+    ],
+    "resources": {
+      "media": [
+        {
+          "type": "bitmap",
+          "name": "DIAL",
+          "file": "images/dial.png",
+          "memoryFormat": "Smallest",
+          "spaceOptimization": "memory"
+        },
+        {
+          "type": "font",
+          "name": "FONT_BARLOW_40",
+          "file": "fonts/Barlow-SemiBold.ttf",
+          "characterRegex": "[0-9]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_BARLOW_34",
+          "file": "fonts/Barlow-SemiBold.ttf",
+          "characterRegex": "[-+0-9A-Z]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_BARLOW_20",
+          "file": "fonts/Barlow-SemiBold.ttf",
+          "characterRegex": "[-0-9A-Z% ]"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "name": "lunar-chrono",
+  "author": "Hussain",
+  "version": "1.0.1",
+  "keywords": [
+    "pebble-app"
+  ],
+  "private": true,
+  "dependencies": {
+    "@rebble/clay": "^1.1.0"
+  },
+  "pebble": {
+    "displayName": "Lunar Chrono",
+    "uuid": "a39e2616-8706-4389-9a71-50ce27107ba6",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "targetPlatforms": [
+      "gabbro"
+    ],
+    "watchapp": {
+      "watchface": true
+    },
+    "capabilities": [
+      "configurable",
+      "health"
+    ],
+    "usesPermissions": [
+      {
+        "name": "Health",
+        "reason": "Shows your step count on a subdial.",
+        "required": false
+      }
+    ],
+    "messageKeys": [
+      "RightDial",
+      "LeftDial",
+      "BottomDial",
+      "ActiveMode",
+      "ActiveSeconds",
+      "StepGoal",
+      "ShowDate",
+      "LowBatteryPassive",
+      "AccentColor"
+    ],
+    "resources": {
+      "media": [
+        {
+          "type": "bitmap",
+          "name": "DIAL",
+          "file": "images/dial.png",
+          "memoryFormat": "Smallest",
+          "spaceOptimization": "memory"
+        },
+        {
+          "type": "font",
+          "name": "FONT_BARLOW_16",
+          "file": "fonts/Barlow-SemiBold.ttf",
+          "characterRegex": "[-0-9A-Z%. ]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_BARLOW_LABEL_10",
+          "file": "fonts/Barlow-Bold.ttf",
+          "characterRegex": "[0-9A-Z ]"
+        }
+      ]
+    }
+  }
+}

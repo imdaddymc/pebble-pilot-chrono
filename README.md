@@ -7,6 +7,8 @@ basalt, diorite and flint. No brand names, logos or trademarks are drawn.
 |---|---|---|
 | Aviator Classic | White 1940s aviator chronograph: tachymeter ring, bold numerals, roundel subdial | [faces/aviator-classic](faces/aviator-classic) |
 | Pilot Chrono | Black pilot chronograph with teal accents | [faces/pilot-chrono](faces/pilot-chrono) |
+| Quadrant | White hybrid face: weather, date, digital time and notifications in four quadrants (Round 2 only) | [faces/quadrant](faces/quadrant) |
+| Lunar Chrono | Black 1960s chronograph: tachymeter bezel, baton hands, subdials at 3, 6, 9 | [faces/lunar-chrono](faces/lunar-chrono) |
 
 Both faces share the same features: a minute-only passive mode, a flick-to-activate
 seconds mode, and three subdials you can set to notifications, seconds, steps,

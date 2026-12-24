@@ -2,7 +2,7 @@ name: Build watch face
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'claude/**']
     tags: ['v*']
   pull_request:
   workflow_dispatch:
@@ -65,7 +65,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Publish build-output branch (latest .pbw and screenshots)
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/claude/')
         env:
           GH_TOKEN: ${{ github.token }}
           FACE: ${{ matrix.face }}
