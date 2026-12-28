@@ -1,9 +1,9 @@
 
-up to date, audited 2 packages in 242ms
+up to date, audited 2 packages in 235ms
 
 found 0 vulnerabilities
 
-up to date, audited 2 packages in 236ms
+up to date, audited 2 packages in 232ms
 
 found 0 vulnerabilities
 Setting top to                           : /home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/faces/lunar-chrono 
@@ -12,7 +12,7 @@ Checking for program 'webpack'           : /home/runner/.local/share/pebble-sdk/
 Found Pebble SDK for gabbro in:          : /home/runner/.local/share/pebble-sdk/SDKs/current/sdk-core/pebble/gabbro 
 Checking for program 'gcc, cc'           : /home/runner/.local/share/pebble-sdk/SDKs/4.44/toolchain/arm-none-eabi/bin/arm-none-eabi-gcc 
 Checking for program 'ar'                : /home/runner/.local/share/pebble-sdk/SDKs/4.44/toolchain/arm-none-eabi/bin/arm-none-eabi-ar 
-'configure' finished successfully (0.024s)
+'configure' finished successfully (0.021s)
 Waf: Entering directory `/home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/faces/lunar-chrono/build'
 [1/3] Creating message_key_json:  -> build/js/message_keys.json
 [2/3] Creating message_key_definitions:  -> build/src/message_keys.auto.c
@@ -39,12 +39,12 @@ Waf: Entering directory `/home/runner/work/pebble-pilot-chrono/pebble-pilot-chro
 -------------------------------------------------------
 GABBRO APP MEMORY USAGE
 Total size of resources:        41493 bytes / 256.0KB
-Total footprint in RAM:         6215 bytes / 128.0KB
-Free RAM available (heap):      124857 bytes
+Total footprint in RAM:         7479 bytes / 128.0KB
+Free RAM available (heap):      123593 bytes
 ------------------------------------------------------- 
 [21/24] Compiling gabbro | /home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/faces/lunar-chrono/build/gabbro/pebble-app.raw.bin: build/gabbro/pebble-app.elf -> build/gabbro/pebble-app.raw.bin
 [22/24] Processing merge_js: src/pkjs/config.js src/pkjs/index.js -> build/pebble-js-app.js build/pebble-js-app.js.map
 [23/24] Processing gabbro | inject-metadata: build/gabbro/pebble-app.raw.bin build/gabbro/pebble-app.elf build/gabbro/app_resources.pbpack -> build/gabbro/pebble-app.bin
 [24/24] Compiling app_bundle: build/appinfo.json -> build/lunar-chrono.pbw
 Waf: Leaving directory `/home/runner/work/pebble-pilot-chrono/pebble-pilot-chrono/faces/lunar-chrono/build'
-'build' finished successfully (0.766s)
+'build' finished successfully (0.834s)
