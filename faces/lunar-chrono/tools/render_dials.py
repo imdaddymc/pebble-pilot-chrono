@@ -7,7 +7,8 @@ minute/seconds track and three recessed subdials at 3, 6 and 9. No brand names
 or logos: the only words are the generic "TACHYMETER" and "CHRONOGRAPH".
 
 Geometry must match src/c/lunar_chrono.c (prv_* radius and offset helpers).
-Usage: python3 tools/render_dials.py                 -> resources/images/dial.png
+Usage: python3 tools/render_dials.py                 -> resources/images/dial.png and
+                                                 dial-light.png (light mode)
        python3 tools/render_dials.py --preview DIR   -> also writes mock previews with hands
 """
 import math
@@ -195,6 +196,18 @@ def quantize(img):
     return small
 
 
+def lighten(small):
+    """Light mode: the same dial with its greys swapped, inside the unchanged black bezel."""
+    out = small.copy()
+    px = out.load()
+    edge = geometry()[2] + 0.4   # just inside the ring between bezel and dial
+    for y in range(H):
+        for x in range(W):
+            if math.hypot(x - W // 2, y - H // 2) <= edge:
+                px[x, y] = tuple(255 - v for v in px[x, y])
+    return out
+
+
 def save_indexed(small, path):
     out = Image.new('P', (W, H))
     flat = []
@@ -264,6 +277,9 @@ if __name__ == '__main__':
     path = os.path.join(OUT, 'dial.png')
     save_indexed(small, path)
     print(path)
+    light_path = os.path.join(OUT, 'dial-light.png')
+    save_indexed(lighten(small), light_path)
+    print(light_path)
     if len(sys.argv) > 2 and sys.argv[1] == '--preview':
         os.makedirs(sys.argv[2], exist_ok=True)
         mock(small, 10, 8, 0, False, os.path.join(sys.argv[2], 'mock-passive.png'))

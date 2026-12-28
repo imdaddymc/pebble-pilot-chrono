@@ -14,6 +14,7 @@
 
 #define SETTINGS_KEY 1
 #define ALERTS_KEY 2
+#define THEME_KEY 3
 #define SETTINGS_VERSION 1
 
 typedef enum {
@@ -44,7 +45,26 @@ typedef struct {
   uint32_t step_goal;
 } Settings;
 
+typedef enum {
+  THEME_LIGHT = 0,
+  THEME_DARK = 1,
+  THEME_AUTO = 2,  // dark between two hours of the day
+} ThemeMode;
+
+// CI builds a preview with Auto as the default to photograph both modes.
+#ifndef DEFAULT_THEME_MODE
+#define DEFAULT_THEME_MODE THEME_DARK
+#endif
+
+typedef struct {
+  uint8_t mode;
+  uint8_t dark_from;
+  uint8_t light_from;
+} Theme;
+
 static Settings s_settings;
+static Theme s_theme;
+static bool s_dark = true;
 
 static Window *s_window;
 static Layer *s_canvas;
@@ -117,9 +137,17 @@ static void prv_save_settings(void) {
   persist_write_data(SETTINGS_KEY, &s_settings, sizeof(s_settings));
 }
 
+// The drawing colours for the current mode. Greys swap so they keep their weight.
+static GColor prv_bg(void) { return s_dark ? GColorBlack : GColorWhite; }
+static GColor prv_ink(void) { return s_dark ? GColorWhite : GColorBlack; }
+static GColor prv_ink_soft(void) { return s_dark ? GColorLightGray : GColorDarkGray; }
+static GColor prv_ink_faint(void) { return s_dark ? GColorDarkGray : GColorLightGray; }
+
 static GColor prv_accent(void) {
 #if defined(PBL_COLOR)
-  return (GColor) { .argb = s_settings.accent_argb };
+  // An accent the same as the background would vanish, so draw it in ink.
+  GColor accent = (GColor) { .argb = s_settings.accent_argb };
+  return gcolor_equal(accent, prv_bg()) ? prv_ink() : accent;
 #else
   return GColorWhite;
 #endif
@@ -135,6 +163,64 @@ static int32_t prv_tuple_int(const Tuple *t) {
     case 2: return t->type == TUPLE_INT ? t->value->int16 : t->value->uint16;
     default: return t->type == TUPLE_INT ? t->value->int32 : (int32_t)t->value->uint32;
   }
+}
+
+// ---------------------------------------------------------------- theme
+
+// Kept apart from Settings so that updating from an older version does not
+// reset the user's other choices.
+static void prv_load_theme(void) {
+  s_theme = (Theme) { .mode = DEFAULT_THEME_MODE, .dark_from = 19, .light_from = 7 };
+  Theme stored;
+  if (persist_read_data(THEME_KEY, &stored, sizeof(stored)) == (int)sizeof(stored) &&
+      stored.mode <= THEME_AUTO && stored.dark_from < 24 && stored.light_from < 24) {
+    s_theme = stored;
+  }
+}
+
+static bool prv_want_dark(void) {
+  if (s_theme.mode != THEME_AUTO) { return s_theme.mode == THEME_DARK; }
+  time_t now = time(NULL);
+  int h = localtime(&now)->tm_hour;
+  int from = s_theme.dark_from, to = s_theme.light_from;
+  // The dark hours usually run past midnight. Equal hours mean never dark.
+  return from <= to ? (h >= from && h < to) : (h >= from || h < to);
+}
+
+// Swaps the dial picture when the mode changes. Only one is held in memory.
+static void prv_apply_theme(void) {
+  bool dark = prv_want_dark();
+  if (s_dial && dark == s_dark) { return; }
+  s_dark = dark;
+  if (s_dial) { gbitmap_destroy(s_dial); }
+  s_dial = gbitmap_create_with_resource(dark ? RESOURCE_ID_DIAL : RESOURCE_ID_DIAL_LIGHT);
+  window_set_background_color(s_window, prv_bg());
+  layer_mark_dirty(s_canvas);
+}
+
+static bool prv_theme_received(DictionaryIterator *iter) {
+  bool changed = false;
+  Tuple *t;
+  if ((t = dict_find(iter, MESSAGE_KEY_ThemeMode))) {
+    int32_t v = prv_tuple_int(t);
+    s_theme.mode = (v >= 0 && v <= THEME_AUTO) ? (uint8_t)v : THEME_DARK;
+    changed = true;
+  }
+  if ((t = dict_find(iter, MESSAGE_KEY_DarkFrom))) {
+    int32_t v = prv_tuple_int(t);
+    s_theme.dark_from = (v >= 0 && v < 24) ? (uint8_t)v : 19;
+    changed = true;
+  }
+  if ((t = dict_find(iter, MESSAGE_KEY_LightFrom))) {
+    int32_t v = prv_tuple_int(t);
+    s_theme.light_from = (v >= 0 && v < 24) ? (uint8_t)v : 7;
+    changed = true;
+  }
+  if (changed) {
+    persist_write_data(THEME_KEY, &s_theme, sizeof(s_theme));
+    prv_apply_theme();
+  }
+  return changed;
 }
 
 // ---------------------------------------------------------------- data
@@ -230,7 +316,7 @@ static void prv_draw_small_text(GContext *ctx, const char *txt, GFont f, GPoint 
 static void prv_draw_subdial(GContext *ctx, GPoint c, int16_t sr, DialType type, struct tm *t) {
   if (type == DIAL_OFF) {
     // Blank the printed subdial so the dial reads clean.
-    graphics_context_set_fill_color(ctx, GColorBlack);
+    graphics_context_set_fill_color(ctx, prv_bg());
     graphics_fill_circle(ctx, c, sr + 3);
     return;
   }
@@ -278,26 +364,26 @@ static void prv_draw_subdial(GContext *ctx, GPoint c, int16_t sr, DialType type,
   if (type == DIAL_SECONDS) {
     // Running-seconds scale: 60 at the top, 20 and 40 below.
     static const char *nums[] = { "60", "20", "40" };
-    graphics_context_set_text_color(ctx, GColorLightGray);
+    graphics_context_set_text_color(ctx, prv_ink_soft());
     for (int i = 0; i < 3; i++) {
       GPoint p = prv_polar(c, TRIG_MAX_ANGLE * i / 3, sr - 12);
       prv_draw_small_text(ctx, nums[i], s_font_label, p, 20, 9);
     }
   } else {
-    graphics_context_set_text_color(ctx, GColorLightGray);
+    graphics_context_set_text_color(ctx, prv_ink_soft());
     prv_draw_small_text(ctx, label, s_font_label, GPoint(c.x, c.y - sr * 42 / 100), sr * 2, 10);
-    graphics_context_set_text_color(ctx, GColorWhite);
+    graphics_context_set_text_color(ctx, prv_ink());
     prv_draw_small_text(ctx, value, s_font_value, GPoint(c.x, c.y + sr * 42 / 100), sr * 2, 16);
   }
 
   if (frac >= 0) {
     int32_t a = TRIG_MAX_ANGLE * frac / 1000;
-    GColor hc = type == DIAL_SECONDS ? prv_accent() : GColorWhite;
+    GColor hc = type == DIAL_SECONDS ? prv_accent() : prv_ink();
     graphics_context_set_stroke_color(ctx, hc);
     graphics_context_set_stroke_width(ctx, 2);
     graphics_draw_line(ctx, prv_polar(c, a + TRIG_MAX_ANGLE / 2, 5), prv_polar(c, a, sr - 3));
   }
-  graphics_context_set_fill_color(ctx, GColorWhite);
+  graphics_context_set_fill_color(ctx, prv_ink());
   graphics_fill_circle(ctx, c, 3);
 }
 
@@ -306,12 +392,12 @@ static void prv_draw_date(GContext *ctx, GPoint c, int16_t r, struct tm *t) {
   // Small white-framed window under the dial print, white figures on black.
   int16_t dw = 22, dh = 20;
   GRect box = GRect(c.x - dw / 2, c.y - r * 30 / 100 - dh / 2, dw, dh);
-  graphics_context_set_stroke_color(ctx, GColorLightGray);
+  graphics_context_set_stroke_color(ctx, prv_ink_soft());
   graphics_context_set_stroke_width(ctx, 1);
   graphics_draw_rect(ctx, box);
   char date[3];
   strftime(date, sizeof(date), "%d", t);
-  graphics_context_set_text_color(ctx, GColorWhite);
+  graphics_context_set_text_color(ctx, prv_ink());
   prv_draw_small_text(ctx, date, s_font_value, GPoint(c.x, box.origin.y + dh / 2 + 1), dw + 6, 16);
 }
 
@@ -322,12 +408,12 @@ static void prv_draw_hand(GContext *ctx, GPath *path, GPath *lume, GPoint c, int
   gpath_rotate_to(lume, angle);
   // Polished steel body with a white lume strip. Filled paths are not
   // anti-aliased; an anti-aliased outline smooths the edge.
-  graphics_context_set_fill_color(ctx, GColorLightGray);
+  graphics_context_set_fill_color(ctx, prv_ink_soft());
   gpath_draw_filled(ctx, path);
-  graphics_context_set_stroke_color(ctx, GColorLightGray);
+  graphics_context_set_stroke_color(ctx, prv_ink_soft());
   graphics_context_set_stroke_width(ctx, 1);
   gpath_draw_outline(ctx, path);
-  graphics_context_set_fill_color(ctx, GColorWhite);
+  graphics_context_set_fill_color(ctx, prv_ink());
   gpath_draw_filled(ctx, lume);
 }
 
@@ -344,7 +430,7 @@ static void prv_canvas_update(Layer *layer, GContext *ctx) {
     graphics_context_set_compositing_mode(ctx, GCompOpAssign);
     graphics_draw_bitmap_in_rect(ctx, s_dial, b);
   } else {
-    graphics_context_set_fill_color(ctx, GColorBlack);
+    graphics_context_set_fill_color(ctx, prv_bg());
     graphics_fill_rect(ctx, b, 0, GCornerNone);
   }
 
@@ -370,9 +456,9 @@ static void prv_canvas_update(Layer *layer, GContext *ctx) {
     graphics_fill_circle(ctx, prv_polar(c, sa + TRIG_MAX_ANGLE / 2, 20), 3);
   }
 
-  graphics_context_set_fill_color(ctx, GColorWhite);
+  graphics_context_set_fill_color(ctx, prv_ink());
   graphics_fill_circle(ctx, c, 5);
-  graphics_context_set_fill_color(ctx, GColorDarkGray);
+  graphics_context_set_fill_color(ctx, prv_ink_faint());
   graphics_fill_circle(ctx, c, 1);
 }
 
@@ -400,6 +486,7 @@ static void prv_connection_handler(bool connected) {
 // ---------------------------------------------------------------- modes
 
 static void prv_tick_handler(struct tm *tick_time, TimeUnits changed) {
+  prv_apply_theme();  // every tick, so a clock or time zone change is noticed too
   if (!s_active && (changed & HOUR_UNIT)) {
     prv_update_health();  // cheap safety refresh in case events were missed
   }
@@ -479,6 +566,7 @@ static void prv_subscribe_health(void) {
 // ---------------------------------------------------------------- settings inbox
 
 static void prv_inbox_received(DictionaryIterator *iter, void *context) {
+  prv_theme_received(iter);
   Tuple *t;
   if ((t = dict_find(iter, MESSAGE_KEY_RightDial))) { s_settings.right_dial = prv_clamp_dial(prv_tuple_int(t)); }
   if ((t = dict_find(iter, MESSAGE_KEY_LeftDial))) { s_settings.left_dial = prv_clamp_dial(prv_tuple_int(t)); }
@@ -513,12 +601,12 @@ static void prv_window_load(Window *window) {
   GRect b = layer_get_bounds(root);
   int16_t r = prv_dial_radius(b);
   prv_build_paths(r);
-  s_dial = gbitmap_create_with_resource(RESOURCE_ID_DIAL);
   s_font_value = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_FONT_BARLOW_16));
   s_font_label = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_FONT_BARLOW_LABEL_10));
   s_canvas = layer_create(b);
   layer_set_update_proc(s_canvas, prv_canvas_update);
   layer_add_child(root, s_canvas);
+  prv_apply_theme();
 }
 
 static void prv_window_unload(Window *window) {
@@ -535,10 +623,10 @@ static void prv_window_unload(Window *window) {
 
 static void prv_init(void) {
   prv_load_settings();
+  prv_load_theme();
   s_battery = battery_state_service_peek();
 
   s_window = window_create();
-  window_set_background_color(s_window, GColorBlack);
   window_set_window_handlers(s_window, (WindowHandlers) {
     .load = prv_window_load,
     .unload = prv_window_unload,

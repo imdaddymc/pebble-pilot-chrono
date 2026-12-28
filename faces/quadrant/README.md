@@ -21,6 +21,10 @@ No brand names or logos.
 Round 2 (`gabbro`) only. `.github/workflows/quadrant.yml` builds it and puts the
 `.pbw` and emulator screenshots in `quadrant/` on the `build-output` branch.
 
+**Light, Dark or Auto** (settings, under Look; Light by default). Auto is dark between two
+hours you choose, 7 PM to 7 AM to start with. Dark is a black dial with white numbers and
+hands and the same accent colour.
+
 `node tools/test_weather.js` checks how weather readings are turned into the number
 and icon.
 

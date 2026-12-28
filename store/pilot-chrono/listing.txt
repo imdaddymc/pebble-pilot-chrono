@@ -9,6 +9,8 @@ Subdials you can set in the settings page:
 - Steps today, with a ring toward your step goal
 - Battery
 
+Light and dark modes: choose Light, Dark or Auto, which switches at the hours you set.
+
 Pick your own accent colour. Battery friendly: the face redraws once a minute with no seconds hand. Flick your wrist to see a ticking seconds hand for 5 to 60 seconds. It stays in low-power mode when the battery is low.
 
 Source: https://github.com/imdaddymc/pebble-pilot-chrono

@@ -1,7 +1,7 @@
 {
   "name": "lunar-chrono",
   "author": "Hussain",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "keywords": [
     "pebble-app"
   ],
@@ -40,7 +40,10 @@
       "StepGoal",
       "ShowDate",
       "LowBatteryPassive",
-      "AccentColor"
+      "AccentColor",
+      "ThemeMode",
+      "DarkFrom",
+      "LightFrom"
     ],
     "resources": {
       "media": [
@@ -48,6 +51,13 @@
           "type": "bitmap",
           "name": "DIAL",
           "file": "images/dial.png",
+          "memoryFormat": "Smallest",
+          "spaceOptimization": "memory"
+        },
+        {
+          "type": "bitmap",
+          "name": "DIAL_LIGHT",
+          "file": "images/dial-light.png",
           "memoryFormat": "Smallest",
           "spaceOptimization": "memory"
         },

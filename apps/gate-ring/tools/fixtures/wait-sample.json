@@ -1,0 +1,7 @@
+{"serverTime":"2026-12-19T00:16:21.6674846-05:00","lastUpdate":"2026-12-19T05:15:00.0303904Z","scenario":"Departure","checkpoints":[
+{"waitTimeInSecond":0,"id":10,"nameEn":"T1 - CAN","terminal":"T1","zone":"CAN","departure":true},
+{"waitTimeInSecond":420,"id":13,"nameEn":"T1 - INTL","terminal":"T1","zone":"INTL","departure":true},
+{"waitTimeInSecond":0,"id":14,"nameEn":"T1 - USA","terminal":"T1","zone":"USA","departure":true},
+{"waitTimeInSecond":0,"id":15,"nameEn":"T3 - CAN","terminal":"T3","zone":"CAN","departure":true},
+{"waitTimeInSecond":0,"id":16,"nameEn":"T3 - INTL","terminal":"T3","zone":"INTL","departure":true},
+{"waitTimeInSecond":0,"id":18,"nameEn":"T3 - USA","terminal":"T3","zone":"USA","departure":true}]}

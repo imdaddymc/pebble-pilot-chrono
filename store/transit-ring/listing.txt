@@ -1,0 +1,20 @@
+Name: Transit Ring
+Category: Travel (or Tools & Utilities)
+Version: 1.1.0
+Platform: Pebble Round 2 (gabbro) only
+
+Description:
+Live Toronto transit on your wrist, made for the round screen of the Pebble Round 2.
+
+- Opens on the stop nearest you, with the next departure counting down in big numbers. Every departure in the next hour is a dot around the bezel: top is now, a full turn is 60 minutes.
+- Live TTC times for buses, streetcars and the subway. Live times have a signal mark; timetable times are grey and say "sched". Late vehicles show "3 min late".
+- Up and Down switch between nearby stops. Select shows every departure; pick one and the watch buzzes 2 minutes before it leaves.
+- Hold Select to plan a trip: Home, Work, three favourites, recent places, or say a place out loud. Each trip opens into steps: walk, board, get off, arrive.
+- Trip mode follows you by GPS while the steps are open: it buzzes when you reach the stop, when you're on board, before your stop ("Get off next") and when you arrive. Underground it goes by the train's arrival time.
+- Also covers GO Transit, UP Express, YRT, MiWay and other agencies (timetable times). Paste your own free Metrolinx Open Data key in the settings for live GO times, delays and platforms.
+
+Needs the Pebble app on your phone with location on and an internet connection. Set Home, Work and favourites in the app's settings.
+
+Data: TTC open data (live NextBus and GTFS-realtime feeds); trip planning, stops and other agencies from Transitous (transitous.org/sources, map data (c) OpenStreetMap contributors). GO data is used with the permission of Metrolinx, which makes no warranties about it. Not affiliated with the TTC, Metrolinx or any transit agency.
+
+Free and open source: https://github.com/imdaddymc/pebble-pilot-chrono

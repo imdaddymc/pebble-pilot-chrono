@@ -13,5 +13,9 @@ install/publish steps work as in [Pilot Chrono](../pilot-chrono/README.md).
 Round 2 (`gabbro`) only. `.github/workflows/lunar-chrono.yml` builds it and puts the
 `.pbw` and emulator screenshots in `lunar-chrono/` on the `build-output` branch.
 
+**Light, Dark or Auto** (settings, under Look; Dark by default). Auto is dark between two
+hours you choose, 7 PM to 7 AM to start with. Light is a white dial with black hands
+inside the same black bezel.
+
 Edit `tools/render_dials.py` and rerun it to change the static dial art
 (`--preview DIR` also writes rough mock-ups with hands).

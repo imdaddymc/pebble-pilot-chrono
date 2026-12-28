@@ -7,7 +7,8 @@ centre. Numbers, weather icon, hands and the accent marker are drawn by the C
 code. No brand names or logos.
 
 Geometry must match src/c/quadrant.c.
-Usage: python3 tools/render_dials.py                 -> resources/images/dial.png
+Usage: python3 tools/render_dials.py                 -> resources/images/dial.png and
+                                                 dial-dark.png (dark mode)
        python3 tools/render_dials.py --preview DIR   -> also writes rough mock-ups
 """
 import math
@@ -30,6 +31,7 @@ LGRAY = (170, 170, 170)
 DGRAY = (85, 85, 85)
 ORANGE = (255, 85, 0)
 PALETTE = [BLACK, DGRAY, LGRAY, WHITE]
+PALETTE_DARK = PALETTE[::-1]   # dark mode is the same dial with the four greys swapped
 
 R = W // 2
 X_IN, X_OUT = 46, 116      # quadrant lines, radius range
@@ -123,10 +125,10 @@ def quantize(img):
     return small
 
 
-def save_indexed(small, path):
+def save_indexed(small, path, palette=PALETTE):
     out = Image.new('P', (W, H))
     flat = []
-    for col in PALETTE:
+    for col in palette:
         flat += list(col)
     out.putpalette(flat + [0] * (768 - len(flat)))
     idx = {col: i for i, col in enumerate(PALETTE)}
@@ -192,6 +194,9 @@ if __name__ == '__main__':
     path = os.path.join(OUT, 'dial.png')
     save_indexed(small, path)
     print(path)
+    dark_path = os.path.join(OUT, 'dial-dark.png')
+    save_indexed(small, dark_path, PALETTE_DARK)
+    print(dark_path)
     if len(sys.argv) > 2 and sys.argv[1] == '--preview':
         os.makedirs(sys.argv[2], exist_ok=True)
         mock(small, 10, 8, 0, False, os.path.join(sys.argv[2], 'mock-passive.png'))
