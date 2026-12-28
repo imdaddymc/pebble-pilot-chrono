@@ -10,6 +10,7 @@
 //    seconds hand and seconds digits for a set time, then back to passive.
 //  * Optionally stays passive at 20% battery or lower.
 #include <pebble.h>
+#include "look_light.h"
 
 #define SETTINGS_KEY 1
 #define ALERTS_KEY 2
@@ -486,17 +487,18 @@ static void prv_connection_handler(bool connected) {
 
 static void prv_tick_handler(struct tm *tick_time, TimeUnits changed) {
   prv_apply_theme();  // every tick, so a clock or time zone change is noticed too
+  if (changed & MINUTE_UNIT) { look_light_minute(); }
   if (changed & MINUTE_UNIT) { prv_maybe_refresh_weather(); }
   layer_mark_dirty(s_canvas);
 }
 
+static bool prv_low_battery(void) {
+  return s_settings.low_battery_passive && !s_battery.is_charging &&
+         s_battery.charge_percent <= 20;
+}
+
 static bool prv_active_allowed(void) {
-  if (s_settings.active_mode == ACTIVE_NEVER) { return false; }
-  if (s_settings.low_battery_passive && !s_battery.is_charging &&
-      s_battery.charge_percent <= 20) {
-    return false;
-  }
-  return true;
+  return s_settings.active_mode != ACTIVE_NEVER && !prv_low_battery();
 }
 
 static void prv_set_active(bool active) {
@@ -527,6 +529,7 @@ static void prv_apply_mode(void) {
 static void prv_battery_handler(BatteryChargeState state) {
   bool was_allowed = prv_active_allowed();
   s_battery = state;
+  look_light_set_low_battery(prv_low_battery());
   // Crossing the low-battery threshold (or plugging in / unplugging) re-applies
   // the mode, so "Always active" drops to passive at 20% and resumes on charge.
   if (prv_active_allowed() != was_allowed) {
@@ -536,6 +539,7 @@ static void prv_battery_handler(BatteryChargeState state) {
 }
 
 static void prv_tap_handler(AccelAxisType axis, int32_t direction) {
+  look_light_tap();
   // A flick shortly after a pop-up closes is usually the same glance; later
   // flicks mean you have looked at the face, so clear the indicator.
   if (s_alerts && time(NULL) - s_focus_back_at >= ALERT_CLEAR_GRACE_S) {
@@ -585,6 +589,9 @@ static void prv_inbox_received(DictionaryIterator *iter, void *context) {
     s_settings.low_battery_passive = prv_tuple_int(t) != 0;
     settings = true;
   }
+  if ((t = dict_find(iter, MESSAGE_KEY_LookToLight))) {
+    look_light_set_enabled(prv_tuple_int(t) != 0);
+  }
   if ((t = dict_find(iter, MESSAGE_KEY_ShowWeather))) {
     s_settings.show_weather = prv_tuple_int(t) != 0;
     settings = true;
@@ -599,6 +606,7 @@ static void prv_inbox_received(DictionaryIterator *iter, void *context) {
   }
   if (settings) {
     prv_save_settings();
+    look_light_set_low_battery(prv_low_battery());
     prv_apply_mode();
     layer_mark_dirty(s_canvas);
   }
@@ -649,6 +657,7 @@ static void prv_init(void) {
     .pebble_app_connection_handler = prv_connection_handler,
   });
   accel_tap_service_subscribe(prv_tap_handler);
+  look_light_init(prv_low_battery());
   prv_apply_mode();
 
   app_message_register_inbox_received(prv_inbox_received);
@@ -661,6 +670,7 @@ static void prv_init(void) {
 static void prv_deinit(void) {
   tick_timer_service_unsubscribe();
   accel_tap_service_unsubscribe();
+  look_light_deinit();
   battery_state_service_unsubscribe();
   app_focus_service_unsubscribe();
   connection_service_unsubscribe();
