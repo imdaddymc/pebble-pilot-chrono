@@ -1,19 +1,17 @@
 
 ### https://api.transitous.org/api/v6/stoptimes?stopId=ca-on-Metrolinx-gotransit_UN&n=10 -> 200
-1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | 2026-12-29T16:55:00Z | 2026-12-29T16:55:00Z | false | NO_RT_DATA | 
-1 | Line 1 (Yonge-University) towards Finch Station | 2026-12-29T16:56:00Z | 2026-12-29T16:56:00Z | false | NO_RT_DATA | 
-509 | West - 509 Harbourfront towards Exhibition | 2026-12-29T16:57:00Z | 2026-12-29T16:57:00Z | false | NO_RT_DATA | 
-1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | 2026-12-29T16:59:00Z | 2026-12-29T16:59:00Z | false | NO_RT_DATA | 
-510 | North - 510 Spadina towards Spadina Station | 2026-12-29T16:59:00Z | 2026-12-29T16:59:00Z | false | NO_RT_DATA | 
-ST | Union Station GO 12:00 - Mount Joy GO 12:56 | 2026-12-29T17:00:00Z | 2026-12-29T17:00:00Z | false | NO_RT_DATA | 
-1 | Line 1 (Yonge-University) towards Finch Station | 2026-12-29T17:00:00Z | 2026-12-29T17:00:00Z | false | NO_RT_DATA | 
-114 | East - 114 Queens Quay East towards Carlaw via Ookwemin Minising | 2026-12-29T17:00:00Z | 2026-12-29T17:00:00Z | false | NO_RT_DATA | 
-1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | 2026-12-29T17:03:00Z | 2026-12-29T17:03:00Z | false | NO_RT_DATA | 
-114 | East - 114 Queens Quay East towards Carlaw via Ookwemin Minising | 2026-12-29T17:03:00Z | 2026-12-29T17:03:00Z | false | NO_RT_DATA | 
+1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | 2026-12-29T17:15:00Z | 2026-12-29T17:15:00Z | false | NO_RT_DATA | 
+509 | West - 509 Harbourfront towards Exhibition | 2026-12-29T17:15:00Z | 2026-12-29T17:15:00Z | false | NO_RT_DATA | 
+1 | Line 1 (Yonge-University) towards Finch Station | 2026-12-29T17:16:00Z | 2026-12-29T17:16:00Z | false | NO_RT_DATA | 
+1 | Line 1 (Yonge-University) towards Finch Station | 2026-12-29T17:19:00Z | 2026-12-29T17:19:00Z | false | NO_RT_DATA | 
+1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | 2026-12-29T17:19:00Z | 2026-12-29T17:19:00Z | false | NO_RT_DATA | 
+510 | North - 510 Spadina towards Spadina Station | 2026-12-29T17:19:00Z | 2026-12-29T17:19:00Z | false | NO_RT_DATA | 
+114 | East - 114 Queens Quay East towards Carlaw via Ookwemin Minising | 2026-12-29T17:20:00Z | 2026-12-29T17:20:00Z | false | NO_RT_DATA | 
+1 | Line 1 (Yonge-University) towards Finch Station | 2026-12-29T17:23:00Z | 2026-12-29T17:23:00Z | false | NO_RT_DATA | 
+1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | 2026-12-29T17:23:00Z | 2026-12-29T17:23:00Z | false | NO_RT_DATA | 
+114 | East - 114 Queens Quay East towards Carlaw via Ookwemin Minising | 2026-12-29T17:23:00Z | 2026-12-29T17:23:00Z | false | NO_RT_DATA | 
 
 ### https://api.transitous.org/api/v6/stoptimes?stopId=ca-on-Metrolinx-gotransit_OA&n=10 -> 200
-VIA Rail | Windsor | 2026-12-29T17:01:00Z | 2026-12-29T17:00:00Z | true | PREDICTED | 
-LW | Oakville GO 12:01 - Union Station GO 12:45 | 2026-12-29T17:01:00Z | 2026-12-29T17:01:00Z | false | NO_RT_DATA | 
 LW | Oakville GO 12:29 - Confederation GO 13:24 | 2026-12-29T17:29:00Z | 2026-12-29T17:29:00Z | false | NO_RT_DATA | 
 VIA Rail | Toronto | 2026-12-29T17:47:00Z | 2026-12-29T17:47:00Z | true | PREDICTED | 
 LW | Oakville GO 13:01 - Union Station GO 13:45 | 2026-12-29T18:01:00Z | 2026-12-29T18:01:00Z | false | NO_RT_DATA | 
@@ -22,9 +20,10 @@ LW | Oakville GO 14:01 - Union Station GO 14:45 | 2026-12-29T19:01:00Z | 2026-12
 LW | Oakville GO 14:29 - West Harbour GO 15:09 | 2026-12-29T19:29:00Z | 2026-12-29T19:29:00Z | false | NO_RT_DATA | 
 LW | Oakville GO 14:59 - Aldershot GO 15:26 | 2026-12-29T19:59:00Z | 2026-12-29T19:59:00Z | false | NO_RT_DATA | 
 LW | Oakville GO 15:01 - Union Station GO 15:45 | 2026-12-29T20:01:00Z | 2026-12-29T20:01:00Z | false | NO_RT_DATA | 
+LW | Oakville GO 15:29 - West Harbour GO 16:09 | 2026-12-29T20:29:00Z | 2026-12-29T20:29:00Z | false | NO_RT_DATA | 
+LW | Oakville GO 15:59 - Aldershot GO 16:26 | 2026-12-29T20:59:00Z | 2026-12-29T20:59:00Z | false | NO_RT_DATA | 
 
 ### https://api.transitous.org/api/v6/stoptimes?stopId=ca-on-Metrolinx-gotransit_MI&n=10 -> 200
-LW | Mimico GO 12:02 - Confederation GO 13:24 | 2026-12-29T17:02:00Z | 2026-12-29T17:02:00Z | false | NO_RT_DATA | 
 LW | Mimico GO 12:28 - Union Station GO 12:45 | 2026-12-29T17:28:00Z | 2026-12-29T17:28:00Z | false | NO_RT_DATA | 
 LW | Mimico GO 13:02 - West Harbour GO 14:09 | 2026-12-29T18:02:00Z | 2026-12-29T18:02:00Z | false | NO_RT_DATA | 
 LW | Mimico GO 13:28 - Union Station GO 13:45 | 2026-12-29T18:28:00Z | 2026-12-29T18:28:00Z | false | NO_RT_DATA | 
@@ -34,5 +33,6 @@ LW | Mimico GO 14:32 - Aldershot GO 15:26 | 2026-12-29T19:32:00Z | 2026-12-29T19
 LW | Mimico GO 15:02 - West Harbour GO 16:09 | 2026-12-29T20:02:00Z | 2026-12-29T20:02:00Z | false | NO_RT_DATA | 
 LW | Mimico GO 15:28 - Union Station GO 15:45 | 2026-12-29T20:28:00Z | 2026-12-29T20:28:00Z | false | NO_RT_DATA | 
 LW | Mimico GO 15:32 - Aldershot GO 16:26 | 2026-12-29T20:32:00Z | 2026-12-29T20:32:00Z | false | NO_RT_DATA | 
+LW | Mimico GO 16:02 - West Harbour GO 17:09 | 2026-12-29T21:02:00Z | 2026-12-29T21:02:00Z | false | NO_RT_DATA | 
 
-summary {"TTC false NO_RT_DATA":9,"GO Transit false NO_RT_DATA":19,"VIA Rail true PREDICTED":2}
+summary {"TTC false NO_RT_DATA":10,"GO Transit false NO_RT_DATA":19,"VIA Rail true PREDICTED":1}
