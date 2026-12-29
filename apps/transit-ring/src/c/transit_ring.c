@@ -175,6 +175,35 @@ static void bezel(GContext *ctx, GRect b, GColor c, int width) {
   graphics_fill_radial(ctx, b, GOvalScaleModeFitCircle, width, 0, TRIG_MAX_ANGLE);
 }
 
+// The time of day in a small notch at the top of every screen, in the system font so it never
+// reads as one of the countdowns.
+#define MAX_CLOCKS 6
+static Layer *s_clocks[MAX_CLOCKS];
+static Layer *s_stop_clock, *s_step_clock;
+static void clock_draw(Layer *layer, GContext *ctx) {
+  GRect b = layer_get_bounds(layer);
+  graphics_context_set_fill_color(ctx, BG);
+  graphics_fill_rect(ctx, GRect(0, 0, b.size.w, b.size.h), 9, GCornersBottom);
+  char t[8];
+  fmt_clock(t, sizeof(t), now_s());
+  text(ctx, t, s_g18b, GRect(0, -3, b.size.w, 22), GTextAlignmentCenter, INK);
+}
+static Layer *clock_add(Window *w) {
+  Layer *l = layer_create(GRect(C - 30, 0, 60, 21));
+  layer_set_update_proc(l, clock_draw);
+  layer_add_child(window_get_root_layer(w), l);
+  for (int i = 0; i < MAX_CLOCKS; i++) { if (!s_clocks[i]) { s_clocks[i] = l; break; } }
+  return l;
+}
+static void clock_remove(Layer *l) {
+  if (!l) { return; }
+  for (int i = 0; i < MAX_CLOCKS; i++) { if (s_clocks[i] == l) { s_clocks[i] = NULL; } }
+  layer_destroy(l);
+}
+static void clocks_dirty(void) {
+  for (int i = 0; i < MAX_CLOCKS; i++) { if (s_clocks[i]) { layer_mark_dirty(s_clocks[i]); } }
+}
+
 // ---------------------------------------------------------------- motion
 
 typedef struct { int value, from; Layer *layer; Animation *anim; } Tween;
@@ -360,6 +389,7 @@ static void refresh_tick(void *data) {
 static void tick(struct tm *t, TimeUnits u) {
   theme_tick();
   if (s_stop_layer) { layer_mark_dirty(s_stop_layer); }
+  clocks_dirty();
 }
 
 // ---------------------------------------------------------------- list screens
@@ -376,7 +406,7 @@ typedef struct { char title[49]; char sub[49]; char route[7]; GColor colour; int
 
 typedef struct {
   Window *win;
-  Layer *base, *rows, *band, *top;
+  Layer *base, *rows, *band, *top, *clock;
   int sel;
   Tween scroll;
   int (*count)(void);
@@ -538,6 +568,7 @@ static void list_load(Window *w) {
   l->band = list_layer(l, l->base, GRect(0, BAND_Y, W, BAND_H), list_band_draw);
   l->top = list_layer(l, l->base, b, list_top_draw);
   l->scroll.layer = l->base;
+  l->clock = clock_add(w);
 }
 
 static void list_unload(Window *w) {
@@ -545,6 +576,8 @@ static void list_unload(Window *w) {
   if (l->scroll.anim) { animation_unschedule(l->scroll.anim); l->scroll.anim = NULL; }
   l->scroll.layer = NULL;
   l->scroll.value = 0;
+  clock_remove(l->clock);
+  l->clock = NULL;
   layer_destroy(l->top);
   layer_destroy(l->band);
   layer_destroy(l->rows);
@@ -960,6 +993,7 @@ static void step_load(Window *w) {
   s_step_layer = layer_create(layer_get_bounds(root));
   layer_set_update_proc(s_step_layer, step_update);
   layer_add_child(root, s_step_layer);
+  s_step_clock = clock_add(w);
   s_step_slide.layer = s_step_layer;
 #ifndef DEMO
   s_step_timer = app_timer_register(STEP_TICK_MS, step_tick, NULL);
@@ -975,6 +1009,8 @@ static void step_unload(Window *w) {
   s_banner[0] = 0;
   if (s_step_slide.anim) { animation_unschedule(s_step_slide.anim); s_step_slide.anim = NULL; }
   s_step_slide.layer = NULL;
+  clock_remove(s_step_clock);
+  s_step_clock = NULL;
   layer_destroy(s_step_layer);
   s_step_layer = NULL;
 }
@@ -1015,10 +1051,13 @@ static void stop_load(Window *w) {
   s_stop_layer = layer_create(layer_get_bounds(root));
   layer_set_update_proc(s_stop_layer, stop_update);
   layer_add_child(root, s_stop_layer);
+  s_stop_clock = clock_add(w);
   s_stop_slide.layer = s_stop_layer;
 }
 static void stop_unload(Window *w) {
   s_stop_slide.layer = NULL;
+  clock_remove(s_stop_clock);
+  s_stop_clock = NULL;
   layer_destroy(s_stop_layer);
   s_stop_layer = NULL;
 }
