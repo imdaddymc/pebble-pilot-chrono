@@ -48,6 +48,22 @@ int main(void) {
   char b[8];
   const char *names[] = { "-", "P5", "P4", "P3", "P2", "P1", "G", "1", "2", "3", "4", "5", "6", "7", "8", "9" };
   for (int i = 0; i < LEVELS; i++) { park_level_name(b, sizeof(b), i); CHECK(!strcmp(b, names[i]), "level %d is %s", i, b); }
+  for (int p = 0; p < PLACES; p++) {
+    char c = ' ';
+    for (int i = 0; i < 37; i++) {
+      char u = park_place_step(p, c, 1);
+      CHECK(park_place_step(p, u, -1) == c, "place %d '%c' back", p, u);
+      CHECK(i == 36 || u != ' ', "place %d comes round early", p);
+      c = u;
+    }
+    CHECK(c == ' ', "place %d goes round", p);
+  }
+  CHECK(park_place_step(0, ' ', 1) == 'A' && park_place_step(1, ' ', 1) == '0' && park_place_step(1, '?', 1) == '0', "first characters");
+  char t[16];
+  CHECK(park_place_text(t, sizeof(t), 4, "B142") && !strcmp(t, "P2 B142"), "both: %s", t);
+  CHECK(park_place_text(t, sizeof(t), 0, "B142") && !strcmp(t, "B142"), "spot only: %s", t);
+  CHECK(park_place_text(t, sizeof(t), 6, "") && !strcmp(t, "G"), "level only: %s", t);
+  CHECK(!park_place_text(t, sizeof(t), 0, "") && !t[0], "neither");
   printf("%d checks, %d failed\n", checks, fails);
   return fails != 0;
 }

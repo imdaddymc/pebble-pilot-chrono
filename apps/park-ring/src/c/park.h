@@ -78,3 +78,22 @@ static void park_level_name(char *b, size_t n, int l) {
   else if (l >= 7 && l < LEVELS) { snprintf(b, n, "%d", l - 6); }
   else { snprintf(b, n, "-"); }
 }
+
+// A spot number: up to four letters or digits, set one place at a time. ' ' is an empty place, and
+// ends the number. The first place starts with letters, the others with digits; both go round.
+#define PLACES 4
+static char park_place_step(int place, char c, int dir) {
+  static const char *ORDER[2] = { " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", " 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ" };
+  const char *o = ORDER[place > 0];
+  int i = 0;
+  while (o[i] && o[i] != c) { i++; }
+  return o[((o[i] ? i : 0) + dir + 37) % 37];
+}
+
+// "P2 B142", "P2", "B142" or "". Returns false when there's nothing to show.
+static bool park_place_text(char *b, size_t n, int level, const char *spot) {
+  char l[8] = "";
+  if (level) { park_level_name(l, sizeof(l), level); }
+  snprintf(b, n, "%s%s%s", l, l[0] && spot[0] ? " " : "", spot);
+  return b[0] != 0;
+}

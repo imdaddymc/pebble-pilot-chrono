@@ -11,7 +11,8 @@ points you back to the car.
 | Set the time | More / less (down to "No limit") | Park | | Exit |
 | Parked | Add time / garage level | Find the car | End | Exit, timer keeps going |
 | Add time | More / less, below zero takes time off | Save | | Cancel |
-| Level | P5 to P1, G, 1 to 9 | Save | | Cancel |
+| Level | P5 to P1, G, 1 to 9 | Save, then the spot number | | Cancel |
+| Spot number | Change the letter or digit | Next place, or done on an empty one | Save now | A place back |
 | Find the car | | End, once you're there | End | Parked |
 
 - The whole screen turns amber at 15 minutes left and red once time is up, with a different buzz for
@@ -19,6 +20,8 @@ points you back to the car.
 - The watch opens the app by itself at each warning, buzzes up to three times until you press a button,
   and closes again after 90 seconds.
 - During a warning the bottom line shows how long the walk back takes, if the phone can tell.
+- The spot number takes up to four letters or digits, such as B142. Leave it empty if there isn't one. It
+  shows with the level under the arrow, and in large type when there's no GPS to point the way.
 - Time left is always rounded down.
 - "Saving spot" takes a few seconds after you press Park. Pressing Back closes the app once it's done;
   pressing it again closes straight away without the spot.
@@ -27,7 +30,7 @@ points you back to the car.
 
 The timer and the warnings work without the phone. Saving the spot and finding the car need the phone
 and its location. The spot is kept on the phone only. In an underground garage there's no GPS, so the
-spot is only as good as the phone's last guess; set the level too.
+spot is only as good as the phone's last guess; set the level and spot number too.
 
 On an iPhone, set Location to "Always" for the Pebble app, or the arrow stops updating while the phone is
 in your pocket. The watch marks a position older than 30 seconds.

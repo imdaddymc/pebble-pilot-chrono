@@ -1,7 +1,7 @@
 {
   "name": "park-ring",
   "author": "Hussain",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "keywords": ["pebble-app"],
   "private": true,
   "dependencies": { "@rebble/clay": "^1.1.0" },
@@ -20,6 +20,7 @@
         { "type": "bitmap", "name": "MENU_ICON", "file": "images/menu_icon.png", "menuIcon": true },
         { "type": "bitmap", "name": "BIG", "file": "images/big.png", "memoryFormat": "2BitPalette", "spaceOptimization": "memory" },
         { "type": "bitmap", "name": "MID", "file": "images/mid.png", "memoryFormat": "2BitPalette", "spaceOptimization": "memory" },
+        { "type": "bitmap", "name": "SPOT", "file": "images/spot.png", "memoryFormat": "2BitPalette", "spaceOptimization": "memory" },
         { "type": "font", "name": "FONT_56", "file": "fonts/BarlowSemiCondensed-Bold.ttf", "characterRegex": "[ -z]" },
         { "type": "font", "name": "FONT_36", "file": "fonts/BarlowSemiCondensed-Bold.ttf", "characterRegex": "[ -z]" },
         { "type": "font", "name": "FONT_27", "file": "fonts/BarlowSemiCondensed-Bold.ttf", "characterRegex": "[ -z]" }

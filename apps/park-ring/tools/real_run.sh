@@ -13,6 +13,7 @@ b select; shot 05-added
 b up; for i in 1 2 3 4 5 6; do b down; done; shot 06-less
 b back; shot 07-back-unchanged
 b down; b down; shot 08-level-p1; b select
+b up; b up; b select; b up; b up; b select; shot 08b-spot-b1; b select; shot 08c-back-to-parked
 b select; sleep 2; shot 09-find
 b back; b --duration 1200 select; shot 10-end-asks
 b select; shot 11-ended

@@ -1,7 +1,7 @@
 // Park Ring: a parking timer for Pebble Round 2, made to be read without glasses.
 //
 // Set:     Up/Down change the time paid for, Select parks (and the phone saves the spot).
-// Parked:  Up adds time, Select finds the car, Down sets the garage level, hold Select ends.
+// Parked:  Up adds time, Select finds the car, Down sets the garage level and spot number, hold Select ends.
 // Find:    an arrow to the car and how far it is. Select ends once you're there.
 // Back leaves the timer running. The watch opens the app again for each warning.
 
@@ -40,18 +40,21 @@ static struct {
   int32_t start, end;     // end is 0 with no limit
   int32_t total;          // seconds, for the ring
   int32_t spot_asked;
+  char place[PLACES + 1];   // the spot's number, "" if not set. Added in 1.1.0; only add after it.
 } s_park;
 
-typedef enum { SCR_SET, SCR_RUN, SCR_ADD, SCR_FLOOR, SCR_FIND, SCR_END } Screen;
+typedef enum { SCR_SET, SCR_RUN, SCR_ADD, SCR_FLOOR, SCR_PLACE, SCR_FIND, SCR_END } Screen;
 static Screen s_scr;
 static int s_mins = 60;     // set screen
 static int s_add;           // add screen
 static int s_floor;         // level screen
+static char s_place[PLACES + 1];   // spot number screen, padded with spaces
+static int s_at;                   // the place being set
 static Window *s_win;
 static Layer *s_layer;
 static AppTimer *s_timer, *s_close_timer, *s_buzz_timer;
 static int s_buzz_left;
-static GBitmap *s_big, *s_mid;
+static GBitmap *s_big, *s_mid, *s_spot;
 static GFont s_f56, s_f36, s_f27;
 static GPath *s_arrow;
 
@@ -289,27 +292,70 @@ static void draw_floor(GContext *ctx) {
   hint_ok(ctx, H_SEL, GOOD);
 }
 
+// The spot number, one box for each place. The one being set is filled in.
+static void draw_place(GContext *ctx) {
+  static uint8_t shade[4];
+  static bool known;
+  ring(ctx, 0, 1, GOOD, FAINT);
+  line(ctx, "SPOT", s_f27, 33, INK);
+  graphics_context_set_compositing_mode(ctx, GCompOpAssign);
+  for (int i = 0; i < PLACES; i++) {
+    int x = 31 + i * 50;
+    GColor bg = i == s_at ? GOOD : BG, fg = i == s_at ? BG : INK;
+    if (i == s_at) { bar(ctx, x, 78, 48, 70, bg); }
+    const char *g = s_place[i] == ' ' ? NULL : strchr(SPOT_GLYPHS, s_place[i]);
+    if (!g) { bar(ctx, x + 9, 132, 30, 5, i == s_at ? fg : FAINT); continue; }
+    if (!s_spot) { continue; }
+    const Glyph *gl = &SPOT[g - SPOT_GLYPHS];
+    tint(s_spot, shade, &known, fg, bg);
+    gbitmap_set_bounds(s_spot, GRect(gl->x, 0, gl->w, SPOT_H));
+    graphics_draw_bitmap_in_rect(ctx, s_spot, GRect(x + 24 - gl->w / 2, 113 - SPOT_H / 2, gl->w, SPOT_H));
+  }
+  bool last = s_at == PLACES - 1 || s_place[s_at] == ' ';
+  line(ctx, last ? "Select: done" : "Select: next", s_f27, 184, last ? GOOD : INK);
+  hint_plus(ctx, H_UP, INK);
+  hint_minus(ctx, H_DOWN, INK);
+  hint_ok(ctx, H_SEL, GOOD);
+}
+
 static bool near_car(void) {
   int32_t reach = s_acc < 12 ? 12 : s_acc > 25 ? 25 : s_acc;
   return s_dist >= 0 && s_dist <= reach;
 }
 static bool pos_old(void) { return now_s() - s_pos_at > STALE_S; }
 
+// The level and spot number, as large as fits beside the button hint.
+static void where_line(GContext *ctx, const char *t, int y, GColor c) {
+  bool big = width(t, s_f56) <= 190;
+  line(ctx, t, big ? s_f56 : s_f36, big ? y : y + 7, c);
+}
+
 static void draw_find(GContext *ctx) {
-  char t[24], lvl[8];
+  char t[24], where[16];
+  bool placed = park_place_text(where, sizeof(where), s_park.floor, s_park.place);
   ring(ctx, 0, 1, GOOD, FAINT);
   if (s_park.spot != SPOT_SAVED) {
     bool wait = s_park.spot == SPOT_WAIT;
-    line(ctx, wait ? "Saving" : "No spot", s_f56, 62, INK);
-    line(ctx, wait ? "the spot" : "saved", s_f56, 112, INK);
+    if (placed) {   // no arrow, so what you noted down is the way back
+      line(ctx, wait ? "Saving spot" : "No GPS spot", s_f27, 50, INK);
+      where_line(ctx, where, 98, INK);
+    } else {
+      line(ctx, wait ? "Saving" : "No spot", s_f56, 62, INK);
+      line(ctx, wait ? "the spot" : "saved", s_f56, 112, INK);
+    }
     line(ctx, wait ? "stay by the car" : s_denied ? "Allow location" : "At the car?", s_f27, 172, MUTED);
     if (!wait) { line(ctx, s_denied ? "on your phone" : "Save it", s_f27, 200, s_denied ? MUTED : GOOD); }
     if (!wait) { hint_ok(ctx, H_SEL, GOOD); }
     return;
   }
   if (s_dist < 0) {
-    line(ctx, "Finding", s_f56, 68, INK);
-    line(ctx, "you", s_f56, 118, INK);
+    if (placed) {
+      line(ctx, "Finding you", s_f27, 56, INK);
+      where_line(ctx, where, 104, INK);
+    } else {
+      line(ctx, "Finding", s_f56, 68, INK);
+      line(ctx, "you", s_f56, 118, INK);
+    }
     line(ctx, s_denied ? "Allow location" : s_js_ready ? "Keep phone near" : "Needs your phone", s_f27, 182, MUTED);
     return;
   }
@@ -317,12 +363,8 @@ static void draw_find(GContext *ctx) {
   if (near_car() && !old) {
     bar(ctx, 0, 0, W, W, GOOD);
     GColor fg = s_dark ? GColorBlack : GColorWhite;
-    line(ctx, "HERE", s_f56, s_park.floor ? 74 : 104, fg);
-    if (s_park.floor) {
-      park_level_name(lvl, sizeof(lvl), s_park.floor);
-      snprintf(t, sizeof(t), "level %s", lvl);
-      line(ctx, t, s_f56, 130, fg);
-    }
+    line(ctx, "HERE", s_f56, placed ? 74 : 104, fg);
+    if (placed) { where_line(ctx, where, 130, fg); }
     line(ctx, "Select: done", s_f27, 194, fg);
     hint_ok(ctx, H_SEL, fg);
     return;
@@ -347,9 +389,8 @@ static void draw_find(GContext *ctx) {
   graphics_draw_text(ctx, t, s_f56, GRect(x, 148, wn + 6, 84), GTextOverflowModeFill, GTextAlignmentLeft, NULL);
   graphics_draw_text(ctx, unit, s_f36, GRect(x + wn + 5, 168, wu + 6, 54), GTextOverflowModeFill, GTextAlignmentLeft, NULL);
   if (old) { snprintf(t, sizeof(t), "%d min old", (int)((now_s() - s_pos_at + 59) / 60)); line(ctx, t, s_f27, 212, INK); }
-  else if (s_park.floor) {
-    park_level_name(lvl, sizeof(lvl), s_park.floor);
-    snprintf(t, sizeof(t), "level %s", lvl);
+  else if (placed) {
+    snprintf(t, sizeof(t), "%s%s", s_park.place[0] ? "" : "level ", where);
     line(ctx, t, s_f27, 212, INK);
   }
 }
@@ -370,6 +411,7 @@ static void draw(Layer *layer, GContext *ctx) {
     case SCR_RUN: draw_run(ctx); break;
     case SCR_ADD: draw_add(ctx); break;
     case SCR_FLOOR: draw_floor(ctx); break;
+    case SCR_PLACE: draw_place(ctx); break;
     case SCR_FIND: draw_find(ctx); break;
     case SCR_END: draw_end(ctx); break;
   }
@@ -506,6 +548,13 @@ static void answered(void) {
   s_leaving = false;
 }
 
+static void save_place(void) {
+  int n = 0;   // the first empty place ends it
+  while (n < PLACES && s_place[n] != ' ') { s_park.place[n] = s_place[n]; n++; }
+  memset(s_park.place + n, 0, sizeof(s_park.place) - n);
+  save_park();
+}
+
 static bool s_woken;   // opened by the watch, not by hand
 
 static void check(void) {
@@ -521,6 +570,7 @@ static void check(void) {
   s_buzz_timer = app_timer_register(6000, buzz_again, NULL);
   // Show the number, unless you're already following the arrow back.
   if (s_scr == SCR_ADD || s_scr == SCR_FLOOR || s_scr == SCR_END) { s_scr = SCR_RUN; }
+  if (s_scr == SCR_PLACE) { save_place(); s_scr = SCR_RUN; }   // keep what was typed
   if (s_woken) { s_close_timer = app_timer_register(AUTO_CLOSE_MS, close_app, NULL); }
 }
 
@@ -651,6 +701,8 @@ static void change(int dir) {
   } else if (s_scr == SCR_FLOOR) {
     int n = s_floor + dir;
     if (n >= 0 && n < LEVELS) { s_floor = n; }
+  } else if (s_scr == SCR_PLACE) {
+    s_place[s_at] = park_place_step(s_at, s_place[s_at], dir);
   }
   dirty();
 }
@@ -674,7 +726,17 @@ static void click_select(ClickRecognizerRef r, void *c) {
     case SCR_SET: park(); break;
     case SCR_RUN: go(SCR_FIND); break;
     case SCR_ADD: apply_add(); break;
-    case SCR_FLOOR: s_park.floor = s_floor; save_park(); go(SCR_RUN); break;
+    case SCR_FLOOR:
+      s_park.floor = s_floor;
+      save_park();
+      for (int i = 0, n = strlen(s_park.place); i < PLACES; i++) { s_place[i] = i < n ? s_park.place[i] : ' '; }
+      s_at = 0;
+      go(SCR_PLACE);
+      break;
+    case SCR_PLACE:
+      if (s_at < PLACES - 1 && s_place[s_at] != ' ') { s_at++; dirty(); }
+      else { save_place(); go(SCR_RUN); }
+      break;
     case SCR_FIND:
       if (s_park.spot == SPOT_NONE) { ask_spot(); reschedule(); dirty(); }
       else if (s_park.spot == SPOT_SAVED && near_car() && !pos_old()) { go(SCR_END); }
@@ -686,6 +748,7 @@ static void click_select(ClickRecognizerRef r, void *c) {
 static void hold_select(ClickRecognizerRef r, void *c) {
   answered();
   if (s_scr == SCR_RUN || s_scr == SCR_FIND) { vibes_short_pulse(); go(SCR_END); }
+  else if (s_scr == SCR_PLACE) { save_place(); vibes_short_pulse(); go(SCR_RUN); }
 }
 
 static void click_back(ClickRecognizerRef r, void *c) {
@@ -693,6 +756,7 @@ static void click_back(ClickRecognizerRef r, void *c) {
   answered();
   if (s_scr == SCR_RUN && s_park.spot == SPOT_WAIT && !again) { s_leaving = true; dirty(); }   // a second Back closes now
   else if (s_scr == SCR_SET || s_scr == SCR_RUN) { window_stack_pop_all(true); }
+  else if (s_scr == SCR_PLACE) { if (s_at) { s_at--; dirty(); } else { go(SCR_FLOOR); } }
   else { go(SCR_RUN); }
 }
 
@@ -754,6 +818,14 @@ static void demo_show(int i) {
     case 17: s_park.end = 0; s_park.spot = SPOT_WAIT; break;   // no limit, saving
     case 18: s_scr = SCR_FIND; s_pos_at = n - 200; break;
     case 19: s_scr = SCR_FIND; s_dist = -1; break;
+    case 20: s_scr = SCR_PLACE; memcpy(s_place, "    ", 4); s_at = 0; break;
+    case 21: s_scr = SCR_PLACE; memcpy(s_place, "B14 ", 4); s_at = 2; break;
+    case 22: s_scr = SCR_PLACE; memcpy(s_place, "WMQ8", 4); s_at = 3; break;   // widest letters
+    case 23: s_scr = SCR_FIND; s_park.floor = 4; strcpy(s_park.place, "B142"); break;
+    case 24: s_scr = SCR_FIND; s_park.floor = 4; strcpy(s_park.place, "B142"); s_dist = 6; break;
+    case 25: s_scr = SCR_FIND; s_park.floor = 4; strcpy(s_park.place, "B142"); s_dist = -1; break;
+    case 26: s_scr = SCR_FIND; s_park.floor = 4; strcpy(s_park.place, "B142"); s_park.spot = SPOT_NONE; break;
+    case 27: s_scr = SCR_FIND; s_park.floor = 4; strcpy(s_park.place, "WMWM"); s_dist = 6; break;
     default: break;
   }
   dirty();
@@ -767,7 +839,9 @@ static void load_saved(void) {
   if (persist_exists(PERSIST_SETTINGS)) { persist_read_data(PERSIST_SETTINGS, &s_set, sizeof(s_set)); }
   if (persist_exists(PERSIST_LAST)) { s_mins = persist_read_int(PERSIST_LAST); }
   if (s_mins < 0 || s_mins > MAX_MINS) { s_mins = 60; }
-  if (persist_get_size(PERSIST_PARK) == (int)sizeof(s_park)) { persist_read_data(PERSIST_PARK, &s_park, sizeof(s_park)); }
+  int size = persist_get_size(PERSIST_PARK);   // shorter if an older version saved it
+  if (size > 0 && size <= (int)sizeof(s_park)) { persist_read_data(PERSIST_PARK, &s_park, sizeof(s_park)); }
+  s_park.place[PLACES] = 0;
   if (s_park.floor >= LEVELS) { s_park.floor = 0; }
   s_scr = s_park.active ? SCR_RUN : SCR_SET;
 }
@@ -785,6 +859,7 @@ static void init(void) {
   load_saved();
   s_big = gbitmap_create_with_resource(RESOURCE_ID_BIG);
   s_mid = gbitmap_create_with_resource(RESOURCE_ID_MID);
+  s_spot = gbitmap_create_with_resource(RESOURCE_ID_SPOT);
   s_f56 = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_FONT_56));
   s_f36 = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_FONT_36));
   s_f27 = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_FONT_27));
@@ -821,6 +896,7 @@ static void deinit(void) {
   gpath_destroy(s_arrow);
   gbitmap_destroy(s_big);
   gbitmap_destroy(s_mid);
+  gbitmap_destroy(s_spot);
   fonts_unload_custom_font(s_f56);
   fonts_unload_custom_font(s_f36);
   fonts_unload_custom_font(s_f27);
