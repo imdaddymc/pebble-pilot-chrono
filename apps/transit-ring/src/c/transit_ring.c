@@ -419,6 +419,7 @@ typedef struct {
   const char *footer;
   void (*select)(int i);
   void (*long_select)(int i);
+  bool big;                    // larger text, for picking where to go at a glance
 } List;
 
 static List s_dep_list, s_place_list, s_trip_list;
@@ -460,8 +461,9 @@ static void list_rows_draw(Layer *layer, GContext *ctx) {
     memset(&r, 0, sizeof(r));
     l->row(i, &r);
     row_line(&r, line, sizeof(line));
-    int y = row_center(l, i) - ROWS_Y - 13;
-    fit_center(ctx, line, s_g18b, NULL, NULL, y, 24, ROWS_Y, 118, HINTS_ARROWS, MUTED);
+    int y = row_center(l, i) - ROWS_Y - (l->big ? 17 : 13);
+    fit_center(ctx, line, l->big ? s_g24b : s_g18b, l->big ? s_g18b : NULL, NULL, y, l->big ? 30 : 24, ROWS_Y, 118,
+               HINTS_ARROWS, MUTED);
   }
 }
 
@@ -480,7 +482,8 @@ static void list_band_draw(Layer *layer, GContext *ctx) {
     int cy = row_center(l, i) - BAND_Y;
     if (i != l->sel) {
       row_line(&r, line, sizeof(line));
-      fit_center(ctx, line, s_g18b, NULL, NULL, cy - 13, 24, BAND_Y, 118, HINTS_ARROWS, GColorWhite);
+      fit_center(ctx, line, l->big ? s_g24b : s_g18b, NULL, NULL, cy - (l->big ? 17 : 13), l->big ? 30 : 24,
+                 BAND_Y, 118, HINTS_ARROWS, GColorWhite);
       continue;
     }
     int x = 30, w = W - 60;
@@ -498,6 +501,10 @@ static void list_band_draw(Layer *layer, GContext *ctx) {
       } else {
         fit_left(ctx, r.title, s_g24b, s_g18b, NULL, x, cy - 17, w, 30, BAND_Y, 118, hints, GColorWhite);
       }
+    } else if (r.sub[0] && l->big) {
+      // Big: the place name in 28 px, its address underneath.
+      fit_center(ctx, r.title, s_g28b, s_g24b, NULL, cy - 31, 32, BAND_Y, 118, hints, GColorWhite);
+      fit_center(ctx, r.sub, s_g18, s_g14, NULL, cy + 1, 24, BAND_Y, 118, hints, GColorWhite);
     } else if (r.sub[0]) {
       fit_center(ctx, r.title, s_g18b, s_g14b, NULL, cy - 26, 24, BAND_Y, 118, hints, GColorWhite);
       fit_center(ctx, r.sub, s_g18, s_g14, NULL, cy - 4, 24, BAND_Y, 118, hints, GColorWhite);
@@ -1407,7 +1414,7 @@ static void init(void) {
 
   s_dep_list = (List){ .count = deps_count, .row = deps_row, .head = deps_head, .empty = deps_empty,
                        .footer = s_dep_footer, .select = deps_select };
-  s_place_list = (List){ .count = places_count, .row = places_row, .head = places_head, .empty = places_empty,
+  s_place_list = (List){ .big = true, .count = places_count, .row = places_row, .head = places_head, .empty = places_empty,
                          .select = places_select };
   s_trip_list = (List){ .count = trips_count, .row = trips_row, .head = trips_head, .empty = trips_empty,
                         .select = trips_select };
