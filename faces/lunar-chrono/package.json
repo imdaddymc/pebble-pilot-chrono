@@ -43,7 +43,8 @@
       "AccentColor",
       "ThemeMode",
       "DarkFrom",
-      "LightFrom"
+      "LightFrom",
+      "LookToLight"
     ],
     "resources": {
       "media": [

@@ -64,6 +64,14 @@ module.exports = [
       {
         type: 'toggle', messageKey: 'LowBatteryPassive',
         label: 'Stay passive when battery is 20% or lower', defaultValue: true
+      },
+      {
+        type: 'toggle', messageKey: 'LookToLight',
+        label: 'Light up when you look (experimental)', defaultValue: false
+      },
+      {
+        type: 'text',
+        defaultValue: 'Turns the backlight on when you turn your wrist to read the watch, without a flick. Uses more battery. Your watch\'s own backlight settings still apply, and it rests in Quiet Time, while you sleep, when the watch lies still, and at 20% battery if the switch above is on.'
       }
     ]
   },
