@@ -580,7 +580,7 @@ static void on_heading(CompassHeadingData d) {
 }
 
 static void go(Screen to) {
-  bool was_find = s_scr == SCR_FIND;
+  bool was_find __attribute__((unused)) = s_scr == SCR_FIND;
   s_scr = to;
 #ifndef DEMO
   if (to == SCR_FIND && !was_find) {
@@ -729,7 +729,7 @@ static void inbox(DictionaryIterator *it, void *ctx) {
 // Every screen in turn: a tap moves to the next. tools/shots.sh takes the pictures.
 static void demo_show(int i) {
   int32_t n = now_s();
-  s_park = (typeof(s_park)){ .active = 1, .spot = SPOT_SAVED, .start = n - 3600, .end = n + 42 * 60 + 5, .total = 5400 };
+  s_park = (__typeof__(s_park)){ .active = 1, .spot = SPOT_SAVED, .start = n - 3600, .end = n + 42 * 60 + 5, .total = 5400 };
   s_scr = SCR_RUN;
   s_pos_at = n; s_dist = 240; s_bearing = 50; s_acc = 8; s_heading_ok = true; s_heading = 0;
   switch (i) {
