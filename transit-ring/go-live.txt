@@ -1,6 +1,6 @@
 
 ### UN -> HTTP 200
-Metadata: {"TimeStamp":"2026-12-29 11:55:26","ErrorCode":"200","ErrorMessage":"OK"}
+Metadata: {"TimeStamp":"2026-12-29 11:55:29","ErrorCode":"200","ErrorMessage":"OK"}
 raw lines: 7; fields: StopCode,LineCode,LineName,ServiceType,DirectionCode,DirectionName,ScheduledDepartureTime,ComputedDepartureTime,DepartureStatus,ScheduledPlatform,ActualPlatform,TripOrder,TripNumber,UpdateTime,Status,Latitude,Longitude
 raw {"StopCode":"UN","LineCode":"LW","LineName":"Lakeshore West","ServiceType":"T","DirectionCode":"LW","DirectionName":"LW - West Harbour GO","ScheduledDepartureTime":"2026-12-29 12:47:00","ComputedDepartureTime":"2026-12-29 12:47:00","DepartureStatus":"E","ScheduledPlatform":"","ActualPlatform":"","TripOrder":1,"TripNumber":"1617","UpdateTime":"2026-12-29 11:17:46","Status":"S","Latitude":-1,"Longitude":-1}
 raw {"StopCode":"UN","LineCode":"GT","LineName":"Kitchener","ServiceType":"T","DirectionCode":"GT   ","DirectionName":"GT - Kitchener GO","ScheduledDepartureTime":"2026-12-29 12:34:00","ComputedDepartureTime":"2026-12-29 12:34:00","DepartureStatus":"E","ScheduledPlatform":"","ActualPlatform":"","TripOrder":1,"TripNumber":"3817","UpdateTime":"2026-12-29 11:54:30","Status":"M","Latitude":43.645195,"Longitude":-79.378536}
@@ -14,7 +14,7 @@ parsed 6 (live 1)
   LE | Durham College Oshawa GO | 12:50 | sched |  | Lakeshore East
 
 ### OA -> HTTP 200
-Metadata: {"TimeStamp":"2026-12-29 11:55:27","ErrorCode":"200","ErrorMessage":"OK"}
+Metadata: {"TimeStamp":"2026-12-29 11:55:29","ErrorCode":"200","ErrorMessage":"OK"}
 raw lines: 4; fields: StopCode,LineCode,LineName,ServiceType,DirectionCode,DirectionName,ScheduledDepartureTime,ComputedDepartureTime,DepartureStatus,ScheduledPlatform,ActualPlatform,TripOrder,TripNumber,UpdateTime,Status,Latitude,Longitude
 raw {"StopCode":"OA","LineCode":"LW","LineName":"Lakeshore West","ServiceType":"T","DirectionCode":"LW","DirectionName":"LW - West Harbour GO","ScheduledDepartureTime":"2026-12-29 13:29:00","ComputedDepartureTime":"2026-12-29 13:29:00","DepartureStatus":"E","ScheduledPlatform":"1","ActualPlatform":"","TripOrder":1,"TripNumber":"1617","UpdateTime":"2026-12-29 11:17:46","Status":"S","Latitude":-1,"Longitude":-1}
 raw {"StopCode":"OA","LineCode":"LW","LineName":"Lakeshore West","ServiceType":"T","DirectionCode":"LW   ","DirectionName":"LW - Union Station","ScheduledDepartureTime":"2026-12-29 13:01:00","ComputedDepartureTime":"2026-12-29 13:01:00","DepartureStatus":"E","ScheduledPlatform":"3","ActualPlatform":"","TripOrder":2,"TripNumber":"1618","UpdateTime":"2026-12-29 11:54:41","Status":"S","Latitude":43.267374,"Longitude":-79.86941}
@@ -26,7 +26,7 @@ parsed 4 (live 2)
   LW | Union Station | 12:04 | LIVE | 3 min late | Platform 3
 
 ### MI -> HTTP 200
-Metadata: {"TimeStamp":"2026-12-29 11:55:27","ErrorCode":"200","ErrorMessage":"OK"}
+Metadata: {"TimeStamp":"2026-12-29 11:55:29","ErrorCode":"200","ErrorMessage":"OK"}
 raw lines: 4; fields: StopCode,LineCode,LineName,ServiceType,DirectionCode,DirectionName,ScheduledDepartureTime,ComputedDepartureTime,DepartureStatus,ScheduledPlatform,ActualPlatform,TripOrder,TripNumber,UpdateTime,Status,Latitude,Longitude
 raw {"StopCode":"MI","LineCode":"LW","LineName":"Lakeshore West","ServiceType":"T","DirectionCode":"LW","DirectionName":"LW - West Harbour GO","ScheduledDepartureTime":"2026-12-29 13:02:00","ComputedDepartureTime":"2026-12-29 13:02:00","DepartureStatus":"E","ScheduledPlatform":"1","ActualPlatform":"","TripOrder":1,"TripNumber":"1617","UpdateTime":"2026-12-29 11:17:46","Status":"S","Latitude":-1,"Longitude":-1}
 raw {"StopCode":"MI","LineCode":"LW","LineName":"Lakeshore West","ServiceType":"T","DirectionCode":"LW   ","DirectionName":"LW - Union Station","ScheduledDepartureTime":"2026-12-29 13:28:00","ComputedDepartureTime":"2026-12-29 13:28:00","DepartureStatus":"E","ScheduledPlatform":"3","ActualPlatform":"","TripOrder":2,"TripNumber":"1618","UpdateTime":"2026-12-29 11:54:41","Status":"S","Latitude":43.267374,"Longitude":-79.86941}
@@ -38,7 +38,7 @@ parsed 4 (live 2)
   LW | Union Station | 12:31 | LIVE | 3 min late | Platform 3
 
 ### BR -> HTTP 200
-Metadata: {"TimeStamp":"2026-12-29 11:55:27","ErrorCode":"200","ErrorMessage":"OK"}
+Metadata: {"TimeStamp":"2026-12-29 11:55:29","ErrorCode":"200","ErrorMessage":"OK"}
 raw lines: 4; fields: StopCode,LineCode,LineName,ServiceType,DirectionCode,DirectionName,ScheduledDepartureTime,ComputedDepartureTime,DepartureStatus,ScheduledPlatform,ActualPlatform,TripOrder,TripNumber,UpdateTime,Status,Latitude,Longitude
 raw {"StopCode":"BR","LineCode":"GT","LineName":"Kitchener","ServiceType":"T","DirectionCode":"GT   ","DirectionName":"GT - Mount Pleasant GO","ScheduledDepartureTime":"2026-12-29 12:19:00","ComputedDepartureTime":"2026-12-29 12:19:06","DepartureStatus":"E","ScheduledPlatform":"2","ActualPlatform":"","TripOrder":1,"TripNumber":"3515","UpdateTime":"2026-12-29 11:54:43","Status":"M","Latitude":43.706396,"Longitude":-79.528081}
 raw {"StopCode":"BR","LineCode":"GT","LineName":"Kitchener","ServiceType":"T","DirectionCode":"GT   ","DirectionName":"GT - Union Station","ScheduledDepartureTime":"2026-12-29 11:50:00","ComputedDepartureTime":"2026-12-29 11:51:59","DepartureStatus":"A","ScheduledPlatform":"2","ActualPlatform":"","TripOrder":1,"TripNumber":"3516","UpdateTime":"2026-12-29 11:54:45","Status":"M","Latitude":43.69225,"Longitude":-79.737536}

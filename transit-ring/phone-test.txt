@@ -18,7 +18,7 @@
     dep 510 | Spadina Stn | Northbound | 15 min | sched | #ff0000 | kind 1
     dep 504 | Broadview Stn | Eastbound | 16 min | live | #ff0000 | kind 1
     dep 510 | Union Stn | Southbound | 20 min | sched | #ff0000 | kind 1
-    dep 504 | Dundas West Stn | Westbound | 22 min | live | #ff0000 | kind 1
+    dep 504 | Dundas West Stn | Westbound | 21 min | live | #ff0000 | kind 1
     dep 510 | Spadina Stn | Northbound | 22 min | sched | #ff0000 | kind 1
   ok   nearby stops found
   ok   departures for the nearest stop
@@ -49,11 +49,11 @@
     dep 2 | Kipling | Westbound | 1 min | live | #a651 | kind 2
     dep 2 | Kennedy | Eastbound | 2 min | live | #a651 | kind 2
     dep 1 | Finch | Southbound | 3 min | live | #ffcc00 | kind 2
-    dep 1 | Vaughan | Northbound | 4 min | live | #ffcc00 | kind 2
     dep 2 | Kipling | Westbound | 4 min | live | #a651 | kind 2
+    dep 1 | Vaughan | Northbound | 4 min | live | #ffcc00 | kind 2
     dep 2 | Kipling | Westbound | 5 min | live | #a651 | kind 2
-    dep 1 | Vaughan | Northbound | 6 min | live | #ffcc00 | kind 2
     dep 2 | Kennedy | Eastbound | 6 min | live | #a651 | kind 2
+    dep 1 | Vaughan | Northbound | 6 min | live | #ffcc00 | kind 2
     dep 2 | Kennedy | Eastbound | 8 min | live | #a651 | kind 2
     dep 1 | Finch | Southbound | 9 min | live | #ffcc00 | kind 2
     dep 1 | Finch | Southbound | 11 min | live | #ffcc00 | kind 2
@@ -93,7 +93,7 @@
     dep 1 | Finch | Northbound | 3 min | live | #ffcc00 | kind 2
     dep 1 | Vaughan | Northbound | 5 min | live | #ffcc00 | kind 2
     dep 1 | Finch | Northbound | 6 min | live | #ffcc00 | kind 2
-    dep 1 | Vaughan | Northbound | 9 min | live | #ffcc00 | kind 2
+    dep 1 | Vaughan | Northbound | 8 min | live | #ffcc00 | kind 2
   ok   live subway trains
 
 == Finch West (bus + LRT)
