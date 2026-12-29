@@ -624,7 +624,7 @@ static void draw_card_page(GContext *ctx, int page, int dy) {
   header(ctx, e, t);
 
   // Rows start below the Up hint and stop above the Down hint, which sit at the right edge.
-  const int cw = 19, lw = 32;
+  const int cw = 19, lw = 36;
   int x0 = C - (lw + k * cw) / 2;
   const int y_hole = 84, y_par = 102, y_score = 121, y_putt = 149, y_end = 167;
   // Cursor column.
@@ -639,7 +639,7 @@ static void draw_card_page(GContext *ctx, int page, int dy) {
   graphics_draw_line(ctx, GPoint(x0, y_putt - 1 + dy), GPoint(x0 + lw + k * cw, y_putt - 1 + dy));
   text(ctx, "Hole", s_g14b, GRect(x0, y_hole + dy, lw, 18), GTextAlignmentLeft, MUTED);
   text(ctx, "Par", s_g14, GRect(x0, y_par + dy, lw, 18), GTextAlignmentLeft, MUTED);
-  text(ctx, "Score", s_g14b, GRect(x0, y_score + 6 + dy, lw, 18), GTextAlignmentLeft, INK);
+  text(ctx, "Score", s_g14, GRect(x0 - 2, y_score + 5 + dy, lw + 4, 18), GTextAlignmentLeft, INK);
   text(ctx, "Putts", s_g14, GRect(x0, y_putt + dy, lw, 18), GTextAlignmentLeft, MUTED);
   for (int j = 0; j < k; j++) {
     CardRow *r = &s_card[from + j];
@@ -686,7 +686,10 @@ static void draw_card_summary(GContext *ctx, int dy) {
   if (s_card_count == 18 && total) {
     int p1, u1, p2, u2;
     int out = card_sum(0, 9, &p1, &u1), in = card_sum(9, 18, &p2, &u2);
-    snprintf(line, sizeof(line), "Out %d  \xC2\xB7  In %d", out, in);
+    char o[8], n[8];
+    if (out) { snprintf(o, sizeof(o), "%d", out); } else { snprintf(o, sizeof(o), "-"); }
+    if (in) { snprintf(n, sizeof(n), "%d", in); } else { snprintf(n, sizeof(n), "-"); }
+    snprintf(line, sizeof(line), "Out %s  \xC2\xB7  In %s", o, n);
     centered(ctx, line, s_g18b, y, 22, INK); y += 24;
   }
   if (total) {
@@ -1035,7 +1038,7 @@ static void demo_fill(void) {
   s_hole.front = 141; s_hole.center = 152; s_hole.back = 166; s_hole.accuracy = 4;
   s_hole.strokes = 1; s_hole.shot = -1; s_hole.from_mark = 238; s_hole.units = 0;
   strncpy(s_hole.course, "Westfield Links", sizeof(s_hole.course) - 1);
-  parse_card("1:4:5:2,2:3:3:2,3:5:6:2,4:4:4:2,5:4:5:3,6:3:2:1,7:4:1:0,8:5:0:0,9:4:0:0,"
+  parse_card("1:4:5:2,2:3:3:2,3:5:6:2,4:4:4:2,5:4:5:3,6:3:2:1,7:4:0:0,8:5:0:0,9:4:0:0,"
              "10:4:0:0,11:3:0:0,12:5:0:0,13:4:0:0,14:4:0:0,15:3:0:0,16:5:0:0,17:4:0:0,18:4:0:0");
   s_card_cursor = 4;
   accel_tap_service_subscribe(demo_tap);
