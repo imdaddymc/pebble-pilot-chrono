@@ -38,6 +38,13 @@ to save phone battery) and moves through the steps by itself:
 - **Stops left:** on the ride, the step shows "3 stops left", counted from GPS (or from the
   timetable underground), and "Next stop is yours" in yellow before your stop.
 
+Made to read at a glance: walking to a stop, a big countdown to when the ride leaves, green if
+your walk fits, amber if it's tight, red if you'd have to run. At the stop the countdown is bigger
+than the route name, and on the ride the number of stops left is the big number. Press Up or Down
+to look at another step; it goes back to the one you're on after 30 seconds ("BACK IN 21s"), or
+straight away when an alert comes in. The time of day sits in a notch at the top of every screen
+(at the bottom on the nearest-stop screen, so the "now" end of the ring stays clear).
+
 The top line shows how well the phone sees you ("2/5 · GPS 12 m"). If GPS never puts you right at
 the stop (big stations, poor fix), the clock moves things along: the boarding step comes up 2
 minutes before the ride leaves, and you're assumed on board once it has left. If the watch hears
