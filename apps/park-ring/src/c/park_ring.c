@@ -147,15 +147,15 @@ static void low_line(GContext *ctx, const char *t, int y, GColor c) {
 }
 
 static void ring(GContext *ctx, int32_t part, int32_t whole, GColor on, GColor off) {
-  GRect b = GRect(0, 0, W, W);
+  GRect b = GRect(-1, -1, W + 2, W + 2);   // past the edge, so no line of background shows round it
   graphics_context_set_fill_color(ctx, off);
-  graphics_fill_radial(ctx, b, GOvalScaleModeFitCircle, RING_W, 0, TRIG_MAX_ANGLE);
+  graphics_fill_radial(ctx, b, GOvalScaleModeFitCircle, RING_W + 1, 0, TRIG_MAX_ANGLE);
   if (part <= 0 || whole <= 0) { return; }
   if (part > whole) { part = whole; }
   // What's left empties clockwise, like a clock hand sweeping the paid time away.
   int32_t gone = TRIG_MAX_ANGLE - (int32_t)((int64_t)TRIG_MAX_ANGLE * part / whole);
   graphics_context_set_fill_color(ctx, on);
-  graphics_fill_radial(ctx, b, GOvalScaleModeFitCircle, RING_W, gone, TRIG_MAX_ANGLE);
+  graphics_fill_radial(ctx, b, GOvalScaleModeFitCircle, RING_W + 1, gone, TRIG_MAX_ANGLE);
 }
 
 static void shape(GContext *ctx, const GPoint *pts, int n, GPoint at, GColor c) {
@@ -191,7 +191,7 @@ static void hint_floor(GContext *ctx, GPoint p, GColor c) {   // stairs
 
 #define H_UP   GPoint(218, 60)
 #define H_SEL  GPoint(236, C)
-#define H_DOWN GPoint(218, 200)
+#define H_DOWN GPoint(226, 173)
 
 static void fmt_until(char *b, size_t n, const char *pre, time_t at) {
   char t[8];
@@ -241,12 +241,13 @@ static void draw_run(GContext *ctx) {
   if (!limited()) {
     b = park_big(now_s() - s_park.start, false);
     ring(ctx, 0, 1, GOOD, FAINT);
-    snprintf(top, sizeof(top), "%s", b.unit);
+    snprintf(top, sizeof(top), "PARKED");
     fmt_until(low, sizeof(low), "from", s_park.start);
   } else if (lv == LV_OVER) {
     b = park_big(-left, false);
     ring(ctx, 0, 1, fg, GColorDarkCandyAppleRed);
-    snprintf(top, sizeof(top), "%s OVER", b.unit);
+    if (left > -60) { snprintf(top, sizeof(top), "TIME UP"); }
+    else { snprintf(top, sizeof(top), "%s OVER", b.unit); }
     fmt_until(low, sizeof(low), "since", s_park.end);
   } else {
     b = park_big(left, true);
@@ -316,7 +317,7 @@ static void draw_find(GContext *ctx) {
   if (near_car() && !old) {
     bar(ctx, 0, 0, W, W, GOOD);
     GColor fg = s_dark ? GColorBlack : GColorWhite;
-    line(ctx, "HERE", s_f56, 74, fg);
+    line(ctx, "HERE", s_f56, s_park.floor ? 74 : 104, fg);
     if (s_park.floor) {
       park_level_name(lvl, sizeof(lvl), s_park.floor);
       snprintf(t, sizeof(t), "level %s", lvl);
