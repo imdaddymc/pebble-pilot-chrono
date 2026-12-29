@@ -44,6 +44,7 @@ static struct {
 static CardRow s_card[MAX_HOLES];
 static int s_card_count;
 static bool s_card_loaded;
+static Window *s_card_win, *s_edit_win;
 
 static void send_cmd(int cmd, int arg);
 
@@ -559,7 +560,6 @@ static void courses_long(int i) {
 // usual marks (circle for birdie, square for bogey). Up and Down move a cursor through the
 // holes and on to a summary page; Select opens the editor for the hole under the cursor.
 
-static Window *s_card_win, *s_edit_win;
 static Layer *s_card_layer, *s_edit_layer;
 static int s_card_cursor;
 static Tween s_card_slide;
