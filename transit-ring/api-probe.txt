@@ -1,68 +1,70 @@
-now 2026-12-29T15:15:21.840Z
+now 2026-12-29T15:19:58.878Z
 
-### GET https://api.transitous.org/api/v6/stoptimes?center=43.6476,-79.3848&n=10&radius=250  -> 200 application/json in 1376 ms, 19273 bytes
+### GET https://api.transitous.org/api/v6/stoptimes?center=43.6476,-79.3848&n=10&radius=250  -> 200 application/json in 861 ms, 21235 bytes
 St Andrew
-  1 | Line 1 (Yonge-University) towards Finch Station | SUBWAY | 2026-12-29T15:16:00Z | 2026-12-29T15:16:00Z | false | NO_RT_DATA | TTC | St Andrew Station - Southbound Platform | ca-on-TTC_13818
-  501 | East - 501 Queen towards Neville Park | TRAM | 2026-12-29T15:16:00Z | 2026-12-29T15:16:00Z | false | NO_RT_DATA | TTC | York St at Adelaide St West | ca-on-TTC_16716
-  503 | West - 503 Kingston Rd Replacement Bus towards Dufferin Gate | TRAM | 2026-12-29T15:16:00Z | 2026-12-29T15:16:00Z | false | NO_RT_DATA | TTC | King St West at Simcoe St - St. Andrew Station | ca-on-TTC_15641
-  503 | East - 503 Kingston Rd Replacement Bus towards Victoria Park | TRAM | 2026-12-29T15:17:00Z | 2026-12-29T15:17:00Z | false | NO_RT_DATA | TTC | King St West at York St - St Andrew Station | ca-on-TTC_15642
-  504 | West - 504C King Replacement Bus towards Roncesvalles | TRAM | 2026-12-29T15:17:00Z | 2026-12-29T15:17:00Z | false | NO_RT_DATA | TTC | King St West at Simcoe St - St. Andrew Station | ca-on-TTC_15641
-  1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | SUBWAY | 2026-12-29T15:18:00Z | 2026-12-29T15:18:00Z | false | NO_RT_DATA | TTC | St Andrew Station - Northbound Platform | ca-on-TTC_13817
-  501 | East - 501B Queen Replacement Bus towards Kingston Rd | TRAM | 2026-12-29T15:18:00Z | 2026-12-29T15:18:00Z | false | NO_RT_DATA | TTC | York St at King St West North Side | ca-on-TTC_15824
-  504 | East - 504 King towards Broadview Station | TRAM | 2026-12-29T15:18:00Z | 2026-12-29T15:18:00Z | false | NO_RT_DATA | TTC | King St West at York St - St Andrew Station | ca-on-TTC_15642
   504 | East - 504C King Replacement Bus towards Distillery (Front & Cherry) | TRAM | 2026-12-29T15:19:00Z | 2026-12-29T15:19:00Z | false | NO_RT_DATA | TTC | King St West at York St - St Andrew Station | ca-on-TTC_15642
   1 | Line 1 (Yonge-University) towards Finch Station | SUBWAY | 2026-12-29T15:20:00Z | 2026-12-29T15:20:00Z | false | NO_RT_DATA | TTC | St Andrew Station - Southbound Platform | ca-on-TTC_13818
+  1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | SUBWAY | 2026-12-29T15:22:00Z | 2026-12-29T15:22:00Z | false | NO_RT_DATA | TTC | St Andrew Station - Northbound Platform | ca-on-TTC_13817
+  503 | East - 503 Kingston Rd Replacement Bus towards Victoria Park | TRAM | 2026-12-29T15:22:00Z | 2026-12-29T15:22:00Z | false | NO_RT_DATA | TTC | King St West at York St - St Andrew Station | ca-on-TTC_15642
+  504 | West - 504C King Replacement Bus towards Roncesvalles | TRAM | 2026-12-29T15:22:00Z | 2026-12-29T15:22:00Z | false | NO_RT_DATA | TTC | King St West at Simcoe St - St. Andrew Station | ca-on-TTC_15641
+  1 | Line 1 (Yonge-University) towards Finch Station | SUBWAY | 2026-12-29T15:24:00Z | 2026-12-29T15:24:00Z | false | NO_RT_DATA | TTC | St Andrew Station - Southbound Platform | ca-on-TTC_13818
+  503 | West - 503 Kingston Rd Replacement Bus towards Dufferin Gate | TRAM | 2026-12-29T15:24:00Z | 2026-12-29T15:24:00Z | false | NO_RT_DATA | TTC | King St West at Simcoe St - St. Andrew Station | ca-on-TTC_15641
+  504 | East - 504C King Replacement Bus towards Distillery (Front & Cherry) | TRAM | 2026-12-29T15:24:00Z | 2026-12-29T15:24:00Z | false | NO_RT_DATA | TTC | King St West at York St - St Andrew Station | ca-on-TTC_15642
+  504 | West - 504 King towards Dundas West Station | TRAM | 2026-12-29T15:24:00Z | 2026-12-29T15:24:00Z | false | NO_RT_DATA | TTC | King St West at Simcoe St - St. Andrew Station | ca-on-TTC_15641
+  1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | SUBWAY | 2026-12-29T15:26:00Z | 2026-12-29T15:26:00Z | false | NO_RT_DATA | TTC | St Andrew Station - Northbound Platform | ca-on-TTC_13817
+  501 | East - 501 Queen towards Neville Park | TRAM | 2026-12-29T15:26:00Z | 2026-12-29T15:26:00Z | false | NO_RT_DATA | TTC | York St at Adelaide St West | ca-on-TTC_16716
 
-### GET https://api.transitous.org/api/v6/stoptimes?center=43.6709,-79.3857&n=10&radius=250  -> 200 application/json in 142 ms, 22992 bytes
+### GET https://api.transitous.org/api/v6/stoptimes?center=43.6709,-79.3857&n=10&radius=250  -> 200 application/json in 111 ms, 19210 bytes
 Bloor-Yonge
-  1 | Line 1 (Yonge-University) towards Finch Station | SUBWAY | 2026-12-29T15:15:00Z | 2026-12-29T15:15:00Z | false | NO_RT_DATA | TTC | Bloor Station - Northbound Platform | ca-on-TTC_13863
-  2 | Line 2 (Bloor-Danforth) towards Kipling Station | SUBWAY | 2026-12-29T15:15:00Z | 2026-12-29T15:15:00Z | false | NO_RT_DATA | TTC | Yonge Station - Westbound Platform | ca-on-TTC_13755
-  2 | Line 2 (Bloor-Danforth) towards Kennedy Station | SUBWAY | 2026-12-29T15:16:00Z | 2026-12-29T15:16:00Z | false | NO_RT_DATA | TTC | Yonge Station - Eastbound Platform | ca-on-TTC_13756
-  1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | SUBWAY | 2026-12-29T15:17:00Z | 2026-12-29T15:17:00Z | false | NO_RT_DATA | TTC | Bloor Station - Southbound Platform | ca-on-TTC_13864
-  2 | Line 2 (Bloor-Danforth) towards Kennedy Station | SUBWAY | 2026-12-29T15:18:00Z | 2026-12-29T15:18:00Z | false | NO_RT_DATA | TTC | Yonge Station - Eastbound Platform | ca-on-TTC_13756
-  2 | Line 2 (Bloor-Danforth) towards Kipling Station | SUBWAY | 2026-12-29T15:18:00Z | 2026-12-29T15:18:00Z | false | NO_RT_DATA | TTC | Yonge Station - Westbound Platform | ca-on-TTC_13755
   1 | Line 1 (Yonge-University) towards Finch Station | SUBWAY | 2026-12-29T15:19:00Z | 2026-12-29T15:19:00Z | false | NO_RT_DATA | TTC | Bloor Station - Northbound Platform | ca-on-TTC_13863
   1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | SUBWAY | 2026-12-29T15:20:00Z | 2026-12-29T15:20:00Z | false | NO_RT_DATA | TTC | Bloor Station - Southbound Platform | ca-on-TTC_13864
   97 | South - 97C Yonge towards Union Station | BUS | 2026-12-29T15:20:00Z | 2026-12-29T15:20:00Z | false | NO_RT_DATA | TTC | Yonge St at Bloor St West - Bloor Station | ca-on-TTC_3214
   2 | Line 2 (Bloor-Danforth) towards Kennedy Station | SUBWAY | 2026-12-29T15:21:00Z | 2026-12-29T15:21:00Z | false | NO_RT_DATA | TTC | Yonge Station - Eastbound Platform | ca-on-TTC_13756
   2 | Line 2 (Bloor-Danforth) towards Kipling Station | SUBWAY | 2026-12-29T15:21:00Z | 2026-12-29T15:21:00Z | false | NO_RT_DATA | TTC | Yonge Station - Westbound Platform | ca-on-TTC_13755
   97 | South - 97C Yonge towards Union Station | BUS | 2026-12-29T15:21:00Z | 2026-12-29T15:21:00Z | false | NO_RT_DATA | TTC | Yonge St at Charles St West | ca-on-TTC_3217
+  1 | Line 1 (Yonge-University) towards Finch Station | SUBWAY | 2026-12-29T15:23:00Z | 2026-12-29T15:23:00Z | false | NO_RT_DATA | TTC | Bloor Station - Northbound Platform | ca-on-TTC_13863
+  1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | SUBWAY | 2026-12-29T15:24:00Z | 2026-12-29T15:24:00Z | false | NO_RT_DATA | TTC | Bloor Station - Southbound Platform | ca-on-TTC_13864
+  2 | Line 2 (Bloor-Danforth) towards Kennedy Station | SUBWAY | 2026-12-29T15:24:00Z | 2026-12-29T15:24:00Z | false | NO_RT_DATA | TTC | Yonge Station - Eastbound Platform | ca-on-TTC_13756
+  2 | Line 2 (Bloor-Danforth) towards Kipling Station | SUBWAY | 2026-12-29T15:25:00Z | 2026-12-29T15:25:00Z | false | NO_RT_DATA | TTC | Yonge Station - Westbound Platform | ca-on-TTC_13755
 
-### GET https://api.transitous.org/api/v6/stoptimes?center=43.6455,-79.3953&n=10&radius=250  -> 200 application/json in 146 ms, 19355 bytes
+### GET https://api.transitous.org/api/v6/stoptimes?center=43.6455,-79.3953&n=10&radius=250  -> 200 application/json in 112 ms, 21234 bytes
 Spadina/King
-  510 | South - 510 Spadina towards Union Station | TRAM | 2026-12-29T15:15:00Z | 2026-12-29T15:15:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West | ca-on-TTC_8126
-  504 | East - 504C King Replacement Bus towards Distillery (Front & Cherry) | TRAM | 2026-12-29T15:16:00Z | 2026-12-29T15:16:00Z | false | NO_RT_DATA | TTC | King St West at Spadina Ave East Side | ca-on-TTC_15648
-  504 | West - 504C King Replacement Bus towards Roncesvalles | TRAM | 2026-12-29T15:16:00Z | 2026-12-29T15:16:00Z | false | NO_RT_DATA | TTC | King St West at Spadina Ave West Side | ca-on-TTC_15647
-  510 | North - 510 Spadina towards Spadina Station | TRAM | 2026-12-29T15:17:00Z | 2026-12-29T15:17:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West North Side | ca-on-TTC_7353
-  510 | North - 510 Spadina towards Spadina Station | TRAM | 2026-12-29T15:18:00Z | 2026-12-29T15:18:00Z | false | NO_RT_DATA | TTC | Spadina Ave at Richmond St West | ca-on-TTC_11985
   503 | East - 503 Kingston Rd Replacement Bus towards Victoria Park | TRAM | 2026-12-29T15:19:00Z | 2026-12-29T15:19:00Z | false | NO_RT_DATA | TTC | King St West at Spadina Ave East Side | ca-on-TTC_15648
   504 | West - 504 King towards Dundas West Station | TRAM | 2026-12-29T15:19:00Z | 2026-12-29T15:19:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West North Side | ca-on-TTC_7353
   503 | West - 503 Kingston Rd Replacement Bus towards Dufferin Gate | TRAM | 2026-12-29T15:20:00Z | 2026-12-29T15:20:00Z | false | NO_RT_DATA | TTC | King St West at Spadina Ave West Side | ca-on-TTC_15647
   504 | West - 504 King towards Dundas West Station | TRAM | 2026-12-29T15:20:00Z | 2026-12-29T15:20:00Z | false | NO_RT_DATA | TTC | Spadina Ave at Richmond St West | ca-on-TTC_11985
   510 | South - 510 Spadina towards Queens Quay | TRAM | 2026-12-29T15:20:00Z | 2026-12-29T15:20:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West | ca-on-TTC_8126
+  504 | East - 504C King Replacement Bus towards Distillery (Front & Cherry) | TRAM | 2026-12-29T15:21:00Z | 2026-12-29T15:21:00Z | false | NO_RT_DATA | TTC | King St West at Spadina Ave East Side | ca-on-TTC_15648
+  504 | West - 504C King Replacement Bus towards Roncesvalles | TRAM | 2026-12-29T15:21:00Z | 2026-12-29T15:21:00Z | false | NO_RT_DATA | TTC | King St West at Spadina Ave West Side | ca-on-TTC_15647
+  504 | East - 504 King towards Broadview Station | TRAM | 2026-12-29T15:22:00Z | 2026-12-29T15:22:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West | ca-on-TTC_8126
+  510 | North - 510 Spadina towards Spadina Station | TRAM | 2026-12-29T15:22:00Z | 2026-12-29T15:22:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West North Side | ca-on-TTC_7353
+  504 | East - 504 King towards Broadview Station | TRAM | 2026-12-29T15:23:00Z | 2026-12-29T15:23:00Z | false | NO_RT_DATA | TTC | King St West at Spadina Ave East Side | ca-on-TTC_15648
+  510 | North - 510 Spadina towards Spadina Station | TRAM | 2026-12-29T15:23:00Z | 2026-12-29T15:23:00Z | false | NO_RT_DATA | TTC | Spadina Ave at Richmond St West | ca-on-TTC_11985
 
-### GET https://api.transitous.org/api/v6/stoptimes?center=43.7650,-79.4910&n=10&radius=250  -> 200 application/json in 141 ms, 19327 bytes
+### GET https://api.transitous.org/api/v6/stoptimes?center=43.7650,-79.4910&n=10&radius=250  -> 200 application/json in 110 ms, 23163 bytes
 Finch W bus
-  1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | SUBWAY | 2026-12-29T15:15:00Z | 2026-12-29T15:15:00Z | false | NO_RT_DATA | TTC | Finch West Station - Northbound Platform | ca-on-TTC_15659
-  6 | Line 6 Finch West towards Humber College | TRAM | 2026-12-29T15:15:00Z | 2026-12-29T15:15:00Z | false | NO_RT_DATA | TTC | Finch West Station LRT Platform | ca-on-TTC_16324
-  1 | Line 1 (Yonge-University) towards Finch Station | SUBWAY | 2026-12-29T15:17:00Z | 2026-12-29T15:17:00Z | false | NO_RT_DATA | TTC | Finch West Station - Southbound Platform | ca-on-TTC_15658
-  1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | SUBWAY | 2026-12-29T15:18:00Z | 2026-12-29T15:18:00Z | false | NO_RT_DATA | TTC | Finch West Station - Northbound Platform | ca-on-TTC_15659
-  36 | East - 36 Finch West towards Finch Station | BUS | 2026-12-29T15:18:00Z | 2026-12-29T15:18:00Z | false | NO_RT_DATA | TTC | Finch West Station | ca-on-TTC_15566
   1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | SUBWAY | 2026-12-29T15:20:00Z | 2026-12-29T15:20:00Z | false | NO_RT_DATA | TTC | Finch West Station - Northbound Platform | ca-on-TTC_15659
   36 | West - 36 Finch West towards Finch West Station | BUS | 2026-12-29T15:20:00Z | 2026-12-29T15:20:00Z | false | NO_RT_DATA | TTC | Finch Ave West at Tangiers Rd | ca-on-TTC_2635
   1 | Line 1 (Yonge-University) towards Finch Station | SUBWAY | 2026-12-29T15:21:00Z | 2026-12-29T15:21:00Z | false | NO_RT_DATA | TTC | Finch West Station - Southbound Platform | ca-on-TTC_15658
   1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | SUBWAY | 2026-12-29T15:23:00Z | 2026-12-29T15:23:00Z | false | NO_RT_DATA | TTC | Finch West Station - Northbound Platform | ca-on-TTC_15659
   939 | East - 939B Finch Express towards Scarborough Centre Stn via Finch Stn | BUS | 2026-12-29T15:23:00Z | 2026-12-29T15:23:00Z | false | NO_RT_DATA | TTC | Finch West Station | ca-on-TTC_15567
+  36 | East - 36 Finch West towards Finch Station | BUS | 2026-12-29T15:24:00Z | 2026-12-29T15:24:00Z | false | NO_RT_DATA | TTC | Finch West Station | ca-on-TTC_15566
+  41 | North - 41 Keele towards Pioneer Village Station via Keelesdale Station | BUS | 2026-12-29T15:24:00Z | 2026-12-29T15:24:00Z | false | NO_RT_DATA | TTC | Keele St at Finch Ave West North Side | ca-on-TTC_9149
+  6 | Line 6 Finch West towards Humber College | TRAM | 2026-12-29T15:24:00Z | 2026-12-29T15:24:00Z | false | NO_RT_DATA | TTC | Finch West Station LRT Platform | ca-on-TTC_16324
+  1 | Line 1 (Yonge-University) towards Finch Station | SUBWAY | 2026-12-29T15:25:00Z | 2026-12-29T15:25:00Z | false | NO_RT_DATA | TTC | Finch West Station - Southbound Platform | ca-on-TTC_15658
+  1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | SUBWAY | 2026-12-29T15:25:00Z | 2026-12-29T15:25:00Z | false | NO_RT_DATA | TTC | Finch West Station - Northbound Platform | ca-on-TTC_15659
+  41 | North - 41 Keele towards Pioneer Village Station via Keelesdale Station | BUS | 2026-12-29T15:25:00Z | 2026-12-29T15:25:00Z | false | NO_RT_DATA | TTC | Keele St at Four Winds Dr - Finch West Station | ca-on-TTC_15653
+  41 | South - 41 Keele towards Keele Station via Keelesdale Station | BUS | 2026-12-29T15:25:00Z | 2026-12-29T15:25:00Z | false | NO_RT_DATA | TTC | Keele St at Four Winds Dr | ca-on-TTC_3995
 
-### GET https://api.transitous.org/api/v6/stoptimes?stopId=ca-on-TTC_8126&n=6&time=2026-12-29T15:15:23.653Z  -> 200 application/json in 140 ms, 11720 bytes
-  510 | South - 510 Spadina towards Union Station | TRAM | 2026-12-29T15:15:00Z | 2026-12-29T15:15:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West | ca-on-TTC_8126
+### GET https://api.transitous.org/api/v6/stoptimes?stopId=ca-on-TTC_8126&n=6&time=2026-12-29T15:20:00.078Z  -> 200 application/json in 111 ms, 11720 bytes
   510 | South - 510 Spadina towards Queens Quay | TRAM | 2026-12-29T15:20:00Z | 2026-12-29T15:20:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West | ca-on-TTC_8126
   504 | East - 504 King towards Broadview Station | TRAM | 2026-12-29T15:22:00Z | 2026-12-29T15:22:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West | ca-on-TTC_8126
   510 | South - 510 Spadina towards Union Station | TRAM | 2026-12-29T15:25:00Z | 2026-12-29T15:25:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West | ca-on-TTC_8126
   510 | South - 510 Spadina towards Queens Quay | TRAM | 2026-12-29T15:30:00Z | 2026-12-29T15:30:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West | ca-on-TTC_8126
   504 | East - 504 King towards Broadview Station | TRAM | 2026-12-29T15:32:00Z | 2026-12-29T15:32:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West | ca-on-TTC_8126
+  510 | South - 510 Spadina towards Union Station | TRAM | 2026-12-29T15:35:00Z | 2026-12-29T15:35:00Z | false | NO_RT_DATA | TTC | Spadina Ave at King St West | ca-on-TTC_8126
 
-### GET https://api.transitous.org/api/v6/map/stops?min=43.640,-79.389&max=43.651,-79.402&grouped=true  -> 200 application/json in 143 ms, 3308 bytes
+### GET https://api.transitous.org/api/v6/map/stops?min=43.640,-79.389&max=43.651,-79.402&grouped=true  -> 200 application/json in 110 ms, 3308 bytes
 14 grouped stops
   ca-on-TTC_15646 | King St West at Blue Jays Way East Side |  | TRAM | 15646
   ca-on-TTC_15644 | King St West at John St East Side |  | TRAM | 15644
@@ -79,7 +81,7 @@ Finch W bus
   ca-on-TTC_8123 | Spadina Ave at Front St West |  | TRAM | 8123
   ca-on-TTC_10929 | Spadina Ave at Bremner Blvd |  | TRAM | 10929
 
-### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.4553,-79.6825&detailedTransfers=false&detailedLegs=false&numItineraries=4&maxItineraries=5  -> 200 application/json in 208 ms, 31118 bytes
+### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.4553,-79.6825&detailedTransfers=false&detailedLegs=false&numItineraries=4&maxItineraries=5  -> 200 application/json in 221 ms, 31118 bytes
 4 itineraries, direct 0
 -- 2026-12-29T15:46:00Z 2026-12-29T16:30:00Z 2640 transfers 0
     WALK |  |  | START -> Union Station GO | 2026-12-29T15:46:00Z | 2026-12-29T15:47:00Z | 10m | false | 0 stops | 
@@ -193,17 +195,17 @@ Finch W bus
   "departureTimestampReason": "NO_RT_DATA",
   "modes": [
    "REGIONAL_RAI
-debug {"algorithm":1,"direct":1,"execute_time":50,"fares":0,"fastest_direct":0,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":21,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":4,"n_execute_fwd":3,"n_footpaths_v
+debug {"algorithm":1,"direct":1,"execute_time":37,"fares":0,"fastest_direct":0,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":21,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":4,"n_execute_fwd":3,"n_footpaths_v
 
-### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.4553,-79.6825&detailedTransfers=false&detailedLegs=false&timetableView=false  -> 200 application/json in 165 ms, 8779 bytes
+### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.4553,-79.6825&detailedTransfers=false&detailedLegs=false&timetableView=false  -> 200 application/json in 310 ms, 8779 bytes
 1 itineraries, direct 0
 -- 2026-12-29T15:46:00Z 2026-12-29T16:30:00Z 2640 transfers 0
     WALK |  |  | START -> Union Station GO | 2026-12-29T15:46:00Z | 2026-12-29T15:47:00Z | 10m | false | 0 stops | 
     REGIONAL_RAIL | LW | Union Station GO 10:47 - West Harbour GO 12:09 | Union Station GO -> Oakville GO | 2026-12-29T15:47:00Z | 2026-12-29T16:29:00Z | 0m | false | 5 stops | 98002e
     WALK |  |  | Oakville GO -> END | 2026-12-29T16:29:00Z | 2026-12-29T16:30:00Z | 47m | false | 0 stops | 
-debug {"algorithm":1,"direct":0,"execute_time":3,"fares":0,"fastest_direct":32767,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":21,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":0,"n_execute_fwd":1,"n_footpath
+debug {"algorithm":1,"direct":1,"execute_time":7,"fares":0,"fastest_direct":32767,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":21,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":0,"n_execute_fwd":1,"n_footpath
 
-### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.4553,-79.6825&detailedTransfers=false&searchWindow=7200  -> 200 application/json in 215 ms, 69402 bytes
+### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.4553,-79.6825&detailedTransfers=false&searchWindow=7200  -> 200 application/json in 709 ms, 69402 bytes
 5 itineraries, direct 0
 -- 2026-12-29T15:46:00Z 2026-12-29T16:30:00Z 2640 transfers 0
     WALK |  |  | START -> Union Station GO | 2026-12-29T15:46:00Z | 2026-12-29T15:47:00Z | 10m | false | 0 stops | 
@@ -223,9 +225,9 @@ debug {"algorithm":1,"direct":0,"execute_time":3,"fares":0,"fastest_direct":3276
     WALK |  |  | START -> Union Station GO | 2026-12-29T16:46:00Z | 2026-12-29T16:47:00Z | 10m | false | 0 stops | 
     REGIONAL_RAIL | LW | Union Station GO 11:47 - Confederation GO 13:24 | Union Station GO -> Oakville GO | 2026-12-29T16:47:00Z | 2026-12-29T17:29:00Z | 0m | false | 5 stops | 98002e
     WALK |  |  | Oakville GO -> END | 2026-12-29T17:29:00Z | 2026-12-29T17:30:00Z | 47m | false | 0 stops | 
-debug {"algorithm":1,"direct":1,"execute_time":55,"fares":0,"fastest_direct":0,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":21,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":5,"n_execute_fwd":4,"n_footpaths_v
+debug {"algorithm":1,"direct":1,"execute_time":49,"fares":0,"fastest_direct":0,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":21,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":5,"n_execute_fwd":4,"n_footpaths_v
 
-### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.4553,-79.6825  -> 200 application/json in 203 ms, 74317 bytes
+### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.4553,-79.6825  -> 200 application/json in 437 ms, 74317 bytes
 5 itineraries, direct 0
 -- 2026-12-29T15:46:00Z 2026-12-29T16:30:00Z 2640 transfers 0
     WALK |  |  | START -> Union Station GO | 2026-12-29T15:46:00Z | 2026-12-29T15:47:00Z | 10m | false | 0 stops | 
@@ -245,18 +247,10 @@ debug {"algorithm":1,"direct":1,"execute_time":55,"fares":0,"fastest_direct":0,"
     WALK |  |  | START -> Union Station GO | 2026-12-29T16:46:00Z | 2026-12-29T16:47:00Z | 10m | false | 0 stops | 
     REGIONAL_RAIL | LW | Union Station GO 11:47 - Confederation GO 13:24 | Union Station GO -> Oakville GO | 2026-12-29T16:47:00Z | 2026-12-29T17:29:00Z | 0m | false | 5 stops | 98002e
     WALK |  |  | Oakville GO -> END | 2026-12-29T17:29:00Z | 2026-12-29T17:30:00Z | 47m | false | 0 stops | 
-debug {"algorithm":1,"direct":1,"execute_time":45,"fares":0,"fastest_direct":0,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":21,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":5,"n_execute_fwd":4,"n_footpaths_v
+debug {"algorithm":1,"direct":3,"execute_time":43,"fares":0,"fastest_direct":0,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":21,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":5,"n_execute_fwd":4,"n_footpaths_v
 
-### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.6545,-79.3807&detailedTransfers=false  -> 200 application/json in 235 ms, 90836 bytes
+### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.6545,-79.3807&detailedTransfers=false  -> 200 application/json in 227 ms, 90836 bytes
 5 itineraries, direct 1
--- 2026-12-29T15:16:00Z 2026-12-29T15:27:00Z 660 transfers 0
-    WALK |  |  | START -> Union Station - Northbound Platform Towards Finch | 2026-12-29T15:16:00Z | 2026-12-29T15:18:00Z | 108m | false | 0 stops | 
-    SUBWAY | 1 | Line 1 (Yonge-University) towards Finch Station | Union Station - Northbound Platform Towards Finch -> TMU Station - Northbound Platform | 2026-12-29T15:18:00Z | 2026-12-29T15:22:00Z | 0m | false | 2 stops | d5c82b
-    WALK |  |  | TMU Station - Northbound Platform -> END | 2026-12-29T15:22:00Z | 2026-12-29T15:27:00Z | 331m | false | 0 stops | 
--- 2026-12-29T15:19:00Z 2026-12-29T15:31:00Z 720 transfers 0
-    WALK |  |  | START -> Union Station - Northbound Platform Towards Finch | 2026-12-29T15:19:00Z | 2026-12-29T15:21:00Z | 108m | false | 0 stops | 
-    SUBWAY | 1 | Line 1 (Yonge-University) towards Finch Station | Union Station - Northbound Platform Towards Finch -> TMU Station - Northbound Platform | 2026-12-29T15:21:00Z | 2026-12-29T15:26:00Z | 0m | false | 2 stops | d5c82b
-    WALK |  |  | TMU Station - Northbound Platform -> END | 2026-12-29T15:26:00Z | 2026-12-29T15:31:00Z | 331m | false | 0 stops | 
 -- 2026-12-29T15:23:00Z 2026-12-29T15:35:00Z 720 transfers 0
     WALK |  |  | START -> Union Station - Northbound Platform Towards Finch | 2026-12-29T15:23:00Z | 2026-12-29T15:25:00Z | 108m | false | 0 stops | 
     SUBWAY | 1 | Line 1 (Yonge-University) towards Finch Station | Union Station - Northbound Platform Towards Finch -> TMU Station - Northbound Platform | 2026-12-29T15:25:00Z | 2026-12-29T15:30:00Z | 0m | false | 2 stops | d5c82b
@@ -265,20 +259,18 @@ debug {"algorithm":1,"direct":1,"execute_time":45,"fares":0,"fastest_direct":0,"
     WALK |  |  | START -> Union Station - Northbound Platform Towards Finch | 2026-12-29T15:27:00Z | 2026-12-29T15:29:00Z | 108m | false | 0 stops | 
     SUBWAY | 1 | Line 1 (Yonge-University) towards Finch Station | Union Station - Northbound Platform Towards Finch -> TMU Station - Northbound Platform | 2026-12-29T15:29:00Z | 2026-12-29T15:34:00Z | 0m | false | 2 stops | d5c82b
     WALK |  |  | TMU Station - Northbound Platform -> END | 2026-12-29T15:34:00Z | 2026-12-29T15:39:00Z | 331m | false | 0 stops | 
-debug {"algorithm":1,"direct":2,"execute_time":41,"fares":0,"fastest_direct":0,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":98,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":5,"n_execute_fwd":5,"n_footpaths_v
+-- 2026-12-29T15:31:00Z 2026-12-29T15:43:00Z 720 transfers 0
+    WALK |  |  | START -> Union Station - Northbound Platform Towards Finch | 2026-12-29T15:31:00Z | 2026-12-29T15:33:00Z | 108m | false | 0 stops | 
+    SUBWAY | 1 | Line 1 (Yonge-University) towards Finch Station | Union Station - Northbound Platform Towards Finch -> TMU Station - Northbound Platform | 2026-12-29T15:33:00Z | 2026-12-29T15:38:00Z | 0m | false | 2 stops | d5c82b
+    WALK |  |  | TMU Station - Northbound Platform -> END | 2026-12-29T15:38:00Z | 2026-12-29T15:43:00Z | 331m | false | 0 stops | 
+-- 2026-12-29T15:35:00Z 2026-12-29T15:47:00Z 720 transfers 0
+    WALK |  |  | START -> Union Station - Northbound Platform Towards Finch | 2026-12-29T15:35:00Z | 2026-12-29T15:37:00Z | 108m | false | 0 stops | 
+    SUBWAY | 1 | Line 1 (Yonge-University) towards Finch Station | Union Station - Northbound Platform Towards Finch -> TMU Station - Northbound Platform | 2026-12-29T15:37:00Z | 2026-12-29T15:42:00Z | 0m | false | 2 stops | d5c82b
+    WALK |  |  | TMU Station - Northbound Platform -> END | 2026-12-29T15:42:00Z | 2026-12-29T15:47:00Z | 331m | false | 0 stops | 
+debug {"algorithm":1,"direct":4,"execute_time":41,"fares":0,"fastest_direct":0,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":98,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":5,"n_execute_fwd":5,"n_footpaths_v
 
-### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6455,-79.3953&toPlace=43.7254,-79.4520  -> 200 application/json in 205 ms, 180339 bytes
+### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6455,-79.3953&toPlace=43.7254,-79.4520  -> 200 application/json in 202 ms, 176579 bytes
 6 itineraries, direct 0
--- 2026-12-29T15:16:00Z 2026-12-29T16:04:00Z 2880 transfers 0
-    WALK |  |  | START -> St Andrew Station - Northbound Platform | 2026-12-29T15:16:00Z | 2026-12-29T15:30:00Z | 953m | false | 0 stops | 
-    SUBWAY | 1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | St Andrew Station - Northbound Platform -> Yorkdale Station - Northbound Platform | 2026-12-29T15:30:00Z | 2026-12-29T15:57:00Z | 0m | false | 11 stops | d5c82b
-    WALK |  |  | Yorkdale Station - Northbound Platform -> END | 2026-12-29T15:57:00Z | 2026-12-29T16:04:00Z | 432m | false | 0 stops | 
--- 2026-12-29T15:17:00Z 2026-12-29T16:04:00Z 2820 transfers 1
-    WALK |  |  | START -> King St West at Spadina Ave East Side | 2026-12-29T15:17:00Z | 2026-12-29T15:19:00Z | 97m | false | 0 stops | 
-    TRAM | 503 | East - 503 Kingston Rd Replacement Bus towards Victoria Park | King St West at Spadina Ave East Side -> King St West at Yonge St East Side - King Station | 2026-12-29T15:19:00Z | 2026-12-29T15:25:00Z | 0m | false | 4 stops | ed1c24
-    WALK |  |  | King St West at Yonge St East Side - King Station -> King Station - Southbound Platform | 2026-12-29T15:25:00Z | 2026-12-29T15:27:00Z | 133m | false | 0 stops | 
-    SUBWAY | 1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | King Station - Southbound Platform -> Yorkdale Station - Northbound Platform | 2026-12-29T15:27:00Z | 2026-12-29T15:57:00Z | 0m | false | 13 stops | d5c82b
-    WALK |  |  | Yorkdale Station - Northbound Platform -> END | 2026-12-29T15:57:00Z | 2026-12-29T16:04:00Z | 432m | false | 0 stops | 
 -- 2026-12-29T15:20:00Z 2026-12-29T16:08:00Z 2880 transfers 0
     WALK |  |  | START -> St Andrew Station - Northbound Platform | 2026-12-29T15:20:00Z | 2026-12-29T15:34:00Z | 953m | false | 0 stops | 
     SUBWAY | 1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | St Andrew Station - Northbound Platform -> Yorkdale Station - Northbound Platform | 2026-12-29T15:34:00Z | 2026-12-29T16:01:00Z | 0m | false | 11 stops | d5c82b
@@ -287,20 +279,20 @@ debug {"algorithm":1,"direct":2,"execute_time":41,"fares":0,"fastest_direct":0,"
     WALK |  |  | START -> St Andrew Station - Northbound Platform | 2026-12-29T15:24:00Z | 2026-12-29T15:38:00Z | 953m | false | 0 stops | 
     SUBWAY | 1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | St Andrew Station - Northbound Platform -> Yorkdale Station - Northbound Platform | 2026-12-29T15:38:00Z | 2026-12-29T16:05:00Z | 0m | false | 11 stops | d5c82b
     WALK |  |  | Yorkdale Station - Northbound Platform -> END | 2026-12-29T16:05:00Z | 2026-12-29T16:12:00Z | 432m | false | 0 stops | 
-debug {"algorithm":1,"direct":0,"execute_time":37,"fares":0,"fastest_direct":0,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":33,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":8,"n_execute_fwd":6,"n_footpaths_v
+-- 2026-12-29T15:28:00Z 2026-12-29T16:16:00Z 2880 transfers 0
+    WALK |  |  | START -> St Andrew Station - Northbound Platform | 2026-12-29T15:28:00Z | 2026-12-29T15:42:00Z | 953m | false | 0 stops | 
+    SUBWAY | 1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | St Andrew Station - Northbound Platform -> Yorkdale Station - Northbound Platform | 2026-12-29T15:42:00Z | 2026-12-29T16:09:00Z | 0m | false | 11 stops | d5c82b
+    WALK |  |  | Yorkdale Station - Northbound Platform -> END | 2026-12-29T16:09:00Z | 2026-12-29T16:16:00Z | 432m | false | 0 stops | 
+-- 2026-12-29T15:29:00Z 2026-12-29T16:16:00Z 2820 transfers 1
+    WALK |  |  | START -> King St West at Spadina Ave East Side | 2026-12-29T15:29:00Z | 2026-12-29T15:31:00Z | 97m | false | 0 stops | 
+    TRAM | 504 | East - 504C King Replacement Bus towards Distillery (Front & Cherry) | King St West at Spadina Ave East Side -> King St West at Yonge St East Side - King Station | 2026-12-29T15:31:00Z | 2026-12-29T15:37:00Z | 0m | false | 4 stops | ed1c24
+    WALK |  |  | King St West at Yonge St East Side - King Station -> King Station - Southbound Platform | 2026-12-29T15:37:00Z | 2026-12-29T15:39:00Z | 133m | false | 0 stops | 
+    SUBWAY | 1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | King Station - Southbound Platform -> Yorkdale Station - Northbound Platform | 2026-12-29T15:39:00Z | 2026-12-29T16:09:00Z | 0m | false | 13 stops | d5c82b
+    WALK |  |  | Yorkdale Station - Northbound Platform -> END | 2026-12-29T16:09:00Z | 2026-12-29T16:16:00Z | 432m | false | 0 stops | 
+debug {"algorithm":1,"direct":2,"execute_time":48,"fares":0,"fastest_direct":0,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":33,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":7,"n_execute_fwd":6,"n_footpaths_v
 
-### GET https://api.transitous.org/api/v5/plan?fromPlace=43.6455,-79.3953&toPlace=43.7254,-79.4520  -> 200 application/json in 210 ms, 181923 bytes
+### GET https://api.transitous.org/api/v5/plan?fromPlace=43.6455,-79.3953&toPlace=43.7254,-79.4520  -> 200 application/json in 196 ms, 178031 bytes
 6 itineraries, direct 0
--- 2026-12-29T15:16:00Z 2026-12-29T16:04:00Z 2880 transfers 0
-    WALK |  |  | START -> St Andrew Station - Northbound Platform | 2026-12-29T15:16:00Z | 2026-12-29T15:30:00Z | 953m | false | 0 stops | 
-    SUBWAY | 1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | St Andrew Station - Northbound Platform -> Yorkdale Station - Northbound Platform | 2026-12-29T15:30:00Z | 2026-12-29T15:57:00Z | 0m | false | 11 stops | d5c82b
-    WALK |  |  | Yorkdale Station - Northbound Platform -> END | 2026-12-29T15:57:00Z | 2026-12-29T16:04:00Z | 432m | false | 0 stops | 
--- 2026-12-29T15:17:00Z 2026-12-29T16:04:00Z 2820 transfers 1
-    WALK |  |  | START -> King St West at Spadina Ave East Side | 2026-12-29T15:17:00Z | 2026-12-29T15:19:00Z | 97m | false | 0 stops | 
-    TRAM | 503 | East - 503 Kingston Rd Replacement Bus towards Victoria Park | King St West at Spadina Ave East Side -> King St West at Yonge St East Side - King Station | 2026-12-29T15:19:00Z | 2026-12-29T15:25:00Z | 0m | false | 4 stops | ed1c24
-    WALK |  |  | King St West at Yonge St East Side - King Station -> King Station - Southbound Platform | 2026-12-29T15:25:00Z | 2026-12-29T15:27:00Z | 133m | false | 0 stops | 
-    SUBWAY | 1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | King Station - Southbound Platform -> Yorkdale Station - Northbound Platform | 2026-12-29T15:27:00Z | 2026-12-29T15:57:00Z | 0m | false | 13 stops | d5c82b
-    WALK |  |  | Yorkdale Station - Northbound Platform -> END | 2026-12-29T15:57:00Z | 2026-12-29T16:04:00Z | 432m | false | 0 stops | 
 -- 2026-12-29T15:20:00Z 2026-12-29T16:08:00Z 2880 transfers 0
     WALK |  |  | START -> St Andrew Station - Northbound Platform | 2026-12-29T15:20:00Z | 2026-12-29T15:34:00Z | 953m | false | 0 stops | 
     SUBWAY | 1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | St Andrew Station - Northbound Platform -> Yorkdale Station - Northbound Platform | 2026-12-29T15:34:00Z | 2026-12-29T16:01:00Z | 0m | false | 11 stops | d5c82b
@@ -309,15 +301,25 @@ debug {"algorithm":1,"direct":0,"execute_time":37,"fares":0,"fastest_direct":0,"
     WALK |  |  | START -> St Andrew Station - Northbound Platform | 2026-12-29T15:24:00Z | 2026-12-29T15:38:00Z | 953m | false | 0 stops | 
     SUBWAY | 1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | St Andrew Station - Northbound Platform -> Yorkdale Station - Northbound Platform | 2026-12-29T15:38:00Z | 2026-12-29T16:05:00Z | 0m | false | 11 stops | d5c82b
     WALK |  |  | Yorkdale Station - Northbound Platform -> END | 2026-12-29T16:05:00Z | 2026-12-29T16:12:00Z | 432m | false | 0 stops | 
-debug {"algorithm":1,"direct":0,"execute_time":48,"fares":0,"fastest_direct":0,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":33,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":8,"n_execute_fwd":6,"n_footpaths_v
+-- 2026-12-29T15:28:00Z 2026-12-29T16:16:00Z 2880 transfers 0
+    WALK |  |  | START -> St Andrew Station - Northbound Platform | 2026-12-29T15:28:00Z | 2026-12-29T15:42:00Z | 953m | false | 0 stops | 
+    SUBWAY | 1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | St Andrew Station - Northbound Platform -> Yorkdale Station - Northbound Platform | 2026-12-29T15:42:00Z | 2026-12-29T16:09:00Z | 0m | false | 11 stops | d5c82b
+    WALK |  |  | Yorkdale Station - Northbound Platform -> END | 2026-12-29T16:09:00Z | 2026-12-29T16:16:00Z | 432m | false | 0 stops | 
+-- 2026-12-29T15:29:00Z 2026-12-29T16:16:00Z 2820 transfers 1
+    WALK |  |  | START -> King St West at Spadina Ave East Side | 2026-12-29T15:29:00Z | 2026-12-29T15:31:00Z | 97m | false | 0 stops | 
+    TRAM | 504 | East - 504C King Replacement Bus towards Distillery (Front & Cherry) | King St West at Spadina Ave East Side -> King St West at Yonge St East Side - King Station | 2026-12-29T15:31:00Z | 2026-12-29T15:37:00Z | 0m | false | 4 stops | ed1c24
+    WALK |  |  | King St West at Yonge St East Side - King Station -> King Station - Southbound Platform | 2026-12-29T15:37:00Z | 2026-12-29T15:39:00Z | 133m | false | 0 stops | 
+    SUBWAY | 1 | Line 1 (Yonge-University) towards Vaughan Metropolitan Centre Station | King Station - Southbound Platform -> Yorkdale Station - Northbound Platform | 2026-12-29T15:39:00Z | 2026-12-29T16:09:00Z | 0m | false | 13 stops | d5c82b
+    WALK |  |  | Yorkdale Station - Northbound Platform -> END | 2026-12-29T16:09:00Z | 2026-12-29T16:16:00Z | 432m | false | 0 stops | 
+debug {"algorithm":1,"direct":1,"execute_time":41,"fares":0,"fastest_direct":0,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":33,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":7,"n_execute_fwd":6,"n_footpaths_v
 
-### GET https://api.transitous.org/api/v5/plan?fromPlace=43.6455,-79.3953&toPlace=43.7254,-79.4520&maxItineraries=3&detailedTransfers=false  -> 400 application/json in 138 ms, 47 bytes
+### GET https://api.transitous.org/api/v5/plan?fromPlace=43.6455,-79.3953&toPlace=43.7254,-79.4520&maxItineraries=3&detailedTransfers=false  -> 400 application/json in 107 ms, 47 bytes
 {
  "error": "maxItineraries=3 < numItineraries=5"
 }
 debug {}
 
-### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.4637,-79.6871&detailedTransfers=false&timetableView=false  -> 200 application/json in 175 ms, 18679 bytes
+### GET https://api.transitous.org/api/v6/plan?fromPlace=43.6453,-79.3806&toPlace=43.4637,-79.6871&detailedTransfers=false&timetableView=false  -> 200 application/json in 160 ms, 18678 bytes
 1 itineraries, direct 0
 -- 2026-12-29T15:46:00Z 2026-12-29T16:47:00Z 3660 transfers 1
     WALK |  |  | START -> Union Station GO | 2026-12-29T15:46:00Z | 2026-12-29T15:47:00Z | 10m | false | 0 stops | 
@@ -325,9 +327,9 @@ debug {}
     WALK |  |  | Oakville GO -> Oakville GO Station | 2026-12-29T16:29:00Z | 2026-12-29T16:31:00Z | 0m | false | 0 stops | 
     BUS | 13 | 13 Bronte GO via Oakville Pl. & Westoak | Oakville GO Station -> Leighland Ave + Trafalgar Rd | 2026-12-29T16:40:00Z | 2026-12-29T16:44:00Z | 0m | false | 1 stops | 004b8c
     WALK |  |  | Leighland Ave + Trafalgar Rd -> END | 2026-12-29T16:44:00Z | 2026-12-29T16:47:00Z | 155m | false | 0 stops | 
-debug {"algorithm":1,"direct":1,"execute_time":11,"fares":0,"fastest_direct":32767,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":44,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":0,"n_execute_fwd":1,"n_footpat
+debug {"algorithm":1,"direct":1,"execute_time":7,"fares":0,"fastest_direct":32767,"fp_update_prevented_by_lower_bound":0,"gpu_supported":1,"gpu_used":1,"interval_extensions":0,"lb_time":0,"n_dest_offsets":44,"n_earliest_arrival_updated_by_footpath":0,"n_earliest_arrival_updated_by_route":0,"n_earliest_trip_calls":0,"n_events_skipped_by_early_termination":0,"n_execute_bwd":0,"n_execute_fwd":1,"n_footpath
 
-### GET https://retro.umoiq.com/service/publicJSONFeed?command=predictions&a=ttc&stopId=8126  -> 200 application/json;charset=UTF-8 in 486 ms, 3420 bytes
+### GET https://retro.umoiq.com/service/publicJSONFeed?command=predictions&a=ttc&stopId=8126  -> 200 application/json;charset=UTF-8 in 705 ms, 3600 bytes
 {
  "copyright": "All data copyright Toronto Transit Commission 2026.",
  "predictions": [
@@ -348,38 +350,50 @@ debug {"algorithm":1,"direct":1,"execute_time":11,"fares":0,"fastest_direct":327
    "direction": {
     "prediction": [
      {
-      "seconds": "1305",
+      "seconds": "1088",
       "tripTag": "51086691",
-      "minutes": "21",
+      "minutes": "18",
       "isDeparture": "false",
       "block": "504_17_170",
       "dirTag": "504_0_504Acon",
       "branch": "504",
-      "epochTime": "1798558631514",
+      "epochTime": "1798558691847",
       "vehicle": "4475"
      },
      {
-      "seconds": "2113",
+      "seconds": "1797",
       "tripTag": "51086692",
-      "minutes": "35",
+      "minutes": "29",
       "isDeparture": "false",
       "block": "504_1_10",
       "dirTag": "504_0_504Acon",
       "branch": "504",
-      "epochTime": "1798559439482",
+      "epochTime": "1798559401240",
       "vehicle": "4504"
      },
      {
       "affectedByLayover": "true",
-      "seconds": "2561",
+      "seconds": "2283",
       "tripTag": "51086693",
-      "minutes": "42",
+      "minutes": "38",
       "isDeparture": "false",
       "block": "504_2_20",
       "dirTag": "504_0_504Acon",
       "branch": "504",
       "epochTime": "1798559887421",
       "vehicle": "4616"
+     },
+     {
+      "affectedByLayover": "true",
+      "seconds": "3483",
+      "tripTag": "51086695",
+      "minutes": "58",
+      "isDeparture": "false",
+      "block": "504_4_40",
+      "dirTag": "504_0_504Acon",
+      "branch": "504",
+      "epochTime": "1798561087421",
+      "vehicle": "4597"
      }
     ],
     "title": "East - 504 King towards Broadview Station"
@@ -403,36 +417,24 @@ debug {"algorithm":1,"direct":1,"execute_time":11,"fares":0,"fastest_direct":327
     {
      "prediction": [
       {
-       "seconds": "573",
+       "seconds": "264",
        "tripTag": "51088705",
-       "minutes": "9",
+       "minutes": "4",
        "isDeparture": "false",
        "block": "510_7_70",
        "dirTag": "510_0_510A",
        "branch": "510",
-       "epochTime": "1798557899329",
-       "vehicle": "4609"
-      },
-      {
-       "affectedByLayover": "true",
-       "seconds": "1219",
-       "tripTag": "51088693",
-       "minutes": "20",
-       "isDeparture": "false",
-       "block": "510_8_80",
-       "dirTag": "510_0_510A",
-       "branch": "510",
-       "epochTime": "1798558545242",
-       "veh
+       "epochTime": "1798557868395",
+       "vehicle": "4
 
-### GET https://webservices.umoiq.com/service/publicJSONFeed?command=predictions&a=ttc&stopId=8126  -> 200 application/json;charset=UTF-8 in 533 ms, 3420 bytes
+### GET https://webservices.umoiq.com/service/publicJSONFeed?command=predictions&a=ttc&stopId=8126  -> 200 application/json;charset=UTF-8 in 530 ms, 3600 bytes
 
-### GET https://gtfsrt.ttc.ca/trips/update?format=text  -> 200 text/plain; charset=utf-8 in 365 ms, 6167957 bytes
+### GET https://gtfsrt.ttc.ca/trips/update?format=text  -> 200 text/plain; charset=utf-8 in 330 ms, 6175822 bytes
 {
   "header": {
     "gtfsRealtimeVersion": "2.0",
     "incrementality": "FULL_DATASET",
-    "timestamp": "1798557309"
+    "timestamp": "1798557556"
   },
   "entity": [
     {
@@ -455,42 +457,44 @@ debug {"algorithm":1,"direct":1,"execute_time":11,"fares":0,"fastest_direct":327
           {
           
 
-### GET https://gtfsrt.ttc.ca/trips/update  -> 200 text/plain; charset=utf-8 in 361 ms, 4543190 bytes
-header {
-  gtfs_realtime_version: "2.0"
-  incrementality: FULL_DATASET
-  timestamp: 1798557309
-}
-entity {
-  id: "1"
-  trip_update {
-    trip {
-      trip_id: "-2064949574"
-      schedule_relationship: NEW
-      route_id: "165"
-    }
-    stop_time_update {
-      stop_sequence: 1
-      departure {
-        time: 1798554057
-      }
-      stop_id: "6326"
-      schedule_relationship: SCHEDULED
-    }
-    stop_time_update {
-      stop_sequence: 2
-      arrival {
-        time: 1798554123
-      }
-      stop_id: "6549"
-      schedule_relationship: SCHEDULED
-    }
-    stop_time_update {
-      stop_sequenc
+### GET https://gtfsrt.ttc.ca/trips/update  -> 200 text/plain; charset=utf-8 in 294 ms, 6175822 bytes
+{
+  "header": {
+    "gtfsRealtimeVersion": "2.0",
+    "incrementality": "FULL_DATASET",
+    "timestamp": "1798557556"
+  },
+  "entity": [
+    {
+      "id": "1",
+      "tripUpdate": {
+        "trip": {
+          "tripId": "-2064949574",
+          "scheduleRelationship": "NEW",
+          "routeId": "165"
+        },
+        "stopTimeUpdate": [
+          {
+            "stopSequence": 1,
+            "departure": {
+              "time": "1798554057"
+            },
+            "stopId": "8006",
+            "scheduleRelationship": "SCHEDULED"
+          },
+          {
+          
 
-### GET https://bustime.ttc.ca/gtfsrt/trips failed: TypeError: fetch failed ConnectTimeoutError: Connect Timeout Error (attempted address: bustime.ttc.ca:443, timeout: 10000ms)
+### GET https://bustime.ttc.ca/gtfsrt/trips  -> 200 application/x-google-protobuf in 270 ms, 589668 bytes
 
-### GET https://gtfsrt.ttc.ca/  -> 200 text/html; charset=utf-8 in 152 ms, 8300 bytes
+
+2.0 �����
+1�
+
+-2064949574 *165Ƀ��"6326( ����"6549( ����"5890( ���"5414( ����"6911( ����"285( ����"5127( ����"8336( 	͇��"5459( 
+����"2447( ���"9586( ����"5529( ����"9333( ډ��"83( ����"1433( ����"7337( ���"8189( ����"6957( ���"1897( ����"9851( ����"7836( ���"8302( ����"5116( ܍��"1771( ����"4904( ����"5131( ����"18538( ���"2269( 
+
+### GET https://gtfsrt.ttc.ca/  -> 200 text/html; charset=utf-8 in 23 ms, 8300 bytes
 
 
 
