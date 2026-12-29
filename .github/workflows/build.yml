@@ -192,6 +192,12 @@ jobs:
             pebble screenshot --emulator $plat --vnc --no-open screenshots/$plat-scorecard.png
             pebble emu-tap --emulator $plat --vnc || true
             sleep 3
+            pebble screenshot --emulator $plat --vnc --no-open screenshots/$plat-edit-score.png
+            pebble emu-tap --emulator $plat --vnc || true
+            sleep 3
+            pebble screenshot --emulator $plat --vnc --no-open screenshots/$plat-summary.png
+            pebble emu-tap --emulator $plat --vnc || true
+            sleep 3
             pebble screenshot --emulator $plat --vnc --no-open screenshots/$plat-courses.png
             pebble emu-tap --emulator $plat --vnc || true
             sleep 3
@@ -209,7 +215,7 @@ jobs:
           pebble emu-set-time --emulator gabbro --vnc 22:08:00
           pebble install --emulator gabbro --vnc
           sleep 6
-          for shot in hole help scorecard courses pick-course; do
+          for shot in hole help scorecard edit-score summary courses pick-course; do
             pebble screenshot --emulator gabbro --vnc --no-open screenshots/dark-$shot.png
             pebble emu-tap --emulator gabbro --vnc || true
             sleep 3

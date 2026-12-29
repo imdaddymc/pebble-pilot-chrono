@@ -87,7 +87,7 @@ function at(x, y, acc) { var p = pt(x, y); gpsCb({ coords: { latitude: p.lat, lo
 function tick() { return new Promise(function (r) { setTimeout(r, 20); }); }
 function last(type) { for (var i = sent.length - 1; i >= 0; i--) { if (sent[i].Type === type) { return sent[i]; } } return null; }
 function near(a, b, tol, what) { assert(Math.abs(a - b) <= tol, what + ': got ' + a + ', want ' + b + ' +/- ' + tol); }
-var CMD = { HELLO: 0, FIND: 1, SELECT: 2, HOLE: 3, MARK: 4, ADD: 5, UNDO: 6, SCORECARD: 7, END: 8, LOOP: 9 };
+var CMD = { HELLO: 0, FIND: 1, SELECT: 2, HOLE: 3, MARK: 4, ADD: 5, UNDO: 6, SCORECARD: 7, END: 8, LOOP: 9, SET: 10 };
 var YD = 1.0936133;
 var ok = 0;
 function pass(m) { ok++; console.log('ok  ' + m); }
@@ -132,16 +132,20 @@ function pass(m) { ok++; console.log('ok  ' + m); }
   assert.equal(h.Strokes, 2); near(h.Shot, Math.round(150 * YD), 1, 'last shot');
   pass('mark shot: strokes count, "so far" while walking, last shot ' + h.Shot + ' yd');
 
-  cmd(CMD.ADD); await tick();
+  cmd(CMD.ADD, 1); await tick();
   h = last(3);
-  assert.equal(h.Strokes, 3); near(h.Shot, Math.round(150 * YD), 1, 'putt keeps last shot');
+  assert.equal(h.Strokes, 3); assert.equal(h.Putts, 1); near(h.Shot, Math.round(150 * YD), 1, 'putt keeps last shot');
+  cmd(CMD.ADD); await tick();
+  assert.equal(last(3).Strokes, 4); assert.equal(last(3).Putts, 1);
   cmd(CMD.UNDO); await tick();
-  assert.equal(last(3).Strokes, 2);
+  assert.equal(last(3).Strokes, 3); assert.equal(last(3).Putts, 1);
+  cmd(CMD.UNDO); await tick();
+  assert.equal(last(3).Strokes, 2); assert.equal(last(3).Putts, 0);
   cmd(CMD.UNDO); cmd(CMD.UNDO); cmd(CMD.UNDO); await tick();
   assert.equal(last(3).Strokes, 0);
-  pass('putt/penalty adds a stroke without GPS; undo removes strokes and stops at 0');
+  pass('putt counts a stroke and a putt, penalty a stroke; undo takes back the right one and stops at 0');
 
-  cmd(CMD.MARK); at(0, 150); cmd(CMD.MARK); at(0, 298); cmd(CMD.ADD); cmd(CMD.ADD); await tick();
+  cmd(CMD.MARK); at(0, 150); cmd(CMD.MARK); at(0, 298); cmd(CMD.ADD, 1); cmd(CMD.ADD, 1); await tick();
   assert.equal(last(3).Strokes, 4);
   // Inside the green: front is 0.
   h = last(3);
@@ -170,8 +174,23 @@ function pass(m) { ok++; console.log('ok  ' + m); }
 
   cmd(CMD.SCORECARD); await tick();
   var card = last(4);
-  assert.equal(card.Text, '1:4:4,2:5:0,3:3:0'); assert.equal(card.Hole, 3);
+  assert.equal(card.Text, '1:4:4:2,2:5:0:0,3:3:0:0'); assert.equal(card.Hole, 3); assert.equal(card.Index, 2);
   pass('scorecard: ' + card.Text);
+
+  // Editing from the scorecard: hole 2 (position 1) gets 6 strokes, 2 putts.
+  cmd(CMD.SET, 1 * 10000 + 6 * 100 + 2); await tick();
+  assert.equal(last(4).Text, '1:4:4:2,2:5:6:2,3:3:0:0');
+  // Hole 1 down to 3 strokes keeps both putts and one GPS spot.
+  cmd(CMD.SET, 0 * 10000 + 3 * 100 + 2); await tick();
+  assert.equal(last(4).Text, '1:4:3:2,2:5:6:2,3:3:0:0');
+  // Putts can't be more than strokes.
+  cmd(CMD.SET, 2 * 10000 + 2 * 100 + 5); await tick();
+  assert.equal(last(4).Text, '1:4:3:2,2:5:6:2,3:3:2:2');
+  assert.equal(last(3).Hole, 3); assert.equal(last(3).Strokes, 2); assert.equal(last(3).Putts, 2);
+  cmd(CMD.UNDO); await tick();
+  assert.equal(last(3).Strokes, 1); assert.equal(last(3).Putts, 1);
+  cmd(CMD.SET, 2 * 10000 + 0); await tick();
+  pass('scorecard editor sets strokes and putts, putts never above strokes, undo still works');
 
   store['clay-settings'] = JSON.stringify({ Units: 'm', AutoAdvance: false });
   fire('webviewclosed'); await new Promise(function (r) { setTimeout(r, 600); });

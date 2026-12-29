@@ -11,7 +11,7 @@ Get it free on the [Pebble store](https://apps.repebble.com/c9ef57cafae2496b950b
 | Button | Press | Hold |
 | --- | --- | --- |
 | Up | Previous hole | Undo last stroke |
-| Select | Mark a shot here (counts a stroke and saves the GPS spot) | Add a stroke without GPS (putt or penalty) |
+| Select | Mark a shot here (counts a stroke and saves the GPS spot) | Add a putt (counts a stroke and a putt) |
 | Down | Next hole | Scorecard |
 | Back | Course list | |
 
@@ -22,7 +22,20 @@ within 8 m, amber within 20 m, red worse.
 "SO FAR" is how far you have walked from your last marked shot, so you can read how far the
 ball went before you hit the next one. "LAST" is the length of your previous marked shot.
 
-In the course list, hold Select to search again. In the scorecard, hold Select on "End round".
+In the course list, hold Select to search again.
+
+## Scorecard
+
+Hold Down on the hole screen. The card shows nine holes a page, like a paper card: hole, par,
+your score and putts, with a circle round a birdie and a square round a bogey (doubled for
+eagle or double bogey and worse). The title gives the page total (Out, In) against par.
+
+- Up and Down move the green cursor hole by hole; the next nine slide in when you pass the end.
+- Select edits the hole under the cursor: Up and Down set the strokes, Select moves to putts,
+  Select again saves. An unplayed hole starts at par with two putts. Back leaves it as it was.
+  Use this for penalties, or to fill in holes you didn't track on the watch.
+- After the last hole comes the summary: total against par, Out and In, putts, and how many
+  birdies, pars, bogeys and worse. Hold Select there to end the round.
 
 ## Where the data comes from
 

@@ -1,7 +1,7 @@
 {
   "name": "round-caddie",
   "author": "Hussain",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "keywords": [
     "pebble-app"
   ],
@@ -47,7 +47,8 @@
       "AutoAdvance",
       "Prev",
       "Next",
-      "ThemeMode", "DarkFrom", "LightFrom"
+      "ThemeMode", "DarkFrom", "LightFrom",
+      "Putts"
     ],
     "resources": {
       "media": [

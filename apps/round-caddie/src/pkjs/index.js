@@ -6,7 +6,7 @@ var clayConfig = require('./config');
 var golf = require('./golf');
 var clay = new Clay(clayConfig);
 
-var CMD = { HELLO: 0, FIND: 1, SELECT: 2, HOLE: 3, MARK: 4, ADD: 5, UNDO: 6, SCORECARD: 7, END: 8, LOOP: 9 };
+var CMD = { HELLO: 0, FIND: 1, SELECT: 2, HOLE: 3, MARK: 4, ADD: 5, UNDO: 6, SCORECARD: 7, END: 8, LOOP: 9, SET: 10 };
 var TYPE = { STATUS: 1, ITEM: 2, HOLE: 3, CARD: 4, LOOP: 5 };
 var ROUND_TTL_MS = 14 * 3600 * 1000;
 // Public OpenStreetMap query servers. Any one can be slow or refuse a client, so try
@@ -263,7 +263,25 @@ function targetGreen() {
   return here ? golf.nearestGreenOf(round.course.greens, here) : null;
 }
 
-function gpsMarks(s) { return s.marks.filter(function (m) { return m; }); }
+// marks holds one entry per stroke: a GPS spot, null (stroke without GPS) or {putt: true}.
+function gpsMarks(s) { return s.marks.filter(function (m) { return m && m.lat !== undefined; }); }
+
+// Rounds saved before putts were counted have no putts field.
+function puttsOf(sc) { return sc.putts || 0; }
+
+// Set a hole's strokes and putts from the scorecard editor, keeping its GPS spots where it can.
+function setScore(i, strokes, putts) {
+  var sc = round.scores[i];
+  if (!sc) { return; }
+  strokes = Math.max(0, Math.min(15, strokes));
+  putts = Math.max(0, Math.min(strokes, putts));
+  var others = sc.marks.filter(function (m) { return !(m && m.putt); }).slice(0, strokes - putts);
+  while (others.length < strokes - putts) { others.push(null); }
+  for (var k = 0; k < putts; k++) { others.push({ putt: true }); }
+  sc.strokes = strokes;
+  sc.putts = putts;
+  sc.marks = others;
+}
 
 function pushHole(force, vibe) {
   if (!round || !round.active) { return; }
@@ -282,6 +300,7 @@ function pushHole(force, vibe) {
     Back: golf.convert(d.back, s.units),
     Accuracy: here ? here.acc : -1,
     Strokes: sc.strokes,
+    Putts: puttsOf(sc),
     Shot: golf.convert(shot, s.units),
     FromMark: golf.convert(fromMark, s.units),
     Units: s.units === 'm' ? 1 : 0,
@@ -314,9 +333,11 @@ function sendScorecard() {
   if (!round) { return; }
   var holes = round.course.holes;
   var parts = round.scores.map(function (sc, i) {
-    return (holes[i] ? holes[i].ref + ':' + holes[i].par : '0:0') + ':' + sc.strokes;
+    return (holes[i] ? holes[i].ref + ':' + holes[i].par : '0:0') + ':' + sc.strokes + ':' + puttsOf(sc);
   });
-  send({ Type: TYPE.CARD, Text: parts.join(',').substring(0, 250), Hole: holes.length ? currentHole().ref : 0 });
+  // Index is the position of the current hole, so the watch can put its cursor there.
+  send({ Type: TYPE.CARD, Text: parts.join(',').substring(0, 500), Hole: holes.length ? currentHole().ref : 0,
+         Index: round.hole });
 }
 
 // ---------- watch commands ----------
@@ -342,10 +363,21 @@ function onCommand(cmd, arg) {
     sc.strokes++;
     sc.marks.push(here ? { lat: here.lat, lon: here.lon } : null);
   } else if (cmd === CMD.ADD) {
+    // Arg 1 is a putt (hold Select); 0 is a stroke without GPS, such as a penalty.
     sc.strokes++;
-    sc.marks.push(null);
+    if (arg === 1) { sc.putts = puttsOf(sc) + 1; sc.marks.push({ putt: true }); } else { sc.marks.push(null); }
   } else if (cmd === CMD.UNDO) {
-    if (sc.strokes > 0) { sc.strokes--; sc.marks.pop(); }
+    if (sc.strokes > 0) {
+      sc.strokes--;
+      var m = sc.marks.pop();
+      if (m && m.putt) { sc.putts = Math.max(0, puttsOf(sc) - 1); }
+    }
+  } else if (cmd === CMD.SET) {
+    // Arg packs hole position, strokes and putts: index * 10000 + strokes * 100 + putts.
+    setScore(Math.floor(arg / 10000), Math.floor(arg / 100) % 100, arg % 100);
+    save('round', round);
+    pushHole(true);
+    return sendScorecard();
   } else if (cmd === CMD.SCORECARD) {
     save('round', round);
     return sendScorecard();
