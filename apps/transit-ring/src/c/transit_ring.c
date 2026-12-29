@@ -182,19 +182,22 @@ static Layer *s_clocks[MAX_CLOCKS];
 static Layer *s_stop_clock, *s_step_clock;
 static void clock_draw(Layer *layer, GContext *ctx) {
   GRect b = layer_get_bounds(layer);
+  bool bottom = layer_get_frame(layer).origin.y > C;
   graphics_context_set_fill_color(ctx, BG);
-  graphics_fill_rect(ctx, GRect(0, 0, b.size.w, b.size.h), 9, GCornersBottom);
+  graphics_fill_rect(ctx, GRect(0, 0, b.size.w, b.size.h), 9, bottom ? GCornersTop : GCornersBottom);
   char t[8];
   fmt_clock(t, sizeof(t), now_s());
-  text(ctx, t, s_g18b, GRect(0, -3, b.size.w, 22), GTextAlignmentCenter, INK);
+  text(ctx, t, s_g18b, GRect(0, bottom ? -2 : -3, b.size.w, 22), GTextAlignmentCenter, INK);
 }
-static Layer *clock_add(Window *w) {
-  Layer *l = layer_create(GRect(C - 30, 0, 60, 21));
+// The nearest-stop screen keeps the top of its ring ("now") clear, so its clock sits at the bottom.
+static Layer *clock_add_at(Window *w, bool bottom) {
+  Layer *l = layer_create(bottom ? GRect(C - 30, W - 22, 60, 22) : GRect(C - 30, 0, 60, 21));
   layer_set_update_proc(l, clock_draw);
   layer_add_child(window_get_root_layer(w), l);
   for (int i = 0; i < MAX_CLOCKS; i++) { if (!s_clocks[i]) { s_clocks[i] = l; break; } }
   return l;
 }
+static Layer *clock_add(Window *w) { return clock_add_at(w, false); }
 static void clock_remove(Layer *l) {
   if (!l) { return; }
   for (int i = 0; i < MAX_CLOCKS; i++) { if (s_clocks[i] == l) { s_clocks[i] = NULL; } }
@@ -1051,7 +1054,7 @@ static void stop_load(Window *w) {
   s_stop_layer = layer_create(layer_get_bounds(root));
   layer_set_update_proc(s_stop_layer, stop_update);
   layer_add_child(root, s_stop_layer);
-  s_stop_clock = clock_add(w);
+  s_stop_clock = clock_add_at(w, true);
   s_stop_slide.layer = s_stop_layer;
 }
 static void stop_unload(Window *w) {
