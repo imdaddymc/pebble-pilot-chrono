@@ -1,0 +1,32 @@
+{
+  "name": "park-ring",
+  "author": "Hussain",
+  "version": "1.0.0",
+  "keywords": ["pebble-app"],
+  "private": true,
+  "dependencies": { "@rebble/clay": "^1.1.0" },
+  "pebble": {
+    "displayName": "Park Ring",
+    "uuid": "99dc008b-9a05-4476-8ba4-9d7b07cebfb5",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "targetPlatforms": ["gabbro"],
+    "watchapp": { "watchface": false },
+    "capabilities": ["configurable", "location"],
+    "messageKeys": ["Cmd", "Sid", "Type", "Dist", "Bearing", "Acc",
+                    "Units", "Warn1", "Warn2", "ThemeMode", "DarkFrom", "LightFrom"],
+    "resources": {
+      "media": [
+        { "type": "bitmap", "name": "MENU_ICON", "file": "images/menu_icon.png", "menuIcon": true },
+        { "type": "bitmap", "name": "BIG", "file": "images/big.png", "memoryFormat": "2BitPalette", "spaceOptimization": "memory" },
+        { "type": "bitmap", "name": "MID", "file": "images/mid.png", "memoryFormat": "2BitPalette", "spaceOptimization": "memory" },
+        { "type": "font", "name": "FONT_56", "file": "fonts/BarlowSemiCondensed-Bold.ttf", "characterRegex": "[ -z]" },
+        { "type": "font", "name": "FONT_36", "file": "fonts/BarlowSemiCondensed-Bold.ttf", "characterRegex": "[ -z]" },
+        { "type": "font", "name": "FONT_27", "file": "fonts/BarlowSemiCondensed-Bold.ttf", "characterRegex": "[ -z]" }
+      ]
+    },
+    "usesPermissions": [
+      { "name": "Location", "reason": "Saves where you parked and points you back to the car.", "required": true }
+    ]
+  }
+}

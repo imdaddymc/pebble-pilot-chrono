@@ -1,0 +1,113 @@
+name: Build Park Ring
+
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths: ['apps/park-ring/**', '.github/workflows/park-ring.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    working-directory: apps/park-ring
+
+jobs:
+  # The three jobs run side by side: the .pbw with a real button run, and every screen in each look.
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [real, dark, light]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Tests
+        if: matrix.part == 'real'
+        run: |
+          gcc -Wall -Werror -I src/c tools/test_park.c -o /tmp/test_park && /tmp/test_park
+          node tools/test_phone.js
+
+      - name: Install Pebble SDK
+        run: |
+          uv tool install pebble-tool --python 3.13
+          yes | pebble sdk install latest
+          pebble --version
+          sudo apt-get update
+          sudo apt-get install -y libsdl2-2.0-0 libglib2.0-0 libpixman-1-0 zlib1g
+
+      - name: Build .pbw
+        if: matrix.part == 'real'
+        run: |
+          pebble build
+          mkdir -p dist && cp build/*.pbw dist/
+
+      - name: Real run with the buttons
+        if: matrix.part == 'real'
+        continue-on-error: true
+        timeout-minutes: 12
+        run: |
+          pebble install --emulator gabbro --vnc
+          sleep 6
+          tools/real_run.sh
+          pebble kill || true
+
+      - name: Pictures of every screen
+        if: matrix.part != 'real'
+        timeout-minutes: 12
+        run: |
+          if [ ${{ matrix.part }} = light ]; then export THEME_PREVIEW=1; fi
+          DEMO=1 pebble build
+          pebble install --emulator gabbro --vnc
+          if [ ${{ matrix.part }} = light ]; then
+            # Auto is dark from 7 PM to 7 AM. The second install starts the app at the new time.
+            pebble emu-set-time --emulator gabbro --vnc 10:08:00
+            pebble install --emulator gabbro --vnc
+          fi
+          sleep 6
+          tools/shots.sh ${{ matrix.part }}
+          pebble kill || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: park-ring-${{ matrix.part }}
+          path: |
+            apps/park-ring/dist
+            apps/park-ring/screenshots
+
+  publish:
+    needs: build
+    if: always() && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/claude/'))
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: ${{ runner.temp }}/parts
+      - name: Publish to the build-output branch
+        working-directory: ${{ runner.temp }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP: park-ring
+        run: |
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          for attempt in 1 2 3 4 5; do
+            rm -rf out
+            git clone -q --depth 1 -b build-output "$REMOTE" out || { sleep 3; continue; }
+            rm -rf "out/$APP" && mkdir -p "out/$APP"
+            find parts -type f \( -name '*.pbw' -o -name '*.png' \) -exec cp {} "out/$APP/" \;
+            git -C out add -A
+            git -C out -c user.name="github-actions" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Build of ${GITHUB_SHA::7} ($APP)" || exit 0
+            if git -C out push -q "$REMOTE" build-output; then exit 0; fi
+            sleep $((attempt * 3))
+          done
+          exit 1
