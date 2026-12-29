@@ -817,11 +817,17 @@ static void step_update(Layer *layer, GContext *ctx) {
     if (s_banner[0]) { banner(ctx); }
     else {
       text(ctx, s->title, s_g18b, GRect(40, 138 + dy, W - 80, 42), GTextAlignmentCenter, INK);
-      text(ctx, s->sub, s_g14, GRect(52, 178 + dy, W - 104, 34), GTextAlignmentCenter, MUTED);
     }
-    char when[32], clk[8];
+    // "Board at Union Stn · Platform 5": the stop on one line, the platform on the bottom one.
+    char where[49];
+    snprintf(where, sizeof(where), "%s", s->sub);
+    char *plat = strstr(where, " \xc2\xb7 Platform ");
+    if (plat) { *plat = 0; plat += strlen(" \xc2\xb7 Platform "); }
+    if (!s_banner[0]) { text(ctx, where, s_g18, GRect(44, 180 + dy, W - 88, 22), GTextAlignmentCenter, MUTED); }
+    char when[40], clk[8];
     fmt_clock(clk, sizeof(clk), s->epoch);
-    snprintf(when, sizeof(when), s->live ? "leaves %s" : "leaves %s \xc2\xb7 sched", clk);
+    if (plat) { snprintf(when, sizeof(when), "%s \xc2\xb7 Platform %s", clk, plat); }
+    else { snprintf(when, sizeof(when), s->live ? "leaves %s" : "leaves %s \xc2\xb7 sched", clk); }
     if (s->live && s->delay >= 2) {
       char late[16];
       snprintf(late, sizeof(late), " \xc2\xb7 +%d", s->delay);
@@ -1312,8 +1318,8 @@ static void demo_tap(AccelAxisType axis, int32_t dir) {
       show_steps();
       break;
     case 5:
-      // Still 290 s of walking left by GPS: tight, so yellow.
-      s_walk_left = 290;
+      // Still 200 s of walking left by GPS: tight, so yellow.
+      s_walk_left = 200;
       if (s_step_layer) { layer_mark_dirty(s_step_layer); }
       break;
     case 6:
