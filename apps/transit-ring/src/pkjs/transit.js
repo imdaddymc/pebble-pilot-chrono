@@ -404,7 +404,7 @@ function legsToSteps(legs, end) {
     if (kind === KIND.WALK) {
       var mins = Math.max(1, Math.round((t1 - t0) / 60));
       var last = i === legs.length - 1;
-      steps.push({ kind: KIND.WALK, route: '', colour: 0x555555, epoch: t0, at: pt(l.to), toName: toName,
+      steps.push({ kind: KIND.WALK, route: '', colour: 0x555555, epoch: t0, end: t1, at: pt(l.to), toName: toName,
                    title: 'Walk ' + mins + ' min',
                    sub: (last || toName === 'END' ? 'to your destination' : 'to ' + shortName(baseName(toName))) +
                         (l.distance ? ' · ' + km(l.distance) : '') });

@@ -65,7 +65,7 @@ jobs:
           mkdir -p screenshots
           pebble install --emulator gabbro --vnc
           sleep 6
-          for shot in stop departures destinations trips steps riding steps2 getoff; do
+          for shot in stop departures destinations trips walk hurry board riding peek getoff; do
             pebble screenshot --emulator gabbro --vnc --no-open screenshots/gabbro-$shot.png
             pebble emu-tap --emulator gabbro --vnc || true
             sleep 3
@@ -82,7 +82,7 @@ jobs:
           pebble emu-set-time --emulator gabbro --vnc 10:08:00
           pebble install --emulator gabbro --vnc
           sleep 6
-          for shot in stop departures destinations trips steps riding steps2 getoff; do
+          for shot in stop departures destinations trips walk hurry board riding peek getoff; do
             pebble screenshot --emulator gabbro --vnc --no-open screenshots/light-$shot.png
             pebble emu-tap --emulator gabbro --vnc || true
             sleep 3

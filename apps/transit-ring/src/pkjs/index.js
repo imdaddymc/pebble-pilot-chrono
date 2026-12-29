@@ -7,7 +7,7 @@ var T = require('./transit');
 var SUBWAY_NAMES = require('./subway_stops');
 var clay = new Clay(clayConfig, null, { autoHandleEvents: false });
 
-var VERSION = '1.3.0';
+var VERSION = '1.4.0';
 var UA = 'TransitRing/' + VERSION + ' (+https://github.com/imdaddymc/pebble-pilot-chrono)';
 var MOTIS = 'https://api.transitous.org/api';
 var UMO = ['https://retro.umoiq.com/service/publicJSONFeed', 'https://webservices.umoiq.com/service/publicJSONFeed'];
@@ -266,7 +266,7 @@ function pushSteps(t) {
     send({ Type: TYPE.STEP, Index: k, Count: t.steps.length, Kind: s.kind, Route: cut(s.route, 6),
            Arg: s.board ? 1 : s.alight ? 2 : s.kind === T.KIND.ARRIVE ? 3 : 0,
            Text: cut(s.title, 48), Sub: T.stepSub(s, 48), Epoch: s.epoch, Color: s.colour,
-           Live: s.live ? 1 : 0, Delay: s.delay || 0 });
+           Live: s.live ? 1 : 0, Delay: s.delay || 0, End: s.end || 0 });
   });
 }
 
@@ -327,9 +327,18 @@ function follow() {
   var a = active;
   // The watch hears from us at least every minute, so it knows the phone is still following
   // (if it doesn't, it moves the steps along by the clock on its own).
-  if (ev || left !== a.sentLeft || gps !== a.sentGps || Date.now() - (a.sentAt || 0) > 55000) {
+  // Walking to a stop: about how long the rest of the walk takes, from how far away it is.
+  var cs = tr.steps[tr.cur], ns = tr.steps[tr.cur + 1];
+  var walk = -1;
+  if (cs && cs.kind === T.KIND.WALK && ns && ns.board && ns.at && fix && !fix.stale) {
+    // Straight-line distance times 1.3 for the streets, at 1.25 m/s.
+    walk = Math.round(T.distance(fix, ns.at) * 1.3 / 1.25);
+  }
+  if (ev || left !== a.sentLeft || gps !== a.sentGps || Math.abs(walk - (a.sentWalk === undefined ? -1 : a.sentWalk)) > 20 ||
+      Date.now() - (a.sentAt || 0) > 55000) {
     send({ Type: TYPE.PROGRESS, Index: ev ? ev.step : tr.cur, Arg: ev ? ev.alert : 0, Text: ev ? cut(ev.text, 60) : '',
-           Count: left, Sub: gps });
+           Count: left, Sub: gps, WalkLeft: walk });
+    a.sentWalk = walk;
     a.sentLeft = left; a.sentGps = gps; a.sentAt = Date.now();
   }
   if (ev && ev.alert === T.ALERT.ARRIVED) { stopFollowing(); }
