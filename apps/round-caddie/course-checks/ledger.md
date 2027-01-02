@@ -139,3 +139,53 @@ NONE = no holes mapped, so the app only offers Nearest green.
 | 2026-12-13 | Ballyneal | Holyoke, CO | US | OK | found by name. 18 holes, par 71 matches the published total (no hole-by-hole card found) |
 | 2026-12-13 | Crystal Downs | Frankfort, MI | US | NONE | no course outline in the map |
 | 2026-12-13 | Forest Dunes | Roscommon, MI | US | NONE | no course outline in the map |
+| 2027-01-01 | Humber Valley | Toronto, ON | Canada | NO-HOLES | found by name; no holes mapped, Nearest green only |
+| 2027-01-01 | Dentonia Park | Toronto, ON | Canada | OK | 18 holes, par 54, all pars match |
+| 2027-01-01 | Toronto Hunt | Toronto, ON | Canada | OK | 9 holes, par 35, all pars match |
+| 2027-01-01 | Scarboro G&CC | Toronto, ON | Canada | NONE | no course outline in the map |
+| 2027-01-01 | Donalda Club | Toronto, ON | Canada | OK | found by name. Par 71, all 18 pars match |
+| 2027-01-01 | Cedar Brae | Toronto, ON | Canada | UNVERIFIED | 18 holes, par 71; no hole-by-hole card found |
+| 2027-01-01 | Markland Wood | Toronto, ON | Canada | OK | par 71, all 18 pars match |
+| 2027-01-01 | Oakdale G&CC | Toronto, ON | Canada | MAP | picker East/West/North, but no par tags and 7 holes missing |
+| 2027-01-01 | Bayview G&CC | Thornhill, ON | Canada | NO-HOLES | no holes mapped, Nearest green only |
+| 2027-01-01 | Thornhill Club | Thornhill, ON | Canada | MAP | 16 of 18 holes (11, 14 unmapped); hole 5 mapped par 4 at 185 yd, now corrected to 3 by the app |
+| 2027-01-01 | York Downs | Markham, ON | Canada | NONE | no course outline in the map |
+| 2027-01-01 | Maple Downs | Vaughan, ON | Canada | MAP | found by name; only 1 hole mapped |
+| 2027-01-01 | Board of Trade | Woodbridge, ON | Canada | MAP | 3 courses, hole numbers mixed between them in the map; picker loops scrambled |
+| 2027-01-01 | Richmond Hill G&CC | Richmond Hill, ON | Canada | UNVERIFIED | 18 holes, par 70; no card found |
+| 2027-01-01 | Summit G&CC | Richmond Hill, ON | Canada | UNVERIFIED | 18 holes, par 71; published cards disagree (70 vs 71) |
+| 2027-01-01 | Station Creek | Gormley, ON | Canada | NONE | no course outline in the map |
+| 2027-01-01 | Bushwood | Stouffville, ON | Canada | NONE | no course outline in the map |
+| 2027-01-01 | Lakeview | Mississauga, ON | Canada | FIXED | hole 17 mapped as a 99 yd par 5; app now reads par 3. Par 71, all 18 match |
+| 2027-01-01 | BraeBen | Mississauga, ON | Canada | MAP | 17 of 18 holes (10 unmapped); the 17 pars match |
+| 2027-01-01 | Streetsville Glen | Mississauga, ON | Canada | NONE | no course outline in the map |
+| 2027-01-01 | Peel Village | Brampton, ON | Canada | MAP | only 3 holes mapped |
+| 2027-01-01 | Brampton GC | Brampton, ON | Canada | OK | found by name. Par 71, all 18 pars match |
+| 2027-01-01 | Lionhead (Masters) | Brampton, ON | Canada | MAP | only 1 hole mapped; Legends not mapped |
+| 2027-01-01 | Deerfield | Oakville, ON | Canada | FIXED | holes 7, 8 mapped as 400+ yd par 3s; app now reads par 4. Par 71, all 18 match |
+| 2027-01-01 | Whitevale | Pickering, ON | Canada | UNVERIFIED | 18 holes, par 72; no card found |
+| 2027-01-01 | Deer Creek (South) | Ajax, ON | Canada | UNVERIFIED | 18 holes, par 71; no card found |
+| 2027-01-01 | Annandale | Ajax, ON | Canada | NONE | no course outline in the map |
+| 2027-01-01 | Magna GC | Aurora, ON | Canada | MAP | 17 of 18 holes (5 unmapped); the 17 pars match |
+| 2027-01-01 | St Andrew's Valley | Aurora, ON | Canada | NONE | no outline of its own; checker first took King Valley's (checker fixed) |
+| 2027-01-01 | Carrying Place | King City, ON | Canada | NONE | no course outline in the map |
+| 2027-01-01 | King's Riding | King City, ON | Canada | UNVERIFIED | found by name. 18 holes, par 71; no card found |
+| 2027-01-01 | Emerald Hills | Stouffville, ON | Canada | MAP | picker Forest/Parkland/Valley; 3 holes have no par |
+| 2027-01-01 | Ballantrae | Stouffville, ON | Canada | MAP | only 4 holes mapped |
+| 2027-01-01 | Glenway | Newmarket, ON | Canada | NONE | no course outline in the map |
+| 2027-01-01 | Glen Eagle | Bolton, ON | Canada | NONE | no course outline in the map |
+| 2027-01-01 | Caledon G&CC | Caledon, ON | Canada | OK | found by name. Par 72, all 18 pars match |
+| 2027-01-01 | Georgetown GC | Georgetown, ON | Canada | NONE | no course outline in the map |
+| 2027-01-01 | Eagle Ridge | Georgetown, ON | Canada | NO-HOLES | no holes mapped, Nearest green only |
+| 2027-01-01 | Piper's Heath | Milton, ON | Canada | NO-HOLES | no holes mapped, Nearest green only |
+| 2027-01-01 | Royal Ontario | Milton, ON | Canada | OK | found by name. Par 72, all 18 pars match |
+| 2027-01-01 | Granite Ridge | Milton, ON | Canada | NO-HOLES | no holes mapped, Nearest green only |
+| 2027-01-01 | Rattlesnake Point | Milton, ON | Canada | NONE | no course outline in the map |
+| 2027-01-01 | Burlington G&CC | Burlington, ON | Canada | OK | found by name (first try took Burlington Springs). Par 70, all 18 pars match |
+| 2027-01-01 | Tyandaga | Burlington, ON | Canada | NO-HOLES | no holes mapped, Nearest green only |
+| 2027-01-01 | Hidden Lake | Burlington, ON | Canada | MAP | only 2 holes mapped |
+| 2027-01-01 | Chedoke (West, East) | Hamilton, ON | Canada | UNVERIFIED | picker West (par 70) and East (17 holes, hole 11 no par); published card garbled |
+| 2027-01-01 | Dundas Valley | Dundas, ON | Canada | MAP | 18 holes; hole 2 has no par, the other 17 match (par 71) |
+| 2027-01-01 | Oshawa G&CC | Oshawa, ON | Canada | OK | par 72, all 18 pars match |
+| 2027-01-01 | Royal Ashburn | Whitby, ON | Canada | UNVERIFIED | found by name. 18 holes, par 72; no card found |
+| 2027-01-01 | Wooden Sticks | Uxbridge, ON | Canada | OK | found by name. Par 72, all 18 pars match |
