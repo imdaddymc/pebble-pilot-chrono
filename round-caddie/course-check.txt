@@ -1,120 +1,106 @@
-Course check 2027-01-01 batch 3: 13 courses
+Course check 2027-01-01 batch 4: 11 courses
 
-== Annandale Golf Club (Ajax, Ontario) 43.862,-79.009
-outlines near: ? way/128580048 (2932 m)
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 43.8423,-79.0465 (Annandale Golf & Curling Club (Closed))
+== Royal Ontario Golf Club (Milton, Ontario) 43.525,-79.906
 outlines near: none
 RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-
-== Magna Golf Club (Aurora, Ontario) 43.99,-79.43
-outlines near: Magna Golf Club way/23167250 (1420 m) | Beacon Hall Golf Club way/23271616 (2246 m) | Westview Golf Club way/43934795 (2074 m) | Lebovic Golf Club relation/21197436 (1577 m)
-outline used: Magna Golf Club way/23167250
-17 hole lines (inside outline), 103 greens, 0 pins
+retry at geocoded point 43.5409,-79.7972 (Royal Ontario Golf Club)
+outlines near: Wyldewood Golf & Country Club way/24800683 (549 m) | Royal Ontario Golf Club way/24800697 (72 m) | Piper's Heath Golf Club way/119426016 (2625 m)
+outline used: Royal Ontario Golf Club way/24800697
+18 hole lines (inside outline), 24 greens, 0 pins
 PICKER: no (one course)
-LOOP : 17 holes, par 68, 6638 yd (tee to green centre)
-  1:p4:444 2:p3:217 3:p4:387 4:p4:462 6:p4:393 7:p5:552 8:p3:204 9:p5:517 10:p4:422 11:p4:449 12:p5:491 13:p3:188 14:p5:511 15:p4:350 16:p4:423 17:p3:167 18:p4:461
+LOOP : 18 holes, par 72, 6409 yd (tee to green centre)
+  1:p4:363 2:p3:182 3:p5:500 4:p4:415 5:p4:249 6:p4:355 7:p4:344 8:p3:161 9:p5:540 10:p5:483 11:p3:163 12:p4:396 13:p4:346 14:p4:363 15:p4:422 16:p4:389 17:p3:209 18:p5:529
 
-== St Andrew's Valley Golf Club (Aurora, Ontario) 43.989,-79.489
-outlines near: King's Riding Golf Club way/121258410 (1212 m) | King Valley Golf Club way/174712250 (1972 m)
-outline used: King Valley Golf Club way/174712250
-13 hole lines (inside outline), 11 greens, 0 pins
-PICKER: no (one course)
-LOOP : 13 holes, par 53, 4983 yd (tee to green centre)
-  4:p4:356 5:p5:495 6:p4:394 7:p3:200 8:p5:399 9:p4:475 12:p3:209 13:p4:395 14:p5:479 15:p4:431 16:p3:166 17:p4:410 18:p5:574
+== Granite Ridge Golf Club (Milton, Ontario) 43.52,-79.96
+outlines near: Granite Ridge Golf Club way/209486388 (2816 m) | Granite Ridge Golf Course - Cobalt way/1552598140 (2948 m)
+outline used: Granite Ridge Golf Club way/209486388
+RESULT: no holes mapped (0 hole lines nearby); the app offers Nearest green only
 
-== Carrying Place Golf & Country Club (King City, Ontario) 44,-79.558
+== Rattlesnake Point Golf Club (Milton, Ontario) 43.466,-79.93
+outlines near: Crosswinds Golf & Country Club way/178082438 (2578 m)
+RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
+retry at geocoded point 43.4676,-79.9121 (Rattlesnake Point)
+outlines near: Crosswinds Golf & Country Club way/178082438 (2355 m)
+RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
+
+== Burlington Golf & Country Club (Burlington, Ontario) 43.333,-79.808
 outlines near: none
 RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-geocoder found no golf course named "Carrying Place Golf & Country Club"
-
-== King's Riding Golf Club (King City, Ontario) 43.985,-79.565
-outlines near: none
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 43.9804,-79.4975 (King's Riding Golf Club)
-outlines near: King's Riding Golf Club way/121258410 (45 m) | King Valley Golf Club way/174712250 (2155 m)
-outline used: King's Riding Golf Club way/121258410
-18 hole lines (inside outline), 21 greens, 0 pins
-PICKER: no (one course)
-LOOP : 18 holes, par 71, 6226 yd (tee to green centre)
-  1:p4:379 2:p3:213 3:p4:419 4:p4:292 5:p3:124 6:p4:333 7:p4:333 8:p4:416 9:p5:476 10:p5:456 11:p4:363 12:p3:141 13:p4:395 14:p4:370 15:p5:544 16:p3:159 17:p4:400 18:p4:413
-
-== Emerald Hills Golf Club (Whitchurch-Stouffville, Ontario) 44.005,-79.515
-outlines near: King Valley Golf Club way/174712250 (921 m)
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 43.9954,-79.3574 (Emerald Hills Golf Course)
-outlines near: Emerald Hills Golf Course way/43934800 (40 m)
-outline used: Emerald Hills Golf Course way/43934800
-  hole tags x1: handicap=9 par=… ref=… 1
-  hole tags x1: handicap=8 par=… ref=… 2
-  hole tags x1: handicap=2 par=… ref=… 3
-  hole tags x1: handicap=1 par=… ref=… 4
-  hole tags x1: handicap=3 par=… ref=… 5
-  hole tags x1: handicap=6 par=… ref=… 6
-  hole tags x1: handicap=7 par=… ref=… 7
-  hole tags x1: handicap=4 par=… ref=… 8
-27 hole lines (inside outline), 30 greens, 0 pins
-PICKER: yes, 3 courses: Forest, Parkland, Valley
-LOOP Forest: 9 holes, par 36, 3087 yd (tee to green centre)
-  1:p4:355 2:p3:175 3:p4:404 4:p5:540 5:p4:372 6:p4:282 7:p3:160 8:p5:457 9:p4:342
-LOOP Parkland: 9 holes, par 33, 3231 yd (tee to green centre)
-  1:p5:499 2:p4:359 3:p4:399 4:p?:171 5:p5:473 6:p4:432 7:p3:160 8:p4:385 9:p4:353
-  ISSUES: 4 no par
-LOOP Valley: 9 holes, par 29, 3032 yd (tee to green centre)
-  1:p4:380 2:p4:402 3:p5:430 4:p5:494 5:p3:180 6:p4:298 7:p?:145 8:p?:330 9:p4:373
-  ISSUES: 7 no par; 8 no par
-
-== Ballantrae Golf Club (Stouffville, Ontario) 44.02,-79.31
-outlines near: St. Andrew's East Golf & Country Club way/43934799 (2130 m) | Royal Stouffville Golf Course way/203930669 (1256 m) | ? way/203930781 (1322 m)
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 44.0481,-79.2869 (Ballantrae Golf Club)
-outlines near: ? way/169458557 (615 m) | ? way/169458558 (695 m) | Ballantrae Golf Club way/169458559 (545 m) | ? way/169458560 (758 m) | Ballantrae Golf Club way/169458561 (561 m) | Ballantrae Golf Club way/169458562 (81 m)
-outline used: Ballantrae Golf Club way/169458562
-4 hole lines (inside outline), 8 greens, 0 pins
-PICKER: no (one course)
-LOOP : 4 holes, par 17, 1664 yd (tee to green centre)
-  1:p4:373 9:p5:496 10:p4:391 18:p4:404
-
-== Glenway Country Club (Newmarket, Ontario) 44.042,-79.493
-outlines near: none
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 44.0482,-79.4876 (Glenway)
-outlines near: none
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-
-== Glen Eagle Golf Club (Bolton, Ontario) 43.913,-79.741
-outlines near: none
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-geocoder found no golf course named "Glen Eagle Golf Club"
-
-== Caledon Golf & Country Club (Caledon, Ontario) 43.866,-79.936
-outlines near: Devil's Paintbrush way/188985375 (1983 m)
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 43.7843,-79.9276 (Caledon Golf and Country Club)
-outlines near: Caledon Golf and Country Club way/43936248 (52 m)
-outline used: Caledon Golf and Country Club way/43936248
+retry at geocoded point 43.3957,-79.8982 (Burlington Springs Golf & Country Club)
+outlines near: Burlington Springs Golf & Country Club way/43937471 (78 m) | Hidden Lake Golf Club way/43937472 (2508 m) | Camisle Golf Course way/43937477 (1333 m)
+outline used: Burlington Springs Golf & Country Club way/43937471
 18 hole lines (inside outline), 19 greens, 0 pins
 PICKER: no (one course)
-LOOP : 18 holes, par 72, 5883 yd (tee to green centre)
-  1:p4:231 2:p4:406 3:p4:314 4:p5:440 5:p3:156 6:p5:461 7:p4:313 8:p3:212 9:p4:297 10:p4:351 11:p4:370 12:p3:154 13:p4:347 14:p5:419 15:p4:326 16:p3:179 17:p5:498 18:p4:409
+LOOP : 18 holes, par 72, 6186 yd (tee to green centre)
+  1:p4:310 2:p5:553 3:p3:169 4:p4:433 5:p5:482 6:p4:317 7:p4:339 8:p3:200 9:p4:264 10:p4:299 11:p4:319 12:p3:159 13:p5:492 14:p4:431 15:p4:334 16:p4:363 17:p3:182 18:p5:540
 
-== Georgetown Golf Club (Georgetown, Ontario) 43.66,-79.929
-outlines near: Eagle Ridge Golf Club way/67590591 (1703 m)
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-geocoder found no golf course named "Georgetown Golf Club"
-
-== Eagle Ridge Golf Club (Georgetown, Ontario) 43.618,-79.897
-outlines near: none
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 43.6709,-79.9101 (Eagle Ridge Golf Club)
-outlines near: Eagle Ridge Golf Club way/67590591 (328 m)
-outline used: Eagle Ridge Golf Club way/67590591
+== Tyandaga Golf Course (Burlington, Ontario) 43.345,-79.836
+outlines near: Tyandaga Municipal Golf Course way/25482135 (901 m)
+outline used: Tyandaga Municipal Golf Course way/25482135
 RESULT: no holes mapped (0 hole lines nearby); the app offers Nearest green only
 
-== Piper's Heath Golf Club (Milton, Ontario) 43.521,-79.842
+== Hidden Lake Golf Club (Burlington, Ontario) 43.397,-79.872
+outlines near: Burlington Springs Golf & Country Club way/43937471 (2045 m) | Hidden Lake Golf Club way/43937472 (2498 m) | Camisle Golf Course way/43937477 (1155 m)
+outline used: Hidden Lake Golf Club way/43937472
+2 hole lines (inside outline), 1 greens, 0 pins
+PICKER: no (one course)
+LOOP : 2 holes, par 8, 780 yd (tee to green centre)
+  12:p4:381 13:p4:399
+
+== Chedoke Golf Course (Hamilton, Ontario) 43.249,-79.915
+outlines near: Chedoke Civic Golf Course way/10507892 (524 m)
+outline used: Chedoke Civic Golf Course way/10507892
+  hole tags x2: handicap=9 par=… ref=…
+  hole tags x2: handicap=2 par=… ref=…
+  hole tags x2: handicap=14 par=… ref=…
+  hole tags x2: handicap=12 par=… ref=…
+  hole tags x2: handicap=18 par=… ref=…
+  hole tags x2: handicap=8 par=… ref=…
+  hole tags x2: handicap=16 par=… ref=…
+  hole tags x2: handicap=10 par=… ref=…
+35 hole lines (inside outline), 37 greens, 0 pins
+PICKER: yes, 2 courses: West, East
+LOOP West: 18 holes, par 70, 5806 yd (tee to green centre)
+  1:p4:363 2:p4:348 3:p3:173 4:p4:356 5:p5:426 6:p3:198 7:p4:427 8:p3:127 9:p5:438 10:p4:434 11:p4:364 12:p4:345 13:p3:154 14:p5:495 15:p4:234 16:p4:344 17:p3:185 18:p4:395
+LOOP East: 17 holes, par 63, 5303 yd (tee to green centre)
+  1:p4:317 2:p5:486 3:p3:253 5:p4:279 6:p4:416 7:p5:494 8:p5:482 9:p4:301 10:p3:143 11:p?:352 12:p4:396 13:p4:244 14:p4:229 15:p4:344 16:p3:120 17:p3:197 18:p4:250
+  ISSUES: 11 no par
+
+== Dundas Valley Golf & Curling Club (Dundas, Ontario) 43.262,-79.987
+outlines near: Dundas Valley Golf Club way/23891675 (711 m)
+outline used: Dundas Valley Golf Club way/23891675
+18 hole lines (inside outline), 19 greens, 0 pins
+PICKER: no (one course)
+LOOP : 18 holes, par 68, 6219 yd (tee to green centre)
+  1:p5:554 2:p?:144 3:p4:373 4:p3:205 5:p4:360 6:p5:467 7:p4:342 8:p4:366 9:p3:232 10:p5:492 11:p4:348 12:p5:515 13:p4:321 14:p4:388 15:p3:129 16:p4:336 17:p3:212 18:p4:435
+  ISSUES: 2 no par
+
+== Oshawa Golf & Curling Club (Oshawa, Ontario) 43.905,-78.872
+outlines near: Oshawa Golf & Curling Club way/34362649 (583 m)
+outline used: Oshawa Golf & Curling Club way/34362649
+18 hole lines (inside outline), 22 greens, 0 pins
+PICKER: no (one course)
+LOOP : 18 holes, par 72, 6442 yd (tee to green centre)
+  1:p4:335 2:p4:376 3:p3:121 4:p5:547 5:p3:228 6:p4:430 7:p5:509 8:p4:394 9:p4:337 10:p4:264 11:p5:548 12:p3:189 13:p4:447 14:p4:352 15:p5:545 16:p4:346 17:p4:292 18:p3:182
+
+== Royal Ashburn Golf Club (Whitby, Ontario) 43.974,-78.901
+outlines near: Kedron Dells Golf Course way/76820515 (1846 m) | Columbus Golf & Country Club way/235892615 (2295 m)
+RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
+retry at geocoded point 43.9946,-79.0087 (Royal Ashburn Golf Club)
+outlines near: Royal Ashburn Golf Club way/1528332308 (46 m)
+outline used: Royal Ashburn Golf Club way/1528332308
+18 hole lines (inside outline), 20 greens, 18 pins
+PICKER: no (one course)
+LOOP : 18 holes, par 72, 6932 yd (tee to green centre)
+  1:p5:506 2:p4:417 3:p5:520 4:p3:204 5:p4:395 6:p4:402 7:p3:163 8:p4:355 9:p4:377 10:p4:408 11:p4:324 12:p4:445 13:p3:197 14:p5:564 15:p4:476 16:p3:211 17:p5:599 18:p4:369
+
+== Wooden Sticks Golf Club (Uxbridge, Ontario) 44.136,-79.159
 outlines near: none
 RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 43.5299,-79.7675 (Piper's Heath Golf Club)
-outlines near: Wyldewood Golf & Country Club way/24800683 (2202 m) | Piper's Heath Golf Club way/119426016 (73 m)
-outline used: Piper's Heath Golf Club way/119426016
-RESULT: no holes mapped (0 hole lines nearby); the app offers Nearest green only
+retry at geocoded point 44.0880,-79.1220 (Wooden Sticks Golf Club)
+outlines near: Wooden Sticks Golf Club relation/12684982 (160 m) | Foxbridge Golf Course relation/23094589 (2482 m)
+outline used: Wooden Sticks Golf Club relation/12684982
+18 hole lines (inside outline), 18 greens, 0 pins
+PICKER: no (one course)
+LOOP : 18 holes, par 72, 6598 yd (tee to green centre)
+  1:p4:407 2:p4:309 3:p3:185 4:p5:443 5:p4:314 6:p4:427 7:p4:380 8:p3:208 9:p5:508 10:p4:384 11:p3:147 12:p4:460 13:p4:435 14:p5:493 15:p4:467 16:p5:555 17:p3:134 18:p4:342
