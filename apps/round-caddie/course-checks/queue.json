@@ -1,121 +1,103 @@
 {
- "date": "2027-01-01 batch 3",
+ "date": "2027-01-01 batch 4",
  "courses": [
   {
-   "name": "Annandale Golf Club",
-   "place": "Ajax, Ontario",
-   "lat": 43.862,
-   "lon": -79.009,
-   "alt": [
-    "Annandale"
-   ]
-  },
-  {
-   "name": "Magna Golf Club",
-   "place": "Aurora, Ontario",
-   "lat": 43.99,
-   "lon": -79.43,
-   "alt": [
-    "Magna Golf"
-   ]
-  },
-  {
-   "name": "St Andrew's Valley Golf Club",
-   "place": "Aurora, Ontario",
-   "lat": 43.989,
-   "lon": -79.489,
-   "alt": [
-    "St. Andrew's Valley"
-   ]
-  },
-  {
-   "name": "Carrying Place Golf & Country Club",
-   "place": "King City, Ontario",
-   "lat": 44.0,
-   "lon": -79.558,
-   "alt": [
-    "Carrying Place"
-   ]
-  },
-  {
-   "name": "King's Riding Golf Club",
-   "place": "King City, Ontario",
-   "lat": 43.985,
-   "lon": -79.565,
-   "alt": [
-    "King's Riding"
-   ]
-  },
-  {
-   "name": "Emerald Hills Golf Club",
-   "place": "Whitchurch-Stouffville, Ontario",
-   "lat": 44.005,
-   "lon": -79.515,
-   "alt": [
-    "Emerald Hills"
-   ]
-  },
-  {
-   "name": "Ballantrae Golf Club",
-   "place": "Stouffville, Ontario",
-   "lat": 44.02,
-   "lon": -79.31,
-   "alt": [
-    "Ballantrae"
-   ]
-  },
-  {
-   "name": "Glenway Country Club",
-   "place": "Newmarket, Ontario",
-   "lat": 44.042,
-   "lon": -79.493,
-   "alt": [
-    "Glenway"
-   ]
-  },
-  {
-   "name": "Glen Eagle Golf Club",
-   "place": "Bolton, Ontario",
-   "lat": 43.913,
-   "lon": -79.741,
-   "alt": [
-    "Glen Eagle"
-   ]
-  },
-  {
-   "name": "Caledon Golf & Country Club",
-   "place": "Caledon, Ontario",
-   "lat": 43.866,
-   "lon": -79.936,
-   "alt": [
-    "Caledon Country Club"
-   ]
-  },
-  {
-   "name": "Georgetown Golf Club",
-   "place": "Georgetown, Ontario",
-   "lat": 43.66,
-   "lon": -79.929,
-   "alt": [
-    "Georgetown Golf"
-   ]
-  },
-  {
-   "name": "Eagle Ridge Golf Club",
-   "place": "Georgetown, Ontario",
-   "lat": 43.618,
-   "lon": -79.897,
-   "alt": [
-    "Eagle Ridge"
-   ]
-  },
-  {
-   "name": "Piper's Heath Golf Club",
+   "name": "Royal Ontario Golf Club",
    "place": "Milton, Ontario",
-   "lat": 43.521,
-   "lon": -79.842,
+   "lat": 43.525,
+   "lon": -79.906,
    "alt": [
-    "Pipers Heath"
+    "Royal Ontario"
+   ]
+  },
+  {
+   "name": "Granite Ridge Golf Club",
+   "place": "Milton, Ontario",
+   "lat": 43.52,
+   "lon": -79.96,
+   "alt": [
+    "Granite Ridge"
+   ]
+  },
+  {
+   "name": "Rattlesnake Point Golf Club",
+   "place": "Milton, Ontario",
+   "lat": 43.466,
+   "lon": -79.93,
+   "alt": [
+    "Rattlesnake Point"
+   ]
+  },
+  {
+   "name": "Burlington Golf & Country Club",
+   "place": "Burlington, Ontario",
+   "lat": 43.333,
+   "lon": -79.808,
+   "alt": [
+    "Burlington Golf"
+   ]
+  },
+  {
+   "name": "Tyandaga Golf Course",
+   "place": "Burlington, Ontario",
+   "lat": 43.345,
+   "lon": -79.836,
+   "alt": [
+    "Tyandaga"
+   ]
+  },
+  {
+   "name": "Hidden Lake Golf Club",
+   "place": "Burlington, Ontario",
+   "lat": 43.397,
+   "lon": -79.872,
+   "alt": [
+    "Hidden Lake"
+   ]
+  },
+  {
+   "name": "Chedoke Golf Course",
+   "place": "Hamilton, Ontario",
+   "lat": 43.249,
+   "lon": -79.915,
+   "alt": [
+    "Chedoke"
+   ]
+  },
+  {
+   "name": "Dundas Valley Golf & Curling Club",
+   "place": "Dundas, Ontario",
+   "lat": 43.262,
+   "lon": -79.987,
+   "alt": [
+    "Dundas Valley"
+   ]
+  },
+  {
+   "name": "Oshawa Golf & Curling Club",
+   "place": "Oshawa, Ontario",
+   "lat": 43.905,
+   "lon": -78.872,
+   "alt": [
+    "Oshawa Golf"
+   ]
+  },
+  {
+   "name": "Royal Ashburn Golf Club",
+   "place": "Whitby, Ontario",
+   "lat": 43.974,
+   "lon": -78.901,
+   "alt": [
+    "Royal Ashburn"
+   ]
+  },
+  {
+   "name": "Wooden Sticks Golf Club",
+   "place": "Uxbridge, Ontario",
+   "lat": 44.136,
+   "lon": -79.159,
+   "alt": [
+    "Wooden Sticks"
    ]
   }
  ]
