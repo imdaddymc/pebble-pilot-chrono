@@ -1,90 +1,137 @@
-Course check 2026-12-13: 10 courses
+Course check 2027-01-01 batch 1: 13 courses
 
-== Redtail Golf Course (St. Thomas, Ontario) 42.76,-81.17
+== Humber Valley Golf Course (Toronto, Ontario) 43.733,-79.588
 outlines near: none
 RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 42.7694,-81.1522 (Redtail Court)
-outlines near: none
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
+retry at geocoded point 43.7273,-79.5430 (Humber Valley Golf Course)
+outlines near: Humber Valley Golf Course way/27165341 (115 m)
+outline used: Humber Valley Golf Course way/27165341
+RESULT: no holes mapped (0 hole lines nearby); the app offers Nearest green only
 
-== Whistle Bear Golf Club (Cambridge, Ontario) 43.356,-80.255
-outlines near: none
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-geocoder found no golf course named "Whistle Bear Golf Club"
-
-== Cobble Beach Golf Links (Kemble, Ontario) 44.683,-80.999
-outlines near: none
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 44.6684,-80.9185 (Cobble Beach)
-outlines near: Cobble Beach Golf Resort relation/7007016 (727 m)
-outline used: Cobble Beach Golf Resort relation/7007016
-18 hole lines (inside outline), 22 greens, 0 pins
+== Dentonia Park Golf Course (Toronto, Ontario) 43.697,-79.288
+outlines near: Dentonia Golf Course way/24399315 (138 m)
+outline used: Dentonia Golf Course way/24399315
+18 hole lines (inside outline), 18 greens, 0 pins
 PICKER: no (one course)
-LOOP : 18 holes, par 72, 6991 yd (tee to green centre)
-  1:p4:398 2:p4:365 3:p4:450 4:p4:337 5:p4:483 6:p3:193 7:p5:572 8:p3:207 9:p5:553 10:p4:429 11:p4:404 12:p5:503 13:p4:451 14:p3:186 15:p4:335 16:p4:390 17:p3:171 18:p5:564
+LOOP : 18 holes, par 54, 1964 yd (tee to green centre)
+  1:p3:90 2:p3:93 3:p3:95 4:p3:93 5:p3:103 6:p3:159 7:p3:98 8:p3:90 9:p3:119 10:p3:99 11:p3:179 12:p3:96 13:p3:131 14:p3:100 15:p3:95 16:p3:127 17:p3:100 18:p3:97
 
-== Glencoe Golf & Country Club (Calgary, Alberta) 50.956,-114.388
-outlines near: none
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-geocoder found no golf course named "Glencoe Golf & Country Club"
-
-== Fairmont Le Chateau Montebello Golf Club (Montebello, Quebec) 45.656,-74.942
-outlines near: Le Chateau Montebello Club De Golf relation/2580745 (1486 m)
-outline used: Le Chateau Montebello Club De Golf relation/2580745
-17 hole lines (inside outline), 21 greens, 0 pins
+== Toronto Hunt (Toronto, Ontario) 43.684,-79.264
+outlines near: The Toronto Hunt Club way/82574953 (751 m)
+outline used: The Toronto Hunt Club way/82574953
+9 hole lines (inside outline), 9 greens, 0 pins
 PICKER: no (one course)
-LOOP : 17 holes, par 67, 5625 yd (tee to green centre)
-  1:p4:291 2:p4:391 3:p3:163 4:p5:482 5:p4:416 6:p3:164 7:p5:468 8:p4:307 9:p3:157 10:p4:330 11:p4:405 12:p4:298 13:p3:149 14:p4:387 15:p4:373 16:p5:447 18:p4:397
+LOOP : 9 holes, par 35, 2615 yd (tee to green centre)
+  1:p4:294 2:p4:317 3:p3:185 4:p4:405 5:p5:448 6:p3:118 7:p4:301 8:p4:262 9:p4:285
 
-== Crystal Downs Country Club (Frankfort, Michigan) 44.658,-86.214
+== Scarboro Golf & Country Club (Toronto, Ontario) 43.742,-79.22
 outlines near: none
 RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-geocoder found no golf course named "Crystal Downs Country Club"
+geocoder found no golf course named "Scarboro Golf & Country Club"
 
-== Arcadia Bluffs Golf Club (Arcadia, Michigan) 44.48,-86.237
+== Donalda Club (Toronto, Ontario) 43.752,-79.357
 outlines near: none
 RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 44.4564,-86.2434 (Arcadia Bluffs Golf Club)
-outlines near: Arcadia Bluffs Golf Club way/293247442 (130 m) | Arcadia Bluffs - South Course way/693998226 (3086 m)
-outline used: Arcadia Bluffs Golf Club way/293247442
-18 hole lines (inside outline), 20 greens, 0 pins
+retry at geocoded point 43.7502,-79.3425 (Donalda Golf and Country Club)
+outlines near: Donalda Golf and Country Club way/24606582 (167 m)
+outline used: Donalda Golf and Country Club way/24606582
+18 hole lines (inside outline), 17 greens, 17 pins
 PICKER: no (one course)
-LOOP : 18 holes, par 72, 7100 yd (tee to green centre)
-  1:p5:489 2:p3:190 3:p5:529 4:p4:407 5:p5:522 6:p3:195 7:p4:466 8:p4:420 9:p3:201 10:p4:480 11:p5:617 12:p4:424 13:p3:237 14:p4:327 15:p5:515 16:p4:482 17:p3:178 18:p4:421
+LOOP : 18 holes, par 71, 6288 yd (tee to green centre)
+  1:p4:381 2:p4:339 3:p3:190 4:p5:549 5:p4:359 6:p5:547 7:p3:167 8:p4:278 9:p4:389 10:p4:401 11:p4:379 12:p3:197 13:p4:310 14:p3:152 15:p4:395 16:p4:359 17:p4:410 18:p5:486
 
-== Forest Dunes Golf Club (Roscommon, Michigan) 44.581,-84.437
+== Cedar Brae Golf Club (Toronto, Ontario) 43.808,-79.231
 outlines near: none
 RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-geocoder found no golf course named "Forest Dunes Golf Club"
-
-== We-Ko-Pa Golf Club (Fort McDowell, Arizona) 33.629,-111.689
-outlines near: none
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 33.5880,-111.6888 (We-Ko-Pa Golf Club)
-outlines near: We-Ko-Pa Golf Club way/262825784 (263 m) | We-Ko-Pa Cholla Golf Course way/1566339043 (704 m) | We-Ko-Pa Saguaro Golf Course way/1566339044 (620 m) | Desert Canyon Golf Course relation/3536840 (2910 m)
-outline used: We-Ko-Pa Golf Club way/262825784
-  hole tags x1: dist:cholla=351 yd dist:green=278 yd dist:purple=332 yd dist:white=312 yd golf:course:name=Cholla handicap:men=13 par=… ref=…
-  hole tags x1: dist:cholla=588 yd dist:green=461 yd dist:purple=574 yd dist:white=530 yd golf:course:name=Cholla handicap:men=3 par=… ref=…
-  hole tags x1: dist:cholla=178 yd dist:green=119 yd dist:purple=164 yd dist:white=150 yd golf:course:name=Cholla handicap:men=17 par=… ref=…
-  hole tags x1: dist:cholla=469 yd dist:green=363 yd dist:purple=419 yd dist:white=389 yd golf:course:name=Cholla handicap:men=9 par=… ref=…
-  hole tags x1: dist:cholla=207 yd dist:green=118 yd dist:purple=190 yd dist:white=155 yd golf:course:name=Cholla handicap:men=15 par=… ref=…
-  hole tags x1: dist:cholla=436 yd dist:green=305 yd dist:purple=371 yd dist:white=322 yd golf:course:name=Cholla handicap:men=7 par=… ref=…
-  hole tags x1: dist:cholla=350 yd dist:green=239 yd dist:purple=323 yd dist:white=265 yd golf:course:name=Cholla handicap:men=11 par=… ref=…
-  hole tags x1: dist:cholla=605 yd dist:green=452 yd dist:purple=587 yd dist:white=558 yd golf:course:name=Cholla handicap:men=1 par=… ref=…
-36 hole lines (inside outline), 43 greens, 36 pins
-PICKER: yes, 2 courses: Cholla, Saguaro
-LOOP Cholla: 18 holes, par 72, 7025 yd (tee to green centre)
-  1:p4:328 2:p5:542 3:p3:180 4:p4:473 5:p3:202 6:p4:427 7:p4:325 8:p5:556 9:p4:457 10:p5:601 11:p3:223 12:p4:383 13:p4:418 14:p3:175 15:p4:301 16:p4:451 17:p5:556 18:p4:427
-LOOP Saguaro: 18 holes, par 71, 6775 yd (tee to green centre)
-  1:p4:479 2:p4:322 3:p4:383 4:p5:614 5:p3:171 6:p4:423 7:p4:331 8:p5:500 9:p3:140 10:p4:337 11:p3:192 12:p4:469 13:p4:458 14:p5:516 15:p3:252 16:p4:313 17:p4:392 18:p4:483
-
-== Ballyneal Golf Club (Holyoke, Colorado) 40.606,-102.291
-outlines near: none
-RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
-retry at geocoded point 40.4152,-102.2724 (Ballyneal Golf and Hunt Club)
-outlines near: Ballyneal Golf and Hunt Club way/854942104 (494 m)
-outline used: Ballyneal Golf and Hunt Club way/854942104
-18 hole lines (inside outline), 29 greens, 0 pins
+retry at geocoded point 43.8389,-79.2300 (Cedar Brae Golf Club)
+outlines near: Parkview Golf Course way/29050621 (1142 m) | Cedar Brae Golf Course way/350455021 (447 m)
+outline used: Cedar Brae Golf Course way/350455021
+18 hole lines (inside outline), 24 greens, 0 pins
 PICKER: no (one course)
-LOOP : 18 holes, par 71, 6829 yd (tee to green centre)
-  1:p4:381 2:p4:486 3:p3:144 4:p5:559 5:p3:154 6:p4:421 7:p4:335 8:p5:512 9:p4:361 10:p4:501 11:p3:201 12:p4:368 13:p4:422 14:p4:344 15:p3:237 16:p5:493 17:p4:464 18:p4:446
+LOOP : 18 holes, par 71, 6399 yd (tee to green centre)
+  1:p4:413 2:p3:189 3:p4:445 4:p3:169 5:p5:525 6:p3:193 7:p5:546 8:p4:373 9:p4:251 10:p4:391 11:p3:181 12:p4:362 13:p5:508 14:p4:415 15:p4:301 16:p3:157 17:p5:543 18:p4:437
+
+== Markland Wood Golf Club (Toronto, Ontario) 43.632,-79.584
+outlines near: Markland Wood Golf Club relation/1175800 (509 m)
+outline used: Markland Wood Golf Club relation/1175800
+18 hole lines (inside outline), 70 greens, 0 pins
+PICKER: no (one course)
+LOOP : 18 holes, par 71, 6037 yd (tee to green centre)
+  1:p4:300 2:p3:159 3:p4:407 4:p4:256 5:p3:205 6:p4:372 7:p5:469 8:p5:453 9:p4:332 10:p4:410 11:p5:521 12:p4:375 13:p4:315 14:p4:313 15:p4:366 16:p3:202 17:p4:360 18:p3:222
+
+== Oakdale Golf & Country Club (Toronto, Ontario) 43.741,-79.504
+outlines near: Oakdale Golf & Country Club way/32224378 (1360 m) | Knudson 9 way/1007533599 (1544 m)
+outline used: Oakdale Golf & Country Club way/32224378
+  hole tags x4: ref=…
+  hole tags x7: name=Second Course ref=…
+  hole tags x9: name=Third Course ref=…
+20 hole lines (inside outline), 17 greens, 17 pins
+PICKER: yes, 3 courses: East, West, North
+LOOP East: 9 holes, par 0, 3139 yd (tee to green centre)
+  1:p?:376 2:p?:203 3:p?:352 4:p?:480 5:p?:468 6:p?:298 7:p?:374 8:p?:373 9:p?:215
+  ISSUES: 1 no par; 2 no par; 3 no par; 4 no par; 5 no par; 6 no par; 7 no par; 8 no par; 9 no par
+LOOP West: 7 holes, par 0, 2408 yd (tee to green centre)
+  1:p?:357 2:p?:205 3:p?:436 4:p?:633 5:p?:241 8:p?:346 9:p?:190
+  ISSUES: 1 no par; 1 no green outline; 2 no par; 3 no par; 3 no green outline; 4 no par; 5 no par; 8 no par; 9 no par
+LOOP North: 4 holes, par 0, 1551 yd (tee to green centre)
+  1:p?:378 2:p?:533 3:p?:145 9:p?:495
+  ISSUES: 1 no par; 2 no par; 3 no par; 9 no par
+
+== Bayview Golf & Country Club (Thornhill, Ontario) 43.804,-79.391
+outlines near: Bayview Golf and Country Club relation/313361 (1242 m)
+outline used: Bayview Golf and Country Club relation/313361
+RESULT: no holes mapped (0 hole lines nearby); the app offers Nearest green only
+
+== Thornhill Club (Thornhill, Ontario) 43.808,-79.42
+outlines near: Ladies Golf Club of Toronto way/29234665 (1537 m)
+RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
+retry at geocoded point 43.8167,-79.4260 (Thornhill Park Tennis Club)
+outlines near: Ladies Golf Club of Toronto way/29234665 (1108 m) | Thornhill Country Club way/33653605 (835 m) | Uplands Golf & Ski Center way/44122248 (1384 m)
+outline used: Thornhill Country Club way/33653605
+16 hole lines (inside outline), 24 greens, 0 pins
+PICKER: no (one course)
+LOOP : 16 holes, par 64, 5583 yd (tee to green centre)
+  1:p4:390 2:p4:380 3:p4:273 4:p4:376 5:p4:185 6:p4:422 7:p3:191 8:p5:556 9:p4:388 10:p3:182 12:p3:162 13:p4:406 15:p5:575 16:p4:359 17:p5:363 18:p4:375
+  ISSUES: 13 no green outline
+
+== York Downs Golf & Country Club (Markham, Ontario) 43.902,-79.285
+outlines near: none
+RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
+retry at geocoded point 43.8883,-79.3179 (York Downs Boulevard)
+outlines near: Angus Glen Golf Club relation/16662983 (1853 m)
+RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
+
+== Maple Downs Golf & Country Club (Vaughan, Ontario) 43.866,-79.509
+outlines near: Eagles Nest Golf Club way/121758800 (1195 m)
+RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
+retry at geocoded point 43.8903,-79.4881 (Maple Downs Golf & Country Club)
+outlines near: Eagles Nest Golf Club way/121758800 (2699 m) | Maple Downs Golf & Country Club way/912955098 (106 m)
+outline used: Maple Downs Golf & Country Club way/912955098
+1 hole lines (inside outline), 5 greens, 0 pins
+PICKER: no (one course)
+LOOP : 1 holes, par 0, 443 yd (tee to green centre)
+  1:p?:443
+  ISSUES: 1 no par
+
+== Board of Trade Country Club (Woodbridge, Ontario) 43.812,-79.63
+outlines near: none
+RESULT: course outline not found in OpenStreetMap, so it would not appear in the app's list
+retry at geocoded point 43.7987,-79.5991 (Board of Trade Golf Course)
+outlines near: Board of Trade Golf Course way/43936253 (240 m) | ? way/43936255 (300 m) | ? way/43936261 (821 m) | ? way/582692302 (777 m)
+outline used: Board of Trade Golf Course way/43936253
+  hole tags x16: par=… ref=…
+  hole tags x1: name=East 2 par=… ref=…
+  hole tags x1: name=East 4 par=… ref=…
+  hole tags x1: name=East 5 par=… ref=…
+  hole tags x1: name=East 6 par=… ref=…
+  hole tags x1: name=East 7 par=… ref=…
+  hole tags x1: name=East 8 par=… ref=…
+  hole tags x1: name=East 9 par=… ref=…
+33 hole lines (inside outline), 44 greens, 34 pins
+PICKER: yes, 3 courses: East, Course B, Course C
+LOOP East: 15 holes, par 57, 4623 yd (tee to green centre)
+  2:p4:410 4:p4:308 5:p4:303 6:p5:533 7:p3:180 8:p4:381 9:p3:173 10:p4:410 11:p3:146 13:p4:347 14:p3:121 15:p4:361 16:p3:157 17:p4:364 18:p5:429
+LOOP Course B: 9 holes, par 34, 2743 yd (tee to green centre)
+  8:p3:139 9:p3:157 10:p5:466 12:p4:382 13:p4:388 14:p3:164 16:p3:168 17:p4:420 18:p5:459
+LOOP Course C: 7 holes, par 24, 1696 yd (tee to green centre)
+  1:p3:160 2:p3:108 3:p3:185 5:p4:348 6:p3:171 7:p4:291 8:p4:433
