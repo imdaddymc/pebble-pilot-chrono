@@ -1,0 +1,16 @@
+Name: Lunar Chrono
+
+Description:
+A classic 1960s-style chronograph for the Pebble Round 2. Matte black dial, black bezel with a white tachymeter scale, white baton markers and hands, and three subdials at 3, 6 and 9.
+
+Subdials you can set in the settings page:
+- Notification indicator: counts the messages, emails and calls that popped up since you last looked (flick your wrist to clear). Choose which apps notify in the Pebble app.
+- Running seconds
+- Steps today, with a ring toward your step goal
+- Battery
+
+Optional date window under 12, and a choice of colour for the seconds hands.
+
+Battery friendly: the face redraws once a minute with no seconds hand. Flick your wrist to see the ticking chrono seconds hand for 5 to 60 seconds. It stays in low-power mode when the battery is low.
+
+Source: https://github.com/imdaddymc/pebble-pilot-chrono

@@ -1,0 +1,7 @@
+{"date":"2027-01-01 recheck","courses":[
+ {"name":"St Andrew's Valley Golf Club","place":"Aurora, Ontario","lat":43.989,"lon":-79.489,"alt":["St. Andrew's Valley Golf Club","St Andrews Valley"]},
+ {"name":"Burlington Golf & Country Club","place":"Burlington, Ontario","lat":43.333,"lon":-79.808,"alt":["Burlington Golf and Country Club"]},
+ {"name":"Lakeview Golf Course","place":"Mississauga, Ontario","lat":43.58,"lon":-79.56,"alt":["Lakeview Golf"]},
+ {"name":"Deerfield Golf Club","place":"Oakville, Ontario","lat":43.478,"lon":-79.762,"alt":["Deerfield Golf"]},
+ {"name":"Thornhill Club","place":"Thornhill, Ontario","lat":43.808,"lon":-79.42,"alt":["Thornhill Country Club"]}
+]}
