@@ -1,121 +1,121 @@
 {
- "date": "2027-01-01 batch 2",
+ "date": "2027-01-01 batch 3",
  "courses": [
   {
-   "name": "Richmond Hill Golf Club",
-   "place": "Richmond Hill, Ontario",
-   "lat": 43.884,
-   "lon": -79.47,
-   "alt": [
-    "Richmond Hill Golf"
-   ]
-  },
-  {
-   "name": "Summit Golf & Country Club",
-   "place": "Richmond Hill, Ontario",
-   "lat": 43.906,
-   "lon": -79.445,
-   "alt": [
-    "Summit Golf"
-   ]
-  },
-  {
-   "name": "Station Creek Golf Club",
-   "place": "Gormley, Ontario",
-   "lat": 43.95,
-   "lon": -79.405,
-   "alt": [
-    "Station Creek"
-   ]
-  },
-  {
-   "name": "Bushwood Golf Club",
-   "place": "Stouffville, Ontario",
-   "lat": 43.948,
-   "lon": -79.335,
-   "alt": [
-    "Bushwood"
-   ]
-  },
-  {
-   "name": "Lakeview Golf Course",
-   "place": "Mississauga, Ontario",
-   "lat": 43.58,
-   "lon": -79.56,
-   "alt": [
-    "Lakeview Golf"
-   ]
-  },
-  {
-   "name": "BraeBen Golf Course",
-   "place": "Mississauga, Ontario",
-   "lat": 43.586,
-   "lon": -79.684,
-   "alt": [
-    "BraeBen"
-   ]
-  },
-  {
-   "name": "Streetsville Glen Golf Club",
-   "place": "Mississauga, Ontario",
-   "lat": 43.594,
-   "lon": -79.722,
-   "alt": [
-    "Streetsville Glen"
-   ]
-  },
-  {
-   "name": "Peel Village Golf Course",
-   "place": "Brampton, Ontario",
-   "lat": 43.68,
-   "lon": -79.734,
-   "alt": [
-    "Peel Village"
-   ]
-  },
-  {
-   "name": "Brampton Golf Club",
-   "place": "Brampton, Ontario",
-   "lat": 43.688,
-   "lon": -79.767,
-   "alt": [
-    "Brampton Golf"
-   ]
-  },
-  {
-   "name": "Lionhead Golf Club",
-   "place": "Brampton, Ontario",
-   "lat": 43.642,
-   "lon": -79.758,
-   "alt": [
-    "Lionhead"
-   ]
-  },
-  {
-   "name": "Deerfield Golf Club",
-   "place": "Oakville, Ontario",
-   "lat": 43.478,
-   "lon": -79.762,
-   "alt": [
-    "Deerfield Golf"
-   ]
-  },
-  {
-   "name": "Whitevale Golf Club",
-   "place": "Pickering, Ontario",
-   "lat": 43.883,
-   "lon": -79.142,
-   "alt": [
-    "Whitevale"
-   ]
-  },
-  {
-   "name": "Deer Creek Golf Club",
+   "name": "Annandale Golf Club",
    "place": "Ajax, Ontario",
-   "lat": 43.877,
-   "lon": -79.04,
+   "lat": 43.862,
+   "lon": -79.009,
    "alt": [
-    "Deer Creek"
+    "Annandale"
+   ]
+  },
+  {
+   "name": "Magna Golf Club",
+   "place": "Aurora, Ontario",
+   "lat": 43.99,
+   "lon": -79.43,
+   "alt": [
+    "Magna Golf"
+   ]
+  },
+  {
+   "name": "St Andrew's Valley Golf Club",
+   "place": "Aurora, Ontario",
+   "lat": 43.989,
+   "lon": -79.489,
+   "alt": [
+    "St. Andrew's Valley"
+   ]
+  },
+  {
+   "name": "Carrying Place Golf & Country Club",
+   "place": "King City, Ontario",
+   "lat": 44.0,
+   "lon": -79.558,
+   "alt": [
+    "Carrying Place"
+   ]
+  },
+  {
+   "name": "King's Riding Golf Club",
+   "place": "King City, Ontario",
+   "lat": 43.985,
+   "lon": -79.565,
+   "alt": [
+    "King's Riding"
+   ]
+  },
+  {
+   "name": "Emerald Hills Golf Club",
+   "place": "Whitchurch-Stouffville, Ontario",
+   "lat": 44.005,
+   "lon": -79.515,
+   "alt": [
+    "Emerald Hills"
+   ]
+  },
+  {
+   "name": "Ballantrae Golf Club",
+   "place": "Stouffville, Ontario",
+   "lat": 44.02,
+   "lon": -79.31,
+   "alt": [
+    "Ballantrae"
+   ]
+  },
+  {
+   "name": "Glenway Country Club",
+   "place": "Newmarket, Ontario",
+   "lat": 44.042,
+   "lon": -79.493,
+   "alt": [
+    "Glenway"
+   ]
+  },
+  {
+   "name": "Glen Eagle Golf Club",
+   "place": "Bolton, Ontario",
+   "lat": 43.913,
+   "lon": -79.741,
+   "alt": [
+    "Glen Eagle"
+   ]
+  },
+  {
+   "name": "Caledon Golf & Country Club",
+   "place": "Caledon, Ontario",
+   "lat": 43.866,
+   "lon": -79.936,
+   "alt": [
+    "Caledon Country Club"
+   ]
+  },
+  {
+   "name": "Georgetown Golf Club",
+   "place": "Georgetown, Ontario",
+   "lat": 43.66,
+   "lon": -79.929,
+   "alt": [
+    "Georgetown Golf"
+   ]
+  },
+  {
+   "name": "Eagle Ridge Golf Club",
+   "place": "Georgetown, Ontario",
+   "lat": 43.618,
+   "lon": -79.897,
+   "alt": [
+    "Eagle Ridge"
+   ]
+  },
+  {
+   "name": "Piper's Heath Golf Club",
+   "place": "Milton, Ontario",
+   "lat": 43.521,
+   "lon": -79.842,
+   "alt": [
+    "Pipers Heath"
    ]
   }
  ]
