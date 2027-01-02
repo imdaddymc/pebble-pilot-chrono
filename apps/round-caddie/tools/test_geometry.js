@@ -77,6 +77,12 @@ var tq = g.parseCourse(typo, pt(0, 0));
 assert.deepEqual(tq.holes.map(function (h) { return h.par; }), [0, 4]);
 console.log('out-of-range par ignored OK');
 
+// Par tags the hole's length contradicts: a 90 m "par 5", a 400 m "par 3", a 160 m "par 4".
+var slips = { elements: [].concat(tagged({ ref: '1', par: '5' }, 0, 0, 0, 90), tagged({ ref: '2', par: '3' }, 20, 100, 20, 500),
+  tagged({ ref: '3', par: '4' }, 40, 510, 40, 670), tagged({ ref: '4', par: '4' }, 60, 680, 60, 1000), tagged({ ref: '5', par: '3' }, 80, 1010, 80, 1190)) };
+assert.deepEqual(g.parseCourse(slips, pt(0, 0)).holes.map(function (h) { return h.par; }), [3, 4, 3, 4, 3]);
+console.log('par tags that contradict hole length corrected OK');
+
 // Harbor Shores: holes 7 and 10-14 unmapped, the back nine 3 km away. One course, no picker.
 var gappy = { elements: [].concat(
   tagged({ ref: '1' }, 0, 0, 0, 300), tagged({ ref: '2' }, 20, 310, 20, 600),

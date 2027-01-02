@@ -101,7 +101,9 @@ async function checkOne(c) {
   // Numbers count too, so "Pinehurst No. 4" picks the No. 4 outline over No. 2.
   function distinct(name) { return (name || '').toLowerCase().split(/\W+/).filter(function (w) { return (w.length > 3 || /^\d+$/.test(w)) && !/golf|club|course|country|links/.test(w); }); }
   var words = distinct(c.name);
-  function score(o) { var n = distinct(o.name); return words.filter(function (w) { return /^\d+$/.test(w) ? n.indexOf(w) >= 0 : (o.name || '').toLowerCase().indexOf(w) >= 0; }).length; }
+  // The first distinctive word (the club's own name) must appear, so "St Andrew's Valley"
+  // never settles for a neighbour such as "King Valley" on the shared word "valley".
+  function score(o) { var n = distinct(o.name); if (words.length && (o.name || '').toLowerCase().indexOf(words[0]) < 0) return 0; return words.filter(function (w) { return /^\d+$/.test(w) ? n.indexOf(w) >= 0 : (o.name || '').toLowerCase().indexOf(w) >= 0; }).length; }
   // Fewer extra words breaks ties, so "Medalist Golf Club" beats "Medalist Village Club & Spa".
   function extra(o) { return distinct(o.name).filter(function (w) { return words.indexOf(w) < 0; }).length; }
   function holds(o) { return o.polys.some(function (p) { return g.pointInPoly(here, p); }); }

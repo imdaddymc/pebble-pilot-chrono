@@ -181,8 +181,9 @@ function parseCourse(json, course) {
     var dLast = gLast ? distance(last, gLast.center) : 1e9;
     if (dFirst < dLast) { line.reverse(); first = line[0]; gLast = gFirst; }
     var green = gLast || { center: line[line.length - 1], pin: null, poly: null };
-    all.push({ ref: n, par: sanePar(h.tags.par), tee: first, green: green,
-               length: lineLength(line), course: courseKey(h.tags) });
+    var len = lineLength(line);
+    all.push({ ref: n, par: fitPar(sanePar(h.tags.par), len), tee: first, green: green,
+               length: len, course: courseKey(h.tags) });
   });
 
   // Holes that say which course they belong to (golf:course:name, or a name such as
@@ -209,6 +210,16 @@ function parseCourse(json, course) {
 // A typo in the map (par=18, par=44) would show on the watch as-is; anything outside
 // par 3-6 is treated as unknown so the watch shows "par ?" instead.
 function sanePar(v) { var p = parseInt(v, 10); return p >= 3 && p <= 6 ? p : 0; }
+
+// A par tag that the hole's own length flatly contradicts is a mapping slip (Lakeview 17 is
+// a 99 yd "par 5", Deerfield 7 a 420 yd "par 3"). Only clear cases change; lengths are metres
+// along the mapped line, which is never shorter than the hole as played from that tee.
+function fitPar(par, len) {
+  if (par === 3 && len > 302) { return 4; }              // over 330 yd
+  if (par === 4 && len < 174) { return 3; }              // under 190 yd
+  if (par >= 5 && len < 274) { return len < 229 ? 3 : 4; } // under 300 yd
+  return par;
+}
 
 function holeNumber(t) {
   var n = parseInt(t.ref, 10);
