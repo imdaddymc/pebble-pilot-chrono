@@ -1,12 +1,122 @@
-{"date": "2026-12-13", "courses": [
- {"name": "Redtail Golf Course", "place": "St. Thomas, Ontario", "lat": 42.7600, "lon": -81.1700, "alt": ["Redtail"]},
- {"name": "Whistle Bear Golf Club", "place": "Cambridge, Ontario", "lat": 43.3560, "lon": -80.2550, "alt": ["Whistle Bear"]},
- {"name": "Cobble Beach Golf Links", "place": "Kemble, Ontario", "lat": 44.6830, "lon": -80.9990, "alt": ["Cobble Beach"]},
- {"name": "Glencoe Golf & Country Club", "place": "Calgary, Alberta", "lat": 50.9560, "lon": -114.3880, "alt": ["Glencoe Golf"]},
- {"name": "Fairmont Le Chateau Montebello Golf Club", "place": "Montebello, Quebec", "lat": 45.6560, "lon": -74.9420, "alt": ["Montebello Golf"]},
- {"name": "Crystal Downs Country Club", "place": "Frankfort, Michigan", "lat": 44.6580, "lon": -86.2140, "alt": ["Crystal Downs"]},
- {"name": "Arcadia Bluffs Golf Club", "place": "Arcadia, Michigan", "lat": 44.4800, "lon": -86.2370, "alt": ["Arcadia Bluffs"]},
- {"name": "Forest Dunes Golf Club", "place": "Roscommon, Michigan", "lat": 44.5810, "lon": -84.4370, "alt": ["Forest Dunes"]},
- {"name": "We-Ko-Pa Golf Club", "place": "Fort McDowell, Arizona", "lat": 33.6290, "lon": -111.6890, "alt": ["We-Ko-Pa"]},
- {"name": "Ballyneal Golf Club", "place": "Holyoke, Colorado", "lat": 40.6060, "lon": -102.2910, "alt": ["Ballyneal"]}
-]}
+{
+ "date": "2027-01-01 batch 1",
+ "courses": [
+  {
+   "name": "Humber Valley Golf Course",
+   "place": "Toronto, Ontario",
+   "lat": 43.733,
+   "lon": -79.588,
+   "alt": [
+    "Humber Valley"
+   ]
+  },
+  {
+   "name": "Dentonia Park Golf Course",
+   "place": "Toronto, Ontario",
+   "lat": 43.697,
+   "lon": -79.288,
+   "alt": [
+    "Dentonia Park"
+   ]
+  },
+  {
+   "name": "Toronto Hunt",
+   "place": "Toronto, Ontario",
+   "lat": 43.684,
+   "lon": -79.264,
+   "alt": [
+    "Toronto Hunt Club"
+   ]
+  },
+  {
+   "name": "Scarboro Golf & Country Club",
+   "place": "Toronto, Ontario",
+   "lat": 43.742,
+   "lon": -79.22,
+   "alt": [
+    "Scarboro Golf"
+   ]
+  },
+  {
+   "name": "Donalda Club",
+   "place": "Toronto, Ontario",
+   "lat": 43.752,
+   "lon": -79.357,
+   "alt": [
+    "Donalda"
+   ]
+  },
+  {
+   "name": "Cedar Brae Golf Club",
+   "place": "Toronto, Ontario",
+   "lat": 43.808,
+   "lon": -79.231,
+   "alt": [
+    "Cedar Brae"
+   ]
+  },
+  {
+   "name": "Markland Wood Golf Club",
+   "place": "Toronto, Ontario",
+   "lat": 43.632,
+   "lon": -79.584,
+   "alt": [
+    "Markland Wood"
+   ]
+  },
+  {
+   "name": "Oakdale Golf & Country Club",
+   "place": "Toronto, Ontario",
+   "lat": 43.741,
+   "lon": -79.504,
+   "alt": [
+    "Oakdale Golf"
+   ]
+  },
+  {
+   "name": "Bayview Golf & Country Club",
+   "place": "Thornhill, Ontario",
+   "lat": 43.804,
+   "lon": -79.391,
+   "alt": [
+    "Bayview Golf"
+   ]
+  },
+  {
+   "name": "Thornhill Club",
+   "place": "Thornhill, Ontario",
+   "lat": 43.808,
+   "lon": -79.42,
+   "alt": [
+    "The Thornhill Club"
+   ]
+  },
+  {
+   "name": "York Downs Golf & Country Club",
+   "place": "Markham, Ontario",
+   "lat": 43.902,
+   "lon": -79.285,
+   "alt": [
+    "York Downs"
+   ]
+  },
+  {
+   "name": "Maple Downs Golf & Country Club",
+   "place": "Vaughan, Ontario",
+   "lat": 43.866,
+   "lon": -79.509,
+   "alt": [
+    "Maple Downs"
+   ]
+  },
+  {
+   "name": "Board of Trade Country Club",
+   "place": "Woodbridge, Ontario",
+   "lat": 43.812,
+   "lon": -79.63,
+   "alt": [
+    "Board of Trade"
+   ]
+  }
+ ]
+}
