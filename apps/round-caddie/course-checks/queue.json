@@ -1,121 +1,121 @@
 {
- "date": "2027-01-01 batch 1",
+ "date": "2027-01-01 batch 2",
  "courses": [
   {
-   "name": "Humber Valley Golf Course",
-   "place": "Toronto, Ontario",
-   "lat": 43.733,
-   "lon": -79.588,
+   "name": "Richmond Hill Golf Club",
+   "place": "Richmond Hill, Ontario",
+   "lat": 43.884,
+   "lon": -79.47,
    "alt": [
-    "Humber Valley"
+    "Richmond Hill Golf"
    ]
   },
   {
-   "name": "Dentonia Park Golf Course",
-   "place": "Toronto, Ontario",
-   "lat": 43.697,
-   "lon": -79.288,
+   "name": "Summit Golf & Country Club",
+   "place": "Richmond Hill, Ontario",
+   "lat": 43.906,
+   "lon": -79.445,
    "alt": [
-    "Dentonia Park"
+    "Summit Golf"
    ]
   },
   {
-   "name": "Toronto Hunt",
-   "place": "Toronto, Ontario",
-   "lat": 43.684,
-   "lon": -79.264,
+   "name": "Station Creek Golf Club",
+   "place": "Gormley, Ontario",
+   "lat": 43.95,
+   "lon": -79.405,
    "alt": [
-    "Toronto Hunt Club"
+    "Station Creek"
    ]
   },
   {
-   "name": "Scarboro Golf & Country Club",
-   "place": "Toronto, Ontario",
-   "lat": 43.742,
-   "lon": -79.22,
+   "name": "Bushwood Golf Club",
+   "place": "Stouffville, Ontario",
+   "lat": 43.948,
+   "lon": -79.335,
    "alt": [
-    "Scarboro Golf"
+    "Bushwood"
    ]
   },
   {
-   "name": "Donalda Club",
-   "place": "Toronto, Ontario",
-   "lat": 43.752,
-   "lon": -79.357,
+   "name": "Lakeview Golf Course",
+   "place": "Mississauga, Ontario",
+   "lat": 43.58,
+   "lon": -79.56,
    "alt": [
-    "Donalda"
+    "Lakeview Golf"
    ]
   },
   {
-   "name": "Cedar Brae Golf Club",
-   "place": "Toronto, Ontario",
-   "lat": 43.808,
-   "lon": -79.231,
+   "name": "BraeBen Golf Course",
+   "place": "Mississauga, Ontario",
+   "lat": 43.586,
+   "lon": -79.684,
    "alt": [
-    "Cedar Brae"
+    "BraeBen"
    ]
   },
   {
-   "name": "Markland Wood Golf Club",
-   "place": "Toronto, Ontario",
-   "lat": 43.632,
-   "lon": -79.584,
+   "name": "Streetsville Glen Golf Club",
+   "place": "Mississauga, Ontario",
+   "lat": 43.594,
+   "lon": -79.722,
    "alt": [
-    "Markland Wood"
+    "Streetsville Glen"
    ]
   },
   {
-   "name": "Oakdale Golf & Country Club",
-   "place": "Toronto, Ontario",
-   "lat": 43.741,
-   "lon": -79.504,
+   "name": "Peel Village Golf Course",
+   "place": "Brampton, Ontario",
+   "lat": 43.68,
+   "lon": -79.734,
    "alt": [
-    "Oakdale Golf"
+    "Peel Village"
    ]
   },
   {
-   "name": "Bayview Golf & Country Club",
-   "place": "Thornhill, Ontario",
-   "lat": 43.804,
-   "lon": -79.391,
+   "name": "Brampton Golf Club",
+   "place": "Brampton, Ontario",
+   "lat": 43.688,
+   "lon": -79.767,
    "alt": [
-    "Bayview Golf"
+    "Brampton Golf"
    ]
   },
   {
-   "name": "Thornhill Club",
-   "place": "Thornhill, Ontario",
-   "lat": 43.808,
-   "lon": -79.42,
+   "name": "Lionhead Golf Club",
+   "place": "Brampton, Ontario",
+   "lat": 43.642,
+   "lon": -79.758,
    "alt": [
-    "The Thornhill Club"
+    "Lionhead"
    ]
   },
   {
-   "name": "York Downs Golf & Country Club",
-   "place": "Markham, Ontario",
-   "lat": 43.902,
-   "lon": -79.285,
+   "name": "Deerfield Golf Club",
+   "place": "Oakville, Ontario",
+   "lat": 43.478,
+   "lon": -79.762,
    "alt": [
-    "York Downs"
+    "Deerfield Golf"
    ]
   },
   {
-   "name": "Maple Downs Golf & Country Club",
-   "place": "Vaughan, Ontario",
-   "lat": 43.866,
-   "lon": -79.509,
+   "name": "Whitevale Golf Club",
+   "place": "Pickering, Ontario",
+   "lat": 43.883,
+   "lon": -79.142,
    "alt": [
-    "Maple Downs"
+    "Whitevale"
    ]
   },
   {
-   "name": "Board of Trade Country Club",
-   "place": "Woodbridge, Ontario",
-   "lat": 43.812,
-   "lon": -79.63,
+   "name": "Deer Creek Golf Club",
+   "place": "Ajax, Ontario",
+   "lat": 43.877,
+   "lon": -79.04,
    "alt": [
-    "Board of Trade"
+    "Deer Creek"
    ]
   }
  ]
